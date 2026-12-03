@@ -1,10 +1,18 @@
 (() => {
   const parseNumber = value => {
-    const n = Number(String(value ?? '').trim().replace(',', '.'));
+    const cleaned = String(value ?? '').trim().replace(',', '.');
+    if (cleaned === '') return NaN;
+    const n = Number(cleaned);
     return Number.isFinite(n) ? n : NaN;
   };
   const fmt = (value, digits = 2) => Number(value).toLocaleString('uk-UA', { maximumFractionDigits: digits, minimumFractionDigits: 0 });
   const showError = (el, message = '') => { if (!el) return; el.textContent = message; el.hidden = !message; };
+
+  function resetResultOnSubmit(form, empty, output, error) {
+    const reset = () => { output.hidden = true; empty.hidden = false; };
+    form.addEventListener('input', () => { reset(); showError(error); });
+    form.addEventListener('submit', reset);
+  }
 
   const CROP_REMOVAL = [
     { id:'wheat', name:'Пшениця озима', n:30, p:12, k:22, hint:'Довідковий винос на 1 т основної продукції: N 30 кг; P₂O₅ 12 кг; K₂O 22 кг.' },
@@ -56,6 +64,7 @@
       if (pH <= 9.0) return ['Сильнолужний', 'pH 8,5–9,0'];
       return ['Дуже сильнолужний', 'pH > 9,0'];
     };
+    resetResultOnSubmit(form, empty, result, error);
     form.addEventListener('submit', e => {
       e.preventDefault();
       const pH = parseNumber(input.value);
@@ -82,6 +91,7 @@
     const error = form.querySelector('.agro-error');
     const output = document.querySelector('#limingOutput');
     const empty = document.querySelector('#limingEmpty');
+    resetResultOnSubmit(form, empty, output, error);
     form.addEventListener('submit', e => {
       e.preventDefault();
       const hg = parseNumber(form.hg.value);
@@ -89,7 +99,7 @@
       const density = parseNumber(form.density.value);
       const neutralizing = parseNumber(form.neutralizing.value);
       if (![hg, depthCm, density, neutralizing].every(Number.isFinite) || hg < 0 || depthCm <= 0 || density <= 0 || neutralizing <= 0) {
-        showError(error, 'Перевірте вихідні дані: усі значення мають бути додатними, а Нг не може бути від’ємною.'); return;
+        showError(error, 'Заповніть усі поля. Нг має бути не меншою за 0, а глибина, щільність і нейтралізувальна здатність — більшими за 0.'); return;
       }
       showError(error);
       const depth = depthCm / 100;
@@ -117,6 +127,7 @@
     const error = form.querySelector('.agro-error');
     const empty = document.querySelector('#balanceEmpty');
     const output = document.querySelector('#balanceOutput');
+    resetResultOnSubmit(form, empty, output, error);
     form.addEventListener('submit', e => {
       e.preventDefault();
       const crop = CROP_REMOVAL.find(c => c.id === cropSelect.value);
@@ -128,7 +139,7 @@
       const invalidSoil = Object.values(soil).some(v => v < 0);
       const invalidCoefficients = [...Object.values(ks),...Object.values(kf)].some(v => v < 0 || v > 1) || Object.values(kf).some(v => v <= 0);
       if (!crop || !vals.every(Number.isFinite) || y <= 0 || invalidSoil || invalidCoefficients) {
-        showError(error, 'Перевірте врожайність, запаси та коефіцієнти. Запаси не можуть бути від’ємними; коефіцієнти мають бути в межах 0–100%, а коефіцієнти використання з добрив - понад 0%.'); return;
+        showError(error, 'Заповніть усі поля. Урожайність має бути більшою за 0. Запаси не можуть бути від’ємними; коефіцієнти мають бути в межах 0–100%, а коефіцієнти використання з добрив - понад 0%.'); return;
       }
       showError(error);
       const total = { n:crop.n*y, p:crop.p*y, k:crop.k*y };
@@ -197,6 +208,7 @@
     const error = form.querySelector('.agro-error');
     const empty = document.querySelector('#fertigationEmpty');
     const output = document.querySelector('#fertigationOutput');
+    resetResultOnSubmit(form, empty, output, error);
     form.addEventListener('submit', e => {
       e.preventDefault();
       const stock = parseNumber(form.stock.value);
