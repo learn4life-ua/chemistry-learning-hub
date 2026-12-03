@@ -33,14 +33,14 @@ Chemistry Learning Hub об'єднує різні напрями навчаль�
 
 | Розділ | Що доступно |
 | --- | --- |
-| [Періодична система](periodic-table/) | 118 елементів, картки, пошук, фільтри, режими «Досліджуй», «Тренажер» і «Довідник». |
-| [Віртуальна лабораторія](virtual-lab/) | Чотири симуляції: утворення осаду, індикатори та pH, нейтралізація, ознаки реакцій. Окремо доступний лабораторний журнал із друком. |
-| [Хімічні розрахунки](calculations/) | [6 загальних](calculations/basic/) і [5 агрохімічних](calculations/agrochemistry/) калькуляторів. |
-| [Розчинність і йонні реакції](ionic-reactions/) | Катіони й аніони, розчинність, йонний обмін, молекулярні та йонні рівняння. Є [власна таблиця розчинності](ionic-reactions/solubility/#solubility-table). |
-| [Тренажери](trainers/) | П’ять напрямів: назви й формули, класи неорганічних сполук, ступені окиснення, коефіцієнти та йонні рівняння. |
-| [Корисні ресурси](resources/) | Довідкові таблиці, алгоритми й пам’ятки, хімічна безпека, книги та онлайн-джерела. |
-| [Від формули до життя](formula-to-life/) | Природа й довкілля, матеріали й технології, людина й побут, практичні кейси. |
-| [Хімічні головоломки](puzzles/) | Кросворди, «Відгадай за малюнком», «4 зображення - 1 слово» та ребуси. |
+| [Періодична система](https://learn4life-ua.github.io/chemistry-learning-hub/periodic-table/) | 118 елементів, картки, пошук, фільтри, режими «Досліджуй», «Тренажер» і «Довідник». |
+| [Віртуальна лабораторія](https://learn4life-ua.github.io/chemistry-learning-hub/virtual-lab/) | Чотири симуляції: утворення осаду, індикатори та pH, нейтралізація, ознаки реакцій. Окремо доступний лабораторний журнал із друком. |
+| [Хімічні розрахунки](https://learn4life-ua.github.io/chemistry-learning-hub/calculations/) | [6 загальних](https://learn4life-ua.github.io/chemistry-learning-hub/calculations/basic/) і [5 агрохімічних](https://learn4life-ua.github.io/chemistry-learning-hub/calculations/agrochemistry/) калькуляторів. |
+| [Розчинність і йонні реакції](https://learn4life-ua.github.io/chemistry-learning-hub/ionic-reactions/) | Катіони й аніони, розчинність, йонний обмін, молекулярні та йонні рівняння. Є [власна таблиця розчинності](https://learn4life-ua.github.io/chemistry-learning-hub/ionic-reactions/solubility/#solubility-table). |
+| [Тренажери](https://learn4life-ua.github.io/chemistry-learning-hub/trainers/) | П’ять напрямів: назви й формули, класи неорганічних сполук, ступені окиснення, коефіцієнти та йонні рівняння. |
+| [Корисні ресурси](https://learn4life-ua.github.io/chemistry-learning-hub/resources/) | Довідкові таблиці, алгоритми й пам’ятки, хімічна безпека, книги та онлайн-джерела. |
+| [Від формули до життя](https://learn4life-ua.github.io/chemistry-learning-hub/formula-to-life/) | Природа й довкілля, матеріали й технології, людина й побут, практичні кейси. |
+| [Хімічні головоломки](https://learn4life-ua.github.io/chemistry-learning-hub/puzzles/) | Кросворди, «Відгадай за малюнком», «4 зображення - 1 слово» та ребуси. |
 
 ## Періодична система
 
