@@ -1,4 +1,4 @@
-import { formatNumber } from './formula-core.js';
+import { formatNumber } from './formula-core.js?v=20261203-method1';
 
 function ensureMassConcentrationUI() {
   if (!document.querySelector('link[href*="mass-concentration.css"]')) {
@@ -300,7 +300,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> β = m / V',
       `<strong>2.</strong> m = ${formatNumber(massG, 6)} г; V = ${formatNumber(volumeL, 6)} л`,
-      `<strong>3.</strong> β = ${formatNumber(massG, 6)} / ${formatNumber(volumeL, 6)} = ${formatNumber(baseValue, 6)} г/л`
+      `<strong>3.</strong> β = ${formatNumber(massG, 6)} г / (${formatNumber(volumeL, 6)} л) = ${formatNumber(baseValue, 6)} г/л`
     ];
   }
 
@@ -313,7 +313,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> m = βV',
       `<strong>2.</strong> β = ${formatNumber(beta, 6)} г/л; V = ${formatNumber(volumeL, 6)} л`,
-      `<strong>3.</strong> m = ${formatNumber(beta, 6)} × ${formatNumber(volumeL, 6)} = ${formatNumber(baseValue, 6)} г`
+      `<strong>3.</strong> m = ${formatNumber(beta, 6)} г/л × ${formatNumber(volumeL, 6)} л = ${formatNumber(baseValue, 6)} г`
     ];
   }
 
@@ -326,7 +326,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> V = m / β',
       `<strong>2.</strong> m = ${formatNumber(massG, 6)} г; β = ${formatNumber(beta, 6)} г/л`,
-      `<strong>3.</strong> V = ${formatNumber(massG, 6)} / ${formatNumber(beta, 6)} = ${formatNumber(baseValue, 6)} л`
+      `<strong>3.</strong> V = ${formatNumber(massG, 6)} г / (${formatNumber(beta, 6)} г/л) = ${formatNumber(baseValue, 6)} л`
     ];
   }
 

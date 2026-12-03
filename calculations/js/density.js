@@ -1,4 +1,4 @@
-import { formatNumber } from './formula-core.js';
+import { formatNumber } from './formula-core.js?v=20261203-method1';
 
 function ensureDensityUI() {
   if (!document.querySelector('link[href*="density.css"]')) {
@@ -303,7 +303,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> ρ = m / V',
       `<strong>2.</strong> m = ${formatNumber(massG, 6)} г; V = ${formatNumber(volumeMl, 6)} мл`,
-      `<strong>3.</strong> ρ = ${formatNumber(massG, 6)} / ${formatNumber(volumeMl, 6)} = ${formatNumber(baseValue, 6)} г/мл`,
+      `<strong>3.</strong> ρ = ${formatNumber(massG, 6)} г / (${formatNumber(volumeMl, 6)} мл) = ${formatNumber(baseValue, 6)} г/мл`,
       outputUnit.value === 'g-mL' ? null : `<strong>4.</strong> У потрібних одиницях: ${formatNumber(converted, 6)} ${unitLabel(outputUnit.value)}`
     ].filter(Boolean);
   }
@@ -317,7 +317,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> m = ρV',
       `<strong>2.</strong> ρ = ${formatNumber(density, 6)} г/мл; V = ${formatNumber(volumeMl, 6)} мл`,
-      `<strong>3.</strong> m = ${formatNumber(density, 6)} × ${formatNumber(volumeMl, 6)} = ${formatNumber(baseValue, 6)} г`,
+      `<strong>3.</strong> m = ${formatNumber(density, 6)} г/мл × ${formatNumber(volumeMl, 6)} мл = ${formatNumber(baseValue, 6)} г`,
       outputUnit.value === 'g' ? null : `<strong>4.</strong> У потрібних одиницях: ${formatNumber(converted, 6)} ${unitLabel(outputUnit.value)}`
     ].filter(Boolean);
   }
@@ -331,7 +331,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> V = m / ρ',
       `<strong>2.</strong> m = ${formatNumber(massG, 6)} г; ρ = ${formatNumber(density, 6)} г/мл`,
-      `<strong>3.</strong> V = ${formatNumber(massG, 6)} / ${formatNumber(density, 6)} = ${formatNumber(baseValue, 6)} мл`,
+      `<strong>3.</strong> V = ${formatNumber(massG, 6)} г / (${formatNumber(density, 6)} г/мл) = ${formatNumber(baseValue, 6)} мл`,
       outputUnit.value === 'mL' || outputUnit.value === 'cm3' ? null : `<strong>4.</strong> У потрібних одиницях: ${formatNumber(converted, 6)} ${unitLabel(outputUnit.value)}`
     ].filter(Boolean);
   }

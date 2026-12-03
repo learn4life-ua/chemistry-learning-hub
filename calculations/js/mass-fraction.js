@@ -1,4 +1,4 @@
-import { getFormulaData, formatNumber, formatFormula } from './formula-core.js';
+import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 function ensureMassFractionUI() {
   if (!document.querySelector('link[href^="css/mass-fraction.css"]')) {

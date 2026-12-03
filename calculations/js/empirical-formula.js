@@ -1,5 +1,5 @@
 import { elements } from '../../periodic-table/data/elements.js';
-import { massInfo, formatNumber, formatFormula } from './formula-core.js';
+import { massInfo, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 const elementMap = new Map(elements.map(element => [element.symbol, element]));
 const MIN_ROWS = 2;
@@ -63,7 +63,7 @@ function ensureEmpiricalFormulaUI() {
             </div>
 
             <p class="formula-help">Введіть від 2 до 6 елементів. Сума масових часток має бути близькою до 100% з урахуванням округлення в умові.</p>
-            <div class="empirical-note-box"><strong>Метод:</strong> умовно беремо 100 г речовини, для кожного елемента обчислюємо n = m / A<sub>r</sub>, ділимо всі значення на найменше та, за потреби, множимо співвідношення на невелике ціле число.</div>
+            <div class="empirical-note-box"><strong>Метод:</strong> умовно беремо 100 г речовини, для кожного елемента обчислюємо n(E) = m(E) / M(E), ділимо всі значення на найменше та, за потреби, множимо співвідношення на невелике ціле число.</div>
             <p class="formula-error" id="empiricalError" role="alert" hidden></p>
             <button class="calc-button empirical-submit" type="submit">Визначити формулу</button>
           </form>
@@ -256,10 +256,10 @@ function calculate() {
 
   try {
     const { entries, sum } = collectRows();
-    const withMoles = entries.map(entry => ({
-      ...entry,
-      amount: entry.percentage / entry.mass.numeric
-    }));
+    const withMoles = entries.map(entry => {
+      const sampleMass = entry.percentage / sum * 100;
+      return { ...entry, sampleMass, amount: sampleMass / entry.mass.numeric };
+    });
 
     const minimum = Math.min(...withMoles.map(entry => entry.amount));
     const ratios = withMoles.map(entry => entry.amount / minimum);
@@ -281,20 +281,20 @@ function calculate() {
     ratioBox.textContent = finalRows.map(row => `${row.symbol} : ${row.index}`).join('   ');
 
     const stepItems = [
-      `<strong>1.</strong> Умовно беремо 100 г речовини, тому маси елементів чисельно дорівнюють їх відсоткам: ${entries.map(entry => `${entry.symbol} - ${formatNumber(entry.percentage, 4)} г`).join('; ')}.`,
-      `<strong>2.</strong> Обчислюємо n = m / Aᵣ: ${withMoles.map(entry => `${entry.symbol}: ${formatNumber(entry.percentage, 4)} / ${entry.mass.raw} = ${formatNumber(entry.amount, 6)} моль`).join('; ')}.`,
-      `<strong>3.</strong> Ділимо на найменше значення ${formatNumber(minimum, 6)}: ${finalRows.map(row => `${row.symbol}: ${formatNumber(row.ratio, 4)}`).join('; ')}.`,
+      `<strong>1.</strong> Умовно беремо 100 г речовини. Маси елементів після приведення суми часток до 100 %: ${withMoles.map(entry => `${entry.symbol}: ${formatNumber(entry.sampleMass, 4)} г`).join('; ')}.`,
+      `<strong>2.</strong> Обчислюємо n(E) = <span class="math-frac"><span>m(E)</span><span>M(E)</span></span>: ${withMoles.map(entry => `n(${entry.symbol}) = <span class="math-frac"><span>${formatNumber(entry.sampleMass, 4)} г</span><span>${formatNumber(entry.mass.numeric, 5)} г/моль</span></span> ≈ ${formatNumber(entry.amount, 6)} моль`).join('; ')}.`,
+      `<strong>3.</strong> Ділимо на найменше значення ${formatNumber(minimum, 6)} моль: ${finalRows.map(row => `${row.symbol}: ${formatNumber(row.ratio, 4)}`).join('; ')}.`,
       integerRatio.multiplier === 1
         ? `<strong>4.</strong> Співвідношення вже близьке до цілих чисел: ${integerRatio.integers.join(' : ')}.`
         : `<strong>4.</strong> Для отримання цілих індексів множимо співвідношення на ${integerRatio.multiplier}: ${integerRatio.integers.join(' : ')}.`,
-      `<strong>5.</strong> Найпростіша формула: ${formatFormula(formula)}.`
+      `<strong>5.</strong> Найпростіша формула: ${formatFormula(formula)}. Вона показує співвідношення атомів; молекулярну формулу цей розрахунок не визначає.`
     ];
     steps.innerHTML = stepItems.map(step => `<div class="solution-step">${step}</div>`).join('');
 
-    const sumNote = Math.abs(sum - 100) > 0.01
-      ? ` Сума введених часток ${formatNumber(sum, 3)}%, що допустимо як округлення вихідних даних.`
+    const sumNote = Math.abs(sum - 100) > 1e-9
+      ? ` Сума введених часток ${formatNumber(sum, 3)} %. Усі частки пропорційно приведено до 100 %, тому їх співвідношення не змінилося.`
       : '';
-    note.textContent = `Молярна маса найпростішої формульної одиниці ≈ ${formatNumber(empiricalMass, 4)} г/моль.${sumNote}${hasApproximateMass ? ' Для одного або кількох елементів використано наведене в таблиці масове число ізотопу.' : ''}`;
+    note.textContent = `Молярна маса, розрахована за найпростішою формулою ≈ ${formatNumber(empiricalMass, 4)} г/моль.${sumNote}${hasApproximateMass ? ' Для одного або кількох елементів використано наведене в таблиці масове число ізотопу.' : ''}`;
 
     resultEmpty.hidden = true;
     resultContent.hidden = false;

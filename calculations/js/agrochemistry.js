@@ -5,7 +5,13 @@
     const n = Number(cleaned);
     return Number.isFinite(n) ? n : NaN;
   };
-  const fmt = (value, digits = 2) => Number(value).toLocaleString('uk-UA', { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+  const fmt = (value, digits = 2) => {
+    const rounded = Number(value).toLocaleString('uk-UA', { maximumFractionDigits: digits });
+    if (!Number.isFinite(value) || value === 0 || rounded !== '0') return rounded;
+    const [mantissa, exponent] = value.toExponential(2).split('e');
+    const power = String(Number(exponent)).replace(/[-0-9]/g, ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(ch)]);
+    return `${Number(mantissa).toLocaleString('uk-UA', { maximumFractionDigits: 2 })} × 10${power}`;
+  };
   const showError = (el, message = '') => { if (!el) return; el.textContent = message; el.hidden = !message; };
 
   function resetResultOnSubmit(form, empty, output, error) {
@@ -15,17 +21,17 @@
   }
 
   const CROP_REMOVAL = [
-    { id:'wheat', name:'Пшениця озима', n:30, p:12, k:22, hint:'Довідковий винос на 1 т основної продукції: N 30 кг; P₂O₅ 12 кг; K₂O 22 кг.' },
-    { id:'corn', name:'Кукурудза на зерно', n:26, p:11, k:27, hint:'Довідковий винос на 1 т основної продукції: N 26 кг; P₂O₅ 11 кг; K₂O 27 кг.' },
-    { id:'sunflower', name:'Соняшник', n:55, p:27, k:110, hint:'Довідковий винос на 1 т основної продукції: N 55 кг; P₂O₅ 27 кг; K₂O 110 кг.' },
-    { id:'soybean', name:'Соя', n:65, p:16, k:24, hint:'Довідковий винос на 1 т основної продукції: N 65 кг; P₂O₅ 16 кг; K₂O 24 кг.' },
-    { id:'rapeseed', name:'Ріпак озимий', n:55, p:28, k:52, hint:'Довідковий винос на 1 т основної продукції: N 55 кг; P₂O₅ 28 кг; K₂O 52 кг.' },
-    { id:'sugarbeet', name:'Цукровий буряк', n:5, p:1.8, k:6.8, hint:'Довідковий винос на 1 т основної продукції: N 5 кг; P₂O₅ 1,8 кг; K₂O 6,8 кг.' },
-    { id:'tomato', name:'Томати (відкритий ґрунт)', n:3, p:1, k:5, hint:'Довідковий винос на 1 т основної продукції: N 3 кг; P₂O₅ 1 кг; K₂O 5 кг.' }
+    { id:'wheat', name:'Пшениця озима', n:22.44, p:10.22, k:23.67, source:true },
+    { id:'corn', name:'Кукурудза на зерно', n:27.32, p:11.25, k:22.95, source:true },
+    { id:'sunflower', name:'Соняшник', n:37.25, p:12.75, k:19.25, source:true },
+    { id:'soybean', name:'Соя', n:65, p:16, k:24 },
+    { id:'rapeseed', name:'Ріпак озимий', n:55, p:28, k:52 },
+    { id:'sugarbeet', name:'Цукровий буряк', n:5, p:1.8, k:6.8 },
+    { id:'tomato', name:'Томати (відкритий ґрунт)', n:3, p:1, k:5 }
   ];
 
   const FERTILIZERS = [
-    { name:'Карбамід (сечовина)', formula:'CO(NH₂)₂', n:46.2, p:0, k:0, mg:0, s:0, ca:0 },
+    { name:'Карбамід (сечовина)', formula:'CO(NH₂)₂', n:46, p:0, k:0, mg:0, s:0, ca:0 },
     { name:'Аміачна селітра', formula:'NH₄NO₃', n:34.4, p:0, k:0, mg:0, s:0, ca:0 },
     { name:'КАС-32', formula:'суміш карбаміду та амонійної селітри', n:32, p:0, k:0, mg:0, s:0, ca:0 },
     { name:'Сульфат амонію', formula:'(NH₄)₂SO₄', n:21, p:0, k:0, mg:0, s:24, ca:0 },
@@ -62,17 +68,19 @@
       if (pH <= 7.8) return ['Слабколужний', 'pH 7,4–7,8'];
       if (pH <= 8.4) return ['Середньолужний', 'pH 7,9–8,4'];
       if (pH <= 9.0) return ['Сильнолужний', 'pH 8,5–9,0'];
-      return ['Дуже сильнолужний', 'pH > 9,0'];
+      return ['Дуже сильнолужний', 'pH ≥ 9,1'];
     };
     resetResultOnSubmit(form, empty, result, error);
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const pH = parseNumber(input.value);
-      if (!Number.isFinite(pH) || pH < 0 || pH > 14) { showError(error, 'Введіть pH у межах від 0 до 14.'); return; }
+      const measured = parseNumber(input.value);
+      if (!Number.isFinite(measured) || measured < 0 || measured > 14) { showError(error, 'Введіть pH у межах від 0 до 14.'); return; }
       showError(error);
+      const rounded = measured.toLocaleString('uk-UA', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const pH = parseNumber(rounded);
       const [name, band] = classify(pH);
       label.textContent = name;
-      range.textContent = `${band} · введено ${fmt(pH, 2)}`;
+      range.textContent = `${band} · введено ${String(measured).replace('.', ',')}; для класифікації: ${rounded}`;
       if (pH <= 6.5) {
         note.textContent = 'Кисла реакція ґрунтового середовища може впливати на доступність поживних елементів. Для визначення потреби у вапнуванні одного значення pH недостатньо.';
       } else if (pH <= 7.3) {
@@ -104,13 +112,16 @@
       showError(error);
       const depth = depthCm / 100;
       const soilMass = 10000 * depth * density;
-      const pureRate = hg * 0.5 * soilMass / 1e6;
+      // 1 meq/100 g = 0.01 eq/kg; CaCO₃ consumes 2 equivalents per mole.
+      const gramsPerEquivalent = 50;
+      const mgPerKgPerHg = (0.01 * gramsPerEquivalent) * 1000;
+      const factor = mgPerKgPerHg * soilMass / 1e9;
+      const pureRate = hg * factor;
       const materialRate = pureRate / (neutralizing / 100);
-      const factor = 0.5 * soilMass / 1e6;
       document.querySelector('#limingPure').textContent = `${fmt(pureRate, 2)} т/га`;
       document.querySelector('#limingMaterial').textContent = `${fmt(materialRate, 2)} т/га`;
       document.querySelector('#limingFactor').textContent = `${fmt(factor, 3)} × Нг`;
-      document.querySelector('#limingStep').textContent = `Маса шару ґрунту завтовшки ${fmt(depthCm,1)} см становить ${fmt(soilMass / 1e6, 2)} млн кг/га. Еквівалентна норма CaCO₃ для заданих умов дорівнює ${fmt(factor, 3)} × Нг. За нейтралізувальної здатності матеріалу ${fmt(neutralizing,1)}% його фізична норма становить ${fmt(materialRate,2)} т/га.`;
+      document.querySelector('#limingStep').textContent = `Маса шару: 10 000 м²/га × ${fmt(depth,4)} м × ${fmt(density,2)} кг/м³ ≈ ${fmt(soilMass,2)} кг/га. Кожен 1 мг-екв/100 г Нг відповідає ≈ 500 мг CaCO₃ на 1 кг ґрунту: 0,01 екв/кг × ≈ 50 г/екв. Тому розрахункова повна норма чистого CaCO₃ ≈ ${fmt(factor,4)} × ${fmt(hg,4)} = ${fmt(pureRate,2)} т/га. Норма матеріалу ≈ ${fmt(pureRate,4)} т/га ÷ (${fmt(neutralizing,3)} % ÷ 100 %) ≈ ${fmt(materialRate,2)} т/га.`;
       empty.hidden = true; output.hidden = false;
     });
     document.querySelectorAll('[data-hg-preset]').forEach(btn => btn.addEventListener('click', () => { form.hg.value = btn.dataset.hgPreset; form.requestSubmit(); }));
@@ -122,12 +133,21 @@
     const cropSelect = form.querySelector('#cropSelect');
     const hint = document.querySelector('#cropHint');
     CROP_REMOVAL.forEach(c => cropSelect.add(new Option(c.name, c.id)));
-    const updateHint = () => { hint.textContent = CROP_REMOVAL.find(c => c.id === cropSelect.value)?.hint || ''; };
-    cropSelect.addEventListener('change', updateHint); updateHint();
+    const removalFields = { n: form.removalN, p: form.removalP, k: form.removalK };
+    const updateCrop = () => {
+      const crop = CROP_REMOVAL.find(c => c.id === cropSelect.value);
+      if (!crop) return;
+      hint.textContent = crop.source
+        ? 'Початкові значення: середини діапазонів загального поглинання з таблиці 1 Manitoba Soil Fertility Guide, перераховані на 1 т основної продукції. Враховано також поживні речовини в побічній продукції. За потреби замініть даними задачі.'
+        : 'Початкові значення виносу для цієї культури умовні. Для реальних даних уведіть свої коефіцієнти з зазначенням, чи враховано побічну продукцію.';
+      Object.keys(removalFields).forEach(key => { removalFields[key].value = fmt(crop[key], 3); });
+    };
+    cropSelect.addEventListener('change', updateCrop); updateCrop();
     const error = form.querySelector('.agro-error');
     const empty = document.querySelector('#balanceEmpty');
     const output = document.querySelector('#balanceOutput');
     resetResultOnSubmit(form, empty, output, error);
+    cropSelect.addEventListener('change', () => { output.hidden = true; empty.hidden = false; showError(error); });
     form.addEventListener('submit', e => {
       e.preventDefault();
       const crop = CROP_REMOVAL.find(c => c.id === cropSelect.value);
@@ -135,14 +155,15 @@
       const soil = { n:parseNumber(form.soilN.value), p:parseNumber(form.soilP.value), k:parseNumber(form.soilK.value) };
       const ks = { n:parseNumber(form.kSoilN.value)/100, p:parseNumber(form.kSoilP.value)/100, k:parseNumber(form.kSoilK.value)/100 };
       const kf = { n:parseNumber(form.kFertN.value)/100, p:parseNumber(form.kFertP.value)/100, k:parseNumber(form.kFertK.value)/100 };
-      const vals = [y,...Object.values(soil),...Object.values(ks),...Object.values(kf)];
-      const invalidSoil = Object.values(soil).some(v => v < 0);
+      const removal = Object.fromEntries(Object.entries(removalFields).map(([key, input]) => [key, parseNumber(input.value)]));
+      const vals = [y,...Object.values(soil),...Object.values(ks),...Object.values(kf),...Object.values(removal)];
+      const invalidSoil = [...Object.values(soil), ...Object.values(removal)].some(v => v < 0);
       const invalidCoefficients = [...Object.values(ks),...Object.values(kf)].some(v => v < 0 || v > 1) || Object.values(kf).some(v => v <= 0);
       if (!crop || !vals.every(Number.isFinite) || y <= 0 || invalidSoil || invalidCoefficients) {
-        showError(error, 'Заповніть усі поля. Урожайність має бути більшою за 0. Запаси не можуть бути від’ємними; коефіцієнти мають бути в межах 0–100%, а коефіцієнти використання з добрив - понад 0%.'); return;
+        showError(error, 'Заповніть усі поля. Урожайність має бути більшою за 0. Запаси й показники виносу не можуть бути від’ємними; коефіцієнти мають бути в межах 0–100%, а коефіцієнти використання з добрив - понад 0%.'); return;
       }
       showError(error);
-      const total = { n:crop.n*y, p:crop.p*y, k:crop.k*y };
+      const total = { n:removal.n*y, p:removal.p*y, k:removal.k*y };
       const dose = {
         n:Math.max(0,(total.n-soil.n*ks.n)/kf.n),
         p:Math.max(0,(total.p-soil.p*ks.p)/kf.p),
@@ -152,7 +173,7 @@
         document.querySelector(`#removal-${key}`).textContent = `${fmt(total[key],1)} кг/га`;
         document.querySelector(`#dose-${key}`).textContent = `${fmt(dose[key],1)} кг/га`;
       });
-      document.querySelector('#balanceStep').textContent = `Для кожного компонента визначено винос урожаєм, віднято частину запасу ґрунту, що може бути використана рослинами, а залишок скориговано на коефіцієнт використання з добрив. Розрахунок виконано для ${crop.name.toLowerCase()} за врожайності ${fmt(y,1)} т/га.`;
+      document.querySelector('#balanceStep').textContent = `Для кожного компонента визначено винос урожаєм, віднято частину запасу ґрунту, що може бути використана рослинами, а залишок скориговано на коефіцієнт використання з добрив. Якщо різниця від’ємна, у цій моделі потреба дорівнює нулю. Культура: ${crop.name}; урожайність: ${fmt(y,2)} т/га.`;
       empty.hidden = true; output.hidden = false;
     });
   }
@@ -165,37 +186,70 @@
     const targetSelect = document.querySelector('#targetNutrient');
     FERTILIZERS.forEach((f,i) => select.add(new Option(f.name, String(i))));
     const renderTable = () => {
-      tableBody.innerHTML = FERTILIZERS.map(f => `<tr><td><strong>${f.name}</strong><br><span>${f.formula}</span></td><td>${f.n || '—'}</td><td>${f.p || '—'}</td><td>${f.k || '—'}</td><td>${f.s || '—'}</td><td>${f.mg || '—'}</td><td>${f.ca || '—'}</td></tr>`).join('');
+      tableBody.innerHTML = FERTILIZERS.map(f => `<tr><td><strong>${f.name}</strong><br><span>${f.formula}</span></td><td>${f.n ? fmt(f.n) : '—'}</td><td>${f.p ? fmt(f.p) : '—'}</td><td>${f.k ? fmt(f.k) : '—'}</td><td>${f.s ? fmt(f.s) : '—'}</td><td>${f.mg ? fmt(f.mg) : '—'}</td><td>${f.ca ? fmt(f.ca) : '—'}</td></tr>`).join('');
     };
     renderTable();
-    const updateFertilizer = () => {
+    select.add(new Option('За моєю етикеткою', 'custom'));
+    const customFields = document.querySelector('#fertilizerCustom');
+    const customNutrient = document.querySelector('#fertilizerCustomNutrient');
+    const customPercent = document.querySelector('#fertilizerCustomPercent');
+    const targetNutrientField = document.querySelector('#targetNutrientField');
+    const customLabels = { ...nutrientLabels, mgo:'MgO', cao:'CaO', so3:'SO₃' };
+    Object.entries(customLabels).forEach(([key, label]) => customNutrient.add(new Option(label, key)));
+
+    function getComponents() {
+      if (select.value === 'custom') {
+        const percent = parseNumber(customPercent.value);
+        return Number.isFinite(percent) && percent >= 0 && percent <= 100
+          ? [[customNutrient.value, percent]] : null;
+      }
       const f = FERTILIZERS[Number(select.value)] || FERTILIZERS[0];
-      formula.textContent = `Основна хімічна форма: ${f.formula}`;
-      targetSelect.innerHTML = '';
-      Object.keys(nutrientLabels).forEach(key => { if (f[key] > 0) targetSelect.add(new Option(`${nutrientLabels[key]} (${fmt(f[key],1)}%)`, key)); });
+      return Object.keys(nutrientLabels).filter(key => f[key] > 0).map(key => [key, f[key]]);
+    }
+
+    const updateFertilizer = () => {
+      const custom = select.value === 'custom';
+      customFields.hidden = !custom;
+      targetNutrientField.hidden = custom;
+      if (custom) {
+        formula.textContent = 'Розрахунок для одного компонента у формі, зазначеній на етикетці.';
+      } else {
+        const f = FERTILIZERS[Number(select.value)] || FERTILIZERS[0];
+        formula.textContent = `Основна хімічна форма: ${f.formula}. Уміст компонентів наведено для довідки.`;
+        targetSelect.innerHTML = '';
+        getComponents().forEach(([key, pct]) => targetSelect.add(new Option(`${nutrientLabels[key]} (${fmt(pct,2)} %)`, key)));
+      }
       updateForward(); updateReverse();
     };
+
     const forwardMass = document.querySelector('#fertilizerMass');
     const forwardResult = document.querySelector('#fertilizerContentResult');
     function updateForward() {
-      const f = FERTILIZERS[Number(select.value)] || FERTILIZERS[0];
+      const components = getComponents();
       const mass = parseNumber(forwardMass.value);
-      if (!Number.isFinite(mass) || mass < 0) { forwardResult.innerHTML = '<p class="agro-error">Введіть коректну масу добрива.</p>'; return; }
-      const items = Object.keys(nutrientLabels).filter(k => f[k] > 0).map(k => `<div class="agro-metric"><span>${nutrientLabels[k]}</span><strong>${fmt(mass*f[k]/100,2)} кг</strong></div>`).join('');
+      if (!components) { forwardResult.textContent = 'Введіть масову частку з етикетки від 0 до 100 %.'; return; }
+      if (!Number.isFinite(mass) || mass < 0) { forwardResult.textContent = 'Введіть коректну масу добрива.'; return; }
+      const items = components.map(([key, pct]) => `<div class="agro-metric"><span>${customLabels[key]}</span><strong>${fmt(mass*(pct/100),2)} кг</strong></div>`).join('');
       forwardResult.innerHTML = `<div class="agro-result-grid">${items}</div>`;
     }
+
     const targetAmount = document.querySelector('#targetAmount');
     const reverseResult = document.querySelector('#fertilizerMassResult');
     function updateReverse() {
-      const f = FERTILIZERS[Number(select.value)] || FERTILIZERS[0];
-      const key = targetSelect.value;
+      const components = getComponents();
+      const key = select.value === 'custom' ? customNutrient.value : targetSelect.value;
       const need = parseNumber(targetAmount.value);
+      if (!components) { reverseResult.textContent = 'Введіть масову частку з етикетки від 0 до 100 %.'; return; }
       if (!key || !Number.isFinite(need) || need < 0) { reverseResult.textContent = 'Введіть потрібну кількість поживного компонента.'; return; }
-      const pct = f[key];
-      const mass = pct > 0 ? need/(pct/100) : NaN;
-      reverseResult.innerHTML = `<div class="agro-result-main"><span>Потрібна фізична маса ${f.name}</span><strong>${fmt(mass,2)} кг</strong></div><div class="agro-steps"><p>Уміст ${nutrientLabels[key]} у добриві: ${fmt(pct,1)}%.</p><p>Маса добрива = ${fmt(need,2)} / ${fmt(pct/100,3)} = ${fmt(mass,2)} кг.</p></div>`;
+      const pct = components.find(([component]) => component === key)?.[1] ?? 0;
+      if (pct === 0) { reverseResult.textContent = 'За нульового вмісту компонента зворотний розрахунок не виконується.'; return; }
+      const mass = need/(pct/100);
+      reverseResult.innerHTML = `<div class="agro-result-main"><span>Потрібна маса добрива для ${customLabels[key]}</span><strong>${fmt(mass,2)} кг</strong></div><div class="agro-steps"><p>Уміст ${customLabels[key]} у добриві: ${fmt(pct,4)} %.</p><p>Маса добрива ≈ ${fmt(need,4)} кг ÷ (${fmt(pct,4)} % ÷ 100 %) ≈ ${fmt(mass,2)} кг.</p></div>`;
     }
     select.addEventListener('change', updateFertilizer);
+    const updateLabel = () => { updateForward(); updateReverse(); };
+    customNutrient.addEventListener('change', updateLabel);
+    customPercent.addEventListener('input', updateLabel);
     forwardMass.addEventListener('input', updateForward);
     targetSelect.addEventListener('change', updateReverse);
     targetAmount.addEventListener('input', updateReverse);
@@ -218,12 +272,10 @@
       const stockGL = stock * 10;
       const irrigationGL = stockGL / ratio;
       const mgL = irrigationGL * 1000;
-      const ecEstimate = irrigationGL * 1.2;
       document.querySelector('#fertStock').textContent = `${fmt(stockGL,2)} г/л`;
       document.querySelector('#fertFinal').textContent = `${fmt(irrigationGL,3)} г/л`;
       document.querySelector('#fertMg').textContent = `${fmt(mgL,0)} мг/л`;
-      document.querySelector('#fertEc').textContent = `~ ${fmt(ecEstimate,2)} мСм/см`;
-      document.querySelector('#fertigationStep').textContent = `Маточний розчин ${fmt(stock,2)} кг/100 л = ${fmt(stockGL,2)} г/л. За розведення 1:${fmt(ratio,0)} концентрація солей у поливному розчині становить ${fmt(irrigationGL,3)} г/л.`;
+      document.querySelector('#fertigationStep').textContent = `Маточний розчин: ${fmt(stock,4)} кг/100 л ≈ ${fmt(stockGL,4)} г/л. Розведення 1:${String(ratio).replace('.', ',')} означає, що відношення кінцевого об’єму до об’єму узятого маточного розчину дорівнює ${String(ratio).replace('.', ',')} (X = V(кінцевий) / V(маточного розчину)). Концентрація внесених солей: ${fmt(stockGL,4)} г/л ÷ ${String(ratio).replace('.', ',')} ≈ ${fmt(irrigationGL,3)} г/л.`;
       empty.hidden = true; output.hidden = false;
     });
   }

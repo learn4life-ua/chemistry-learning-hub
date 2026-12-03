@@ -1,4 +1,4 @@
-import { formatNumber } from './formula-core.js';
+import { formatNumber } from './formula-core.js?v=20261203-method1';
 
 function ensureDilutionUI() {
   if (!document.querySelector('link[href*="dilution.css"]')) {
