@@ -335,6 +335,10 @@ export function clearSelection() {
 
 export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('uk');
+  // Keep row shortcuts usable, but distinguish them from nonmetal matches.
+  table.querySelectorAll('.series-jump').forEach(button => {
+    button.classList.toggle('is-series-muted', type === 'nonmetals');
+  });
   const buttons = [...table.querySelectorAll('.element[data-number]')];
 
   buttons.forEach(button => {
