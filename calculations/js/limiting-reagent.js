@@ -1,4 +1,4 @@
-import { getFormulaData, formatNumber, formatFormula } from './formula-core.js';
+import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 function ensureLimitingUI() {
   if (!document.querySelector('link[href*="limiting-reagent.css"]')) {
@@ -167,6 +167,19 @@ function parseEquation(value) {
   if (reactants.length < 2) throw new Error('Для визначення лімітуючого реагенту в рівнянні має бути щонайменше два реагенти.');
   if (!products.length) throw new Error('У рівнянні має бути хоча б один продукт.');
 
+  for (const side of [reactants, products]) {
+    const seen = new Map();
+    for (const { formula, state } of side) {
+      const identity = formula.replaceAll('.', '·');
+      const states = seen.get(identity) ?? new Set();
+      if (states.has(state) || states.has('') || (!state && states.size)) {
+        throw new Error(`Формула ${formula} повторюється в одній частині рівняння. Об’єднайте однакові записи одним коефіцієнтом або уточніть різні агрегатні стани.`);
+      }
+      states.add(state);
+      seen.set(identity, states);
+    }
+  }
+
   const sumSide = species => {
     const totals = new Map();
     species.forEach(item => {
@@ -271,7 +284,7 @@ function parseAndPrepare() {
     buildFields(activeEquation);
     status.hidden = false;
     status.className = 'limiting-status is-ok';
-    status.textContent = `Рівняння зрівняне. Реагентів: ${activeEquation.reactants.length}. Введіть кількість кожного.`;
+    status.textContent = `Баланс атомів збігається. Це не підтверджує можливість реакції. Реагентів: ${activeEquation.reactants.length}. Введіть кількість кожного.`;
     resultContent.hidden = true;
     resultEmpty.hidden = false;
     return true;
@@ -312,7 +325,7 @@ function calculate() {
 
     resultTitle.innerHTML = limiting.length === 1
       ? `Лімітуючий реагент: <strong>${formatFormula(limiting[0].item.formula)}</strong>`
-      : '<strong>Стехіометрична суміш</strong>: кілька реагентів вичерпуються одночасно';
+      : '<strong>Кілька лімітуючих реагентів</strong> вичерпуються одночасно';
     resultValue.textContent = formatNumber(converted.value, 6);
     resultUnit.textContent = `${converted.label} ${target.formula}`;
 
@@ -322,7 +335,7 @@ function calculate() {
         : entry.unit === 'mmol'
           ? `n(${formatFormula(entry.item.formula)}) = ${formatNumber(entry.moles, 6)} моль; `
           : '';
-      return `${massPart}n/ν = ${formatNumber(entry.moles, 6)} / ${entry.item.coefficient} = ${formatNumber(entry.ratio, 6)}`;
+      return `${massPart}n/ν = ${formatNumber(entry.moles, 6)} моль / ${entry.item.coefficient} ≈ ${formatNumber(entry.ratio, 6)} моль`;
     });
 
     const limitingText = limiting.length === 1
@@ -337,7 +350,7 @@ function calculate() {
     const solutionSteps = [
       ...ratioSteps.map((text, index) => `<strong>${index + 1}.</strong> ${text}`),
       `<strong>${ratioSteps.length + 1}.</strong> ${limitingText}`,
-      `<strong>${ratioSteps.length + 2}.</strong> n(${formatFormula(target.formula)}) = ${formatNumber(minRatio, 6)} × ${target.coefficient} = ${formatNumber(targetMoles, 6)} моль`,
+      `<strong>${ratioSteps.length + 2}.</strong> n(${formatFormula(target.formula)}) = ${formatNumber(minRatio, 6)} моль × ${target.coefficient} = ${formatNumber(targetMoles, 6)} моль`,
       `<strong>${ratioSteps.length + 3}.</strong> Теоретично можна одержати ${formatNumber(converted.value, 6)} ${converted.label} ${formatFormula(target.formula)}.`
     ];
 

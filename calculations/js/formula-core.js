@@ -158,10 +158,17 @@ export function getFormulaData(value) {
 }
 
 export function formatNumber(value, maxFractionDigits = 3) {
-  return new Intl.NumberFormat('uk-UA', {
+  const formatter = new Intl.NumberFormat('uk-UA', {
     maximumFractionDigits: maxFractionDigits,
     minimumFractionDigits: 0
-  }).format(value);
+  });
+  const rounded = formatter.format(value);
+  if (!Number.isFinite(value) || value === 0 || !/^[−-]?0$/.test(rounded)) return rounded;
+  // Keep a nonzero value visible without changing the precision of ordinary results.
+  const [mantissa, exponent] = value.toExponential(2).split('e');
+  const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const power = String(Number(exponent)).replace(/[-0-9]/g, ch => ch === '-' ? '⁻' : superscripts[Number(ch)]);
+  return `${new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 }).format(Number(mantissa))} × 10${power}`;
 }
 
 export function formatFormula(formula) {

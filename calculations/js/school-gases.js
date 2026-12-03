@@ -1,4 +1,4 @@
-import { getFormulaData, formatFormula, formatNumber } from './formula-core.js';
+import { getFormulaData, formatFormula, formatNumber } from './formula-core.js?v=20261203-method1';
 
 const MOLAR_VOLUME_NORMAL = 22.4;
 const AIR_MOLAR_MASS = 29;
@@ -118,10 +118,10 @@ function setMode(mode) {
   primaryLabel.textContent = config.label;
   primaryUnit.innerHTML = config.units;
 
-  if (mode === 'n-from-v') helper.innerHTML = `За нормальних умов V<sub>m</sub> = 22,4 л/моль, тому n = ${frac('V', 'V<sub>m</sub>')}.`;
-  if (mode === 'v-from-n') helper.innerHTML = 'За нормальних умов V = nV<sub>m</sub>, де V<sub>m</sub> = 22,4 л/моль.';
+  if (mode === 'n-from-v') helper.innerHTML = `За нормальних умов V<sub>m</sub> ≈ 22,4 л/моль, тому n = ${frac('V', 'V<sub>m</sub>')}.`;
+  if (mode === 'v-from-n') helper.innerHTML = 'За нормальних умов V = nV<sub>m</sub>, де V<sub>m</sub> ≈ 22,4 л/моль.';
   if (mode === 'm-from-v') helper.innerHTML = `Спочатку n = ${frac('V', 'V<sub>m</sub>')}, потім m = nM.`;
-  if (mode === 'density') helper.innerHTML = `D = ${frac('M(газу)', 'M(еталона)')}. Еталоном може бути будь-який газ із коректною формулою або повітря.`;
+  if (mode === 'density') helper.innerHTML = `D = ${frac('M(газу)', 'M(еталона)')}. Порівнюємо гази за однакових температури й тиску; формула спирається на наближення ідеального газу. Еталоном може бути також повітря.`;
 
   clearError();
   resultContent.hidden = true;
@@ -146,7 +146,7 @@ function calculate() {
       const volume = toLitres(raw, primaryUnit.value);
       const amount = volume / MOLAR_VOLUME_NORMAL;
       render('Кількість речовини', amount, 'моль', 'n', [
-        `<strong>1.</strong> V<sub>m</sub> = 22,4 л/моль`,
+        `<strong>1.</strong> V<sub>m</sub> ≈ 22,4 л/моль`,
         `<strong>2.</strong> n = ${frac('V', 'V<sub>m</sub>')}`,
         `<strong>3.</strong> n = ${frac(`${formatNumber(volume, 6)} л`, '22,4 л/моль')} = ${formatNumber(amount, 6)} моль`
       ], 'Нормальні умови: 0 °C і 101,325 кПа. Використано округлене значення молярного об\'єму 22,4 л/моль.');
@@ -172,7 +172,7 @@ function calculate() {
       render('Маса газу', mass, 'г', formatFormula(data.formula), [
         `<strong>1.</strong> M(${formatFormula(data.formula)}) = ${formatNumber(data.totalMass, 3)} г/моль`,
         `<strong>2.</strong> n = ${frac(`${formatNumber(volume, 6)} л`, '22,4 л/моль')} = ${formatNumber(amount, 6)} моль`,
-        `<strong>3.</strong> m = nM = ${formatNumber(amount, 6)} · ${formatNumber(data.totalMass, 3)} = ${formatNumber(mass, 6)} г`
+        `<strong>3.</strong> m = nM = ${formatNumber(amount, 6)} моль · ${formatNumber(data.totalMass, 3)} г/моль = ${formatNumber(mass, 6)} г`
       ], 'Розрахунок виконано для нормальних умов.');
     }
 
@@ -183,7 +183,7 @@ function calculate() {
       render('Відносна густина', density, '', formatFormula(data.formula), [
         `<strong>1.</strong> M(${formatFormula(data.formula)}) = ${formatNumber(data.totalMass, 3)} г/моль`,
         `<strong>2.</strong> M(${reference.label}) ${reference.label === 'повітря' ? '≈' : '='} ${formatNumber(reference.mass, 3)} г/моль`,
-        `<strong>3.</strong> D = ${frac(formatNumber(data.totalMass, 3), formatNumber(reference.mass, 3))} = ${formatNumber(density, 5)}`
+        `<strong>3.</strong> D = ${frac(`${formatNumber(data.totalMass, 3)} г/моль`, `${formatNumber(reference.mass, 3)} г/моль`)} = ${formatNumber(density, 5)}`
       ], reference.label === 'повітря'
         ? 'Для повітря використано наближене значення M(повітря) ≈ 29 г/моль.'
         : reference.approximate

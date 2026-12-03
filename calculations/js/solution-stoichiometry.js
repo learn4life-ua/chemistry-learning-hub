@@ -1,4 +1,4 @@
-import { getFormulaData, formatNumber, formatFormula } from './formula-core.js';
+import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 function ensureSolutionStoichUI() {
   if (!document.querySelector('link[href*="solution-stoichiometry.css"]')) {
@@ -214,6 +214,19 @@ function parseEquation(value) {
   const products = parts[1].split('+').map((item, index) => parseSpecies(item, 'right', index));
   if (!reactants.length || !products.length) throw new Error('У рівнянні мають бути реагенти і продукти.');
 
+  for (const side of [reactants, products]) {
+    const seen = new Map();
+    for (const { formula, state } of side) {
+      const identity = formula.replaceAll('.', '·');
+      const states = seen.get(identity) ?? new Set();
+      if (states.has(state) || states.has('') || (!state && states.size)) {
+        throw new Error(`Формула ${formula} повторюється в одній частині рівняння. Об’єднайте однакові записи одним коефіцієнтом або уточніть різні агрегатні стани.`);
+      }
+      states.add(state);
+      seen.set(identity, states);
+    }
+  }
+
   const sumSide = species => {
     const totals = new Map();
     species.forEach(item => {
@@ -364,7 +377,7 @@ function parseAndBuild() {
   try {
     activeEquation = parseEquation(equationInput.value);
     buildSelectors(activeEquation);
-    status.innerHTML = `<strong>Рівняння зрівняне.</strong> Реагентів: ${activeEquation.reactants.length}; продуктів: ${activeEquation.products.length}.`;
+    status.innerHTML = `<strong>Баланс атомів збігається. Це не підтверджує можливість реакції.</strong> Реагентів: ${activeEquation.reactants.length}; продуктів: ${activeEquation.products.length}.`;
     status.hidden = false;
     fields.hidden = false;
     submit.hidden = false;
@@ -390,10 +403,10 @@ function calculateProduct(known, product, c1, v1) {
   resultUnit.textContent = output.label;
   steps.innerHTML = [
     `<strong>1.</strong> n(${formatFormula(known.formula)}) = cV = ${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л = ${formatNumber(knownMoles, 6)} моль`,
-    `<strong>2.</strong> За рівнянням: ${known.coefficient} моль ${formatFormula(known.formula)} → ${product.coefficient} моль ${formatFormula(product.formula)}`,
-    `<strong>3.</strong> n(${formatFormula(product.formula)}) = ${formatNumber(knownMoles, 6)} × ${product.coefficient} / ${known.coefficient} = ${formatNumber(productMoles, 6)} моль`,
+    `<strong>2.</strong> За рівнянням: n(${formatFormula(known.formula)}) : n(${formatFormula(product.formula)}) = ${known.coefficient} : ${product.coefficient}`,
+    `<strong>3.</strong> n(${formatFormula(product.formula)}) = ${formatNumber(knownMoles, 6)} моль × ${product.coefficient} / ${known.coefficient} = ${formatNumber(productMoles, 6)} моль`,
     ...(productUnit.value === 'g'
-      ? [`<strong>4.</strong> m = nM = ${formatNumber(productMoles, 6)} × ${formatNumber(product.data.totalMass, 5)} = ${formatNumber(output.value, 6)} г`]
+      ? [`<strong>4.</strong> m = nM = ${formatNumber(productMoles, 6)} моль × ${formatNumber(product.data.totalMass, 5)} г/моль = ${formatNumber(output.value, 6)} г`]
       : [])
   ].map(step => `<div class="solution-step">${step}</div>`).join('');
 
@@ -416,9 +429,9 @@ function calculateSecondVolume(known, second, c1, v1) {
   resultUnit.textContent = outputLabel;
   steps.innerHTML = [
     `<strong>1.</strong> n(${formatFormula(known.formula)}) = c₁V₁ = ${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л = ${formatNumber(knownMoles, 6)} моль`,
-    `<strong>2.</strong> За рівнянням: ${known.coefficient} моль ${formatFormula(known.formula)} ↔ ${second.coefficient} моль ${formatFormula(second.formula)}`,
-    `<strong>3.</strong> n(${formatFormula(second.formula)}) = ${formatNumber(knownMoles, 6)} × ${second.coefficient} / ${known.coefficient} = ${formatNumber(requiredMoles, 6)} моль`,
-    `<strong>4.</strong> V₂ = n₂ / c₂ = ${formatNumber(requiredMoles, 6)} моль / ${formatNumber(c2, 6)} моль/л = ${formatNumber(requiredLitres, 6)} л`
+    `<strong>2.</strong> За рівнянням: n(${formatFormula(known.formula)}) : n(${formatFormula(second.formula)}) = ${known.coefficient} : ${second.coefficient}`,
+    `<strong>3.</strong> n(${formatFormula(second.formula)}) = ${formatNumber(knownMoles, 6)} моль × ${second.coefficient} / ${known.coefficient} = ${formatNumber(requiredMoles, 6)} моль`,
+    `<strong>4.</strong> V₂ = n₂ / c₂ = ${formatNumber(requiredMoles, 6)} моль / (${formatNumber(c2, 6)} моль/л) = ${formatNumber(requiredLitres, 6)} л`
   ].map(step => `<div class="solution-step">${step}</div>`).join('');
   note.textContent = 'Це стехіометрично потрібний об’єм другого розчину для повної взаємодії з заданою кількістю першого реагенту.';
 }

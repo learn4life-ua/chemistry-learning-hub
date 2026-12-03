@@ -1,4 +1,4 @@
-import { formatNumber } from './formula-core.js';
+import { formatNumber } from './formula-core.js?v=20261203-method1';
 
 function ensureYieldUI() {
   if (!document.querySelector('link[href*="product-yield.css"]')) {

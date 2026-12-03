@@ -1,4 +1,4 @@
-import { getFormulaData, formatNumber, formatFormula } from './formula-core.js';
+import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 function ensureReactionUI() {
   if (!document.querySelector('link[href*="reaction-stoichiometry.css"]')) {
@@ -186,6 +186,19 @@ function parseEquation(value) {
   const products = parts[1].split('+').map((item, index) => parseSpecies(item, 'right', index));
   if (!reactants.length || !products.length) throw new Error('У рівнянні мають бути реагенти і продукти.');
 
+  for (const side of [reactants, products]) {
+    const seen = new Map();
+    for (const { formula, state } of side) {
+      const identity = formula.replaceAll('.', '·');
+      const states = seen.get(identity) ?? new Set();
+      if (states.has(state) || states.has('') || (!state && states.size)) {
+        throw new Error(`Формула ${formula} повторюється в одній частині рівняння. Об’єднайте однакові записи одним коефіцієнтом або уточніть різні агрегатні стани.`);
+      }
+      states.add(state);
+      seen.set(identity, states);
+    }
+  }
+
   const sumSide = species => {
     const totals = new Map();
     species.forEach(item => {
@@ -285,7 +298,7 @@ function parseAndPrepare() {
   try {
     currentEquation = parseEquation(equationInput.value);
     refreshSelectors(currentEquation);
-    status.innerHTML = `<strong>Рівняння зрівняне.</strong> Баланс атомів перевірено для ${currentEquation.all.length} речовин.`;
+    status.innerHTML = `<strong>Баланс атомів збігається. Це не підтверджує можливість реакції.</strong>`;
     status.hidden = false;
     fields.hidden = false;
     submit.hidden = false;
@@ -325,16 +338,16 @@ function calculate() {
     const solutionSteps = [];
 
     if (knownUnit.value === 'g') {
-      solutionSteps.push(`<strong>1.</strong> M(${knownFormula}) = ${formatNumber(knownMolarMass, 5)} г/моль; n(${knownFormula}) = m / M = ${formatNumber(raw, 6)} / ${formatNumber(knownMolarMass, 5)} = ${formatNumber(knownMoles, 6)} моль`);
+      solutionSteps.push(`<strong>1.</strong> M(${knownFormula}) = ${formatNumber(knownMolarMass, 5)} г/моль; n(${knownFormula}) = m / M = ${formatNumber(raw, 6)} г / (${formatNumber(knownMolarMass, 5)} г/моль) = ${formatNumber(knownMoles, 6)} моль`);
     } else {
       solutionSteps.push(`<strong>1.</strong> n(${knownFormula}) = ${formatNumber(knownMoles, 6)} моль`);
     }
 
-    solutionSteps.push(`<strong>2.</strong> За коефіцієнтами: ${known.coefficient} моль ${knownFormula} ↔ ${target.coefficient} моль ${targetFormula}`);
-    solutionSteps.push(`<strong>3.</strong> n(${targetFormula}) = ${formatNumber(knownMoles, 6)} × ${target.coefficient} / ${known.coefficient} = ${formatNumber(targetMoles, 6)} моль`);
+    solutionSteps.push(`<strong>2.</strong> За коефіцієнтами: n(${knownFormula}) : n(${targetFormula}) = ${known.coefficient} : ${target.coefficient}`);
+    solutionSteps.push(`<strong>3.</strong> n(${targetFormula}) = ${formatNumber(knownMoles, 6)} моль × ${target.coefficient} / ${known.coefficient} = ${formatNumber(targetMoles, 6)} моль`);
 
     if (targetUnit.value === 'g') {
-      solutionSteps.push(`<strong>4.</strong> M(${targetFormula}) = ${formatNumber(targetMolarMass, 5)} г/моль; m = nM = ${formatNumber(targetMoles, 6)} × ${formatNumber(targetMolarMass, 5)} = ${formatNumber(output.value, 6)} г`);
+      solutionSteps.push(`<strong>4.</strong> M(${targetFormula}) = ${formatNumber(targetMolarMass, 5)} г/моль; m = nM = ${formatNumber(targetMoles, 6)} моль × ${formatNumber(targetMolarMass, 5)} г/моль = ${formatNumber(output.value, 6)} г`);
     } else if (targetUnit.value === 'mmol') {
       solutionSteps.push(`<strong>4.</strong> ${formatNumber(targetMoles, 6)} моль = ${formatNumber(output.value, 6)} ммоль`);
     }

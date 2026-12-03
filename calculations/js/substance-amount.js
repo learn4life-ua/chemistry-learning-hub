@@ -1,4 +1,4 @@
-import { getFormulaData, formatNumber, formatFormula } from './formula-core.js';
+import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 const AVOGADRO = 6.02214076e23;
 
@@ -46,7 +46,7 @@ const modes = {
   },
   'N-from-n': {
     label: 'Кількість речовини n',
-    helper: 'N = nNₐ. Формула речовини для цього розрахунку не потрібна.',
+    helper: 'N = nNₐ. Укажіть у відповіді, що саме рахуєте за умовою: атоми, молекули, йони або формульні одиниці.',
     requiresFormula: false,
     units: [
       { value: 'mol', label: 'моль' },
@@ -132,7 +132,7 @@ function renderResult(data, baseValue, unit) {
     solutionSteps = [
       `<strong>1.</strong> M(${formulaHTML}) = ${formatNumber(data.totalMass, 3)} г/моль`,
       `<strong>2.</strong> n = ${frac('m', 'M')}`,
-      `<strong>3.</strong> n = ${frac(`${formatNumber(baseValue, 6)} г`, `${formatNumber(data.totalMass, 3)} г/моль`)} = ${formatNumber(amount, 4)} моль`
+      `<strong>3.</strong> n = ${frac(`${formatNumber(baseValue, 6)} г`, `${formatNumber(data.totalMass, 3)} г/моль`)} ≈ ${formatNumber(amount, 4)} моль`
     ];
   }
 
