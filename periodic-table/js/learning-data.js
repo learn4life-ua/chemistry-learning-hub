@@ -1,5 +1,5 @@
-import { elements as source, categoryLabels } from '../data/elements.js?v=8';
-import { elementDetails } from '../data/details.js?v=8';
+import { elements as source, categoryLabels } from '../data/elements.js?v=9';
+import { elementDetails } from '../data/details.js?v=9';
 
 export { categoryLabels };
 export const detailsByNumber = new Map(elementDetails.map(item => [item.n, item]));
@@ -68,7 +68,7 @@ export function questionBank(limit = 20) {
     add('families', `block-${e.number}`, `До якого електронного блоку належить ${label}?`, e.block,
       ['s','p','d','f'].filter(b => b !== e.block), `${label} належить до ${e.block}-блоку.${e.number === 2 ? ' Гелій: 1s², хоча стоїть у 18-й групі.' : ''}`, `Конфігурація: ${detailsByNumber.get(e.number)?.cfg || 'дивіться довідник'}.`);
     add('families', `family-${e.number}`, `До якої категорії належить ${label}?`, categoryLabels[e.category],
-      shuffle(Object.entries(categoryLabels).filter(([key]) => key !== e.category && key !== 'unknown')).map(([, value]) => value), `${label}: ${categoryLabels[e.category].toLocaleLowerCase('uk')}.${e.number === 1 ? ' Гідроген не належить до лужних металів.' : ''}`, 'Орієнтуйтеся на положення елемента й кольори категорій у таблиці.');
+      shuffle(Object.entries(categoryLabels).filter(([key]) => key !== e.category)).map(([, value]) => value), `${label}: ${categoryLabels[e.category].toLocaleLowerCase('uk')}.${e.number === 1 ? ' Гідроген не належить до лужних металів.' : ''}`, 'Орієнтуйтеся на положення елемента й кольори категорій у таблиці.');
     add('atom', `protons-${e.number}`, `Скільки протонів у ядрі атома ${label}?`, String(e.number),
       [String(e.number + 1), String(e.number + 2), String(e.number + 3)], `Кількість протонів дорівнює атомному номеру: ${e.number}.`, 'Атомний номер показує заряд ядра в одиницях елементарного заряду.');
     add('atom', `electrons-${e.number}`, `Скільки електронів у нейтральному атомі ${label}?`, String(e.number),

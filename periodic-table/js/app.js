@@ -1,6 +1,6 @@
-import { applyFilters, clearSelection } from './table.js?v=16';
-import { initExplore } from './explore.js?v=1';
-import { initTrainer } from './trainer.js?v=1';
+import { applyFilters, clearSelection } from './table.js?v=17';
+import { initExplore } from './explore.js?v=2';
+import { initTrainer } from './trainer.js?v=2';
 
 const modeButtons = [...document.querySelectorAll('.mode-button')];
 const viewPanels = [...document.querySelectorAll('[data-view-panel]')];
@@ -26,12 +26,20 @@ const state = {
   block: ''
 };
 
+function syncTypeButtons() {
+  typeButtons.forEach(button => {
+    const active = button.dataset.value === state.type;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function resetControls() {
   if (searchInput) searchInput.value = '';
   if (groupFilter) groupFilter.value = '';
   if (periodFilter) periodFilter.value = '';
   if (blockFilter) blockFilter.value = '';
-  typeButtons.forEach(button => button.classList.toggle('is-active', button.dataset.value === 'all'));
+  syncTypeButtons();
 }
 
 function refreshFilters() {
@@ -62,7 +70,7 @@ searchInput?.addEventListener('input', event => {
 typeButtons.forEach(button => {
   button.addEventListener('click', () => {
     state.type = button.dataset.value;
-    typeButtons.forEach(item => item.classList.toggle('is-active', item === button));
+    syncTypeButtons();
     refreshFilters();
   });
 });

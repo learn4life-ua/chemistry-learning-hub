@@ -1,4 +1,4 @@
-import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=1';
+import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=2';
 
 const sections = { structure: 'Групи й періоди', families: 'Родини елементів', blocks: 'Електронні блоки', trends: 'Закономірності', compare: 'Порівняння' };
 const familyNotes = {
@@ -11,8 +11,7 @@ const familyNotes = {
   halogen: 'Галогени — елементи 17-ї групи. Для відомих представників характерні сім електронів на зовнішньому рівні та ступінь окиснення −1 у багатьох сполуках.',
   noble: 'Благородні гази — 18-та група. Зовнішній рівень Гелію містить 2 електрони, а інших представників — 8. Деякі благородні гази утворюють сполуки.',
   lanthanide: 'Ряд La–Lu розташований у шостому періоді й винесений униз для компактності. У цій навчальній таблиці весь ряд умовно позначений як f-блок.',
-  actinide: 'Ряд Ac–Lr розташований у сьомому періоді й винесений униз для компактності. У цій навчальній таблиці весь ряд умовно позначений як f-блок.',
-  unknown: 'Для цих надважких елементів багато властивостей ще уточнюють. Категорія відображає позначення чинної таблиці.'
+  actinide: 'Ряд Ac–Lr розташований у сьомому періоді й винесений униз для компактності. У цій навчальній таблиці весь ряд умовно позначений як f-блок.'
 };
 const blockNotes = {
   s: 's-блок: групи 1–2 та Гелій. Гелій має конфігурацію 1s², хоча розташований у 18-й групі.',
@@ -76,7 +75,8 @@ export function initExplore() {
   }
   function elementSummary(e) {
     const d = detailsByNumber.get(e.number) || {};
-    return `<h2>${e.name} <span class="learning-symbol cat-${e.category}">${e.symbol}</span></h2><dl class="learning-details"><div><dt>Атомний номер</dt><dd>${e.number}</dd></div><div><dt>Група / період</dt><dd>${e.block === 'f' ? 'винесений ряд' : e.group} / ${e.period}</dd></div><div><dt>Категорія</dt><dd>${categoryLabels[e.category]}</dd></div><div><dt>Блок</dt><dd>${e.block}${e.block === 'f' ? ' (умовно для ряду)' : ''}</dd></div><div><dt>Електронна конфігурація</dt><dd>${d.cfg || 'Дані уточнюються'}</dd></div><div><dt>Електрони за рівнями</dt><dd>${d.shells?.join(' · ') || 'Дані уточнюються'}</dd></div><div><dt>Типові ступені окиснення</dt><dd>${d.ox || 'Дані уточнюються'}</dd></div><div><dt>Електронегативність, шкала Полінга</dt><dd>${Number.isFinite(d.en) ? String(d.en).replace('.', ',') : 'Немає визначеного значення'}</dd></div></dl>`;
+    const predicted = d.configurationPredicted ? ' (прогноз)' : '';
+    return `<h2>${e.name} <span class="learning-symbol cat-${e.category}">${e.symbol}</span></h2>${predicted ? '<p class="learning-note">Хімічні властивості експериментально мало вивчені. Дані про електронну будову наведені за прогнозом.</p>' : ''}<dl class="learning-details"><div><dt>Атомний номер</dt><dd>${e.number}</dd></div><div><dt>Група / період</dt><dd>${e.block === 'f' ? 'винесений ряд' : e.group} / ${e.period}</dd></div><div><dt>Категорія</dt><dd>${categoryLabels[e.category]}</dd></div><div><dt>Блок</dt><dd>${e.block}${e.block === 'f' ? ' (умовно для ряду)' : ''}</dd></div><div><dt>Електронна конфігурація${predicted}</dt><dd>${d.cfg || 'Дані уточнюються'}</dd></div><div><dt>Електрони за рівнями${predicted}</dt><dd>${d.shells?.join(' · ') || 'Дані уточнюються'}</dd></div><div><dt>Типові ступені окиснення</dt><dd>${d.ox || 'Дані уточнюються'}</dd></div><div><dt>Електронегативність, шкала Полінга</dt><dd>${Number.isFinite(d.en) ? String(d.en).replace('.', ',') : 'Немає визначеного значення'}</dd></div></dl>`;
   }
   function renderComparison() {
     comparison.innerHTML = mode === 'compare' ? `<div class="comparison-grid">${[state.first, state.second].map(n => `<article class="learning-card">${elementSummary(byNumber.get(Number(n)))}</article>`).join('')}</div>` : '';
