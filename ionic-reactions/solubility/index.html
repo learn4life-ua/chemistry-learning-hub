@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css?v=4">
 <link rel="stylesheet" href="../../css/section-hero.css?v=1">
-<link rel="stylesheet" href="./solubility.css?v=1">
+<link rel="stylesheet" href="./solubility.css?v=2">
 <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any">
 <link rel="icon" type="image/png" href="../../assets/favicon.png?v=20261014-atom" sizes="192x192">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
@@ -29,7 +29,7 @@
 
 <p class="eyebrow">Навчальний напрям 02</p><h1 id="solTitle">Розчинність речовин</h1>
 <p>Навчіться читати таблицю розчинності та використовувати її для прогнозування складу водного розчину й можливого утворення осаду.</p>
-<span class="sol-label">Таблиця розчинності</span>
+<a class="sol-label sol-matrix-jump" href="#solubility-table">Відкрити таблицю розчинності ↓</a>
 <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Розчинність і йонні реакції</a></li><li><span aria-current="page">Розчинність речовин</span></li></ol></nav>
 </div></section>
 
@@ -38,9 +38,95 @@
 
 <section class="sol-table-use" aria-labelledby="useTitle"><div class="sol-section-head"><p class="eyebrow">Алгоритм</p><h2 id="useTitle">Як користуватися таблицею розчинності</h2><p>Назви рядків і стовпців у різних таблицях можуть бути розташовані по-різному, але логіка однакова.</p></div><div class="sol-steps"><article><span>1</span><h3>Визначте йони</h3><p>Знайдіть катіон і аніон, з яких складається речовина.</p><b>AgCl → Ag⁺ і Cl⁻</b></article><article><span>2</span><h3>Знайдіть перетин</h3><p>У таблиці знайдіть клітинку на перетині відповідного катіона й аніона.</p><b>Ag⁺ × Cl⁻</b></article><article><span>3</span><h3>Прочитайте позначення</h3><p>Визначте, чи речовина розчинна, малорозчинна або нерозчинна.</p><b>AgCl - нерозчинна</b></article></div></section>
 
-<section class="sol-examples" aria-labelledby="examplesTitle"><div class="sol-section-head"><p class="eyebrow">Приклади</p><h2 id="examplesTitle">Як читати результат</h2></div><div class="sol-example-grid"><article><span>NaNO₃</span><strong>Розчинна</strong><p>У водному розчині натрій нітрат існує переважно у вигляді йонів Na⁺ і NO₃⁻.</p></article><article><span>AgCl</span><strong>Нерозчинна</strong><p>Під час змішування розчинів, що містять Ag⁺ і Cl⁻, може утворитися осад AgCl.</p></article><article><span>BaSO₄</span><strong>Нерозчинна</strong><p>Йони Ba²⁺ і SO₄²⁻ можуть утворювати малорозчинну тверду фазу BaSO₄.</p></article><article><span>CaCO₃</span><strong>Малорозчинна / практично нерозчинна у шкільній моделі</strong><p>Точне позначення залежить від конкретної таблиці, тому користуйтеся легендою саме тієї таблиці, з якою працюєте.</p></article></div></section>
+<section class="sol-matrix" id="solubility-table" aria-labelledby="solMatrixTitle">
+  <div class="sol-section-head">
+    <p class="eyebrow">Довідник Chemistry Learning Hub</p>
+    <h2 id="solMatrixTitle">Таблиця розчинності у воді</h2>
+    <p>У рядках знайдіть аніон, у стовпцях — катіон. На перетині прочитайте формулу та позначення. Це навчальна добірка поширених солей і гідроксидів за кімнатної температури, а не повний перелік.</p>
+  </div>
+  <ul class="sol-legend" aria-label="Умовні позначення">
+    <li><span class="sol-state sol-state--soluble" aria-hidden="true">Р</span> розчинна</li>
+    <li><span class="sol-state sol-state--slight" aria-hidden="true">М</span> малорозчинна</li>
+    <li><span class="sol-state sol-state--insoluble" aria-hidden="true">Н</span> практично нерозчинна</li>
+    <li><span class="sol-state sol-state--other" aria-hidden="true">—</span> особливий випадок</li>
+  </ul>
+  <p class="sol-scroll-note" id="solMatrixScroll">На вузькому екрані прокручуйте таблицю вбік. Назва аніона залишатиметься ліворуч.</p>
+  <div class="sol-table-scroll" role="region" aria-labelledby="solMatrixTitle" aria-describedby="solMatrixScroll" tabindex="0">
+    <table class="sol-data">
+      <caption class="sol-visually-hidden">Розчинність сполук за катіоном і аніоном</caption>
+      <thead>
+        <tr><th scope="col">Аніон / катіон</th><th scope="col"><span class="sol-ion">Na⁺</span><small>натрій</small></th><th scope="col"><span class="sol-ion">K⁺</span><small>калій</small></th><th scope="col"><span class="sol-ion">NH₄⁺</span><small>амоній</small></th><th scope="col"><span class="sol-ion">Ca²⁺</span><small>кальцій</small></th><th scope="col"><span class="sol-ion">Ba²⁺</span><small>барій</small></th><th scope="col"><span class="sol-ion">Fe³⁺</span><small>ферум(III)</small></th><th scope="col"><span class="sol-ion">Cu²⁺</span><small>купрум(II)</small></th><th scope="col"><span class="sol-ion">Ag⁺</span><small>аргентум(I)</small></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span class="sol-ion">NO₃⁻</span><small>Нітрат</small></th>
+          <td><span class="sol-formula">NaNO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">KNO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">NH₄NO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">Ca(NO₃)₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">Ba(NO₃)₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">Fe(NO₃)₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">Cu(NO₃)₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">AgNO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sol-ion">Cl⁻</span><small>Хлорид</small></th>
+          <td><span class="sol-formula">NaCl</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">KCl</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">NH₄Cl</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">CaCl₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">BaCl₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">FeCl₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">CuCl₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td id="sol-agcl"><span class="sol-formula">AgCl</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sol-ion">SO₄²⁻</span><small>Сульфат</small></th>
+          <td><span class="sol-formula">Na₂SO₄</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">K₂SO₄</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">(NH₄)₂SO₄</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">CaSO₄</span><span class="sol-state sol-state--slight"><span aria-hidden="true">М</span><span class="sol-visually-hidden">малорозчинна</span></span></td>
+          <td id="sol-baso4"><span class="sol-formula">BaSO₄</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+          <td><span class="sol-formula">Fe₂(SO₄)₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">CuSO₄</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">Ag₂SO₄</span><span class="sol-state sol-state--slight"><span aria-hidden="true">М</span><span class="sol-visually-hidden">малорозчинна</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sol-ion">CO₃²⁻</span><small>Карбонат</small></th>
+          <td><span class="sol-formula">Na₂CO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">K₂CO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">(NH₄)₂CO₃</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">CaCO₃</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+          <td><span class="sol-formula">BaCO₃</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+          <td><span class="sol-state sol-state--other"><span aria-hidden="true">—</span><span class="sol-visually-hidden">особливий випадок</span></span></td>
+          <td><span class="sol-state sol-state--other"><span aria-hidden="true">—</span><span class="sol-visually-hidden">особливий випадок</span></span></td>
+          <td><span class="sol-formula">Ag₂CO₃</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sol-ion">OH⁻</span><small>Гідроксид</small></th>
+          <td><span class="sol-formula">NaOH</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-formula">KOH</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td><span class="sol-state sol-state--other"><span aria-hidden="true">—</span><span class="sol-visually-hidden">особливий випадок</span></span></td>
+          <td><span class="sol-formula">Ca(OH)₂</span><span class="sol-state sol-state--slight"><span aria-hidden="true">М</span><span class="sol-visually-hidden">малорозчинна</span></span></td>
+          <td><span class="sol-formula">Ba(OH)₂</span><span class="sol-state sol-state--soluble"><span aria-hidden="true">Р</span><span class="sol-visually-hidden">розчинна</span></span></td>
+          <td id="sol-feoh3"><span class="sol-formula">Fe(OH)₃</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+          <td><span class="sol-formula">Cu(OH)₂</span><span class="sol-state sol-state--insoluble"><span aria-hidden="true">Н</span><span class="sol-visually-hidden">практично нерозчинна</span></span></td>
+          <td><span class="sol-state sol-state--other"><span aria-hidden="true">—</span><span class="sol-visually-hidden">особливий випадок</span></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sol-matrix-quick"><strong>Знайдіть у таблиці:</strong> <a href="#sol-agcl">AgCl</a>, <a href="#sol-baso4">BaSO₄</a>, <a href="#sol-feoh3">Fe(OH)₃</a>.</p>
+  <details class="sol-matrix-details">
+    <summary>Що означає риска в таблиці?</summary>
+    <p>Ці пари не позначаємо як прості стабільні сполуки у воді. Для NH₄⁺ і OH⁻ рівновага зміщується до амоніаку й води. Для Ag⁺ і OH⁻ утворюється оксид Ag₂O, а не стійкий AgOH. Для карбонатів Fe(III) і Cu(II) можливі гідроліз або утворення основних сполук, тому простого висновку за таблицею не робимо.</p>
+  </details>
+  <p class="sol-matrix-sources">Для звірки: <a href="https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions">OpenStax, правила розчинності</a> · <a href="https://openstax.org/books/chemistry-2e/pages/j-solubility-products">добутки розчинності при 25 °C</a>.</p>
+</section>
 
-<section class="sol-precip" aria-labelledby="precipTitle"><div class="sol-section-head"><p class="eyebrow">Зв’язок із реакціями</p><h2 id="precipTitle">Коли очікувати утворення осаду</h2><p>Якщо під час обміну між йонами утворюється речовина з дуже малою розчинністю у воді, вона може переходити в тверду фазу - осад.</p></div><div class="sol-reaction"><span>Приклад</span><strong>AgNO₃ + NaCl → AgCl↓ + NaNO₃</strong><p>AgCl - нерозчинний продукт, тому реакцію можна спостерігати за появою білого осаду.</p></div><div class="sol-note"><strong>Методично важливо:</strong> таблиця розчинності - спрощена навчальна модель. Реальна розчинність залежить від температури, концентрації, складу розчину та інших умов. Позначення «розчинна / малорозчинна / нерозчинна» не означають абсолютної межі.</div></section>
+<section class="sol-examples" aria-labelledby="examplesTitle"><div class="sol-section-head"><p class="eyebrow">Приклади</p><h2 id="examplesTitle">Як читати результат</h2></div><div class="sol-example-grid"><article><span>NaNO₃</span><strong>Розчинна</strong><p>У водному розчині натрій нітрат існує переважно у вигляді йонів Na⁺ і NO₃⁻.</p></article><article><span>AgCl</span><strong>Нерозчинна</strong><p>Під час змішування розчинів, що містять Ag⁺ і Cl⁻, може утворитися осад AgCl.</p></article><article><span>BaSO₄</span><strong>Нерозчинна</strong><p>Йони Ba²⁺ і SO₄²⁻ можуть утворювати малорозчинну тверду фазу BaSO₄.</p></article><article><span>CaCO₃</span><strong>Практично нерозчинна у воді</strong><p>У цій таблиці CaCO₃ позначено «Н». В інших довідниках формулювання може відрізнятися: орієнтуйтеся на легенду конкретної таблиці.</p></article></div></section>
+
+<section class="sol-precip" aria-labelledby="precipTitle"><div class="sol-section-head"><p class="eyebrow">Зв’язок із реакціями</p><h2 id="precipTitle">Коли очікувати утворення осаду</h2><p>Якщо під час обміну між йонами утворюється речовина з дуже малою розчинністю у воді, вона може переходити в тверду фазу - осад.</p></div><div class="sol-reaction"><span>Приклад</span><strong>AgNO₃ + NaCl → AgCl↓ + NaNO₃</strong><p>AgCl - нерозчинний продукт, тому реакцію можна спостерігати за появою білого осаду.</p></div><p class="sol-matrix-quick"><a href="../../virtual-lab/precipitation/">Перевірити прогноз у віртуальній лабораторії →</a></p><div class="sol-note"><strong>Методично важливо:</strong> таблиця розчинності - спрощена навчальна модель. Реальна розчинність залежить від температури, концентрації, складу розчину та інших умов. Позначення «розчинна / малорозчинна / нерозчинна» не означають абсолютної межі.</div></section>
 
 <section class="sol-dont" aria-labelledby="dontTitle"><div class="sol-section-head"><p class="eyebrow">Не плутайте</p><h2 id="dontTitle">Розчинність і швидкість розчинення - різні поняття</h2></div><div class="sol-dont-grid"><article><strong>Розчинність</strong><p>Характеризує, скільки речовини може перейти в розчин за певних умов.</p></article><article><strong>Швидкість розчинення</strong><p>Показує, як швидко відбувається процес розчинення.</p></article><article><strong>Осад</strong><p>Тверда фаза, що утворюється в розчині, коли виникає малорозчинна сполука.</p></article></div></section>
 </div></section>
