@@ -1,4 +1,4 @@
-import { applyFilters, clearSelection } from './table.js?v=17';
+import { applyFilters, clearSelection } from './table.js?v=18';
 import { initExplore } from './explore.js?v=2';
 import { initTrainer } from './trainer.js?v=2';
 

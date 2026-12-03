@@ -1,4 +1,5 @@
 import { elements, categoryLabels, detailsByNumber, normalizeElement } from './learning-data.js?v=2';
+import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=1';
 
 const table = document.querySelector('#periodicTable');
 const panel = document.querySelector('#elementPanel');
@@ -213,6 +214,37 @@ function startAtomModel(element) {
   };
 }
 
+function renderStudyNotes(element) {
+  const { number } = element;
+  const phase = phaseAt20(number);
+  const substance = substanceExamples[number];
+  const examples = studyExamples[number];
+  const phaseLabel = phase || 'Не встановлено експериментально';
+  return `
+    <div class="element-study">
+      <details class="study-note">
+        <summary><span>Проста речовина</span><span class="study-phase">${phase || 'Стан не встановлено'}</span></summary>
+        <div class="study-note-body">
+          ${substance ? `<p><strong>Приклад:</strong> ${substance}</p>` : ''}
+          <p><strong>Агрегатний стан:</strong> ${phaseLabel}. Умови: 20 °C і тиск 101,325 кПа.</p>
+          ${phase ? '' : '<p>Теоретичний прогноз не подано як виміряне значення.</p>'}
+        </div>
+      </details>
+      ${examples ? `
+        <details class="study-note">
+          <summary>Сполуки й поширення</summary>
+          <div class="study-note-body">
+            <p>Наведено ступені окиснення саме елемента ${element.symbol}:</p>
+            <ul class="study-compounds">
+            ${examples.compounds.map(([formula, name, oxidation]) => `
+              <li><strong>${formula}</strong> — ${name}. <span class="study-oxidation">${element.symbol}: ${oxidation}</span></li>`).join('')}
+            </ul>
+            <p><strong>Де трапляється:</strong> ${examples.occurrence}</p>
+          </div>
+        </details>` : ''}
+    </div>`;
+}
+
 function selectElement(element, button) {
   element = normalizeElement(element);
   const detail = detailsByNumber.get(element.number) || {};
@@ -278,6 +310,8 @@ function selectElement(element, button) {
         <strong class="oxidation-value">${oxidation}</strong>
       </div>
     </div>
+
+    ${renderStudyNotes(enriched)}
 
     <div class="fact-box">
       <div class="fact-title"><span>✣</span> Цікавий факт</div>

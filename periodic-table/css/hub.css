@@ -92,3 +92,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 /* A filtered-out previous selection must not retain a selection outline. */
 .element.is-selected.is-dimmed:not(:focus-visible) { outline: none; }
+
+/* Compact learning notes in the selected element card. */
+.element-study { display: grid; gap: 8px; margin: 12px 0; }
+.study-note { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-muted); color: var(--ink); }
+.study-note summary { padding: 10px 12px; min-height: 44px; cursor: pointer; font-size: .85rem; font-weight: 750; }
+.study-note summary::marker { color: var(--primary); }
+.study-phase { display: inline-block; margin-inline-start: 6px; color: var(--muted); font-size: .72rem; font-weight: 600; }
+.study-note-body { padding: 0 12px 10px; color: var(--ink); font-size: .82rem; line-height: 1.55; overflow-wrap: anywhere; }
+.study-note-body p { margin: 4px 0 8px; }
+.study-compounds { margin: 0 0 10px; padding-inline-start: 18px; }
+.study-compounds li + li { margin-block-start: 4px; }
+.study-oxidation { color: var(--primary); font-weight: 700; white-space: nowrap; }
