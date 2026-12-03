@@ -1,4 +1,4 @@
-import { elements, categoryLabels, detailsByNumber, normalizeElement } from './learning-data.js?v=1';
+import { elements, categoryLabels, detailsByNumber, normalizeElement } from './learning-data.js?v=2';
 
 const table = document.querySelector('#periodicTable');
 const panel = document.querySelector('#elementPanel');
@@ -6,7 +6,7 @@ const legend = document.querySelector('#legend');
 
 const categoryOrder = [
   'alkali','alkaline','transition','post-transition','metalloid','nonmetal',
-  'halogen','noble','lanthanide','actinide','unknown'
+  'halogen','noble','lanthanide','actinide'
 ];
 
 const metalCategories = new Set(['alkali','alkaline','transition','post-transition','lanthanide','actinide']);
@@ -232,6 +232,8 @@ function selectElement(element, button) {
     : '';
   const config = enriched.config || 'Дані уточнюються';
   const oxidation = enriched.oxidation || 'Дані уточнюються';
+  const predicted = detail.configurationPredicted;
+  const massLabel = element.mass.startsWith('[') ? 'Масове число' : 'Ar';
   const fact = enriched.fact || 'Додаткові відомості про цей елемент уточнюються.';
 
   panel.innerHTML = `
@@ -242,10 +244,11 @@ function selectElement(element, button) {
         <h3>${element.name}</h3>
         ${altLine}
         <span class="category-badge">${categoryLabels[element.category]}</span>
-        <span class="atomic-mass">Ar ${element.mass}</span>
+        <span class="atomic-mass">${massLabel} ${element.mass}</span>
       </div>
     </div>
 
+    ${predicted ? `<p class="learning-note">Перехідний метал за класифікацією. Хімічні властивості експериментально мало вивчені; електронна будова та модель оболонок наведені за прогнозом.</p>` : ''}
     <div class="detail-compact-list">
       <div class="detail-row">
         <span class="detail-row-label"><b class="detail-icon">ϟ</b>Порядковий номер</span>
@@ -261,12 +264,12 @@ function selectElement(element, button) {
       </div>
 
       <div class="detail-stack">
-        <span class="detail-stack-label">Електронна конфігурація:</span>
+        <span class="detail-stack-label">Електронна конфігурація${predicted ? ' (прогноз)' : ''}:</span>
         <code class="electron-config">${config}</code>
       </div>
 
       <div class="detail-stack">
-        <span class="detail-stack-label">Розподіл за рівнями (e⁻):</span>
+        <span class="detail-stack-label">Розподіл за рівнями (e⁻)${predicted ? ' (прогноз)' : ''}:</span>
         <div class="shell-line">${renderShells(enriched.shells)}</div>
       </div>
 
@@ -351,7 +354,8 @@ export function applyFilters({ query = '', type = 'all', group = '', period = ''
 
     const typeMatch = type === 'all'
       || (type === 'metals' && metalCategories.has(category))
-      || (type === 'nonmetals' && nonmetalCategories.has(category));
+      || (type === 'nonmetals' && nonmetalCategories.has(category))
+      || (type === 'metalloids' && category === 'metalloid');
 
     // The detached f-series use a placeholder group in the source data.
     // Match the main-table columns, consistently with Explore mode.

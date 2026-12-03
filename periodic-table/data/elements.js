@@ -109,9 +109,9 @@ export const elements = [
   {number:106,symbol:'Sg',name:'Сіборгій',mass:'[269]',period:7,group:6,category:'transition',block:'d'},
   {number:107,symbol:'Bh',name:'Борій',mass:'[270]',period:7,group:7,category:'transition',block:'d'},
   {number:108,symbol:'Hs',name:'Гасій',mass:'[269]',period:7,group:8,category:'transition',block:'d'},
-  {number:109,symbol:'Mt',name:'Майтнерій',mass:'[277]',period:7,group:9,category:'unknown',block:'d'},
-  {number:110,symbol:'Ds',name:'Дармштадтій',mass:'[281]',period:7,group:10,category:'unknown',block:'d'},
-  {number:111,symbol:'Rg',name:'Рентгеній',mass:'[282]',period:7,group:11,category:'unknown',block:'d'},
+  {number:109,symbol:'Mt',name:'Майтнерій',mass:'[277]',period:7,group:9,category:'transition',block:'d'},
+  {number:110,symbol:'Ds',name:'Дармштадтій',mass:'[281]',period:7,group:10,category:'transition',block:'d'},
+  {number:111,symbol:'Rg',name:'Рентгеній',mass:'[282]',period:7,group:11,category:'transition',block:'d'},
   {number:112,symbol:'Cn',name:'Коперницій',mass:'[285]',period:7,group:12,category:'post-transition',block:'d'},
   {number:113,symbol:'Nh',name:'Ніхоній',mass:'[286]',period:7,group:13,category:'post-transition',block:'p'},
   {number:114,symbol:'Fl',name:'Флеровій',mass:'[290]',period:7,group:14,category:'post-transition',block:'p'},
@@ -131,6 +131,5 @@ export const categoryLabels = {
   halogen: 'Галогени',
   noble: 'Благородні гази',
   lanthanide: 'Лантаноїди',
-  actinide: 'Актиноїди',
-  unknown: 'Властивості уточнюються'
+  actinide: 'Актиноїди'
 };
