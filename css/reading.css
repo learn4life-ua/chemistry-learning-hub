@@ -1,0 +1,83 @@
+/* Reading scale shared across the hub. Compact grid cells, icons and
+   chemistry subscripts keep their own sizes. */
+:root {
+  --reading-size: 1rem;
+  --reading-secondary-size: .9375rem;
+  --reading-navigation-size: .875rem;
+}
+
+/* Module styles load after this file and define their own small type.
+   Override only documented reading and interaction targets. */
+main :is(
+  .module-card p, .principle-list p, .roadmap-grid p,
+  .resources-direction-card p, .resource-card p, .resource-accordion-body,
+  .resource-example strong, .resource-book-card > p, .resource-source-card p,
+  .resource-safety-card p, .ghs-card p, .safety-info-intro, .safety-info-note,
+  .safety-info-card :is(ol, ul, li strong), .resource-note,
+  .resource-table td, .safety-sign-credits, .resource-accordion summary,
+  .calc-category-card p, .calc-form-card label, .agro-field,
+  .formula-label, .formula-help, .agro-field small, .agro-info-card p,
+  .result-note, .solution-step, .agro-note, .gas-warning,
+  .reaction-balance-note, [class$="-note-box"],
+  .trainer-help p, .trainer-help li, .help-note, .class-guide-body,
+  .answer-option, .feedback,
+  .empty-state p:not(.starter-kicker), .guide-card-body p, .guide-note,
+  .detail-compact-list, .detail-row, .detail-row strong, .fact-box p,
+  .life-card p, .life-details summary, .life-choice, .life-next p,
+  .ionic-reactions-intro p, .eq-rules p, .eq-note, .eq-warning,
+  .eq-full, .exch-note p, .exch-driver p, .ions-type p, .ions-balance-note,
+  .ions-warning, .sol-scale p, .sol-scroll-note, .sol-note,
+  .lab-start-card p, .journal-toolbar p, .journal-field, .journal-date-field,
+  .neutral-panel-heading p:not(.eyebrow), .ph-panel-heading p:not(.eyebrow),
+  .signs-panel-heading p:not(.eyebrow), .precip-panel-heading p:not(.eyebrow),
+  .neutral-prediction label, .ph-prediction label, .signs-prediction label,
+  .precip-prediction label, .neutral-choice-hint, .neutral-note, .ph-note,
+  .signs-method-note, .precip-observation, .signs-observation p,
+  .puzzle-note, .puzzles-outro, .four-photo-note, .rebus-gallery-note,
+  .game-feedback, .selected-clue, .clue-button div, .rebus-task-feedback
+) {
+  font-size: var(--reading-size) !important;
+  line-height: 1.55;
+}
+
+main :is(
+  .resource-table th, .resource-source-links a, .resource-link,
+  .resources-card-link, .mode-switch button, .calc-button, .calc-card-action,
+  .agro-button, .agro-source, .example-list button, .calc-tool-nav a,
+  [class$="-mode-switcher"] button, .detail-muted, .detail-stack-label,
+  .detail-alt, .electron-config, .starter-hint, .legend-item,
+  .neutral-steps span, .ph-steps span, .signs-steps span, .precip-steps span,
+  .journal-sheet th, .journal-swipe-note, .life-topic-nav a, .puzzle-button
+) {
+  font-size: var(--reading-secondary-size) !important;
+}
+
+main :is(.hub-breadcrumbs, .hub-breadcrumbs a, .hub-breadcrumbs li, .hub-breadcrumbs span,
+         .trainer-breadcrumbs, .trainer-breadcrumbs a, .trainer-breadcrumbs span),
+footer .hub-footer-identity :is(a, span),
+header .brand-copy small {
+  font-size: var(--reading-navigation-size) !important;
+}
+
+main :is(.resource-table th, .resource-source-links a, .resource-example strong) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+main :is(.resource-note, .resource-accordion-body, .solution-step, .detail-row,
+         .safety-info-card li, .life-card) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The periodic table's panel text can wrap; the 18-column grid stays compact. */
+main :is(.detail-compact-list, .detail-row, .detail-stack, .detail-title-wrap) {
+  min-width: 0;
+}
+main :is(.detail-head-rich, .category-badge, .atomic-mass) {
+  flex-wrap: wrap;
+}
+main :is(.detail-education, .detail-learning-block, .detail-fact, .detail-content) p {
+  font-size: var(--reading-size) !important;
+  line-height: 1.55;
+}
