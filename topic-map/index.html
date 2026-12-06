@@ -10,9 +10,12 @@
 <link rel="stylesheet" href="../css/style.css?v=4"><link rel="stylesheet" href="../resources/section.css?v=1">
 <link rel="stylesheet" href="../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=20261014-atom">
+<link rel="stylesheet" href="../css/section-hero.css?v=1"><link rel="stylesheet" href="../css/hero-cashbrain-v1.css">
 <style>
+.tm-diagram{display:block;width:min(100%,340px);height:auto;font-family:Inter,system-ui,sans-serif}
+@media(max-width:700px){.tm-diagram{width:min(100%,280px)}}
 .tm-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1.2rem 0 0}
-.tm-nav a,.tm-links a{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.52rem .78rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);color:var(--text);font-weight:700;text-decoration:none;line-height:1.32;overflow-wrap:anywhere}
+.tm-nav a,.tm-links a{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.52rem .78rem;border:1px solid var(--line);border-radius:.75rem;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;line-height:1.32;overflow-wrap:anywhere}
 .tm-nav a:hover,.tm-links a:hover{border-color:var(--primary);text-decoration:underline}
 .tm-nav a:focus-visible,.tm-links a:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .tm-nav span,.tm-group h2 span{color:var(--primary);font-size:.9rem;font-weight:800}
@@ -34,18 +37,30 @@
 @media(max-width:680px){.tm-row{grid-template-columns:minmax(0,1fr);padding:.9rem}.tm-nav a{font-size:.9375rem}}
 @media(max-width:350px){.tm-nav{grid-template-columns:minmax(0,1fr)}}
 </style></head>
-<body class="resource-subpage">
-<header class="site-header"><div class="shell resource-header-inner"><a class="brand" href="../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Навчальний маршрут</small></span></a><div class="resource-header-actions"><a class="resource-back-link" href="../">← До хабу</a><button class="theme-toggle resource-theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
-<main><section class="resource-hero"><div class="shell">
-<p class="eyebrow">Навчальний маршрут</p><h1>Карта тем і вмінь</h1>
-<p class="resource-lead">Обери тему, подивися, що потрібно вміти, і перейди до пам’ятки, алгоритму чи практики. Карту створено на основі тем програми зовнішнього незалежного оцінювання з хімії.</p>
+<body>
+<header class="site-header"><div class="shell section-header-inner">
+<a class="brand" href="../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Карта тем і вмінь</small></span></a>
+<div class="section-header-actions"><a class="section-back-link" href="../">← До хабу</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button></div>
+</div></header>
+<main><section class="page-hero section-hero cashbrain-hero" aria-labelledby="mapTitle"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Chemistry Learning Hub</p><h1 id="mapTitle">Карта тем і вмінь</h1><p class="section-lead">Від теми до практики</p><p class="cashbrain-description">Обери, що хочеш відпрацювати, і відкрий пам’ятку, алгоритм, тренажер чи дослід. Карту створено на основі тем програми зовнішнього незалежного оцінювання з хімії.</p><span class="section-status">4 блоки · 13 навчальних маршрутів</span></div>
+<div class="section-hero-visual" aria-hidden="true">
+<svg class="tm-diagram" viewBox="0 0 350 245" focusable="false">
+<defs><linearGradient id="map-purple" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8369FA"/><stop offset="1" stop-color="#5033BC"/></linearGradient></defs>
+<ellipse cx="175" cy="123" rx="154" ry="99" fill="none" stroke="var(--line)" stroke-dasharray="3 7"/>
+<path d="M175 126 78 58m97 68 97-68m-97 68-97 64m97-64 97 64" fill="none" stroke="#9B86EC" stroke-width="2.4" stroke-linecap="round"/>
+<g fill="var(--surface)" stroke="var(--line)" stroke-width="1.4"><rect x="29" y="35" width="98" height="46" rx="15"/><rect x="223" y="35" width="98" height="46" rx="15"/><rect x="29" y="167" width="98" height="46" rx="15"/><rect x="223" y="167" width="98" height="46" rx="15"/></g>
+<g text-anchor="middle" dominant-baseline="middle" fill="var(--ink)" font-size="13" font-weight="700"><text x="78" y="59">Загальна</text><text x="272" y="59">Неорганічна</text><text x="78" y="191">Органічна</text><text x="272" y="191">Обчислення</text></g>
+<circle cx="175" cy="124" r="48" fill="url(#map-purple)"/>
+<g fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M154 112l14-6 14 6 14-6v29l-14 6-14-6-14 6zM168 106v29m14-23v29"/></g>
+</svg></div></div></section>
+<div class="shell tm-content">
 <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../">Головна</a></li><li><span aria-current="page">Карта тем і вмінь</span></li></ol></nav>
 <nav class="tm-nav" aria-label="Тематичні блоки"><a href="#general"><span aria-hidden="true">01</span>Загальна хімія</a>
 <a href="#inorganic"><span aria-hidden="true">02</span>Неорганічна хімія</a>
 <a href="#organic"><span aria-hidden="true">03</span>Органічна хімія</a>
 <a href="#calculations"><span aria-hidden="true">04</span>Обчислення в хімії</a></nav>
-</div></section>
-<div class="shell tm-content"><section class="tm-group" id="general" aria-labelledby="general-title">
+<section class="tm-group" id="general" aria-labelledby="general-title">
 <h2 id="general-title"><span aria-hidden="true">01</span> Загальна хімія</h2>
 <ul class="tm-list"><li class="tm-row"><div><h3>Основні хімічні поняття. Речовина</h3><p>Розрізняти хімічний елемент і просту речовину, читати формули та визначати, з яких елементів складається сполука.</p></div><ul class="tm-links" aria-label="Матеріали до теми"><li><a href="../periodic-table/">Періодична система<span aria-hidden="true"> →</span></a></li><li><a href="../trainers/names-formulas/">Тренажер: назви й формули<span aria-hidden="true"> →</span></a></li></ul></li>
 <li class="tm-row"><div><h3>Будова атома й періодичний закон</h3><p>За положенням елемента в періодичній системі визначати групу й період та порівнювати властивості елементів.</p></div><ul class="tm-links" aria-label="Матеріали до теми"><li><a href="../periodic-table/">Досліди в періодичній системі<span aria-hidden="true"> →</span></a></li></ul></li>
