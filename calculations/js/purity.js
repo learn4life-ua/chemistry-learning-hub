@@ -1,4 +1,5 @@
 import { formatNumber } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensurePurityUI() {
   if (!document.querySelector('link[href*="purity.css"]')) {
@@ -263,7 +264,7 @@ function renderResult(firstRaw, secondRaw) {
     title = 'Масова частка чистої речовини';
     solutionSteps = [
       '<strong>1.</strong> ω(чистої речовини) = m(чистої речовини) / m(зразка) × 100%',
-      `<strong>2.</strong> ω = ${formatNumber(pureMassG, 6)} г / ${formatNumber(sampleMassG, 6)} г × 100%`,
+      `<strong>2.</strong> ω = ${workedFraction(`${formatNumber(pureMassG, 6)} г`, `${formatNumber(sampleMassG, 6)} г`)} × 100%`,
       `<strong>3.</strong> ω = ${formatNumber(purity, 4)}%`,
       `<strong>4.</strong> ω(домішок) = 100% − ${formatNumber(purity, 4)}% = ${formatNumber(impurityPercent, 4)}%`
     ];
@@ -282,7 +283,7 @@ function renderResult(firstRaw, secondRaw) {
     title = 'Маса чистої речовини';
     solutionSteps = [
       '<strong>1.</strong> m(чистої речовини) = m(зразка) × ω / 100%',
-      `<strong>2.</strong> m = ${formatNumber(sampleMassG, 6)} г × ${formatNumber(purity, 4)}% / 100%`,
+      `<strong>2.</strong> m = ${workedFraction(`${formatNumber(sampleMassG, 6)} г × ${formatNumber(purity, 4)} %`, '100 %')}`,
       `<strong>3.</strong> m(чистої речовини) = ${formatNumber(pureMassG, 6)} г`,
       `<strong>4.</strong> m(домішок) = ${formatNumber(sampleMassG, 6)} г − ${formatNumber(pureMassG, 6)} г = ${formatNumber(impurityMassG, 6)} г`
     ];
@@ -300,7 +301,7 @@ function renderResult(firstRaw, secondRaw) {
     title = 'Маса зразка';
     solutionSteps = [
       '<strong>1.</strong> m(зразка) = m(чистої речовини) × 100% / ω',
-      `<strong>2.</strong> m(зразка) = ${formatNumber(pureMassG, 6)} г × 100% / ${formatNumber(purity, 4)}%`,
+      `<strong>2.</strong> m(зразка) = ${workedFraction(`${formatNumber(pureMassG, 6)} г × 100 %`, `${formatNumber(purity, 4)} %`)}`,
       `<strong>3.</strong> m(зразка) = ${formatNumber(sampleMassG, 6)} г`,
       `<strong>4.</strong> m(домішок) = ${formatNumber(sampleMassG, 6)} г − ${formatNumber(pureMassG, 6)} г = ${formatNumber(impurityMassG, 6)} г`
     ];

@@ -1,4 +1,5 @@
 import { formatNumber } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureDilutionUI() {
   if (!document.querySelector('link[href*="dilution.css"]')) {
@@ -259,8 +260,8 @@ function renderResult(values, units) {
     resultUnit.textContent = unitLabel(outputUnit);
     solutionSteps = [
       '<strong>1.</strong> c₁V₁ = c₂V₂',
-      '<strong>2.</strong> c₂ = c₁V₁ / V₂',
-      `<strong>3.</strong> c₂ = ${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л / ${formatNumber(v2, 6)} л = ${formatNumber(answerBase, 6)} моль/л`
+      `<strong>2.</strong> c₂ = ${workedFraction('c₁V₁', 'V₂')}`,
+      `<strong>3.</strong> c₂ = ${workedFraction(`${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л`, `${formatNumber(v2, 6)} л`)} = ${formatNumber(answerBase, 6)} моль/л`
     ];
   }
 
@@ -276,8 +277,8 @@ function renderResult(values, units) {
     resultUnit.textContent = unitLabel(outputUnit);
     solutionSteps = [
       '<strong>1.</strong> c₁V₁ = c₂V₂',
-      '<strong>2.</strong> V₁ = c₂V₂ / c₁',
-      `<strong>3.</strong> V₁ = ${formatNumber(c2, 6)} моль/л × ${formatNumber(v2, 6)} л / ${formatNumber(c1, 6)} моль/л = ${formatNumber(answerBase, 6)} л`
+      `<strong>2.</strong> V₁ = ${workedFraction('c₂V₂', 'c₁')}`,
+      `<strong>3.</strong> V₁ = ${workedFraction(`${formatNumber(c2, 6)} моль/л × ${formatNumber(v2, 6)} л`, `${formatNumber(c1, 6)} моль/л`)} = ${formatNumber(answerBase, 6)} л`
     ];
   }
 
@@ -293,8 +294,8 @@ function renderResult(values, units) {
     resultUnit.textContent = unitLabel(outputUnit);
     solutionSteps = [
       '<strong>1.</strong> c₁V₁ = c₂V₂',
-      '<strong>2.</strong> V₂ = c₁V₁ / c₂',
-      `<strong>3.</strong> V₂ = ${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л / ${formatNumber(c2, 6)} моль/л = ${formatNumber(answerBase, 6)} л`
+      `<strong>2.</strong> V₂ = ${workedFraction('c₁V₁', 'c₂')}`,
+      `<strong>3.</strong> V₂ = ${workedFraction(`${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л`, `${formatNumber(c2, 6)} моль/л`)} = ${formatNumber(answerBase, 6)} л`
     ];
   }
 

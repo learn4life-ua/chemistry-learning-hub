@@ -1,8 +1,8 @@
-import './reaction-stoichiometry.js?v=20261203-method1';
-import './product-yield.js?v=20261203-method1';
-import './limiting-reagent.js?v=20261203-method1';
-import './solution-stoichiometry.js?v=20261203-method1';
-import './purity.js?v=20261206-labels1';
+import './reaction-stoichiometry.js?v=20261206-fractions1';
+import './product-yield.js?v=20261206-fractions1';
+import './limiting-reagent.js?v=20261206-fractions1';
+import './solution-stoichiometry.js?v=20261206-fractions1';
+import './purity.js?v=20261206-fractions1';
 import { setupCalculationTabs } from './category-tabs.js?v=1';
 import { cleanCategoryCopy } from './category-copy.js?v=1';
 

@@ -1,4 +1,5 @@
 import { formatNumber } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureYieldUI() {
   if (!document.querySelector('link[href*="product-yield.css"]')) {
@@ -248,7 +249,7 @@ function renderResult(firstRaw, secondRaw) {
     title = 'Вихід продукту η';
     solutionSteps = [
       '<strong>1.</strong> η = m(практична) / m(теоретична) × 100%',
-      `<strong>2.</strong> η = ${formatNumber(practicalMass, 6)} г / ${formatNumber(theoreticalMass, 6)} г × 100%`,
+      `<strong>2.</strong> η = ${workedFraction(`${formatNumber(practicalMass, 6)} г`, `${formatNumber(theoreticalMass, 6)} г`)} × 100%`,
       `<strong>3.</strong> η = ${formatNumber(eta, 4)}%`
     ];
 
@@ -268,7 +269,7 @@ function renderResult(firstRaw, secondRaw) {
     title = 'Практична маса продукту';
     solutionSteps = [
       '<strong>1.</strong> m(практична) = η · m(теоретична) / 100%',
-      `<strong>2.</strong> m(практична) = ${formatNumber(eta, 4)}% × ${formatNumber(theoreticalMass, 6)} г / 100%`,
+      `<strong>2.</strong> m(практична) = ${workedFraction(`${formatNumber(eta, 4)} % × ${formatNumber(theoreticalMass, 6)} г`, '100 %')}`,
       `<strong>3.</strong> m(практична) = ${formatNumber(practicalMass, 6)} г`
     ];
 
@@ -286,7 +287,7 @@ function renderResult(firstRaw, secondRaw) {
     title = 'Теоретична маса продукту';
     solutionSteps = [
       '<strong>1.</strong> m(теоретична) = m(практична) · 100% / η',
-      `<strong>2.</strong> m(теоретична) = ${formatNumber(practicalMass, 6)} г × 100% / ${formatNumber(eta, 4)}%`,
+      `<strong>2.</strong> m(теоретична) = ${workedFraction(`${formatNumber(practicalMass, 6)} г × 100 %`, `${formatNumber(eta, 4)} %`)}`,
       `<strong>3.</strong> m(теоретична) = ${formatNumber(theoreticalMass, 6)} г`
     ];
 

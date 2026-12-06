@@ -1,4 +1,5 @@
 import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureReactionUI() {
   if (!document.querySelector('link[href*="reaction-stoichiometry.css"]')) {
@@ -338,13 +339,13 @@ function calculate() {
     const solutionSteps = [];
 
     if (knownUnit.value === 'g') {
-      solutionSteps.push(`<strong>1.</strong> M(${knownFormula}) = ${formatNumber(knownMolarMass, 5)} г/моль; n(${knownFormula}) = m / M = ${formatNumber(raw, 6)} г / (${formatNumber(knownMolarMass, 5)} г/моль) = ${formatNumber(knownMoles, 6)} моль`);
+      solutionSteps.push(`<strong>1.</strong> M(${knownFormula}) = ${formatNumber(knownMolarMass, 5)} г/моль; n(${knownFormula}) = m / M = ${workedFraction(`${formatNumber(raw, 6)} г`, `${formatNumber(knownMolarMass, 5)} г/моль`)} = ${formatNumber(knownMoles, 6)} моль`);
     } else {
       solutionSteps.push(`<strong>1.</strong> n(${knownFormula}) = ${formatNumber(knownMoles, 6)} моль`);
     }
 
     solutionSteps.push(`<strong>2.</strong> За коефіцієнтами: n(${knownFormula}) : n(${targetFormula}) = ${known.coefficient} : ${target.coefficient}`);
-    solutionSteps.push(`<strong>3.</strong> n(${targetFormula}) = ${formatNumber(knownMoles, 6)} моль × ${target.coefficient} / ${known.coefficient} = ${formatNumber(targetMoles, 6)} моль`);
+    solutionSteps.push(`<strong>3.</strong> n(${targetFormula}) = ${formatNumber(knownMoles, 6)} моль × ${workedFraction(`${target.coefficient}`, `${known.coefficient}`)} = ${formatNumber(targetMoles, 6)} моль`);
 
     if (targetUnit.value === 'g') {
       solutionSteps.push(`<strong>4.</strong> M(${targetFormula}) = ${formatNumber(targetMolarMass, 5)} г/моль; m = nM = ${formatNumber(targetMoles, 6)} моль × ${formatNumber(targetMolarMass, 5)} г/моль = ${formatNumber(output.value, 6)} г`);

@@ -1,4 +1,5 @@
 import { formatNumber } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureMassConcentrationUI() {
   if (!document.querySelector('link[href*="mass-concentration.css"]')) {
@@ -300,7 +301,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> β = m / V',
       `<strong>2.</strong> m = ${formatNumber(massG, 6)} г; V = ${formatNumber(volumeL, 6)} л`,
-      `<strong>3.</strong> β = ${formatNumber(massG, 6)} г / (${formatNumber(volumeL, 6)} л) = ${formatNumber(baseValue, 6)} г/л`
+      `<strong>3.</strong> β = ${workedFraction(`${formatNumber(massG, 6)} г`, `${formatNumber(volumeL, 6)} л`)} = ${formatNumber(baseValue, 6)} г/л`
     ];
   }
 
@@ -326,7 +327,7 @@ function renderResult(firstRaw, secondRaw) {
     solutionSteps = [
       '<strong>1.</strong> V = m / β',
       `<strong>2.</strong> m = ${formatNumber(massG, 6)} г; β = ${formatNumber(beta, 6)} г/л`,
-      `<strong>3.</strong> V = ${formatNumber(massG, 6)} г / (${formatNumber(beta, 6)} г/л) = ${formatNumber(baseValue, 6)} л`
+      `<strong>3.</strong> V = ${workedFraction(`${formatNumber(massG, 6)} г`, `${formatNumber(beta, 6)} г/л`)} = ${formatNumber(baseValue, 6)} л`
     ];
   }
 

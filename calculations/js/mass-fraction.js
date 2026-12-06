@@ -1,4 +1,5 @@
 import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureMassFractionUI() {
   if (!document.querySelector('link[href^="css/mass-fraction.css"]')) {
@@ -256,7 +257,7 @@ function renderSolutionOmega() {
   resultUnit.textContent = '%';
   steps.innerHTML = [
     '<strong>1.</strong> ω = m(речовини) / m(розчину) × 100%',
-    `<strong>2.</strong> ω = ${formatNumber(soluteMass, 6)} г / ${formatNumber(solutionMass, 6)} г × 100%`,
+    `<strong>2.</strong> ω = ${workedFraction(`${formatNumber(soluteMass, 6)} г`, `${formatNumber(solutionMass, 6)} г`)} × 100%`,
     `<strong>3.</strong> ω = ${formatNumber(omega, 4)}%`
   ].map(step => `<div class="solution-step">${step}</div>`).join('');
   note.textContent = (firstUnit.value !== 'g' || secondUnit.value !== 'g')
@@ -277,7 +278,7 @@ function renderSoluteMass() {
   resultUnit.textContent = 'г';
   steps.innerHTML = [
     '<strong>1.</strong> m(речовини) = ω · m(розчину) / 100%',
-    `<strong>2.</strong> m(речовини) = ${formatNumber(omega, 4)}% × ${formatNumber(solutionMass, 6)} г / 100%`,
+    `<strong>2.</strong> m(речовини) = ${workedFraction(`${formatNumber(omega, 4)} % × ${formatNumber(solutionMass, 6)} г`, '100 %')}`,
     `<strong>3.</strong> m(речовини) = ${formatNumber(soluteMass, 4)} г`
   ].map(step => `<div class="solution-step">${step}</div>`).join('');
   note.textContent = secondUnit.value !== 'g'
@@ -301,8 +302,8 @@ function renderElementOmega() {
   resultUnit.textContent = '%';
   steps.innerHTML = [
     `<strong>1.</strong> M(${formulaHTML}) = ${formatNumber(data.totalMass, 5)} г/моль`,
-    `<strong>2.</strong> Внесок ${symbol}: ${formatNumber(row.mass.numeric, 5)} × ${row.count} = ${formatNumber(row.subtotal, 5)}`,
-    `<strong>3.</strong> ω(${symbol}) = ${formatNumber(row.subtotal, 5)} / ${formatNumber(data.totalMass, 5)} × 100% = ${formatNumber(omega, 4)}%`
+    `<strong>2.</strong> Внесок ${symbol}: ${formatNumber(row.mass.numeric, 5)} г/моль × ${row.count} = ${formatNumber(row.subtotal, 5)} г/моль`,
+    `<strong>3.</strong> ω(${symbol}) = ${workedFraction(`${formatNumber(row.subtotal, 5)} г/моль`, `${formatNumber(data.totalMass, 5)} г/моль`)} × 100% = ${formatNumber(omega, 4)}%`
   ].map(step => `<div class="solution-step">${step}</div>`).join('');
   note.textContent = data.hasApproximateMass
     ? 'У формулі є елемент без стандартної атомної маси, тому відсотковий склад є наближеним.'

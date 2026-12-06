@@ -1,4 +1,5 @@
-import './mass-fraction.js?v=20261203-method1';
+import './mass-fraction.js?v=20261206-fractions1';
+import { workedFraction } from './worked-notation.js?v=1';
 import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
 
 const form = document.querySelector('#concentrationForm');
@@ -128,7 +129,7 @@ function renderResult(data, firstBase, volumeLitres, firstUnitValue, volumeUnitV
     solutionSteps = [
       `<strong>1.</strong> V = ${formatNumber(volumeLitres, 6)} л`,
       '<strong>2.</strong> c = n / V',
-      `<strong>3.</strong> c = ${formatNumber(firstBase, 6)} моль / (${formatNumber(volumeLitres, 6)} л) ≈ ${formatNumber(finalValue, 5)} моль/л`
+      `<strong>3.</strong> c = ${workedFraction(`${formatNumber(firstBase, 6)} моль`, `${formatNumber(volumeLitres, 6)} л`)} ≈ ${formatNumber(finalValue, 5)} моль/л`
     ];
   }
 
@@ -138,8 +139,8 @@ function renderResult(data, firstBase, volumeLitres, firstUnitValue, volumeUnitV
     finalUnit = 'моль/л';
     solutionSteps = [
       `<strong>1.</strong> M(${formulaHTML}) = ${formatNumber(data.totalMass, 3)} г/моль`,
-      `<strong>2.</strong> n = m / M = ${formatNumber(firstBase, 6)} г / (${formatNumber(data.totalMass, 3)} г/моль) ≈ ${formatNumber(amount, 6)} моль`,
-      `<strong>3.</strong> c = n / V = ${formatNumber(amount, 6)} моль / (${formatNumber(volumeLitres, 6)} л) ≈ ${formatNumber(finalValue, 5)} моль/л`
+      `<strong>2.</strong> n = m / M = ${workedFraction(`${formatNumber(firstBase, 6)} г`, `${formatNumber(data.totalMass, 3)} г/моль`)} ≈ ${formatNumber(amount, 6)} моль`,
+      `<strong>3.</strong> c = n / V = ${workedFraction(`${formatNumber(amount, 6)} моль`, `${formatNumber(volumeLitres, 6)} л`)} ≈ ${formatNumber(finalValue, 5)} моль/л`
     ];
   }
 

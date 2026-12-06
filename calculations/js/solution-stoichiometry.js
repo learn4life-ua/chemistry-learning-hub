@@ -1,4 +1,5 @@
 import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureSolutionStoichUI() {
   if (!document.querySelector('link[href*="solution-stoichiometry.css"]')) {
@@ -404,7 +405,7 @@ function calculateProduct(known, product, c1, v1) {
   steps.innerHTML = [
     `<strong>1.</strong> n(${formatFormula(known.formula)}) = cV = ${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л = ${formatNumber(knownMoles, 6)} моль`,
     `<strong>2.</strong> За рівнянням: n(${formatFormula(known.formula)}) : n(${formatFormula(product.formula)}) = ${known.coefficient} : ${product.coefficient}`,
-    `<strong>3.</strong> n(${formatFormula(product.formula)}) = ${formatNumber(knownMoles, 6)} моль × ${product.coefficient} / ${known.coefficient} = ${formatNumber(productMoles, 6)} моль`,
+    `<strong>3.</strong> n(${formatFormula(product.formula)}) = ${formatNumber(knownMoles, 6)} моль × ${workedFraction(`${product.coefficient}`, `${known.coefficient}`)} = ${formatNumber(productMoles, 6)} моль`,
     ...(productUnit.value === 'g'
       ? [`<strong>4.</strong> m = nM = ${formatNumber(productMoles, 6)} моль × ${formatNumber(product.data.totalMass, 5)} г/моль = ${formatNumber(output.value, 6)} г`]
       : [])
@@ -430,8 +431,8 @@ function calculateSecondVolume(known, second, c1, v1) {
   steps.innerHTML = [
     `<strong>1.</strong> n(${formatFormula(known.formula)}) = c₁V₁ = ${formatNumber(c1, 6)} моль/л × ${formatNumber(v1, 6)} л = ${formatNumber(knownMoles, 6)} моль`,
     `<strong>2.</strong> За рівнянням: n(${formatFormula(known.formula)}) : n(${formatFormula(second.formula)}) = ${known.coefficient} : ${second.coefficient}`,
-    `<strong>3.</strong> n(${formatFormula(second.formula)}) = ${formatNumber(knownMoles, 6)} моль × ${second.coefficient} / ${known.coefficient} = ${formatNumber(requiredMoles, 6)} моль`,
-    `<strong>4.</strong> V₂ = n₂ / c₂ = ${formatNumber(requiredMoles, 6)} моль / (${formatNumber(c2, 6)} моль/л) = ${formatNumber(requiredLitres, 6)} л`
+    `<strong>3.</strong> n(${formatFormula(second.formula)}) = ${formatNumber(knownMoles, 6)} моль × ${workedFraction(`${second.coefficient}`, `${known.coefficient}`)} = ${formatNumber(requiredMoles, 6)} моль`,
+    `<strong>4.</strong> V₂ = n₂ / c₂ = ${workedFraction(`${formatNumber(requiredMoles, 6)} моль`, `${formatNumber(c2, 6)} моль/л`)} = ${formatNumber(requiredLitres, 6)} л`
   ].map(step => `<div class="solution-step">${step}</div>`).join('');
   note.textContent = 'Це стехіометрично потрібний об’єм другого розчину для повної взаємодії з заданою кількістю першого реагенту.';
 }

@@ -1,7 +1,7 @@
-import './molar-concentration.js?v=20261203-method1';
-import './dilution.js?v=20261203-method1';
-import './density.js?v=20261206-labels1';
-import './mass-concentration.js?v=20261206-labels1';
+import './molar-concentration.js?v=20261206-fractions1';
+import './dilution.js?v=20261206-fractions1';
+import './density.js?v=20261206-fractions1';
+import './mass-concentration.js?v=20261206-fractions1';
 import { setupCalculationTabs } from './category-tabs.js?v=1';
 import { cleanCategoryCopy } from './category-copy.js?v=1';
 

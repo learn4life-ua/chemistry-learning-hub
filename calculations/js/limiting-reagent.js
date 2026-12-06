@@ -1,4 +1,5 @@
 import { getFormulaData, formatNumber, formatFormula } from './formula-core.js?v=20261203-method1';
+import { workedFraction } from './worked-notation.js?v=1';
 
 function ensureLimitingUI() {
   if (!document.querySelector('link[href*="limiting-reagent.css"]')) {
@@ -327,20 +328,20 @@ function calculate() {
       ? `Лімітуючий реагент: <strong>${formatFormula(limiting[0].item.formula)}</strong>`
       : '<strong>Кілька лімітуючих реагентів</strong> вичерпуються одночасно';
     resultValue.textContent = formatNumber(converted.value, 6);
-    resultUnit.textContent = `${converted.label} ${target.formula}`;
+    resultUnit.innerHTML = `${converted.label} ${formatFormula(target.formula)}`;
 
     const ratioSteps = entries.map(entry => {
       const massPart = entry.unit === 'g'
-        ? `n(${formatFormula(entry.item.formula)}) = ${formatNumber(entry.raw, 6)} г / ${formatNumber(entry.item.data.totalMass, 5)} г/моль = ${formatNumber(entry.moles, 6)} моль; `
+        ? `n(${formatFormula(entry.item.formula)}) = ${workedFraction(`${formatNumber(entry.raw, 6)} г`, `${formatNumber(entry.item.data.totalMass, 5)} г/моль`)} = ${formatNumber(entry.moles, 6)} моль; `
         : entry.unit === 'mmol'
           ? `n(${formatFormula(entry.item.formula)}) = ${formatNumber(entry.moles, 6)} моль; `
           : '';
-      return `${massPart}n/ν = ${formatNumber(entry.moles, 6)} моль / ${entry.item.coefficient} ≈ ${formatNumber(entry.ratio, 6)} моль`;
+      return `${massPart}n/ν = ${workedFraction(`${formatNumber(entry.moles, 6)} моль`, `${entry.item.coefficient}`)} ≈ ${formatNumber(entry.ratio, 6)} моль`;
     });
 
     const limitingText = limiting.length === 1
-      ? `${formatFormula(limiting[0].item.formula)} має найменше n/ν = ${formatNumber(minRatio, 6)}, тому є лімітуючим реагентом.`
-      : `Найменше n/ν = ${formatNumber(minRatio, 6)} однакове для ${limiting.map(entry => formatFormula(entry.item.formula)).join(', ')}.`;
+      ? `${formatFormula(limiting[0].item.formula)} має найменше n/ν = ${formatNumber(minRatio, 6)} моль, тому є лімітуючим реагентом.`
+      : `Найменше n/ν = ${formatNumber(minRatio, 6)} моль однакове для ${limiting.map(entry => formatFormula(entry.item.formula)).join(', ')}.`;
 
     const excess = entries.filter(entry => !limiting.includes(entry)).map(entry => {
       const remainingMoles = Math.max(0, entry.moles - minRatio * entry.item.coefficient);

@@ -16,7 +16,7 @@
 .sol-matrix{margin-top:18px;padding:22px;min-width:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft);scroll-margin-top:5rem}
 .sol-legend{display:flex;flex-wrap:wrap;gap:8px 15px;padding:0;margin:15px 0 8px;list-style:none;font-size:.82rem}
 .sol-legend li{display:flex;align-items:center;gap:6px}
-.sol-table-scroll{overflow-x:auto;margin:8px 0 0;border:1px solid var(--line);border-radius:12px}
+.sol-table-scroll{position:relative;max-inline-size:100%;overflow-x:auto;margin:8px 0 0;border:1px solid var(--line);border-radius:12px}
 .sol-table-scroll:focus-visible,.sol-matrix a:focus-visible,.sol-matrix summary:focus-visible{outline:2px solid var(--primary-strong);outline-offset:3px}
 .sol-data{width:100%;min-width:43rem;border-collapse:separate;border-spacing:0;color:var(--ink);font-size:.82rem;text-align:center}
 .sol-data th,.sol-data td{padding:8px 5px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);white-space:nowrap}
