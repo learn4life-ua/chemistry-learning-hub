@@ -52,6 +52,12 @@
 .mod-match th:first-child{width:42%;overflow-wrap:anywhere}
 .mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
 .mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
 </style></head>
 <body>
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 13</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#calculations">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
@@ -70,6 +76,11 @@
 <h3>2. Який реагент обмежує процес</h3><p>Якщо відомі кількості кількох реагентів, поділи кількість речовини кожного на його коефіцієнт. Найменше відношення визначає реагент, який витратиться першим. За однакових відношень надлишку немає.</p>
 <h3>3. Вихід і домішки</h3><p>Вихід продукту η = m(практ.) / m(теор.) × 100 % для того самого продукту. За наявності інертних домішок розраховуй за масою чистого реагенту. Для газових об’ємів порівнюй однакові умови.</p>
 <div class="mod-example"><strong>Утворення магній оксиду</strong><p>2Mg + O₂ → 2MgO. За повної реакції 4 моль Mg і достатнього O₂ утворюється 4 моль MgO. За M(MgO) = 40 г/моль теоретична маса продукту дорівнює 160 г.</p></div>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібрані приклади крок за кроком</h3>
+<article><h4>Знайди лімітуючий реагент</h4><ol><li>CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O. Нехай взяли 2 моль CaCO₃ і 2 моль HCl.</li><li>Порівняй n/коефіцієнт: для CaCO₃ це 2/1 = 2, для HCl це 2/2 = 1. Менше значення у HCl, отже кислота лімітує.</li><li>За рівнянням на 2 моль HCl утворюється 1 моль CO₂. Витрачається 1 моль CaCO₃, а ще 1 моль залишається.</li></ol></article>
+<article><h4>Перехід від домішок до теоретичного й практичного виходу</h4><ol><li>Зразок масою 125 г містить 80 % CaCO₃, решта - інертні домішки. Чистого реагенту 125 × 0,80 = 100 г.</li><li>За M(CaCO₃) = 100 г/моль це 1 моль. Розклад CaCO₃ → CaO + CO₂ дає теоретично 1 моль CO₂, тобто 44 г.</li><li>Якщо отримано 35,2 г CO₂, відносний вихід 35,2/44 × 100 % = 80 %. Порівнюємо теоретичну й практичну маси одного продукту.</li></ol></article>
+<article><h4>Коли дозволено порівнювати об’єми газів</h4><ol><li>За однакової температури й тиску відношення об’ємів газів відповідає відношенню кількостей речовини.</li><li>Наприклад, за 2CO + O₂ → 2CO₂ двом об’ємам CO відповідає один об’єм O₂; це не відношення мас.</li></ol></article>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Якщо відомі кількості двох реагентів, не обирай лімітуючий за меншою масою чи кількістю молів. Порівняй n/коефіцієнт.</p></aside></div>
 <p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
 </section>
 <section class="mod-panel" id="memo" aria-labelledby="memo-title">

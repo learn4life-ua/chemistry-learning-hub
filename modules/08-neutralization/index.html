@@ -52,6 +52,12 @@
 .mod-match th:first-child{width:42%;overflow-wrap:anywhere}
 .mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
 .mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
 </style></head>
 <body>
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 08</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#inorganic">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
@@ -70,6 +76,10 @@
 <h3>2. Йонний запис</h3><p>Для реакції сильної кислоти з лугом у воді: H₃O⁺ + OH⁻ → 2H₂O. У шкільному скороченому записі часто пишуть H⁺ + OH⁻ → H₂O. H⁺ тут умовно позначає гідратований протон.</p>
 <h3>3. Співвідношення і pH</h3><p>Для повної нейтралізації кислоти гідроксидом зрівняй кількість речовини протонів, які віддає кислота, і гідроксид-йонів, які надає гідроксид. Надлишок реагенту змінює середовище. Точка еквівалентності не обов’язково відповідає pH 7; це добре наближення для сильної кислоти й лугу, що дають сіль без істотного гідролізу, за 25 °C.</p>
 <div class="mod-example"><strong>Сульфатна кислота і натрій гідроксид</strong><p>Повна нейтралізація: H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. На 1 моль кислоти потрібно 2 моль NaOH. За іншого співвідношення можливе утворення кислої солі.</p></div>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібрані приклади крок за кроком</h3>
+<article><h4>Як знайти об’єм лугу для повної нейтралізації</h4><ol><li>Дано 20 мл HCl концентрації 0,10 моль/л. Переведи 20 мл у 0,020 л; n(HCl) = 0,10 × 0,020 = 0,0020 моль.</li><li>HCl + KOH → KCl + H₂O. Співвідношення 1 : 1, тому потрібно 0,0020 моль KOH.</li><li>Для KOH концентрації 0,20 моль/л: V = n/c = 0,010 л, тобто 10 мл. Об’єми різні, бо концентрації різні.</li></ol></article>
+<article><h4>Як визначити надлишок або можливість утворення кислої солі</h4><ol><li>Для HCl і NaOH порівняй кількості речовини 1 : 1. Якщо було 0,05 моль HCl і 0,08 моль NaOH, залишиться 0,03 моль NaOH.</li><li>Для повної нейтралізації H₂SO₄ потрібно 2 моль NaOH на 1 моль кислоти. За співвідношення 1 : 1 можлива кисла сіль: H₂SO₄ + NaOH → NaHSO₄ + H₂O.</li><li>Отже, ні продукти, ні pH не визначають за назвами реагентів без урахування кількостей і властивостей солі.</li></ol></article>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>У n = cV підставляй об’єм у літрах, коли c задано в моль/л. І не прирівнюй об’єми двох розчинів без підстав.</p></aside></div>
 <p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
 </section>
 <section class="mod-panel" id="memo" aria-labelledby="memo-title">

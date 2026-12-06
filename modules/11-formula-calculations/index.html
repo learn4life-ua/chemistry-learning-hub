@@ -52,6 +52,12 @@
 .mod-match th:first-child{width:42%;overflow-wrap:anywhere}
 .mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
 .mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
 </style></head>
 <body>
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 11</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#calculations">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
@@ -70,6 +76,11 @@
 <h3>2. Кількість речовини і склад</h3><p>Кількість речовини n = m / M. Число частинок N = nNₐ. Масова частка елемента у сполуці w(E) = k·Aᵣ(E) / Mᵣ, де k - індекс елемента, ураховуючи дужки.</p>
 <h3>3. Гази та виведення формули</h3><p>Для газу n = V / Vₘ, якщо Vₘ відповідає температурі й тиску задачі. За нормальних умов використовують наближення 22,4 л/моль. Відносна густина газу А за газом Б дорівнює M(A)/M(Б). За масовими частками елементів знайди їхні кількості речовини та зведи їх відношення до найменших цілих; це найпростіша формула. Для молекулярної формули може знадобитися молярна маса.</p>
 <div class="mod-example"><strong>20 г кальцій карбонату</strong><p>За Aᵣ(Ca) = 40, Aᵣ(C) = 12, Aᵣ(O) = 16: M(CaCO₃) = 100 г/моль. n = 20 г / (100 г/моль) = 0,20 моль. Масова частка Оксигену: 48 / 100 = 48 %.</p></div>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібрані приклади крок за кроком</h3>
+<article><h4>За об’ємом газу чи кількістю частинок</h4><ol><li>Для 11,2 л CO₂ за нормальних умов n ≈ 11,2 л / (22,4 л/моль) = 0,50 моль.</li><li>За M(CO₂) = 44 г/моль маса m = 0,50 × 44 = 22 г. Кількість молекул: N = 0,50Nₐ ≈ 3,01 × 10²³.</li><li>За інших температури чи тиску 22,4 л/моль без додаткових умов не підставляємо.</li></ol></article>
+<article><h4>Як перейти від масових часток до молекулярної формули</h4><ol><li>Уявімо 100 г вуглеводню: 80 г C і 20 г H. За Aᵣ(C) = 12, Aᵣ(H) = 1 відношення кількостей 80/12 : 20/1.</li><li>Ділимо обидві величини на меншу: 1 : 3. Найпростіша формула CH₃, їй відповідає молярна маса 15 г/моль.</li><li>Якщо виміряна молярна маса речовини 30 г/моль, множник 30/15 = 2, отже молекулярна формула C₂H₆.</li></ol></article>
+<article><h4>Відносна густина газу</h4><ol><li>Для газів за однакових умов D(A/Б) = M(A)/M(Б). Наприклад, за M(N₂) = 28 і M(H₂) = 2 відносна густина N₂ за H₂ дорівнює 14.</li><li>Це відношення, тому одиниць немає.</li></ol></article>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Не плутай M у г/моль із відносною масою без одиниць. У задачі на виведення формули спершу діли маси на молярні маси елементів, а не порівнюй самі відсотки.</p></aside></div>
 <p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
 </section>
 <section class="mod-panel" id="memo" aria-labelledby="memo-title">

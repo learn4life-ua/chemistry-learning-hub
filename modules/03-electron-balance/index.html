@@ -52,6 +52,12 @@
 .mod-match th:first-child{width:42%;overflow-wrap:anywhere}
 .mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
 .mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
 </style></head>
 <body>
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 03</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#general">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
@@ -70,6 +76,10 @@
 <h3>2. Винятки й перевірка</h3><p>Оксиген зазвичай має −2, але в пероксидах - −1. Гідроген зазвичай має +1, у гідридах активних металів - −1. Спочатку визнач відомі значення, потім склади рівняння для невідомого.</p>
 <h3>3. Електронний баланс</h3><p>Окиснення - віддавання електронів і підвищення ступеня окиснення. Відновлення - приєднання електронів і зниження. Окисник відновлюється, відновник окиснюється. Після добору множників перевір атоми та, для йонного рівняння, заряд.</p>
 <div class="mod-example"><strong>Взаємодія Fe³⁺ і Sn²⁺</strong><p>Fe³⁺ + e⁻ → Fe²⁺; Sn²⁺ → Sn⁴⁺ + 2e⁻. Помнож першу схему на 2: 2Fe³⁺ + Sn²⁺ → 2Fe²⁺ + Sn⁴⁺. Сумарний заряд зліва й справа +8.</p></div>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібрані приклади крок за кроком</h3>
+<article><h4>Ступінь окиснення Мангану в перманганат-йоні</h4><ol><li>Запиши заряд усього йона MnO₄⁻: −1.</li><li>Познач ступінь окиснення Mn як x. Для чотирьох O у цьому йоні внесок 4 × (−2) = −8.</li><li>x − 8 = −1, тому x = +7. Суму прирівнюємо до заряду йона, не до нуля.</li></ol></article>
+<article><h4>Електронний баланс у схемі Al + Cu²⁺ → Al³⁺ + Cu</h4><ol><li>Al → Al³⁺ + 3e⁻: алюміній віддає три електрони. Cu²⁺ + 2e⁻ → Cu: йон міді приймає два.</li><li>Найменше спільне кратне 3 і 2 дорівнює 6. Для Al беремо множник 2, для Cu²⁺ - множник 3.</li><li>2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu. Перевір: по 2 Al, по 3 Cu, сумарний заряд з обох боків +6. Це урівнювання заданої схеми, не висновок про швидкість реакції.</li></ol></article>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Окисник приймає електрони й сам відновлюється. Не називай окисником той реагент, ступінь окиснення якого підвищився.</p></aside></div>
 <p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
 </section>
 <section class="mod-panel" id="memo" aria-labelledby="memo-title">

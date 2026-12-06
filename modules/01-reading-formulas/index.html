@@ -49,6 +49,12 @@
 .mod-result{font-weight:700}
 @media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
 .mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
 </style></head>
 <body>
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 01</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#general">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
@@ -72,6 +78,10 @@
 <ul><li><strong>Індекс</strong> стосується символу перед ним. Якщо індексу немає, він дорівнює 1.</li><li><strong>Індекс за дужками</strong> множить індекси всіх символів усередині дужок.</li><li><strong>Коефіцієнт перед формулою</strong> множить усі кількості в записі, але не змінює склад однієї частинки.</li></ul>
 <div class="mod-example"><strong>Розібраний приклад: 2Ca(OH)₂</strong><p>У двох формульних одиницях: Ca - 2 × 1 = 2; O - 2 × 2 = 4; H - 2 × 2 = 4. Разом 10 атомів за записом.</p></div>
 <p class="mod-muted">У йонній сполуці NaCl не виділяємо окремих молекул. Її формульна одиниця показує співвідношення йонів Na⁺ і Cl⁻, яке дорівнює 1 : 1.</p>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібрані приклади крок за кроком</h3>
+<article><h4>Як відрізнити хімічний символ від формули</h4><ol><li>Спочатку подивись на регістр: після великої літери мала може бути частиною того самого символу.</li><li>Co - один символ, Кобальт. CO - два символи, C і O, по одному атому в молекулі карбон(II) оксиду.</li><li>Символ елемента позначає вид атомів, а формула речовини передає її склад. Для простих металів формула може збігатися із символом, наприклад Fe.</li></ol></article>
+<article><h4>Порахуй атоми у двох формульних одиницях Mg₃(PO₄)₂</h4><ol><li>Для однієї одиниці: Mg - 3; P - 1 × 2 = 2; O - 4 × 2 = 8.</li><li>Коефіцієнт 2 дає Mg - 6; P - 4; O - 16.</li><li>Разом 26 атомів за записом 2Mg₃(PO₄)₂. Це підрахунок складу формульних одиниць, а не підрахунок молекул солі.</li></ol></article>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Не поширюй індекс за дужками на символи поза дужками. Коефіцієнт, навпаки, множить склад усієї формули.</p></aside></div>
 <p><a href="https://testportal.gov.ua/proghim/">Орієнтир: офіційна програма зовнішнього незалежного оцінювання з хімії</a></p>
 </section>
 <section class="mod-panel" id="memo" aria-labelledby="memo-title">
