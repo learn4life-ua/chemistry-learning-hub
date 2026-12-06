@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Модуль 12. Розраховувати склад розчину | Chemistry Learning Hub</title>
+<meta name="description" content="Розраховувати склад розчину: теорія, пам’ятка А4 та інтерактивний тематичний тест.">
+<link rel="canonical" href="https://learn4life-ua.github.io/chemistry-learning-hub/modules/12-solution-composition/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1">
+<link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../../css/hero-cashbrain-v1.css"><link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
+<link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
+<style>
+.m01{--quiz-ink:#5b31a7}.m01 [hidden]{display:none!important}
+[data-theme="dark"] .m01{--quiz-ink:#d2b7ff}
+.mod-content{width:min(1040px,calc(100% - 32px));margin-inline:auto;padding:1rem 0 2.7rem}
+.mod-jump,.mod-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mod-jump{margin:1rem 0 1.3rem}
+.mod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .92rem;border:1px solid color-mix(in srgb,var(--quiz-ink) 43%,var(--line));border-radius:.65rem;background:var(--surface);color:var(--quiz-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mod-btn.mod-main{background:var(--quiz-ink);border-color:var(--quiz-ink);color:var(--surface)}
+.mod-btn:hover{text-decoration:underline}.mod-btn:focus-visible,.m01 input:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:3px}
+.mod-btn:disabled{opacity:.6;cursor:default;text-decoration:none}
+.mod-panel{scroll-margin-top:7rem;margin:1.15rem 0;padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:var(--shadow-soft)}
+.mod-panel h2{margin:0 0 .65rem;font-size:clamp(1.3rem,3vw,1.72rem)}.mod-panel h3{margin:1rem 0 .35rem;font-size:1.1rem}
+.mod-panel p,.mod-panel li{font-size:1rem;line-height:1.55}.mod-panel p{margin:.48rem 0}
+.mod-panel .mod-muted,.mod-muted{color:var(--muted)}
+.mod-example{margin:.9rem 0;padding:.85rem 1rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.65rem}
+.mod-example ol{margin:.4rem 0;padding-inline-start:1.5rem}
+.mod-formula-visual{display:grid;place-items:center;min-width:0}
+.mod-formula-visual span{display:block;padding:clamp(.8rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--primary-strong);font-size:clamp(2rem,5.5vw,4rem);font-weight:800;box-shadow:var(--shadow-soft);white-space:nowrap}
+.mod-question{min-inline-size:0;margin:1rem 0;padding:.72rem;border:1px solid var(--line);border-radius:.72rem}
+.mod-question legend{padding:0 .25rem;font-weight:700;line-height:1.4}
+.mod-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+.mod-choice{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:44px;padding:.35rem .5rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border:1px solid var(--line);border-radius:.48rem;overflow-wrap:anywhere;cursor:pointer}
+.mod-choice:has(input:checked){border-color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 14%,var(--surface))}
+.mod-choice strong,.mod-match th{color:var(--quiz-ink)}
+.m01 input[type=radio]{accent-color:var(--quiz-ink);flex-shrink:0;margin:0}
+.mod-match{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.12rem .2rem;text-align:center;font-size:.92rem}
+.mod-match th,.mod-match td{padding:.12rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border-radius:.38rem;line-height:1.2}
+.mod-match th:first-child{width:29%;text-align:left;padding-inline:.3rem;color:var(--ink)}
+.mod-match th span{display:block;font-weight:400;color:var(--ink)}
+.mod-match label{display:grid;min-height:44px;place-items:center;cursor:pointer}
+.mod-numeric{display:grid;gap:.3rem;max-width:14rem}
+.mod-numeric input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.mod-feedback:not([hidden]),.mod-result:not([hidden]){margin-top:.55rem;padding:.55rem .7rem;border-radius:.52rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface))}
+.mod-feedback[data-state=ok]{border-inline-start:3px solid var(--green)}
+.mod-feedback[data-state=retry]{border-inline-start:3px solid var(--amber)}
+.mod-result{font-weight:700}
+@media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
+.mod-match-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem;margin:.3rem 0 .65rem;padding-left:1.25rem}
+.mod-match th:first-child{width:42%;overflow-wrap:anywhere}
+.mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
+.mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+</style></head>
+<body>
+<header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 12</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#calculations">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
+<main class="m01">
+<section class="page-hero section-hero cashbrain-hero" aria-labelledby="mod-title"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Обчислення в хімії · Модуль 12</p><h1 id="mod-title">Розраховувати склад розчину</h1><p class="section-lead">Масова частка, приготування й розведення</p><p class="cashbrain-description">Обчислення для розчинів. Коротка теорія, розібраний приклад і самоперевірка.</p><span class="section-status">Теорія · Пам’ятка А4 · 8 тестових завдань</span></div>
+<div class="mod-formula-visual" aria-hidden="true"><span>w = m₁ / m</span></div>
+</div></section>
+<div class="mod-content">
+<nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../topic-map/#calculations">Карта тем і вмінь</a></li><li><span aria-current="page">Модуль 12</span></li></ol></nav>
+<nav class="mod-jump" aria-label="Розділи модуля"><a class="mod-btn" href="#theory">Теорія</a><a class="mod-btn" href="#memo">Пам’ятка</a><a class="mod-btn mod-main" href="#test">Почати тест</a></nav>
+<section class="mod-panel" id="theory" aria-labelledby="theory-title">
+<h2 id="theory-title">Теорія</h2>
+<p class="mod-muted"><strong>За програмою: зміст навчального матеріалу.</strong> Обчислення масової частки розчиненої речовини, маси розчину та задачі на розведення.</p>
+<h3>1. Що є в знаменнику</h3><p>Маса розчину дорівнює сумі мас розчинника та всіх розчинених речовин. Масова частка вибраної речовини - її маса, поділена на масу всього розчину.</p>
+<h3>2. Від числа до відсотків</h3><p>w = m(речовини) / m(розчину). Десяткову частку переводь у відсотки множенням на 100 %. У підстановці 15 % = 0,15. Не підмінюй масову частку молярною концентрацією c = n/V, яку виражають у моль/л.</p>
+<h3>3. Розведення без втрат</h3><p>Коли додають чистий розчинник і немає втрат чи реакції, маса розчиненої речовини не змінюється, а маса розчину зростає. Після цього перерахуй w. Об’єм і масу не ототожнюють; для такого переходу потрібна густина.</p>
+<div class="mod-example"><strong>Розведення 100 г 20 %-го розчину</strong><p>До розчину додають 100 г води. Розчинена речовина: 0,20 × 100 г = 20 г. Нова маса розчину: 200 г. Нова частка: 20 / 200 = 0,10, або 10 %.</p></div>
+<p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
+</section>
+<section class="mod-panel" id="memo" aria-labelledby="memo-title">
+<h2 id="memo-title">Згадати швидко</h2>
+<p>10 г солі й 90 г води - це 100 г розчину з масовою часткою солі 10 %.</p>
+<div class="mod-actions"><a class="mod-btn mod-main" href="./memo.pdf" download>Завантажити пам’ятку А4</a><a class="mod-btn" href="./student-pack.pdf" download>Завантажити учнівський комплект</a></div>
+</section>
+<section class="mod-panel" id="test" aria-labelledby="test-title">
+<h2 id="test-title">Тематичний тест</h2>
+<p>Авторські завдання. Формат - за зразком НМТ з хімії.</p>
+<p class="mod-muted">8 завдань, максимум 12 балів. У завданнях 1-5 обери одну відповідь, у №6 - по одній у кожному рядку, у №7-8 введи лише число. Пояснення з’являться після перевірки.</p>
+<p class="mod-muted"><strong>Приватність:</strong> відповіді та результати не зберігаються на сайті й не передаються на сервер. Бал обчислюється у твоєму браузері.</p>
+<noscript><p>Для інтерактивного тесту увімкни JavaScript або <a href="./student-pack.pdf">завантаж учнівський комплект</a>.</p></noscript>
+<form id="mod-form" hidden>
+<div id="mod-questions"></div>
+<div class="mod-actions"><button class="mod-btn mod-main" id="mod-submit" type="submit">Перевірити</button><button class="mod-btn" id="mod-reset" type="reset">Почати заново</button></div>
+<p class="mod-result" id="mod-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<p><a href="https://testportal.gov.ua/himiya-2026/">Офіційний опис типів завдань НМТ з хімії</a></p>
+</section>
+<nav class="mod-module-nav" aria-label="Послідовність модулів"><a class="mod-btn" href="../11-formula-calculations/">← Модуль 11</a><a class="mod-btn mod-main" href="../13-reaction-calculations/">Далі: модуль 13 →</a></nav>
+</div></main>
+<footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script type="application/json" id="quiz-data">[{"t":"single","q":"У чому виражають масову частку?","opts":["У грамах","У моль/л","Як безрозмірну частку або відсоток","У літрах"],"a":2,"why":"Відношення однакових одиниць маси є безрозмірним."},{"t":"single","q":"Що стоїть у знаменнику формули масової частки?","opts":["Маса води","Маса розчину","Маса речовини","Об’єм води"],"a":1,"why":"Поділяємо на масу всього розчину."},{"t":"single","q":"Що не змінюється під час додавання чистої води до розчину солі без втрат?","opts":["Маса солі","Маса розчину","Масова частка солі","Маса води"],"a":0,"why":"Вода збільшує масу розчину, але не кількість розчиненої солі."},{"t":"single","q":"Скільки солі містить 200 г 15 %-го розчину?","opts":["15 г","20 г","30 г","45 г"],"a":2,"why":"200 × 0,15 = 30 г."},{"t":"single","q":"Яка масова частка солі після додавання 100 г води до 100 г 10 %-го розчину?","opts":["20 %","5 %","10 %","1 %"],"a":1,"why":"Солі 10 г, загальна маса 200 г, частка 5 %."},{"t":"match","q":"Зістав масу солі й води з відсотковою часткою солі.","rows":["5 г солі, 95 г води","15 г солі, 135 г води","40 г солі, 160 г води"],"opts":["5 %","10 %","15 %","20 %","25 %"],"a":[0,1,3],"why":"5/100, 15/150 і 40/200 відповідають 5 %, 10 % і 20 %."},{"t":"numeric","q":"Яку масу солі, у грамах, треба взяти для приготування 250 г 8 %-го розчину?","a":20,"why":"250 × 0,08 = 20 г."},{"t":"numeric","q":"До 100 г 20 %-го розчину додали 300 г води. Якою стала масова частка у відсотках?","a":5,"why":"20 г / 400 г × 100 % = 5 %."}]</script>
+<script src="../quiz.js?v=1" defer></script>
+</body>
+</html>

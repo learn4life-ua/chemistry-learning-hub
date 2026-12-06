@@ -1,0 +1,70 @@
+(() => {
+ const quiz = JSON.parse(document.getElementById('quiz-data').textContent);
+ const letters=['А','Б','В','Г','Д'];
+ const form=document.getElementById('mod-form'), area=document.getElementById('mod-questions');
+ const result=document.getElementById('mod-result'), submit=document.getElementById('mod-submit');
+ const node=(tag,text,klass) => {const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(klass)e.className=klass;return e;};
+ const radio=(name,value,label) => {const input=node('input');input.type='radio';input.name=name;input.value=String(value);if(label)input.setAttribute('aria-label',label);return input;};
+ const max=q=>q.t==='match'?q.a.length:q.t==='single'?1:2;
+ function gradeQuestion(q,value){
+   if(q.t==='match')return q.a.filter((correct,i)=>value[i]===String(correct)).length;
+   if(q.t==='single')return value===String(q.a)?1:0;
+   return typeof value==='string'&&/^\s*\d+\s*$/.test(value)&&Number(value)===q.a?2:0;
+ }
+ function correctText(q){
+   if(q.t==='match')return q.a.map((x,i)=>(i+1)+' - '+letters[x]).join(', ');
+   if(q.t==='single')return letters[q.a]+': '+q.opts[q.a];
+   return String(q.a);
+ }
+ const feedback=[];
+ quiz.forEach((q,i)=>{
+   const n=i+1, name='q'+n, field=node('fieldset',undefined,'mod-question');
+   field.append(node('legend',n+'. '+q.q));
+   if(q.t==='single'){
+     const grid=node('div',undefined,'mod-options');
+     q.opts.forEach((opt,j)=>{const label=node('label',undefined,'mod-choice');label.append(radio(name,j),node('strong',letters[j]),node('span',opt));grid.append(label);});
+     field.append(grid);
+   }else if(q.t==='match'){
+     const table=node('table',undefined,'mod-match'), head=node('thead'), tr=node('tr'), body=node('tbody');
+     const mark=(text,scope)=>{const e=node('th',text);e.scope=scope;return e;};
+     tr.append(mark('Позиція','col'));
+     const bank=node('ul',undefined,'mod-match-bank');q.opts.forEach((o,j)=>{bank.append(node('li',letters[j]+': '+o));tr.append(mark(letters[j],'col'));});field.append(bank);
+     head.append(tr);
+     q.rows.forEach((row,k)=>{const line=node('tr');line.append(mark((k+1)+'. '+row,'row'));q.opts.forEach((o,j)=>{
+        const cell=node('td'), label=node('label');
+        label.append(radio(name+'-'+k,j,row+': '+letters[j]+': '+o));cell.append(label);line.append(cell);
+     });body.append(line);});
+     table.append(head,body);field.append(table);
+   }else{
+     const label=node('label','Відповідь', 'mod-numeric'), input=node('input');
+     input.type='text';input.inputMode='numeric';input.autocomplete='off';input.name=name;input.maxLength=8;
+     label.append(input);field.append(label);
+   }
+   const p=node('p',undefined,'mod-feedback');p.hidden=true;field.append(p);feedback.push(p);area.append(field);
+ });
+ form.hidden=false;
+ form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const values=new FormData(form);
+   if(!Array.from(values.values()).some(v=>String(v).trim())){
+     result.textContent='Виконай хоча б одне завдання, а тоді натисни «Перевірити».';
+     result.hidden=false;result.focus();return;
+   }
+   let score=0;
+   quiz.forEach((q,i)=>{
+     const name='q'+(i+1);
+     const value=q.t==='match'?q.a.map((_,j)=>values.get(name+'-'+j)):values.get(name);
+     const points=gradeQuestion(q,value), total=max(q);score+=points;
+     const p=feedback[i];p.dataset.state=points===total?'ok':'retry';
+     p.textContent=points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why;p.hidden=false;
+   });
+   area.querySelectorAll('input').forEach(e=>{e.disabled=true;});submit.disabled=true;
+   result.textContent='Результат: '+score+' із '+quiz.reduce((sum,q)=>sum+max(q),0)+' тестових балів.';result.hidden=false;result.focus();
+ });
+ form.addEventListener('reset',()=>{
+   area.querySelectorAll('input').forEach(e=>{e.disabled=false;});submit.disabled=false;
+   feedback.forEach(p=>{p.hidden=true;p.textContent='';});
+   result.hidden=true;result.textContent='';
+   document.getElementById('test-title').scrollIntoView({block:'center',behavior:'instant'});
+ });
+})();
