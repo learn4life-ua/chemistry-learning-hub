@@ -5,104 +5,79 @@
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
 <style>
-.guide-handouts{margin-bottom:2.25rem}
-.guide-handouts ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;list-style:none;margin:0;padding:0}
-.guide-handouts .resource-card{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
-.guide-handouts .resource-card :is(h3,p){margin:0;overflow-wrap:anywhere}
-.guide-handouts .resource-card p{font-size:1rem;line-height:1.5;flex:1}
-.guide-handouts .resource-link{min-height:44px;font-size:.9375rem;margin-top:.15rem}
-.guide-handouts .resource-link:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-.guide-jump{margin-top:1.15rem}
-.guide-jump .resource-link,.guide-topic-links a{min-height:44px;font-size:.9375rem}
-.guide-jump .resource-link:focus-visible,.guide-topic-links a:focus-visible,.resource-accordion summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-#pdf-handouts,#algorithms,.resource-accordion[id]{scroll-margin-top:7rem}
+.guide-handouts{margin-bottom:2.5rem}
+.guide-pdf-group+.guide-pdf-group{margin-top:1.25rem}
+.guide-pdf-group>h3{font-size:1.075rem;margin:0 0 .55rem}
+.guide-pdf-group ul,.guide-lessons{display:grid;gap:.85rem;list-style:none;margin:0;padding:0}
+.guide-pdf-group .resource-card{display:grid;gap:.4rem .9rem;align-items:center;padding:1rem}
+.guide-pdf-group .resource-card :is(h4,p){margin:0;overflow-wrap:anywhere}
+.guide-pdf-group .resource-card h4{font-size:1.05rem}
+.guide-pdf-group .resource-card p,.guide-lesson .guide-lesson-body,.guide-lesson .guide-lesson-body p{font-size:1rem;line-height:1.55}
+.guide-pdf-group .resource-link{justify-self:start}
+@media(min-width:650px){.guide-pdf-group .resource-card{grid-template-columns:minmax(0,1fr) auto}.guide-pdf-group .resource-card .resource-link{grid-column:2;grid-row:1 / span 2}}
+.guide-jump{margin-top:1rem}
+.guide-index{margin:0 0 1rem}
+.guide-lessons{margin-bottom:1rem}
+.guide-jump a,.guide-index a,.guide-pdf-group .resource-link,.guide-topic-links a{min-height:44px;font-size:.9375rem}
+.guide-lesson ol{padding-inline-start:1.4rem;margin:.65rem 0}
+.guide-lesson li+li{margin-top:.35rem}
+.guide-lesson .resource-example{margin-top:.8rem;font-size:1rem;overflow-wrap:anywhere}
+.guide-lesson .guide-check,.guide-selfcheck{margin-top:.9rem}
+.guide-selfcheck{padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px}
+.guide-selfcheck summary{cursor:pointer;font-weight:650;padding:.25rem 0}
+.guide-selfcheck p{padding-top:.35rem}
+.guide-balance{margin:.85rem 0;overflow-x:auto}
+.guide-balance table{width:100%;border-collapse:collapse;text-align:left}
+.guide-balance caption{text-align:left;font-weight:700;padding-bottom:.35rem}
+.guide-balance :is(th,td){padding:.45rem;border-bottom:1px solid var(--line)}
+.guide-handouts a:focus-visible,.guide-jump a:focus-visible,.guide-index a:focus-visible,.guide-topic-links a:focus-visible,.guide-selfcheck summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+#pdf-handouts,#algorithms,#reaction-types,.guide-lesson[id]{scroll-margin-top:7rem}
 .guide-number{font-weight:700;color:var(--primary-strong);margin-right:.4rem}
-.guide-check{font-size:1rem;line-height:1.55;margin:1rem 0 0}
-.resource-accordion .resource-example strong{max-width:100%;overflow-wrap:anywhere}
 </style>
 </head><body class="resource-subpage"><header class="site-header"><div class="shell resource-header-inner"><a class="brand" href="../../"><span class="brand-mark">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Алгоритми та пам’ятки</small></span></a><div class="resource-header-actions"><a class="resource-back-link" href="../">← До ресурсів</a><button class="theme-toggle resource-theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему"><span class="theme-icon">◐</span></button></div></div></header><main><section class="resource-hero"><div class="shell"><h1>Алгоритми та пам’ятки</h1><p class="resource-lead">Пам’ятки для друку й покрокові алгоритми для типових завдань з хімії.</p><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Корисні ресурси</a></li><li><span aria-current="page">Алгоритми та пам’ятки</span></li></ol></nav>
 <nav class="guide-jump resource-source-links" aria-label="На цій сторінці"><a class="resource-link" href="#pdf-handouts">Пам’ятки PDF</a><a class="resource-link" href="#algorithms">Покрокові алгоритми</a></nav>
 </div></section><section class="resource-content"><div class="shell">
 <section class="guide-handouts" id="pdf-handouts" aria-labelledby="pdf-handouts-title">
 <div class="resource-section-heading"><h2 id="pdf-handouts-title">Пам’ятки для завантаження</h2><p>П’ять односторінкових PDF формату А4 для перегляду або друку.</p></div>
-<ul>
-<li class="resource-card"><h3>Ряд активності металів</h3><p>Як передбачити, чи відбудеться реакція</p><a class="resource-link" href="../files/metal-activity-series.pdf" download aria-label="Завантажити PDF: Ряд активності металів">Завантажити PDF</a></li>
-<li class="resource-card"><h3>Типи хімічних реакцій</h3><p>Як розрізнити сполучення, розклад, заміщення й обмін</p><a class="resource-link" href="../files/reaction-types-hub.pdf" download aria-label="Завантажити PDF: Типи хімічних реакцій">Завантажити PDF</a></li>
-<li class="resource-card"><h3>Класи неорганічних сполук</h3><p>Як розпізнати оксиди, кислоти, основи й солі</p><a class="resource-link" href="../files/inorganic-classes-hub.pdf" download aria-label="Завантажити PDF: Класи неорганічних сполук">Завантажити PDF</a></li>
-<li class="resource-card"><h3>Формули й одиниці</h3><p>Як обчислити кількість речовини та перевірити одиниці</p><a class="resource-link" href="../files/chemistry-calculation-formulas-hub.pdf" download aria-label="Завантажити PDF: Формули й одиниці">Завантажити PDF</a></li>
-<li class="resource-card"><h3>Валентність і ступінь окиснення</h3><p>Чим відрізняються ці поняття та як їх визначати</p><a class="resource-link" href="../files/valence-oxidation-state-hub.pdf" download aria-label="Завантажити PDF: Валентність і ступінь окиснення">Завантажити PDF</a></li>
-</ul>
+<div class="guide-pdf-group"><h3>Речовини та їхні характеристики</h3><ul><li class="resource-card"><h4>Класи неорганічних сполук</h4><p>Як розпізнати оксиди, кислоти, основи й солі</p><a class="resource-link" href="../files/inorganic-classes-hub.pdf" download aria-label="Завантажити PDF: Класи неорганічних сполук">Завантажити PDF</a></li>
+<li class="resource-card"><h4>Валентність і ступінь окиснення</h4><p>Чим відрізняються ці поняття та як їх визначати</p><a class="resource-link" href="../files/valence-oxidation-state-hub.pdf" download aria-label="Завантажити PDF: Валентність і ступінь окиснення">Завантажити PDF</a></li></ul></div>
+<div class="guide-pdf-group"><h3>Хімічні реакції</h3><ul><li class="resource-card" id="reaction-types"><h4>Типи хімічних реакцій</h4><p>Як розрізнити сполучення, розклад, заміщення й обмін</p><a class="resource-link" href="../files/reaction-types-hub.pdf" download aria-label="Завантажити PDF: Типи хімічних реакцій">Завантажити PDF</a></li>
+<li class="resource-card"><h4>Ряд активності металів</h4><p>Як передбачити, чи відбудеться реакція</p><a class="resource-link" href="../files/metal-activity-series.pdf" download aria-label="Завантажити PDF: Ряд активності металів">Завантажити PDF</a></li></ul></div>
+<div class="guide-pdf-group"><h3>Хімічні розрахунки</h3><ul><li class="resource-card"><h4>Формули й одиниці</h4><p>Як обчислити кількість речовини та перевірити одиниці</p><a class="resource-link" href="../files/chemistry-calculation-formulas-hub.pdf" download aria-label="Завантажити PDF: Формули й одиниці">Завантажити PDF</a></li></ul></div>
 </section>
-<div class="resource-section-heading" id="algorithms"><h2>Алгоритми розв’язування завдань</h2><p>Розгорни потрібну тему: у кожній є кроки, приклад і підказка, як уникнути помилки.</p></div>
-<div class="resource-accordion-grid">
-<details class="resource-accordion" id="ionic-formula" open>
-<summary><span class="guide-number" aria-hidden="true">01 ·</span> Формула йонної сполуки</summary>
-<div class="resource-accordion-body">
+<div class="resource-section-heading" id="algorithms"><h2>Алгоритми розв’язування завдань</h2><p>Обери тему в змісті. Кроки й розв’язані приклади відкриті одразу; відповіді для самоперевірки можна розгорнути.</p></div>
+<nav class="guide-index resource-source-links" aria-label="Зміст алгоритмів"><a href="#ionic-formula">Формула йонної сполуки</a><a href="#oxidation-states">Ступінь окиснення</a><a href="#balancing-equation">Урівнювання хімічного рівняння</a><a href="#electron-balance">Електронний баланс</a><a href="#net-ionic-equation">Скорочене йонне рівняння</a><a href="#calculation-formulas">Розрахункова задача</a></nav><div class="guide-lessons"><article class="resource-card guide-lesson" id="ionic-formula"><h3><span class="guide-number" aria-hidden="true">01 ·</span> Формула йонної сполуки</h3><div class="guide-lesson-body">
 <ol><li>Запиши катіон і аніон та їхні заряди.</li><li>Добери найменше ціле співвідношення йонів, за якого сумарний заряд дорівнює нулю.</li><li>Перенеси кількості йонів у формулу як індекси. Індекс 1 не записуй.</li><li>Якщо багатоатомний йон повторюється, візьми його в дужки й постав індекс після дужок.</li></ol>
 <div class="resource-example"><strong>Ca²⁺ : Cl⁻ = 1 : 2 → формула CaCl₂</strong>Один йон Ca²⁺ і два йони Cl⁻ дають сумарний заряд 0: (+2) + 2(−1) = 0.</div>
 <p class="guide-check"><strong>Перевір себе:</strong> Співвідношення йонів допомагає скласти формулу. Це не рівняння реакції.</p>
 <div class="resource-source-links guide-topic-links"><a href="../../trainers/names-formulas/">Тренажер «Назви й формули»</a></div>
-</div></details>
-<details class="resource-accordion" id="oxidation-states">
-<summary><span class="guide-number" aria-hidden="true">02 ·</span> Ступінь окиснення</summary>
-<div class="resource-accordion-body">
-<ol><li>У простій речовині ступінь окиснення елемента дорівнює 0, а в одноатомному йоні дорівнює заряду йона.</li><li>Запиши відомі значення й помнож кожне на кількість атомів відповідного елемента.</li><li>Прирівняй суму до 0 для нейтральної сполуки або до заряду для багатоатомного йона.</li><li>Розв’яжи рівняння й перевір результат підстановкою.</li></ol>
-<div class="resource-example"><strong>H₂SO₄: 2(+1) + x + 4(−2) = 0</strong>Ступінь окиснення Сульфуру: x = +6.</div>
-<p class="guide-check"><strong>Перевір себе:</strong> Оксиген зазвичай має ступінь окиснення −2, але в пероксидах, наприклад у H₂O₂, він дорівнює −1.</p>
-<div class="resource-source-links guide-topic-links"><a href="../../trainers/oxidation-states/">Тренажер «Ступені окиснення»</a><a href="../files/valence-oxidation-state-hub.pdf" download aria-label="Завантажити PDF до теми «Ступінь окиснення»">Завантажити PDF</a></div>
-</div></details>
-<details class="resource-accordion" id="balancing-equation">
-<summary><span class="guide-number" aria-hidden="true">03 ·</span> Урівнювання хімічного рівняння</summary>
-<div class="resource-accordion-body">
+</div></article>
+<article class="resource-card guide-lesson" id="oxidation-states"><h3><span class="guide-number" aria-hidden="true">02 ·</span> Ступінь окиснення</h3><div class="guide-lesson-body"><ol><li>Запиши відомі ступені окиснення. У H₂SO₄ Гідроген має +1, Оксиген −2.</li><li>Помнож кожне відоме значення на кількість атомів. Ступінь окиснення Сульфуру познач x.</li><li>Для нейтральної сполуки сума дорівнює 0. Для багатоатомного йона вона дорівнює заряду йона.</li></ol>
+<div class="resource-example"><strong>H₂SO₄: 2 · (+1) + x + 4 · (−2) = 0</strong>Звідси x = +6. Перевірка: +2 + 6 − 8 = 0.</div>
+<p class="guide-check"><strong>Важливо:</strong> у простій речовині ступінь окиснення 0, в одноатомному йоні дорівнює заряду йона. Не перенось правило «Оксиген −2» на пероксиди: у H₂O₂ він має −1.</p>
+<details class="guide-selfcheck"><summary>Самоперевірка: який ступінь окиснення Нітрогену в HNO₃?</summary><p>+5: (+1) + x + 3 · (−2) = 0.</p></details>
+<div class="resource-source-links guide-topic-links"><a href="../../trainers/oxidation-states/">Відкрити тренажер ступенів окиснення</a></div></div></article>
+<article class="resource-card guide-lesson" id="balancing-equation"><h3><span class="guide-number" aria-hidden="true">03 ·</span> Урівнювання хімічного рівняння</h3><div class="guide-lesson-body">
 <ol><li>Запиши правильні формули реагентів і продуктів.</li><li>Порахуй атоми кожного елемента з обох боків.</li><li>Змінюй лише коефіцієнти перед формулами. Коефіцієнт множить усі атоми у формулі.</li><li>Перевір кількість атомів і скороти коефіцієнти до найменших цілих, якщо вони мають спільний дільник.</li></ol>
 <div class="resource-example"><strong>4Fe + 3O₂ → 2Fe₂O₃</strong>З обох боків по 4 атоми Феруму і 6 атомів Оксигену.</div>
 <p class="guide-check"><strong>Перевір себе:</strong> Не змінюй індекси: заміна O₂ на O₃ означала б заміну речовини.</p>
 <div class="resource-source-links guide-topic-links"><a href="../../trainers/equation-coefficients/">Тренажер «Коефіцієнти в рівняннях»</a></div>
-</div></details>
-<details class="resource-accordion" id="electron-balance">
-<summary><span class="guide-number" aria-hidden="true">04 ·</span> Електронний баланс</summary>
-<div class="resource-accordion-body">
-<ol><li>Визнач ступені окиснення елементів до і після реакції.</li><li>Познач елементи, ступені окиснення яких змінюються.</li><li>Порахуй, скільки електронів віддано й приєднано. Зрівняй ці кількості.</li><li>Перенеси знайдені співвідношення в рівняння, добери решту коефіцієнтів і перевір кількість атомів.</li></ol>
-<div class="resource-example"><strong>Zn⁰ → Zn²⁺ + 2e⁻<br>Cu²⁺ + 2e⁻ → Cu⁰</strong>Цинк віддає два електрони, йон Купруму(II) приймає два. Співвідношення 1 : 1. Рівняння реакції: Zn + CuSO₄ → ZnSO₄ + Cu.</div>
-<p class="guide-check"><strong>Перевір себе:</strong> Підвищення ступеня окиснення означає окиснення, зниження означає відновлення.</p>
-<div class="resource-source-links guide-topic-links"><a href="#oxidation-states">Повторити ступені окиснення</a></div>
-</div></details>
-<details class="resource-accordion" id="net-ionic-equation">
-<summary><span class="guide-number" aria-hidden="true">05 ·</span> Скорочене йонне рівняння</summary>
-<div class="resource-accordion-body">
+</div></article>
+<article class="resource-card guide-lesson" id="electron-balance"><h3><span class="guide-number" aria-hidden="true">04 ·</span> Електронний баланс</h3><div class="guide-lesson-body"><p>Візьмімо йонне рівняння Fe³⁺ + Sn²⁺ → Fe²⁺ + Sn⁴⁺. Спочатку визнач, хто віддає електрони, а хто їх приєднує.</p>
+<div class="guide-balance"><table><caption>Зміна ступенів окиснення</caption><thead><tr><th scope="col">Зміна</th><th scope="col">Електрони</th><th scope="col">Множник</th></tr></thead><tbody><tr><th scope="row">Fe: +3 → +2</th><td>Приєднує 1 e⁻</td><td>×2</td></tr><tr><th scope="row">Sn: +2 → +4</th><td>Віддає 2 e⁻</td><td>×1</td></tr></tbody></table></div>
+<ol><li>Зрівняй кількість відданих і приєднаних електронів: потрібні два йони Fe³⁺ на один йон Sn²⁺.</li><li>Перенеси співвідношення в рівняння й перевір атоми та заряд.</li></ol>
+<div class="resource-example"><strong>2Fe³⁺ + Sn²⁺ → 2Fe²⁺ + Sn⁴⁺</strong>З обох боків 2 атоми Феруму й 1 атом Стануму; сумарний заряд з обох боків +8.</div>
+<details class="guide-selfcheck"><summary>Самоперевірка: що тут окиснюється?</summary><p>Sn²⁺: він віддає електрони, тому ступінь окиснення Стануму зростає з +2 до +4.</p></details>
+<div class="resource-source-links guide-topic-links"><a href="#oxidation-states">Повторити ступінь окиснення</a></div></div></article>
+<article class="resource-card guide-lesson" id="net-ionic-equation"><h3><span class="guide-number" aria-hidden="true">05 ·</span> Скорочене йонне рівняння</h3><div class="guide-lesson-body">
 <ol><li>Запиши й урівняй молекулярне рівняння.</li><li>У повному йонному рівнянні подай сильні електроліти у водному розчині як йони. Осади, гази, воду та слабкі електроліти залиш у молекулярному записі або формульному вигляді.</li><li>Викресли йони, які є в однаковій кількості з обох боків і не змінюються під час реакції.</li><li>Перевір кількість атомів і сумарний заряд з обох боків.</li></ol>
 <div class="resource-example"><strong>H⁺ + OH⁻ → H₂O</strong>Скорочений запис нейтралізації хлоридної кислоти розчином натрій гідроксиду. Na⁺ і Cl⁻ є йонами-спостерігачами.</div>
 <p class="guide-check"><strong>Перевір себе:</strong> Скорочуй лише однакові йони, а не атоми в складі різних частинок.</p>
 <div class="resource-source-links guide-topic-links"><a href="../../trainers/ionic-equations/">Тренажер «Йонні рівняння»</a></div>
-</div></details>
-<details class="resource-accordion" id="calculation-formulas">
-<summary><span class="guide-number" aria-hidden="true">06 ·</span> Розрахункова задача</summary>
-<div class="resource-accordion-body">
+</div></article>
+<article class="resource-card guide-lesson" id="calculation-formulas"><h3><span class="guide-number" aria-hidden="true">06 ·</span> Розрахункова задача</h3><div class="guide-lesson-body">
 <ol><li>Випиши відомі величини й те, що треба знайти.</li><li>Узгодь одиниці вимірювання. Якщо задача про реакцію, запиши й урівняй рівняння.</li><li>Обери формулу за відомими даними. Наприклад, для кількості речовини за масою використай n = m/M, де m – маса, M – молярна маса.</li><li>Підстав значення разом з одиницями та перевір результат.</li></ol>
 <div class="resource-example"><strong>n(H₂O) = 36 г ÷ (18 г/моль) = 2 моль</strong>Грами скорочуються, відповідь отримуємо в молях.</div>
 <p class="guide-check"><strong>Перевір себе:</strong> Для формули n = V/Vₘ використовуй молярний об’єм за температури й тиску, заданих у задачі.</p>
-<div class="resource-source-links guide-topic-links"><a href="../../calculations/">Перейти до хімічних калькуляторів</a><a href="../files/chemistry-calculation-formulas-hub.pdf" download aria-label="Завантажити PDF до теми «Розрахункова задача»">Завантажити PDF</a></div>
-</div></details>
-<details class="resource-accordion" id="reaction-types">
-<summary><span class="guide-number" aria-hidden="true">07 ·</span> Типи хімічних реакцій</summary>
-<div class="resource-accordion-body">
-<ol><li>Порахуй різні речовини з кожного боку рівняння. Коефіцієнти показують співвідношення, а не кількість різних речовин.</li><li>Якщо з кількох різних реагентів утворюється одна речовина, це сполучення. Якщо з однієї утворюються кілька, це розклад.</li><li>Якщо проста й складна речовини утворюють нові просту й складну речовини, це заміщення. Якщо дві складні речовини обмінюються складовими частинами, це обмін.</li></ol>
-<div class="resource-example"><strong>Fe + CuSO₄ → FeSO₄ + Cu</strong>Це заміщення: залізо витісняє мідь із водного розчину купрум(II) сульфату.</div>
-<p class="guide-check"><strong>Перевір себе:</strong> Типи тут визначають за складом реагентів і продуктів, а не за тим, чи є осад або виділяється газ.</p>
-<div class="resource-source-links guide-topic-links"><a href="../../virtual-lab/reaction-signs/">Дослід «Ознаки хімічних реакцій»</a><a href="../files/reaction-types-hub.pdf" download aria-label="Завантажити PDF до теми «Типи хімічних реакцій»">Завантажити PDF</a></div>
-</div></details>
-</div><div class="resource-note"><strong>Пам’ятай:</strong> індекс є частиною формули речовини, а коефіцієнт множить усю формулу в рівнянні.</div></div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer><script src="../../js/theme.js?v=20261014-menu3" defer></script><script>
-(() => {
-  const openTopic = () => {
-    const id = location.hash.slice(1);
-    const topic = document.getElementById(id);
-    if (topic instanceof HTMLDetailsElement) topic.open = true;
-  };
-  openTopic();
-  window.addEventListener('hashchange', openTopic);
-  document.querySelectorAll('.guide-topic-links a[href^="#"]').forEach(link => link.addEventListener('click', () => {
-    const topic = document.getElementById(link.hash.slice(1));
-    if (topic instanceof HTMLDetailsElement) topic.open = true;
-  }));
-})();
-</script></body></html>
+<div class="resource-source-links guide-topic-links"><a href="../../calculations/">Перейти до хімічних калькуляторів</a></div>
+</div></article></div><div class="resource-note"><strong>Пам’ятай:</strong> індекс є частиною формули речовини, а коефіцієнт множить усю формулу в рівнянні.</div></div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer><script src="../../js/theme.js?v=20261014-menu3" defer></script></body></html>
