@@ -1,0 +1,42 @@
+/* Ready-to-use practice resources within a learning module. */
+.mod-practice {
+  margin: 1.15rem 0 .85rem;
+  padding: clamp(.75rem, 2.4vw, 1rem);
+  scroll-margin-top: 7rem;
+  border: 1px solid color-mix(in srgb, var(--quiz-ink) 30%, var(--line));
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--quiz-ink) 6%, var(--surface));
+}
+.mod-panel .mod-practice-kicker {
+  margin: 0 0 .28rem;
+  color: var(--quiz-ink);
+  font-size: .875rem;
+  font-weight: 800;
+}
+.mod-panel .mod-practice h3 { margin: 0 0 .42rem; }
+.mod-practice-actions { margin-top: .75rem; }
+.mod-practice-actions .mod-btn {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.mod-practice-task {
+  margin-top: .7rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .58rem;
+  background: var(--surface);
+}
+.mod-practice-task summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--quiz-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.mod-practice-task summary:focus-visible {
+  outline: 2px solid var(--quiz-ink);
+  outline-offset: 2px;
+}
