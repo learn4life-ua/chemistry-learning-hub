@@ -3,7 +3,23 @@
  const letters=['А','Б','В','Г','Д'];
  const form=document.getElementById('mod-form'), area=document.getElementById('mod-questions');
  const result=document.getElementById('mod-result'), submit=document.getElementById('mod-submit');
- const node=(tag,text,klass) => {const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(klass)e.className=klass;return e;};
+ function format(e, raw){
+ const text=String(raw);
+ const re=/\[\[([^\[\]|]+)\|([^\[\]|]+)\]\]/g;
+ if(!re.test(text)){e.textContent=text;return;}
+ re.lastIndex=0;e.textContent='';
+ let cursor=0,m;
+ while((m=re.exec(text))){
+  e.append(document.createTextNode(text.slice(cursor,m.index)));
+  const ns='http://www.w3.org/1998/Math/MathML', math=document.createElementNS(ns,'math'), f=document.createElementNS(ns,'mfrac');
+  math.setAttribute('class','mod-frac');math.setAttribute('aria-label',m[1]+' поділити на '+m[2]);
+  for(const value of [m[1],m[2]]){const part=document.createElementNS(ns,'mtext');part.textContent=value;f.append(part);}
+  math.append(f);e.append(math);cursor=re.lastIndex;
+ }
+ e.append(document.createTextNode(text.slice(cursor)));
+}
+function plain(text){return String(text).replace(/\[\[([^\[\]|]+)\|([^\[\]|]+)\]\]/g,'$1 поділити на $2');}
+ const node=(tag,text,klass) => {const e=document.createElement(tag);if(text!==undefined)format(e,text);if(klass)e.className=klass;return e;};
  const radio=(name,value,label) => {const input=node('input');input.type='radio';input.name=name;input.value=String(value);if(label)input.setAttribute('aria-label',label);return input;};
  const max=q=>q.t==='match'?q.a.length:q.t==='single'?1:2;
  function gradeQuestion(q,value){
@@ -32,7 +48,7 @@
      head.append(tr);
      q.rows.forEach((row,k)=>{const line=node('tr');line.append(mark((k+1)+'. '+row,'row'));q.opts.forEach((o,j)=>{
         const cell=node('td'), label=node('label');
-        label.append(radio(name+'-'+k,j,row+': '+letters[j]+': '+o));cell.append(label);line.append(cell);
+        label.append(radio(name+'-'+k,j,plain(row+': '+letters[j]+': '+o)));cell.append(label);line.append(cell);
      });body.append(line);});
      table.append(head,body);field.append(table);
    }else{
@@ -56,7 +72,7 @@
      const value=q.t==='match'?q.a.map((_,j)=>values.get(name+'-'+j)):values.get(name);
      const points=gradeQuestion(q,value), total=max(q);score+=points;
      const p=feedback[i];p.dataset.state=points===total?'ok':'retry';
-     p.textContent=points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why;p.hidden=false;
+     format(p,points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why);p.hidden=false;
    });
    area.querySelectorAll('input').forEach(e=>{e.disabled=true;});submit.disabled=true;
    result.textContent='Результат: '+score+' із '+quiz.reduce((sum,q)=>sum+max(q),0)+' тестових балів.';result.hidden=false;result.focus();
