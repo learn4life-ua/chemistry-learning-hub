@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Модуль 01. Читати хімічні формули | Chemistry Learning Hub</title>
+<meta name="description" content="Читати хімічні формули: теорія, пам’ятка А4 та інтерактивний тематичний тест.">
+<link rel="canonical" href="https://learn4life-ua.github.io/chemistry-learning-hub/modules/01-reading-formulas/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1">
+<link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../../css/hero-cashbrain-v1.css"><link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
+<link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
+<style>
+.m01{--quiz-ink:#5b31a7}.m01 [hidden]{display:none!important}
+[data-theme="dark"] .m01{--quiz-ink:#d2b7ff}
+.mod-content{width:min(1040px,calc(100% - 32px));margin-inline:auto;padding:1rem 0 2.7rem}
+.mod-jump,.mod-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mod-jump{margin:1rem 0 1.3rem}
+.mod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .92rem;border:1px solid color-mix(in srgb,var(--quiz-ink) 43%,var(--line));border-radius:.65rem;background:var(--surface);color:var(--quiz-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mod-btn.mod-main{background:var(--quiz-ink);border-color:var(--quiz-ink);color:var(--surface)}
+.mod-btn:hover{text-decoration:underline}.mod-btn:focus-visible,.m01 input:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:3px}
+.mod-btn:disabled{opacity:.6;cursor:default;text-decoration:none}
+.mod-panel{scroll-margin-top:7rem;margin:1.15rem 0;padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:var(--shadow-soft)}
+.mod-panel h2{margin:0 0 .65rem;font-size:clamp(1.3rem,3vw,1.72rem)}.mod-panel h3{margin:1rem 0 .35rem;font-size:1.1rem}
+.mod-panel p,.mod-panel li{font-size:1rem;line-height:1.55}.mod-panel p{margin:.48rem 0}
+.mod-panel .mod-muted,.mod-muted{color:var(--muted)}
+.mod-example{margin:.9rem 0;padding:.85rem 1rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.65rem}
+.mod-example ol{margin:.4rem 0;padding-inline-start:1.5rem}
+.mod-formula-visual{display:grid;place-items:center;min-width:0}
+.mod-formula-visual span{display:block;padding:clamp(.8rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--primary-strong);font-size:clamp(2rem,5.5vw,4rem);font-weight:800;box-shadow:var(--shadow-soft);white-space:nowrap}
+.mod-question{min-inline-size:0;margin:1rem 0;padding:.72rem;border:1px solid var(--line);border-radius:.72rem}
+.mod-question legend{padding:0 .25rem;font-weight:700;line-height:1.4}
+.mod-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+.mod-choice{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:44px;padding:.35rem .5rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border:1px solid var(--line);border-radius:.48rem;overflow-wrap:anywhere;cursor:pointer}
+.mod-choice:has(input:checked){border-color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 14%,var(--surface))}
+.mod-choice strong,.mod-match th{color:var(--quiz-ink)}
+.m01 input[type=radio]{accent-color:var(--quiz-ink);flex-shrink:0;margin:0}
+.mod-match{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.12rem .2rem;text-align:center;font-size:.92rem}
+.mod-match th,.mod-match td{padding:.12rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border-radius:.38rem;line-height:1.2}
+.mod-match th:first-child{width:29%;text-align:left;padding-inline:.3rem;color:var(--ink)}
+.mod-match th span{display:block;font-weight:400;color:var(--ink)}
+.mod-match label{display:grid;min-height:44px;place-items:center;cursor:pointer}
+.mod-numeric{display:grid;gap:.3rem;max-width:14rem}
+.mod-numeric input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.mod-feedback:not([hidden]),.mod-result:not([hidden]){margin-top:.55rem;padding:.55rem .7rem;border-radius:.52rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface))}
+.mod-feedback[data-state=ok]{border-inline-start:3px solid var(--green)}
+.mod-feedback[data-state=retry]{border-inline-start:3px solid var(--amber)}
+.mod-result{font-weight:700}
+@media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
+</style></head>
+<body>
+<header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 01</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#general">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
+<main class="m01">
+<section class="page-hero section-hero cashbrain-hero" aria-labelledby="mod-title"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Загальна хімія · Модуль 01</p><h1 id="mod-title">Читати хімічні формули</h1><p class="section-lead">Символ, індекс, дужки й коефіцієнт</p><p class="cashbrain-description">Розрізни хімічний елемент і просту речовину, визнач склад сполуки за формулою та перевір себе.</p><span class="section-status">Теорія · Пам’ятка А4 · 8 тестових завдань</span></div>
+<div class="mod-formula-visual" aria-hidden="true"><span>2Ca(OH)₂</span></div>
+</div></section>
+<div class="mod-content">
+<nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../topic-map/#general">Карта тем і вмінь</a></li><li><span aria-current="page">Модуль 01</span></li></ol></nav>
+<nav class="mod-jump" aria-label="Розділи модуля"><a class="mod-btn" href="#theory">Теорія</a><a class="mod-btn" href="#memo">Пам’ятка</a><a class="mod-btn mod-main" href="#test">Почати тест</a></nav>
+<section class="mod-panel" id="theory" aria-labelledby="theory-title">
+<h2 id="theory-title">Теорія</h2>
+<h3>1. Розрізняй елемент і речовину</h3>
+<p>Хімічний елемент - вид атомів з однаковим зарядом ядра, тобто з однаковим протонним числом. O - символ елемента Оксигену. Кисень O₂ і озон O₃ - дві різні прості речовини, утворені тим самим елементом.</p>
+<p>Проста речовина утворена атомами одного елемента (O₂, Fe), а хімічна сполука містить два або більше елементів (H₂O, NaCl).</p>
+<h3>2. Прочитай склад за формулою</h3>
+<p><strong>Якісний склад</strong> показує, які елементи є в речовині. <strong>Кількісний</strong> показує, скільки атомів кожного елемента припадає на молекулу або яке співвідношення відображає формульна одиниця. У CO та CO₂ є Карбон і Оксиген, але їхнє співвідношення різне: 1 : 1 і 1 : 2.</p>
+<h3>3. Не плутай індекс і коефіцієнт</h3>
+<ul><li><strong>Індекс</strong> стосується символу перед ним. Якщо індексу немає, він дорівнює 1.</li><li><strong>Індекс за дужками</strong> множить індекси всіх символів усередині дужок.</li><li><strong>Коефіцієнт перед формулою</strong> множить усі кількості в записі, але не змінює склад однієї частинки.</li></ul>
+<div class="mod-example"><strong>Розібраний приклад: 2Ca(OH)₂</strong><p>У двох формульних одиницях: Ca - 2 × 1 = 2; O - 2 × 2 = 4; H - 2 × 2 = 4. Разом 10 атомів за записом.</p></div>
+<p class="mod-muted">У йонній сполуці NaCl не виділяємо окремих молекул. Її формульна одиниця показує співвідношення йонів Na⁺ і Cl⁻, яке дорівнює 1 : 1.</p>
+<p><a href="https://testportal.gov.ua/proghim/">Орієнтир: офіційна програма зовнішнього незалежного оцінювання з хімії</a></p>
+</section>
+<section class="mod-panel" id="memo" aria-labelledby="memo-title">
+<h2 id="memo-title">Пам’ятка А4</h2>
+<p>Чотири кроки: назви елементи, прочитай індекси, розкрий дужки, урахуй коефіцієнт.</p>
+<div class="mod-actions"><a class="mod-btn mod-main" href="./memo.pdf" download>Завантажити пам’ятку А4</a><a class="mod-btn" href="./student-pack.pdf" download>Завантажити учнівський комплект</a></div>
+</section>
+<section class="mod-panel" id="test" aria-labelledby="test-title">
+<h2 id="test-title">Тематичний тест</h2>
+<p>Авторські завдання. Формат - за зразком НМТ з хімії.</p>
+<p class="mod-muted">8 завдань, максимум 12 балів. У завданнях 1-5 обери одну відповідь, у №6 - по одній у кожному рядку, у №7-8 введи лише число. Пояснення з’являться після перевірки.</p>
+<noscript><p>Для інтерактивного тесту увімкни JavaScript або <a href="./student-pack.pdf">завантаж учнівський комплект</a>.</p></noscript>
+<form id="mod-form" hidden>
+<div id="mod-questions"></div>
+<div class="mod-actions"><button class="mod-btn mod-main" id="mod-submit" type="submit">Перевірити</button><button class="mod-btn" id="mod-reset" type="reset">Почати заново</button></div>
+<p class="mod-result" id="mod-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<p><a href="https://testportal.gov.ua/himiya-2026/">Офіційний опис типів завдань НМТ з хімії</a></p>
+</section>
+</div></main>
+<footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script>
+(() => {
+ const quiz = [{"t":"single","q":"Укажи хімічний символ елемента Оксигену.","opts":["O₂","O₃","O","N₂"],"a":2,"why":"O - символ елемента Оксигену. O₂, O₃ і N₂ - формули простих речовин."},{"t":"single","q":"У якому рядку наведено формули лише простих речовин?","opts":["O₂, CO₂, Fe","O₃, N₂, Fe","H₂, HCl, Br₂","N₂, ZnO, Cu"],"a":1,"why":"Кожна з речовин O₃, N₂ і Fe утворена атомами одного елемента."},{"t":"single","q":"Скільки атомів Нітрогену припадає на одну формульну одиницю Mg(NO₃)₂?","opts":["1","2","3","6"],"a":1,"why":"Індекс 2 після дужок множить неявний індекс 1 біля N: 1 × 2 = 2."},{"t":"single","q":"Яка пара речовин має однаковий якісний склад?","opts":["CO і CO₂","CO₂ і CaO","H₂O і H₂S","CaCl₂ і NaCl"],"a":0,"why":"CO і CO₂ містять лише Карбон та Оксиген, але в різному співвідношенні."},{"t":"single","q":"У якій формулі співвідношення атомів N : O дорівнює 2 : 1?","opts":["NO","NO₂","N₂O₃","N₂O"],"a":3,"why":"У N₂O на два атоми Нітрогену припадає один атом Оксигену."},{"t":"match","q":"Установи відповідність між формулою і загальною кількістю атомів усіх елементів у молекулі або формульній одиниці.","rows":["CO₂","Ca(OH)₂","Na₂CO₃"],"opts":["2","3","4","5","6"],"a":[1,3,4],"why":"CO₂: 1 + 2 = 3; Ca(OH)₂: 1 + 2 + 2 = 5; Na₂CO₃: 2 + 1 + 3 = 6."},{"t":"numeric","q":"Скільки атомів Оксигену припадає на три формульні одиниці Ca(NO₃)₂ (запис 3Ca(NO₃)₂)?","a":18,"why":"На одну формульну одиницю припадає 3 × 2 = 6 атомів O. На три: 3 × 6 = 18."},{"t":"numeric","q":"Скільки всього атомів усіх елементів припадає на дві формульні одиниці Al₂(SO₄)₃ (запис 2Al₂(SO₄)₃)?","a":34,"why":"На одну формульну одиницю: 2 Al, 3 S і 12 O, разом 17. На дві: 2 × 17 = 34."}];
+ const letters=['А','Б','В','Г','Д'];
+ const form=document.getElementById('mod-form'), area=document.getElementById('mod-questions');
+ const result=document.getElementById('mod-result'), submit=document.getElementById('mod-submit');
+ const node=(tag,text,klass) => {const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(klass)e.className=klass;return e;};
+ const radio=(name,value,label) => {const input=node('input');input.type='radio';input.name=name;input.value=String(value);if(label)input.setAttribute('aria-label',label);return input;};
+ const max=q=>q.t==='match'?q.a.length:q.t==='single'?1:2;
+ function gradeQuestion(q,value){
+   if(q.t==='match')return q.a.filter((correct,i)=>value[i]===String(correct)).length;
+   if(q.t==='single')return value===String(q.a)?1:0;
+   return typeof value==='string'&&/^\s*\d+\s*$/.test(value)&&Number(value)===q.a?2:0;
+ }
+ function correctText(q){
+   if(q.t==='match')return q.a.map((x,i)=>(i+1)+' - '+letters[x]).join(', ');
+   if(q.t==='single')return letters[q.a]+': '+q.opts[q.a];
+   return String(q.a);
+ }
+ const feedback=[];
+ quiz.forEach((q,i)=>{
+   const n=i+1, name='q'+n, field=node('fieldset',undefined,'mod-question');
+   field.append(node('legend',n+'. '+q.q));
+   if(q.t==='single'){
+     const grid=node('div',undefined,'mod-options');
+     q.opts.forEach((opt,j)=>{const label=node('label',undefined,'mod-choice');label.append(radio(name,j),node('strong',letters[j]),node('span',opt));grid.append(label);});
+     field.append(grid);
+   }else if(q.t==='match'){
+     const table=node('table',undefined,'mod-match'), head=node('thead'), tr=node('tr'), body=node('tbody');
+     const mark=(text,scope)=>{const e=node('th',text);e.scope=scope;return e;};
+     tr.append(mark('Формула','col'));
+     q.opts.forEach((o,j)=>{const th=mark(letters[j],'col');th.append(node('span',o));tr.append(th);});
+     head.append(tr);
+     q.rows.forEach((row,k)=>{const line=node('tr');line.append(mark((k+1)+'. '+row,'row'));q.opts.forEach((o,j)=>{
+        const cell=node('td'), label=node('label');
+        label.append(radio(name+'-'+k,j,row+': '+letters[j]+', '+o+' атомів'));cell.append(label);line.append(cell);
+     });body.append(line);});
+     table.append(head,body);field.append(table);
+   }else{
+     const label=node('label','Відповідь', 'mod-numeric'), input=node('input');
+     input.type='text';input.inputMode='numeric';input.autocomplete='off';input.name=name;input.maxLength=8;
+     label.append(input);field.append(label);
+   }
+   const p=node('p',undefined,'mod-feedback');p.hidden=true;field.append(p);feedback.push(p);area.append(field);
+ });
+ form.hidden=false;
+ form.addEventListener('submit',event=>{
+   event.preventDefault();
+   const values=new FormData(form);
+   if(!Array.from(values.values()).some(v=>String(v).trim())){
+     result.textContent='Виконай хоча б одне завдання, а тоді натисни «Перевірити».';
+     result.hidden=false;result.focus();return;
+   }
+   let score=0;
+   quiz.forEach((q,i)=>{
+     const name='q'+(i+1);
+     const value=q.t==='match'?q.a.map((_,j)=>values.get(name+'-'+j)):values.get(name);
+     const points=gradeQuestion(q,value), total=max(q);score+=points;
+     const p=feedback[i];p.dataset.state=points===total?'ok':'retry';
+     p.textContent=points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why;p.hidden=false;
+   });
+   area.querySelectorAll('input').forEach(e=>{e.disabled=true;});submit.disabled=true;
+   result.textContent='Результат: '+score+' із '+quiz.reduce((sum,q)=>sum+max(q),0)+' тестових балів.';result.hidden=false;result.focus();
+ });
+ form.addEventListener('reset',()=>{
+   area.querySelectorAll('input').forEach(e=>{e.disabled=false;});submit.disabled=false;
+   feedback.forEach(p=>{p.hidden=true;p.textContent='';});
+   result.hidden=true;result.textContent='';
+   document.getElementById('test-title').scrollIntoView({block:'center',behavior:'instant'});
+ });
+})();
+</script>
+</body>
+</html>
