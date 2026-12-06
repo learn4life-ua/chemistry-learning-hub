@@ -5,34 +5,41 @@
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
 <style>
-.guide-handouts{margin-bottom:2.5rem}
-.guide-pdf-group+.guide-pdf-group,.guide-lesson+.guide-lesson{margin-top:.75rem}
-.guide-panel{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-soft)}
+.guide-handouts{margin-bottom:2.55rem}
+.guide-section-head{margin:0 0 1rem}
+.guide-section-head h2{margin:0 0 .32rem;color:var(--text);font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15}
+.guide-section-head p{margin:0;color:var(--muted);font-size:1rem;line-height:1.55}
+.guide-section-head .guide-eyebrow{margin:0 0 .4rem;color:var(--primary-strong);font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.guide-pdf-shelf{display:flex;flex-wrap:wrap;gap:.9rem;margin:0;padding:0;list-style:none}
+.guide-pdf-card{box-sizing:border-box;--card-accent:var(--primary);display:flex;flex-direction:column;flex:1 1 100%;min-width:0;padding:1rem 1.05rem;border:1px solid var(--line);border-top:3px solid var(--card-accent);border-radius:16px;background:linear-gradient(155deg,color-mix(in srgb,var(--card-accent) 8%,var(--surface)),var(--surface) 64%);box-shadow:var(--shadow-soft)}
+.guide-pdf-card[data-topic="reaction"]{--card-accent:#8272e9}
+.guide-pdf-card[data-topic="calculation"]{--card-accent:#599be8}
+.guide-card-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem .5rem;margin-bottom:.65rem;color:var(--muted);font-size:.78rem;font-weight:700}
+.guide-pdf-card h3{margin:0 0 .32rem;font-size:1.08rem;line-height:1.3;overflow-wrap:anywhere}
+.guide-pdf-card p{margin:0 0 .65rem;color:var(--muted);font-size:1rem;line-height:1.48;flex:1}
+.guide-pdf-card .resource-link{align-self:flex-start}
+.guide-practice-head{border-top:1px solid var(--line);padding-top:1.65rem}
+.guide-lessons{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin:0 0 1.15rem}
+.guide-lesson-column{min-width:0}
+.guide-lesson-column>h3{margin:0 0 .58rem;color:var(--muted);font-size:.94rem;font-weight:700}
+.guide-lesson+.guide-lesson{margin-top:.62rem}
+@media(min-width:620px){.guide-pdf-card{flex-basis:calc((100% - .9rem)/2)}}
+@media(min-width:850px){.guide-pdf-card{flex-basis:calc((100% - 1.8rem)/3)}.guide-lessons{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.guide-panel{min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
 .guide-panel[open]{border-color:color-mix(in srgb,var(--primary) 34%,var(--line))}
-.guide-panel>summary{display:flex;align-items:center;gap:.8rem;min-height:4rem;padding:.9rem 1.05rem;list-style:none;cursor:pointer;border-radius:17px;font-size:1rem}
+.guide-panel>summary{display:flex;align-items:center;gap:.72rem;padding:.78rem .85rem;min-height:3.8rem;list-style:none;cursor:pointer;border-radius:14px}
 .guide-panel>summary::-webkit-details-marker{display:none}
 .guide-panel>summary:hover,.guide-panel[open]>summary{background:color-mix(in srgb,var(--primary) 8%,var(--surface))}
-.guide-panel[open]>summary{border-radius:17px 17px 0 0}
-.guide-panel-badge{display:grid;place-items:center;flex:0 0 2.55rem;min-height:2.55rem;border-radius:12px;background:var(--primary-soft);color:var(--primary-strong);font-weight:800;font-size:.84rem}
-.guide-panel-copy{display:grid;gap:.25rem;min-width:0;flex:1;overflow-wrap:anywhere}
-.guide-panel-title{font-weight:760;line-height:1.28}
-.guide-panel-desc{color:var(--muted);font-size:.9rem;line-height:1.4}
-.guide-panel-count{color:var(--muted);font-size:.8rem;white-space:nowrap}
-.guide-panel-chevron{flex:0 0 .55rem;width:.55rem;height:.55rem;margin:0 .28rem;border:solid var(--primary-strong);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.guide-panel[open]>summary{border-radius:14px 14px 0 0}
+.guide-panel-badge{display:grid;place-items:center;flex:0 0 2.2rem;min-height:2.2rem;border-radius:10px;background:var(--primary-soft);color:var(--primary-strong);font-weight:800;font-size:.84rem}
+.guide-panel-copy{display:grid;gap:.23rem;min-width:0;flex:1;overflow-wrap:anywhere}
+.guide-panel-title{font-size:1rem;font-weight:760;line-height:1.27}
+.guide-panel-desc{color:var(--muted);font-size:.875rem;line-height:1.38}
+.guide-panel-chevron{flex:0 0 .5rem;width:.5rem;height:.5rem;margin:0 .25rem;border:solid var(--primary-strong);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .guide-panel[open]>summary .guide-panel-chevron{transform:rotate(225deg)}
-.guide-panel-body{min-width:0;padding:1rem 1.05rem 1.15rem;border-top:1px solid var(--line)}
-.guide-pdf-group ul{display:grid;gap:.65rem;list-style:none;margin:0;padding:0}
-.guide-pdf-group .resource-card{display:grid;gap:.35rem .9rem;align-items:center;padding:.8rem .9rem;background:var(--surface-muted);box-shadow:none;border-radius:13px}
-.guide-pdf-group .resource-card :is(h4,p){margin:0;overflow-wrap:anywhere}
-.guide-pdf-group .resource-card h4{font-size:1rem}
-.guide-pdf-group .resource-card p,.guide-lesson-body,.guide-lesson-body p{font-size:1rem;line-height:1.55}
-.guide-pdf-group .resource-link{justify-self:start}
-@media(min-width:650px){.guide-pdf-group .resource-card{grid-template-columns:minmax(0,1fr) auto}.guide-pdf-group .resource-link{grid-column:2;grid-row:1 / span 2}}
-@media(max-width:480px){.guide-panel>summary{gap:.6rem;padding:.78rem}.guide-panel-badge{flex-basis:2.15rem;min-height:2.15rem}.guide-panel-body{padding:.8rem}.guide-panel-count{display:none}}
+.guide-panel-body{min-width:0;padding:.92rem .85rem 1.08rem;border-top:1px solid var(--line);font-size:1rem;line-height:1.55}
 .guide-jump{margin-top:1rem}
-.guide-index{margin:0 0 1rem}
-.guide-lessons{margin-bottom:1rem}
-.guide-jump a,.guide-index a,.guide-pdf-group .resource-link,.guide-topic-links a{min-height:44px;font-size:.9375rem}
+.guide-jump a,.guide-pdf-card .resource-link,.guide-topic-links a{min-height:44px;font-size:.9375rem}
 .guide-lesson ol{padding-inline-start:1.4rem;margin:.65rem 0}
 .guide-lesson li+li{margin-top:.35rem}
 .guide-lesson .resource-example{margin-top:.8rem;font-size:1rem;overflow-wrap:anywhere}
@@ -44,28 +51,22 @@
 .guide-balance table{width:100%;border-collapse:collapse;text-align:left}
 .guide-balance caption{text-align:left;font-weight:700;padding-bottom:.35rem}
 .guide-balance :is(th,td){padding:.45rem;border-bottom:1px solid var(--line)}
-.guide-panel>summary:focus-visible,.guide-handouts a:focus-visible,.guide-jump a:focus-visible,.guide-index a:focus-visible,.guide-topic-links a:focus-visible,.guide-selfcheck summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.guide-panel>summary:focus-visible,.guide-handouts a:focus-visible,.guide-jump a:focus-visible,.guide-topic-links a:focus-visible,.guide-selfcheck summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 #pdf-handouts,#algorithms,#reaction-types,.guide-lesson[id]{scroll-margin-top:7rem}
 </style>
 </head><body class="resource-subpage"><header class="site-header"><div class="shell resource-header-inner"><a class="brand" href="../../"><span class="brand-mark">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Алгоритми та пам’ятки</small></span></a><div class="resource-header-actions"><a class="resource-back-link" href="../">← До ресурсів</a><button class="theme-toggle resource-theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему"><span class="theme-icon">◐</span></button></div></div></header><main><section class="resource-hero"><div class="shell"><h1>Алгоритми та пам’ятки</h1><p class="resource-lead">Пам’ятки для друку й покрокові алгоритми для типових завдань з хімії.</p><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Корисні ресурси</a></li><li><span aria-current="page">Алгоритми та пам’ятки</span></li></ol></nav>
 <nav class="guide-jump resource-source-links" aria-label="На цій сторінці"><a class="resource-link" href="#pdf-handouts">Пам’ятки PDF</a><a class="resource-link" href="#algorithms">Покрокові алгоритми</a></nav>
 </div></section><section class="resource-content"><div class="shell">
 <section class="guide-handouts" id="pdf-handouts" aria-labelledby="pdf-handouts-title">
-<div class="resource-section-heading"><h2 id="pdf-handouts-title">Пам’ятки для завантаження</h2><p>Розгорни потрібну тему. Усі п’ять PDF односторінкові, формату А4.</p></div>
-<details class="guide-panel guide-pdf-group" open>
-<summary><span class="guide-panel-badge" aria-hidden="true">PDF</span><span class="guide-panel-copy"><span class="guide-panel-title">Речовини та їхні характеристики</span><span class="guide-panel-desc">Оксиди, кислоти, основи, солі; валентність і ступінь окиснення</span></span><span class="guide-panel-count">2 PDF</span><span class="guide-panel-chevron" aria-hidden="true"></span></summary>
-<div class="guide-panel-body"><ul><li class="resource-card"><h4>Класи неорганічних сполук</h4><p>Як розпізнати оксиди, кислоти, основи й солі</p><a class="resource-link" href="../files/inorganic-classes-hub.pdf" download aria-label="Завантажити PDF: Класи неорганічних сполук">Завантажити PDF</a></li>
-<li class="resource-card"><h4>Валентність і ступінь окиснення</h4><p>Чим відрізняються ці поняття та як їх визначати</p><a class="resource-link" href="../files/valence-oxidation-state-hub.pdf" download aria-label="Завантажити PDF: Валентність і ступінь окиснення">Завантажити PDF</a></li></ul></div></details>
-<details class="guide-panel guide-pdf-group">
-<summary><span class="guide-panel-badge" aria-hidden="true">PDF</span><span class="guide-panel-copy"><span class="guide-panel-title">Хімічні реакції</span><span class="guide-panel-desc">Типи реакцій і ряд активності металів</span></span><span class="guide-panel-count">2 PDF</span><span class="guide-panel-chevron" aria-hidden="true"></span></summary>
-<div class="guide-panel-body"><ul><li class="resource-card" id="reaction-types"><h4>Типи хімічних реакцій</h4><p>Як розрізнити сполучення, розклад, заміщення й обмін</p><a class="resource-link" href="../files/reaction-types-hub.pdf" download aria-label="Завантажити PDF: Типи хімічних реакцій">Завантажити PDF</a></li>
-<li class="resource-card"><h4>Ряд активності металів</h4><p>Як передбачити, чи відбудеться реакція</p><a class="resource-link" href="../files/metal-activity-series.pdf" download aria-label="Завантажити PDF: Ряд активності металів">Завантажити PDF</a></li></ul></div></details>
-<details class="guide-panel guide-pdf-group">
-<summary><span class="guide-panel-badge" aria-hidden="true">PDF</span><span class="guide-panel-copy"><span class="guide-panel-title">Хімічні розрахунки</span><span class="guide-panel-desc">Кількість речовини: формули й одиниці</span></span><span class="guide-panel-count">1 PDF</span><span class="guide-panel-chevron" aria-hidden="true"></span></summary>
-<div class="guide-panel-body"><ul><li class="resource-card"><h4>Формули й одиниці</h4><p>Як обчислити кількість речовини та перевірити одиниці</p><a class="resource-link" href="../files/chemistry-calculation-formulas-hub.pdf" download aria-label="Завантажити PDF: Формули й одиниці">Завантажити PDF</a></li></ul></div></details>
-</section>
-<div class="resource-section-heading" id="algorithms"><h2>Алгоритми розв’язування завдань</h2><p>Розгорни потрібну тему, щоб побачити кроки, розв’язаний приклад і підказки для самоперевірки.</p></div>
-<nav class="guide-index resource-source-links" aria-label="Зміст алгоритмів"><a href="#ionic-formula">Формула йонної сполуки</a><a href="#oxidation-states">Ступінь окиснення</a><a href="#balancing-equation">Урівнювання хімічного рівняння</a><a href="#electron-balance">Електронний баланс</a><a href="#net-ionic-equation">Скорочене йонне рівняння</a><a href="#calculation-formulas">Розрахункова задача</a></nav><div class="guide-lessons"><details class="guide-panel guide-lesson" id="ionic-formula" open>
+<div class="guide-section-head"><div><p class="guide-eyebrow">Довідкові матеріали</p><h2 id="pdf-handouts-title">Пам’ятки</h2><p>Короткі довідки для повторення. Кожна пам’ятка вміщується на одну сторінку А4.</p></div></div>
+<ul class="guide-pdf-shelf">
+<li class="guide-pdf-card" data-topic="substance"><div class="guide-card-meta"><span>Будова речовини</span><span>PDF · А4</span></div><h3>Класи неорганічних сполук</h3><p>Як розпізнати оксиди, кислоти, основи й солі</p><a class="resource-link" href="../files/inorganic-classes-hub.pdf" download aria-label="Завантажити PDF: Класи неорганічних сполук"><span aria-hidden="true">↓</span> Завантажити PDF</a></li>
+<li class="guide-pdf-card" data-topic="substance"><div class="guide-card-meta"><span>Будова речовини</span><span>PDF · А4</span></div><h3>Валентність і ступінь окиснення</h3><p>Чим відрізняються ці поняття та як їх визначати</p><a class="resource-link" href="../files/valence-oxidation-state-hub.pdf" download aria-label="Завантажити PDF: Валентність і ступінь окиснення"><span aria-hidden="true">↓</span> Завантажити PDF</a></li>
+<li class="guide-pdf-card" data-topic="calculation"><div class="guide-card-meta"><span>Розрахунки</span><span>PDF · А4</span></div><h3>Формули й одиниці</h3><p>Як обчислити кількість речовини та перевірити одиниці</p><a class="resource-link" href="../files/chemistry-calculation-formulas-hub.pdf" download aria-label="Завантажити PDF: Формули й одиниці"><span aria-hidden="true">↓</span> Завантажити PDF</a></li>
+<li class="guide-pdf-card" id="reaction-types" data-topic="reaction"><div class="guide-card-meta"><span>Реакції</span><span>PDF · А4</span></div><h3>Типи хімічних реакцій</h3><p>Як розрізнити сполучення, розклад, заміщення й обмін</p><a class="resource-link" href="../files/reaction-types-hub.pdf" download aria-label="Завантажити PDF: Типи хімічних реакцій"><span aria-hidden="true">↓</span> Завантажити PDF</a></li>
+<li class="guide-pdf-card" data-topic="reaction"><div class="guide-card-meta"><span>Реакції</span><span>PDF · А4</span></div><h3>Ряд активності металів</h3><p>Як передбачити, чи відбудеться реакція</p><a class="resource-link" href="../files/metal-activity-series.pdf" download aria-label="Завантажити PDF: Ряд активності металів"><span aria-hidden="true">↓</span> Завантажити PDF</a></li>
+</ul></section>
+<div class="guide-section-head guide-practice-head" id="algorithms"><div><p class="guide-eyebrow">Практика</p><h2>Алгоритми розв’язування завдань</h2><p>Відкрий потрібну тему: всередині кроки, розв’язаний приклад і підказки для самоперевірки.</p></div></div><div class="guide-lessons"><section class="guide-lesson-column" aria-labelledby="guide-foundations"><h3 id="guide-foundations">Формули й рівняння</h3><details class="guide-panel guide-lesson" id="ionic-formula">
 <summary><span class="guide-panel-badge" aria-hidden="true">01</span><span class="guide-panel-copy"><span class="guide-panel-title">Формула йонної сполуки</span><span class="guide-panel-desc">Добери індекси за зарядами йонів · приклад CaCl₂</span></span><span class="guide-panel-chevron" aria-hidden="true"></span></summary>
 <div class="guide-panel-body guide-lesson-body">
 <ol><li>Запиши катіон і аніон та їхні заряди.</li><li>Добери найменше ціле співвідношення йонів, за якого сумарний заряд дорівнює нулю.</li><li>Перенеси кількості йонів у формулу як індекси. Індекс 1 не записуй.</li><li>Якщо багатоатомний йон повторюється, візьми його в дужки й постав індекс після дужок.</li></ol>
@@ -88,7 +89,7 @@
 <p class="guide-check"><strong>Перевір себе:</strong> Не змінюй індекси: заміна O₂ на O₃ означала б заміну речовини.</p>
 <div class="resource-source-links guide-topic-links"><a href="../../trainers/equation-coefficients/">Тренажер «Коефіцієнти в рівняннях»</a></div>
 </div></details>
-<details class="guide-panel guide-lesson" id="electron-balance">
+</section><section class="guide-lesson-column" aria-labelledby="guide-practice"><h3 id="guide-practice">Реакції та розрахунки</h3><details class="guide-panel guide-lesson" id="electron-balance">
 <summary><span class="guide-panel-badge" aria-hidden="true">04</span><span class="guide-panel-copy"><span class="guide-panel-title">Електронний баланс</span><span class="guide-panel-desc">Зрівняй кількість відданих і приєднаних електронів</span></span><span class="guide-panel-chevron" aria-hidden="true"></span></summary>
 <div class="guide-panel-body guide-lesson-body"><p>Візьмімо йонне рівняння Fe³⁺ + Sn²⁺ → Fe²⁺ + Sn⁴⁺. Спочатку визнач, хто віддає електрони, а хто їх приєднує.</p>
 <div class="guide-balance"><table><caption>Зміна ступенів окиснення</caption><thead><tr><th scope="col">Зміна</th><th scope="col">Електрони</th><th scope="col">Множник</th></tr></thead><tbody><tr><th scope="row">Fe: +3 → +2</th><td>Приєднує 1 e⁻</td><td>×2</td></tr><tr><th scope="row">Sn: +2 → +4</th><td>Віддає 2 e⁻</td><td>×1</td></tr></tbody></table></div>
@@ -111,7 +112,7 @@
 <div class="resource-example"><strong>n(H₂O) = 36 г ÷ (18 г/моль) = 2 моль</strong>Грами скорочуються, відповідь отримуємо в молях.</div>
 <p class="guide-check"><strong>Перевір себе:</strong> Для формули n = V/Vₘ використовуй молярний об’єм за температури й тиску, заданих у задачі.</p>
 <div class="resource-source-links guide-topic-links"><a href="../../calculations/">Перейти до хімічних калькуляторів</a></div>
-</div></details></div><div class="resource-note"><strong>Пам’ятай:</strong> індекс є частиною формули речовини, а коефіцієнт множить усю формулу в рівнянні.</div></div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer><script src="../../js/theme.js?v=20261014-menu3" defer></script><script>
+</div></details></section></div><div class="resource-note"><strong>Пам’ятай:</strong> індекс є частиною формули речовини, а коефіцієнт множить усю формулу в рівнянні.</div></div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer><script src="../../js/theme.js?v=20261014-menu3" defer></script><script>
 (() => {
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1));
