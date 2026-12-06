@@ -117,7 +117,7 @@ function ensureMassConcentrationUI() {
     const grid = nextTools.querySelector('.next-tools-grid');
     if (grid) {
       grid.innerHTML = `
-        <article><strong>MF</strong><h3>Формула за складом</h3><p>Визначення найпростішої формули за масовими частками елементів.</p></article>
+        <article><strong>CₓHᵧ</strong><h3>Формула за складом</h3><p>Визначення найпростішої формули за масовими частками елементів.</p></article>
         <article><strong>b</strong><h3>Моляльність</h3><p>Кількість розчиненої речовини на кілограм розчинника.</p></article>
         <article><strong>↔</strong><h3>Перерахунок концентрацій</h3><p>Зв’язок між масовою, молярною концентраціями та густиною за наявності потрібних даних.</p></article>
       `;

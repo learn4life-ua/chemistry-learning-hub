@@ -1,4 +1,4 @@
-import { elements, categoryLabels, detailsByNumber, normalizeElement } from './learning-data.js?v=2';
+import { elements, categoryLabels, detailsByNumber, normalizeElement } from './learning-data.js?v=20261206';
 import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=1';
 
 const table = document.querySelector('#periodicTable');

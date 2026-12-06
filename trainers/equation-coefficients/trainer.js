@@ -1,16 +1,16 @@
 const equations = [
   { raw:'H₂ + O₂ → H₂O', species:['H₂','O₂','H₂O'], coeffs:[2,1,2], explain:'Для Гідрогену ставимо 2 перед H₂O, після цього перед H₂ також 2. Оксиген урівноважується коефіцієнтом 1 перед O₂.' },
   { raw:'N₂ + H₂ → NH₃', species:['N₂','H₂','NH₃'], coeffs:[1,3,2], explain:'Два атоми Нітрогену дають 2NH₃. У продуктах маємо 6 атомів Гідрогену, тому перед H₂ ставимо 3.' },
-  { raw:'Fe + O₂ → Fe₂O₃', species:['Fe','O₂','Fe₂O₃'], coeffs:[4,3,2], explain:'НСК для кількості атомів Оксигену 2 і 3 дорівнює 6: ставимо 3O₂ і 2Fe₂O₃, після чого 4Fe.' },
+  { raw:'Fe + O₂ → Fe₂O₃', species:['Fe','O₂','Fe₂O₃'], coeffs:[4,3,2], explain:'Найменше спільне кратне (НСК) чисел 2 і 3 дорівнює 6: ставимо 3O₂ і 2Fe₂O₃, після чого 4Fe.' },
   { raw:'Al + O₂ → Al₂O₃', species:['Al','O₂','Al₂O₃'], coeffs:[4,3,2], explain:'Щоб урівняти Оксиген, беремо 3O₂ і 2Al₂O₃. Тоді в продуктах 4 атоми Алюмінію, тому перед Al ставимо 4.' },
   { raw:'Na + Cl₂ → NaCl', species:['Na','Cl₂','NaCl'], coeffs:[2,1,2], explain:'У молекулі Cl₂ два атоми Хлору, тому ставимо 2 перед NaCl і 2 перед Na.' },
-  { raw:'KClO₃ → KCl + O₂', species:['KClO₃','KCl','O₂'], coeffs:[2,2,3], explain:'НСК для 3 і 2 атомів Оксигену дорівнює 6: 2KClO₃ → 2KCl + 3O₂.' },
+  { raw:'KClO₃ → KCl + O₂', species:['KClO₃','KCl','O₂'], coeffs:[2,2,3], explain:'Найменше спільне кратне (НСК) чисел 3 і 2 дорівнює 6: 2KClO₃ → 2KCl + 3O₂.' },
   { raw:'Mg + HCl → MgCl₂ + H₂', species:['Mg','HCl','MgCl₂','H₂'], coeffs:[1,2,1,1], explain:'У MgCl₂ два атоми Хлору, тому перед HCl ставимо 2. Два атоми Гідрогену утворюють H₂.' },
   { raw:'Al + HCl → AlCl₃ + H₂', species:['Al','HCl','AlCl₃','H₂'], coeffs:[2,6,2,3], explain:'Для Хлору та Гідрогену зручно взяти 6HCl: утворюються 2AlCl₃ і 3H₂, тому потрібно 2Al.' },
   { raw:'NaOH + H₂SO₄ → Na₂SO₄ + H₂O', species:['NaOH','H₂SO₄','Na₂SO₄','H₂O'], coeffs:[2,1,1,2], explain:'Для Na₂SO₄ потрібно два атоми Натрію, тому ставимо 2NaOH. Тоді утворюються 2H₂O.' },
   { raw:'BaCl₂ + Na₂SO₄ → BaSO₄ + NaCl', species:['BaCl₂','Na₂SO₄','BaSO₄','NaCl'], coeffs:[1,1,1,2], explain:'Барій і сульфатна група вже зрівняні. Два атоми Натрію та два атоми Хлору дають 2NaCl.' },
   { raw:'FeCl₃ + NaOH → Fe(OH)₃ + NaCl', species:['FeCl₃','NaOH','Fe(OH)₃','NaCl'], coeffs:[1,3,1,3], explain:'Три хлоридні групи потребують 3NaCl, а для Fe(OH)₃ потрібно 3NaOH.' },
-  { raw:'P + O₂ → P₂O₅', species:['P','O₂','P₂O₅'], coeffs:[4,5,2], explain:'НСК для 2 і 5 атомів Оксигену дорівнює 10: 5O₂ і 2P₂O₅. Після цього ставимо 4P.' },
+  { raw:'P + O₂ → P₂O₅', species:['P','O₂','P₂O₅'], coeffs:[4,5,2], explain:'Найменше спільне кратне (НСК) чисел 2 і 5 дорівнює 10: 5O₂ і 2P₂O₅. Після цього ставимо 4P.' },
   { raw:'CH₄ + O₂ → CO₂ + H₂O', species:['CH₄','O₂','CO₂','H₂O'], coeffs:[1,2,1,2], explain:'Один атом Карбону дає CO₂, чотири атоми Гідрогену дають 2H₂O. У продуктах разом 4 атоми Оксигену, тому потрібно 2O₂.' },
   { raw:'C₂H₆ + O₂ → CO₂ + H₂O', species:['C₂H₆','O₂','CO₂','H₂O'], coeffs:[2,7,4,6], explain:'Беремо 2C₂H₆: це дає 4CO₂ і 6H₂O. У продуктах 14 атомів Оксигену, тому ставимо 7O₂.' }
 ];

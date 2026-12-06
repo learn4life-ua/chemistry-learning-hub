@@ -27,7 +27,7 @@ function ensureEmpiricalFormulaUI() {
   }
 
   const orb = document.querySelector('.formula-orb span');
-  if (orb) orb.textContent = 'M · n · c · ρ · β · MF';
+  if (orb) orb.textContent = 'M · n · c · ρ · β · CₓHᵧ';
 
   const nextTools = document.querySelector('.next-tools-section');
   if (nextTools && !document.querySelector('#empirical-formula')) {
@@ -78,7 +78,7 @@ function ensureEmpiricalFormulaUI() {
 
         <aside class="result-card empirical-result-card" aria-live="polite">
           <div class="result-empty" id="empiricalResultEmpty">
-            <div class="result-icon">MF</div>
+            <div class="result-icon">CₓHᵧ</div>
             <h2>Формула з'явиться тут</h2>
             <p>Введіть елементи та їх масові частки або скористайтеся готовим прикладом.</p>
           </div>

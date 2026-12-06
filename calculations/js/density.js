@@ -118,7 +118,7 @@ function ensureDensityUI() {
     if (grid) {
       grid.innerHTML = `
         <article><strong>β</strong><h3>Масова концентрація</h3><p>Маса розчиненої речовини в одиниці об’єму розчину.</p></article>
-        <article><strong>MF</strong><h3>Формула за складом</h3><p>Визначення найпростішої формули за масовими частками елементів.</p></article>
+        <article><strong>CₓHᵧ</strong><h3>Формула за складом</h3><p>Визначення найпростішої формули за масовими частками елементів.</p></article>
         <article><strong>b</strong><h3>Моляльність</h3><p>Кількість розчиненої речовини на кілограм розчинника.</p></article>
       `;
     }

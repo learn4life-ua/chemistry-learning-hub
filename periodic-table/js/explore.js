@@ -1,4 +1,4 @@
-import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=2';
+import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=20261206';
 
 const sections = { structure: 'Групи й періоди', families: 'Родини елементів', blocks: 'Електронні блоки', trends: 'Закономірності', compare: 'Порівняння' };
 const familyNotes = {
