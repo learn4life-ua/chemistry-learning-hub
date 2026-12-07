@@ -115,6 +115,10 @@ export function initExplore() {
     comparison.innerHTML = mode === 'compare' ? `<div class="comparison-grid">${[state.first, state.second].map(n => `<article class="learning-card">${elementSummary(byNumber.get(Number(n)))}</article>`).join('')}</div>` : '';
   }
   function update() {
+    const isGroupView = mode === 'structure' && state.axis === 'group';
+    table.querySelectorAll('[data-explore-series]').forEach(button => {
+      button.classList.toggle('is-hidden', isGroupView);
+    });
     table.querySelectorAll('[data-explore-element]').forEach(button => {
       const e = byNumber.get(Number(button.dataset.exploreElement));
       const match = matches(e);
@@ -131,7 +135,7 @@ export function initExplore() {
       ? 'Виділено два елементи для порівняння. ' + compareHint
       : mode === 'trends'
         ? 'Колір позначає категорію, рамка виділяє елементи прикладу. Натисніть клітинку, щоб відкрити картку.'
-        : 'Колір позначає категорію, рамка виділяє елементи вибраної групи, періоду, категорії або блоку. Натисніть клітинку, щоб відкрити картку.';
+        : 'Колір позначає категорію, рамка виділяє елементи вибраної групи, періоду, категорії або блоку. Натисніть клітинку, щоб відкрити картку.' + (isGroupView ? ' Для переходу до нижніх рядів виберіть «Період».' : '');
     renderComparison();
   }
   function setInspected(number, focus = false) {
