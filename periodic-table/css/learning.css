@@ -77,3 +77,30 @@
   .trainer-actions .learning-button { flex: 1 1 130px; }
   .trainer-intro h2 { font-size: 1.2rem; }
 }
+
+/* Explore: explanations precede the table on narrow screens. */
+.explore-layout { grid-template-areas: "map side"; }
+.explore-side { grid-area: side; min-width: 0; display: grid; gap: 16px; }
+.explore-map { grid-area: map; }
+.explore-task { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+.explore-task h3 { margin: 0 0 5px; font-size: 1rem; }
+.explore-task p { margin: 0; }
+.explore-inspected[hidden] { display: none; }
+.explore-inspected .learning-button { margin-top: 12px; }
+.explore-inspected h2 { scroll-margin-top: 80px; }
+.explore-series-link {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0; padding: 0; border: 1px dashed var(--line); border-radius: 7px;
+  background: var(--surface-muted); color: var(--ink); font: inherit;
+  font-size: .65rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+}
+.explore-series-link:hover { color: var(--primary); border-color: currentColor; }
+.explore-series-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.explore-element.is-muted { opacity: 1; filter: saturate(.4); }
+.explore-element.is-muted:hover, .explore-element.is-muted:focus-visible,
+.explore-element.is-inspected { filter: none; }
+.explore-element.is-inspected { outline: 2px dashed var(--focus); outline-offset: -4px; }
+.explore-compare-target { flex: 1 0 100%; min-width: 0; }
+.explore-compare-target .learning-tabs { margin-bottom: 8px; }
+.explore-compare-target p { margin: 0; color: var(--ink); font-size: .9rem; }
+@media (max-width: 1200px) { .explore-layout { grid-template-areas: "side" "map"; } }

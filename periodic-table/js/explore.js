@@ -1,6 +1,17 @@
 import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=20261206';
 
 const sections = { structure: 'Групи й періоди', families: 'Родини елементів', blocks: 'Електронні блоки', trends: 'Закономірності', compare: 'Порівняння' };
+const tasks = {
+  structure: 'Виберіть 6-й період. Знайдіть лантаноїди й поясніть, чому нижній ряд теж підсвічений.',
+  families: 'Виберіть лужні метали. Знайдіть Гідроген у 1-й групі й перевірте, чи він виділений.',
+  blocks: 'Виберіть s-блок і знайдіть Гелій. Відкрийте його картку та поясніть за електронною конфігурацією, чому він належить до s-блоку, хоча стоїть у 18-й групі.',
+  trends: 'Виберіть атомний радіус. Спрогнозуйте, у якого атома радіус більший: Li чи K. Звірте відповідь із виділеним прикладом.',
+  compare: 'Порівняйте Li і Na. Що спільного в їхній будові зовнішнього рівня і в кого більше зайнятих рівнів?'
+};
+const series = [
+  { first: 57, last: 71, period: 6, name: 'Лантаноїди' },
+  { first: 89, last: 103, period: 7, name: 'Актиноїди' }
+];
 const familyNotes = {
   alkali: 'Лужні метали мають один електрон на зовнішньому рівні. Типовий ступінь окиснення +1. Гідроген до цієї родини не належить.',
   alkaline: 'Лужноземельні метали — елементи другої групи з двома електронами на зовнішньому рівні. Типовий ступінь окиснення +2.',
@@ -24,19 +35,40 @@ export function initExplore() {
   const root = document.querySelector('#exploreApp');
   if (!root) return;
   let mode = 'structure';
-  const state = { axis: 'group', group: '1', period: '3', family: 'alkali', block: 's', trend: 'radius', first: '11', second: '17' };
+  const initialState = { axis: 'group', group: '1', period: '3', family: 'alkali', block: 's', trend: 'radius', first: '11', second: '17' };
+  const state = { ...initialState };
+  let compareNext = 'first';
+  let inspected = null;
+  let compareHint = '';
   root.innerHTML = `
     <div class="learning-tabs" role="group" aria-label="Напрями дослідження">${Object.entries(sections).map(([key, label]) => `<button type="button" data-explore-mode="${key}" aria-pressed="${key === mode}">${label}</button>`).join('')}</div>
     <div class="learning-card explore-controls" id="exploreControls"></div>
     <div class="explore-layout">
-      <div class="learning-card explore-map"><p class="learning-caption">Кольори позначають категорії. Виділені елементи відповідають вашому вибору.</p><div class="periodic-scroll" tabindex="0" role="region" aria-label="Таблиця дослідження з горизонтальним прокручуванням"><div class="explore-table" id="exploreTable"></div></div><p class="learning-caption">На малому екрані прокручуйте таблицю вбік. Натисніть елемент, щоб переглянути його дані.</p></div>
-      <aside class="learning-card explore-insight" id="exploreInsight" aria-live="polite"></aside>
+      <aside class="explore-side" aria-label="Пояснення дослідження">
+        <div class="learning-card explore-insight">
+          <div id="exploreInsight" aria-live="polite"></div>
+          <div class="explore-task"><h3>Спробуйте</h3><p id="exploreTask"></p></div>
+        </div>
+        <section class="learning-card explore-inspected" id="exploreInspected" aria-label="Дані вибраного елемента" hidden>
+          <div id="exploreInspectedContent"></div>
+          <button class="learning-button secondary" type="button" data-explore-close>Закрити картку</button>
+        </section>
+      </aside>
+      <div class="learning-card explore-map">
+        <p class="learning-caption" id="exploreMapCaption"></p>
+        <div class="periodic-scroll" tabindex="0" role="region" aria-label="Таблиця дослідження з горизонтальним прокручуванням"><div class="explore-table" id="exploreTable"></div></div>
+        <p class="learning-caption">На малому екрані гортайте таблицю вбік.</p>
+      </div>
     </div>
     <div id="exploreComparison"></div>`;
   const controls = root.querySelector('#exploreControls');
   const table = root.querySelector('#exploreTable');
   const insight = root.querySelector('#exploreInsight');
   const comparison = root.querySelector('#exploreComparison');
+  const task = root.querySelector('#exploreTask');
+  const caption = root.querySelector('#exploreMapCaption');
+  const inspectedCard = root.querySelector('#exploreInspected');
+  const inspectedContent = root.querySelector('#exploreInspectedContent');
   const option = (value, label, selected) => `<option value="${value}"${String(value) === String(selected) ? ' selected' : ''}>${label}</option>`;
   function select(key, label, values) {
     return `<label class="learning-field">${label}<select data-explore-control="${key}">${values.map(([value, text]) => option(value, text, state[key])).join('')}</select></label>`;
@@ -45,6 +77,7 @@ export function initExplore() {
     table.innerHTML = Array.from({length:18}, (_, i) => `<span class="explore-axis" style="grid-column:${i + 2};grid-row:1">${i + 1}</span>`).join('')
       + Array.from({length:7}, (_, i) => `<span class="explore-axis" style="grid-column:1;grid-row:${i + 2}">${i + 1}</span>`).join('')
       + '<span class="explore-series" style="grid-column:1 / span 4;grid-row:10">Лантаноїди</span><span class="explore-series" style="grid-column:1 / span 4;grid-row:11">Актиноїди</span>'
+      + series.map(({ first, last, period, name }) => `<button type="button" class="explore-series-link" data-explore-series="${first}" style="grid-column:4;grid-row:${period + 1}" aria-label="${name}, елементи від ${first} до ${last}. Перейти до ряду нижче"><span>${first}–${last}</span><span aria-hidden="true">↓</span></button>`).join('')
       + elements.map(e => {
         const f = e.category === 'lanthanide' || e.category === 'actinide';
         const row = f ? (e.period === 6 ? 10 : 11) : e.period + 1;
@@ -63,15 +96,15 @@ export function initExplore() {
     const count = elements.filter(matches).length;
     if (mode === 'structure') {
       const period = state.axis === 'period';
-      return `<p class="eyebrow">${count} елементів виділено</p><h2>${period ? `${state.period}-й період` : `${state.group}-а група`}</h2><p>${period ? 'Період — горизонтальний ряд. У межах періоду атомний номер зростає зліва направо.' : 'Група — вертикальний стовпець. Елементи головних груп часто мають подібну будову зовнішнього рівня та хімічні властивості.'}</p><p class="learning-note">${period ? 'Лантаноїди належать до 6-го періоду, актиноїди — до 7-го, хоча показані нижче.' : 'Винесені f-ряди не виділяємо як третю групу. Гідроген у першій групі — неметал.'}</p>`;
+      return `<p class="eyebrow">Виділено: ${count}</p><h2>${period ? `${state.period}-й період` : `${state.group}-а група`}</h2><p>${period ? 'Період - послідовність елементів за зростанням атомного номера. Лантаноїди й актиноїди винесено в окремі ряди, але вони залишаються частинами своїх періодів.' : 'Група — вертикальний стовпець. Елементи головних груп часто мають подібну будову зовнішнього рівня та хімічні властивості.'}</p><p class="learning-note">${period ? 'Кнопки 57–71 і 89–103 ведуть до винесених рядів 6-го й 7-го періодів.' : state.group === '3' ? 'У цій схемі в 3-й групі виділено Скандій та Ітрій. Лантаноїди й актиноїди показано окремими рядами.' : state.group === '1' ? 'Гідроген стоїть у 1-й групі, але є неметалом і не належить до лужних металів.' : 'Щоб зіставити групу з категорією елементів, відкрийте «Родини елементів».'}</p>`;
     }
-    if (mode === 'families') return `<p class="eyebrow">${count} елементів виділено</p><h2>${categoryLabels[state.family]}</h2><p>${familyNotes[state.family]}</p>`;
-    if (mode === 'blocks') return `<p class="eyebrow">${count} елементів виділено</p><h2>${state.block}-блок</h2><p>${blockNotes[state.block]}</p>`;
+    if (mode === 'families') return `<p class="eyebrow">Виділено: ${count}</p><h2>${categoryLabels[state.family]}</h2><p>${familyNotes[state.family]}</p>`;
+    if (mode === 'blocks') return `<p class="eyebrow">Виділено: ${count}</p><h2>${state.block}-блок</h2><p>${blockNotes[state.block]}</p>`;
     if (mode === 'trends') {
       const t = trends[state.trend];
-      return `<p class="eyebrow">Загальна тенденція</p><h2>${t.title}</h2><div class="trend-direction" aria-label="Напрямок зростання">${t.direction}</div><p>${t.text}</p><p><strong>${t.exampleText}</strong></p><p class="learning-note">${t.note}</p><a class="learning-source" href="https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties" target="_blank" rel="noopener">Докладніше: OpenStax Chemistry 2e ↗</a>`;
+      return `<p class="eyebrow">Загальна тенденція</p><h2>${t.title}</h2><div class="trend-direction" aria-label="Напрямок зростання">${t.direction}</div><p>${t.text}</p><p><strong>На таблиці виділено приклад:</strong> ${t.exampleText}</p><p class="learning-note">${t.note}</p><a class="learning-source" href="https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties" target="_blank" rel="noopener">Для викладачів: OpenStax (англійською) ↗</a>`;
     }
-    return '<p class="eyebrow">Порівняйте дані</p><h2>Два елементи поруч</h2><p>Оберіть елементи у списках або натискайте клітинки: спочатку змінюється перший елемент, потім другий.</p><p class="learning-note">Число на зовнішньому рівні не завжди дорівнює числу валентних електронів у перехідних елементів. Відсутні значення позначено словами.</p>';
+    return '<p class="eyebrow">Порівняйте дані</p><h2>Два елементи поруч</h2><p>Оберіть у списках два різні елементи або вкажіть, який із них замінить наступне натискання в таблиці.</p><p class="learning-note">Число на зовнішньому рівні не завжди дорівнює числу валентних електронів у перехідних елементів. Відсутні значення позначено словами.</p>';
   }
   function elementSummary(e) {
     const d = detailsByNumber.get(e.number) || {};
@@ -83,15 +116,51 @@ export function initExplore() {
   }
   function update() {
     table.querySelectorAll('[data-explore-element]').forEach(button => {
-      const match = matches(byNumber.get(Number(button.dataset.exploreElement)));
+      const e = byNumber.get(Number(button.dataset.exploreElement));
+      const match = matches(e);
+      const active = e.number === inspected;
       button.classList.toggle('is-muted', !match);
       button.classList.toggle('is-highlighted', match);
-      button.setAttribute('aria-pressed', String(match));
+      button.classList.toggle('is-inspected', active);
+      button.setAttribute('aria-label', `${e.name}, ${e.symbol}, номер ${e.number}${match ? ', виділено' : ''}${active ? ', картку відкрито' : ''}`);
     });
-    insight.innerHTML = describe();
+    const explanation = describe();
+    if (insight.innerHTML !== explanation) insight.innerHTML = explanation;
+    task.textContent = tasks[mode];
+    caption.textContent = mode === 'compare'
+      ? 'Виділено два елементи для порівняння. ' + compareHint
+      : mode === 'trends'
+        ? 'Колір позначає категорію, рамка виділяє елементи прикладу. Натисніть клітинку, щоб відкрити картку.'
+        : 'Колір позначає категорію, рамка виділяє елементи вибраної групи, періоду, категорії або блоку. Натисніть клітинку, щоб відкрити картку.';
     renderComparison();
   }
-  let compareNext = 'first';
+  function setInspected(number, focus = false) {
+    inspected = number;
+    inspectedCard.hidden = number === null;
+    inspectedContent.innerHTML = number === null ? '' : elementSummary(byNumber.get(number));
+    update();
+    if (focus) {
+      const heading = inspectedContent.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function syncCompareControls(message) {
+    if (mode !== 'compare') return;
+    for (const slot of ['first', 'second']) {
+      const field = controls.querySelector(`[data-explore-control="${slot}"]`);
+      const other = slot === 'first' ? 'second' : 'first';
+      for (const option of field.options) option.disabled = option.value === state[other];
+      field.value = state[slot];
+      controls.querySelector(`[data-compare-target="${slot}"]`).setAttribute('aria-pressed', String(slot === compareNext));
+    }
+    const label = compareNext === 'first' ? 'перший' : 'другий';
+    const symbol = byNumber.get(Number(state[compareNext])).symbol;
+    compareHint = `${message ? message + ' ' : ''}Наступне натискання замінить ${label} елемент (${symbol}).`;
+    controls.querySelector('#exploreCompareStatus').textContent = compareHint;
+    caption.textContent = 'Виділено два елементи для порівняння. ' + compareHint;
+  }
   function renderControls() {
     let html = '';
     if (mode === 'structure') {
@@ -106,32 +175,73 @@ export function initExplore() {
       html = select('first', 'Перший елемент', choices) + select('second', 'Другий елемент', choices);
     }
     controls.innerHTML = html + '<button class="learning-button secondary" type="button" data-explore-reset>Скинути вибір</button>';
+    if (mode === 'compare') {
+      controls.insertAdjacentHTML('beforeend', `<div class="explore-compare-target"><div class="learning-tabs" role="group" aria-label="Який елемент замінити натисканням у таблиці"><button type="button" data-compare-target="first">Змінити перший</button><button type="button" data-compare-target="second">Змінити другий</button></div><p id="exploreCompareStatus" role="status"></p></div>`);
+      syncCompareControls();
+    }
   }
   root.addEventListener('click', event => {
     const tab = event.target.closest('[data-explore-mode]');
     if (tab) {
       mode = tab.dataset.exploreMode;
       root.querySelectorAll('[data-explore-mode]').forEach(button => button.setAttribute('aria-pressed', String(button === tab)));
-      renderControls(); update(); return;
+      renderControls(); setInspected(null); return;
     }
     if (event.target.closest('[data-explore-reset]')) {
-      Object.assign(state, { axis: 'group', group: '1', period: '3', family: 'alkali', block: 's', trend: 'radius', first: '11', second: '17' });
-      compareNext = 'first'; renderControls(); update(); return;
+      Object.assign(state, initialState);
+      compareNext = 'first';
+      renderControls(); setInspected(null);
+      controls.querySelector('[data-explore-reset]').focus();
+      return;
+    }
+    const seriesLink = event.target.closest('[data-explore-series]');
+    if (seriesLink) {
+      table.querySelector(`[data-explore-element="${seriesLink.dataset.exploreSeries}"]`)?.focus();
+      return;
+    }
+    const target = event.target.closest('[data-compare-target]');
+    if (target && mode === 'compare') {
+      compareNext = target.dataset.compareTarget;
+      syncCompareControls();
+      return;
+    }
+    if (event.target.closest('[data-explore-close]')) {
+      const cell = table.querySelector(`[data-explore-element="${inspected}"]`);
+      setInspected(null);
+      cell?.focus();
+      return;
     }
     const cell = event.target.closest('[data-explore-element]');
-    if (cell) {
-      const e = byNumber.get(Number(cell.dataset.exploreElement));
-      if (mode === 'compare') {
-        state[compareNext] = String(e.number); compareNext = compareNext === 'first' ? 'second' : 'first';
-        // Keep the clicked cell in place and focused; only update selectors and comparison.
-        renderControls(); update();
-      } else insight.innerHTML = elementSummary(e) + '<p class="learning-note">Змініть параметр угорі, щоб повернути пояснення дослідження.</p>';
+    if (!cell) return;
+    const number = cell.dataset.exploreElement;
+    if (mode !== 'compare') {
+      setInspected(Number(number), true);
+      return;
     }
+    const other = compareNext === 'first' ? 'second' : 'first';
+    if (number === state[other]) {
+      syncCompareControls('Цей елемент уже обрано для іншої картки. Виберіть інший.');
+      return;
+    }
+    state[compareNext] = number;
+    compareNext = other;
+    syncCompareControls(); update();
   });
   root.addEventListener('change', event => {
     const key = event.target.dataset.exploreControl;
     if (!key) return;
-    state[key] = event.target.value;
+    const value = event.target.value;
+    if (mode === 'compare') {
+      const other = key === 'first' ? 'second' : 'first';
+      if (value === state[other]) {
+        syncCompareControls('Для порівняння виберіть два різні елементи.');
+        return;
+      }
+      state[key] = value;
+      compareNext = other;
+      syncCompareControls(); update(); return;
+    }
+    state[key] = value;
     if (key === 'axis') { renderControls(); controls.querySelector('[data-explore-control="axis"]').focus(); }
     update();
   });
