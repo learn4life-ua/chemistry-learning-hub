@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Якісні реакції на йони | Chemistry Learning Hub</title>
+<meta name="description" content="Якісні реакції на йони: ознаки, скорочені йонні рівняння та модельні завдання для підготовки до НМТ.">
+<link rel="canonical" href="https://learn4life-ua.github.io/chemistry-learning-hub/modules/22-ion-identification/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1">
+<link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../../css/hero-cashbrain-v1.css"><link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
+<link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
+<link rel="stylesheet" href="../practice.css?v=1">
+<style>
+.m01{--quiz-ink:#5b31a7}.m01 [hidden]{display:none!important}
+[data-theme="dark"] .m01{--quiz-ink:#d2b7ff}
+.mod-content{width:min(1040px,calc(100% - 32px));margin-inline:auto;padding:1rem 0 2.7rem}
+.mod-jump,.mod-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mod-jump{margin:1rem 0 1.3rem}
+.mod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .92rem;border:1px solid color-mix(in srgb,var(--quiz-ink) 43%,var(--line));border-radius:.65rem;background:var(--surface);color:var(--quiz-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mod-btn.mod-main{background:var(--quiz-ink);border-color:var(--quiz-ink);color:var(--surface)}
+.mod-btn:hover{text-decoration:underline}.mod-btn:focus-visible,.m01 input:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:3px}
+.mod-btn:disabled{opacity:.6;cursor:default;text-decoration:none}
+.mod-panel{scroll-margin-top:7rem;margin:1.15rem 0;padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:var(--shadow-soft)}
+.mod-panel h2{margin:0 0 .65rem;font-size:clamp(1.3rem,3vw,1.72rem)}.mod-panel h3{margin:1rem 0 .35rem;font-size:1.1rem}
+.mod-panel p,.mod-panel li{font-size:1rem;line-height:1.55}.mod-panel p{margin:.48rem 0}
+.mod-panel .mod-muted,.mod-muted{color:var(--muted)}
+.mod-example{margin:.9rem 0;padding:.85rem 1rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.65rem}
+.mod-example ol{margin:.4rem 0;padding-inline-start:1.5rem}
+.mod-formula-visual{display:grid;place-items:center;min-width:0}
+.mod-formula-visual span{display:block;padding:clamp(.8rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--primary-strong);font-size:clamp(2rem,5.5vw,4rem);font-weight:800;box-shadow:var(--shadow-soft);white-space:nowrap}
+.mod-question{min-inline-size:0;margin:1rem 0;padding:.72rem;border:1px solid var(--line);border-radius:.72rem}
+.mod-question legend{padding:0 .25rem;font-weight:700;line-height:1.4}
+.mod-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+.mod-choice{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:44px;padding:.35rem .5rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border:1px solid var(--line);border-radius:.48rem;overflow-wrap:anywhere;cursor:pointer}
+.mod-choice:has(input:checked){border-color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 14%,var(--surface))}
+.mod-choice strong,.mod-match th{color:var(--quiz-ink)}
+.m01 input[type=radio]{accent-color:var(--quiz-ink);flex-shrink:0;margin:0}
+.mod-match{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.12rem .2rem;text-align:center;font-size:.92rem}
+.mod-match th,.mod-match td{padding:.12rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border-radius:.38rem;line-height:1.2}
+.mod-match th:first-child{width:29%;text-align:left;padding-inline:.3rem;color:var(--ink)}
+.mod-match th span{display:block;font-weight:400;color:var(--ink)}
+.mod-match label{display:grid;min-height:44px;place-items:center;cursor:pointer}
+.mod-numeric{display:grid;gap:.3rem;max-width:14rem}
+.mod-numeric input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.mod-feedback:not([hidden]),.mod-result:not([hidden]){margin-top:.55rem;padding:.55rem .7rem;border-radius:.52rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface))}
+.mod-feedback[data-state=ok]{border-inline-start:3px solid var(--green)}
+.mod-feedback[data-state=retry]{border-inline-start:3px solid var(--amber)}
+.mod-result{font-weight:700}
+@media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
+.mod-match-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem;margin:.3rem 0 .65rem;padding-left:1.25rem}
+.mod-match th:first-child{width:42%;overflow-wrap:anywhere}
+.mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
+.mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
+.eq-factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.75rem 0}.eq-factors div,.eq-check{border:1px solid var(--line);border-radius:.65rem;padding:.55rem .8rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.eq-factors dt{font-weight:750;color:var(--quiz-ink)}.eq-factors dd{margin:.35rem 0 0;line-height:1.55}.eq-line{font-weight:750;color:var(--quiz-ink);margin:.55rem 0}.eq-line span{white-space:nowrap}.eq-check{margin:.55rem 0}.eq-check summary{font-weight:750;min-height:44px;align-content:center;cursor:pointer}.eq-check summary:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:2px}@media(max-width:570px){.eq-factors{grid-template-columns:minmax(0,1fr)}}.thermo-eq{font-weight:750;color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.5rem;padding:.5rem .65rem}.thermo-eq span{white-space:nowrap}.mod-frac{vertical-align:middle;margin-inline:.14em}.mix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0}.mix-grid div{min-width:0;border:1px solid var(--line);border-radius:.65rem;padding:.6rem .75rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.mix-grid dt{font-weight:750;color:var(--quiz-ink)}.mix-grid dd{margin:.35rem 0 0;line-height:1.55}@media(max-width:570px){.mix-grid{grid-template-columns:minmax(0,1fr)}}.el-eq{font-weight:750;color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.5rem;padding:.5rem .65rem}.el-eq span{white-space:nowrap}.ion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0}.ion-grid div{min-width:0;border:1px solid var(--line);border-radius:.65rem;padding:.55rem .75rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.ion-grid dt{font-weight:750;color:var(--quiz-ink)}.ion-grid dd{margin:.3rem 0 0}.ion-grid dd p{margin:.2rem 0}.ion-eq{font-weight:750;color:var(--quiz-ink)}.ion-eq span{white-space:nowrap}@media(max-width:570px){.ion-grid{grid-template-columns:minmax(0,1fr)}}</style></head>
+<body>
+<header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Якісні реакції на йони</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#general">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
+<main class="m01">
+<section class="page-hero section-hero cashbrain-hero" aria-labelledby="mod-title"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Загальна хімія</p><h1 id="mod-title">Якісні реакції на йони</h1><p class="section-lead">Від спостереження до висновку</p><p class="cashbrain-description">Зістав ознаку з відомим реагентом, запиши скорочене йонне рівняння та перевір, чи достатньо даних для висновку.</p><span class="section-status">Теорія · Пам’ятка А4 · 8 тестових завдань</span></div>
+<div class="mod-formula-visual" aria-hidden="true"><span>AgCl↓ · BaSO₄↓</span></div>
+</div></section>
+<div class="mod-content">
+<nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../topic-map/#general">Карта тем і вмінь</a></li><li><span aria-current="page">Якісні реакції на йони</span></li></ol></nav>
+<nav class="mod-jump" aria-label="Розділи модуля"><a class="mod-btn" href="#theory">Теорія</a><a class="mod-btn" href="#practice">Практика</a><a class="mod-btn" href="#memo">Згадати швидко</a><a class="mod-btn mod-main" href="#test">Почати тест</a></nav>
+<section class="mod-panel" id="theory" aria-labelledby="theory-title">
+<h2 id="theory-title">Теорія</h2>
+
+<p class="mod-muted"><strong>За програмою: зміст навчального матеріалу.</strong> Якісні ознаки йонів у водних розчинах, вибір реагенту та скорочені йонні рівняння. Тут розбираємо навчальні описи й модельні спостереження, а не інструкції для домашніх дослідів.</p>
+<h3>1. Спостереження не те саме, що висновок</h3><p><strong>Спостереження</strong> - зміна кольору, утворення осаду або виділення газу. <strong>Висновок</strong> залежить від відомого реагенту, умов і можливих завад. Наприклад, білий осад сам по собі ще не доводить наявності хлориду: BaSO₄ також білий.</p>
+<h3>2. Кисле, нейтральне чи лужне середовище</h3><p>Універсальний індикатор показує характер середовища, а не назву речовини. За 25 °C pH &lt; 7 відповідає кислому середовищу (концентрація H₃O⁺ більша за концентрацію OH⁻); pH &gt; 7 - лужному (переважають OH⁻). У чистій воді за цієї температури pH близький до 7, і концентрації цих йонів однакові. Наприклад, фенолфталеїн у нейтральному та кислому середовищі безбарвний; рожевий колір указує на лужне середовище в його інтервалі чутливості, не на конкретну сполуку.</p>
+<h3>3. Аніони та осади</h3><dl class="ion-grid"><div><dt>Хлорид-йон Cl⁻</dt><dd><p><strong>Реагент:</strong> Йони Ag⁺<br><strong>Ознака:</strong> Білий осад AgCl</p><p class="ion-eq"><span>Ag⁺</span> <span>+</span> <span>Cl⁻</span> <span>→</span> <span>AgCl↓</span></p></dd></div><div><dt>Сульфат-йон SO₄²⁻</dt><dd><p><strong>Реагент:</strong> Йони Ba²⁺<br><strong>Ознака:</strong> Білий осад BaSO₄</p><p class="ion-eq"><span>Ba²⁺</span> <span>+</span> <span>SO₄²⁻</span> <span>→</span> <span>BaSO₄↓</span></p></dd></div><div><dt>Карбонат-йон CO₃²⁻</dt><dd><p><strong>Реагент:</strong> Кисле середовище<br><strong>Ознака:</strong> Виділяється CO₂</p><p class="ion-eq"><span>CO₃²⁻</span> <span>+</span> <span>2H₃O⁺</span> <span>→</span> <span>CO₂↑</span> <span>+</span> <span>3H₂O</span></p></dd></div><div><dt>Силікат-йон SiO₃²⁻</dt><dd><p><strong>Реагент:</strong> Кисле середовище<br><strong>Ознака:</strong> Драглистий осад гідратованого кремнезему</p><p class="ion-eq"><span>SiO₃²⁻</span> <span>+</span> <span>2H₃O⁺</span> <span>→</span> <span>H₂SiO₃↓</span> <span>+</span> <span>2H₂O</span></p></dd></div><div><dt>Ортофосфат-йон PO₄³⁻</dt><dd><p><strong>Реагент:</strong> Йони Ag⁺ за умов, що не перешкоджають осадженню<br><strong>Ознака:</strong> Жовтий осад Ag₃PO₄</p><p class="ion-eq"><span>3Ag⁺</span> <span>+</span> <span>PO₄³⁻</span> <span>→</span> <span>Ag₃PO₄↓</span></p></dd></div></dl>
+<p class="mod-muted">H₂SiO₃ - умовне шкільне позначення складу драглистого продукту, а не точна молекулярна формула гелю. У сильнокислому середовищі ортофосфат переходить у протоновані форми, тому не перенось схему Ag₃PO₄ на довільні умови.</p>
+<h3>4. Катіони й характерні ознаки</h3><dl class="ion-grid"><div><dt>Барій Ba²⁺</dt><dd><p><strong>Реагент:</strong> Йони SO₄²⁻<br><strong>Ознака:</strong> Білий осад BaSO₄</p><p class="ion-eq"><span>Ba²⁺</span> <span>+</span> <span>SO₄²⁻</span> <span>→</span> <span>BaSO₄↓</span></p></dd></div><div><dt>Амоній NH₄⁺</dt><dd><p><strong>Реагент:</strong> Йони OH⁻<br><strong>Ознака:</strong> Утворюється амоніак NH₃; його водний розчин має лужне середовище</p><p class="ion-eq"><span>NH₄⁺</span> <span>+</span> <span>OH⁻</span> <span>→</span> <span>NH₃</span> <span>+</span> <span>H₂O</span></p></dd></div><div><dt>Ферум(II) Fe²⁺</dt><dd><p><strong>Реагент:</strong> Йони OH⁻<br><strong>Ознака:</strong> Зеленуватий осад Fe(OH)₂; темніє на повітрі</p><p class="ion-eq"><span>Fe²⁺</span> <span>+</span> <span>2OH⁻</span> <span>→</span> <span>Fe(OH)₂↓</span></p></dd></div><div><dt>Ферум(III) Fe³⁺</dt><dd><p><strong>Реагент:</strong> Йони OH⁻<br><strong>Ознака:</strong> Бурий осад; шкільний запис Fe(OH)₃</p><p class="ion-eq"><span>Fe³⁺</span> <span>+</span> <span>3OH⁻</span> <span>→</span> <span>Fe(OH)₃↓</span></p></dd></div></dl>
+<p class="mod-muted">Ознаку амоніаку аналізуємо за описом учителя або віртуальним спостереженням, не за запахом. Забарвлення ферум(II) гідроксиду змінюється на повітрі, тому колір старого осаду не доводить початковий стан Феруму.</p>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Як зробити обґрунтований висновок</h3><ol><li>У задачі задано, що в розчині є або Cl⁻, або SO₄²⁻ і немає інших аніонів, які дали б осад із Ba²⁺.</li><li>Відомий реагент містить Ba²⁺, а спостереження - білий осад. Для цієї пари можливостей це BaSO₄.</li><li>Записуємо Ba²⁺ + SO₄²⁻ → BaSO₄↓. Після перевірки атомів і заряду робимо висновок про сульфат-йон.</li></ol>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Не підміняй відомий реагент невідомим. Та сама поява BaSO₄ підтверджує SO₄²⁻, якщо Ba²⁺ внесено відомим реагентом, або Ba²⁺, якщо саме SO₄²⁻ внесено відомим реагентом. У невідомій суміші білий осад може мати й інше походження.</p></aside></div>
+<section class="mod-practice" id="practice" aria-labelledby="practice-title"><p class="mod-practice-kicker">Практика</p>
+<h3 id="practice-title">Потренуйся на модельних спостереженнях</h3><p>Спочатку запиши висновок і поясни, на чому він ґрунтується.</p>
+<details class="eq-check" name="ion-practice"><summary>BaSO₄ утворився з відомим сульфатом. Що шукаємо?</summary><p>Якщо відомий реагент надав SO₄²⁻, то невідомий розчин надав Ba²⁺. Така сама формула осаду не дає однакового висновку, якщо змінюється відомий реагент.</p></details>
+<details class="eq-check" name="ion-practice"><summary>Знайшли кисле середовище. Чи відома назва кислоти?</summary><p>Ні. Індикатор говорить про кислотність, але не про конкретну кислоту або її аніон. Потрібна додаткова інформація.</p></details>
+<div class="mod-actions mod-practice-actions"><a class="mod-btn" href="../../virtual-lab/precipitation/">Побачити осади у віртуальній лабораторії</a><a class="mod-btn" href="../../ionic-reactions/solubility/#solubility-table">Відкрити таблицю розчинності</a></div></section>
+<p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
+</section>
+<section class="mod-panel" id="memo" aria-labelledby="memo-title">
+<h2 id="memo-title">Згадати швидко</h2>
+<p>Йон, відомий реагент, спостереження й скорочене рівняння.</p>
+<div class="mod-actions"><a class="mod-btn mod-main" href="./memo.pdf" download="Якісні реакції на йони - Згадати швидко.pdf">Завантажити пам’ятку А4</a><a class="mod-btn" href="./student-pack.pdf" download="Якісні реакції на йони - Навчальний комплект.pdf">Завантажити навчальний комплект</a></div>
+</section>
+<section class="mod-panel" id="test" aria-labelledby="test-title">
+<h2 id="test-title">Тематичний тест</h2>
+<p>Авторські завдання. Формат - за зразком НМТ з хімії.</p>
+<p class="mod-muted">8 завдань, максимум 12 балів. У завданнях 1-5 обери одну відповідь, у №6 - по одній у кожному рядку, у №7-8 введи лише число. Пояснення з’являться після перевірки.</p>
+<p class="mod-muted"><strong>Приватність:</strong> відповіді та результати не зберігаються на сайті й не передаються на сервер. Бал обчислюється у твоєму браузері.</p>
+<noscript><p>Для інтерактивного тесту увімкни JavaScript або <a href="./student-pack.pdf">завантаж навчальний комплект</a>.</p></noscript>
+<form id="mod-form" hidden>
+<div id="mod-questions"></div>
+<div class="mod-actions"><button class="mod-btn mod-main" id="mod-submit" type="submit">Перевірити</button><button class="mod-btn" id="mod-reset" type="reset">Почати заново</button></div>
+<p class="mod-result" id="mod-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<p><a href="https://testportal.gov.ua/himiya-2026/">Офіційний опис типів завдань НМТ з хімії</a></p>
+</section>
+<nav class="mod-module-nav" aria-label="Послідовність модулів"><a class="mod-btn" href="../21-electrolytes/">← Електроліти</a><a class="mod-btn mod-main" href="../../topic-map/#general">Інші теми загальної хімії →</a></nav>
+</div></main>
+<footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script type="application/json" id="quiz-data">[{"t":"single","q":"У модельному завданні розчин містить Cl⁻ або NO₃⁻ і не має інших аніонів. З йонами Ag⁺ утворився білий осад. Який аніон був у розчині?","opts":["NO₃⁻","Cl⁻","SO₄²⁻","OH⁻"],"a":1,"why":"Осад AgCl утворюється з Ag⁺ і Cl⁻."},{"t":"single","q":"У невідомому розчині є Ba²⁺ або Na⁺. З відомим реагентом, що містить SO₄²⁻, з’явився білий осад. Який катіон був у невідомому розчині?","opts":["Cl⁻","Ag⁺","NH₄⁺","Ba²⁺"],"a":3,"why":"Сульфат надав відомий реагент, тому джерело Ba²⁺ - невідомий розчин."},{"t":"single","q":"Який висновок можна зробити з pH = 3 за 25 °C?","opts":["Середовище кисле","У розчині обов’язково є хлоридна кислота","Середовище нейтральне","У розчині обов’язково є сульфат-йони"],"a":0,"why":"pH 3 вказує на кисле середовище, але сам по собі не визначає склад розчину."},{"t":"single","q":"Який продукт утворюється в модельній реакції NH₄⁺ із OH⁻ разом із водою?","opts":["CO₂","H₂","NH₃","O₂"],"a":2,"why":"NH₄⁺ віддає протон йону OH⁻, тому утворюються NH₃ і H₂O."},{"t":"single","q":"Чому бурий колір старого осаду не завжди доводить, що в початковому розчині був лише Fe³⁺?","opts":["Fe³⁺ не реагує з OH⁻","Осад Fe(OH)₂ може окиснюватися на повітрі","Усі осади завжди білі","Колір залежить лише від тиску"],"a":1,"why":"Початковий зеленуватий осад ферум(II) гідроксиду змінюється на повітрі через окиснення."},{"t":"match","q":"Зістав йон і спостереження в описаних умовах.","rows":["CO₃²⁻ у кислому середовищі","SiO₃²⁻ у кислому середовищі","PO₄³⁻ з Ag⁺ за умов осадження"],"opts":["Утворився бурий осад","Виділився CO₂","Утворився жовтий осад Ag₃PO₄","Утворився драглистий осад","Утворився білий осад AgCl"],"a":[1,3,2],"why":"Для карбонату характерний CO₂, для силікату - драглистий продукт, а ортофосфат дає Ag₃PO₄."},{"t":"numeric","q":"Який найменший цілий коефіцієнт перед Ag⁺ у скороченому рівнянні утворення Ag₃PO₄? Запиши лише число.","a":3,"why":"Три Ag⁺ компенсують заряд одного PO₄³⁻: 3Ag⁺ + PO₄³⁻ → Ag₃PO₄↓."},{"t":"numeric","q":"Який найменший цілий коефіцієнт перед OH⁻ у скороченому рівнянні утворення Fe(OH)₂ з Fe²⁺? Запиши лише число.","a":2,"why":"Для одного Fe²⁺ потрібні два OH⁻: Fe²⁺ + 2OH⁻ → Fe(OH)₂↓."}]</script>
+<script src="../quiz.js?v=1" defer></script>
+</body>
+</html>
