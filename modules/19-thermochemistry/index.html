@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Тепловий ефект і термохімічні рівняння | Chemistry Learning Hub</title>
+<meta name="description" content="Тепловий ефект і термохімічні рівняння: знак ΔH, розрахунок теплоти, пам’ятка А4 та інтерактивний тест.">
+<link rel="canonical" href="https://learn4life-ua.github.io/chemistry-learning-hub/modules/19-thermochemistry/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1">
+<link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../../css/hero-cashbrain-v1.css"><link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
+<link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
+<link rel="stylesheet" href="../practice.css?v=1">
+<style>
+.m01{--quiz-ink:#5b31a7}.m01 [hidden]{display:none!important}
+[data-theme="dark"] .m01{--quiz-ink:#d2b7ff}
+.mod-content{width:min(1040px,calc(100% - 32px));margin-inline:auto;padding:1rem 0 2.7rem}
+.mod-jump,.mod-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mod-jump{margin:1rem 0 1.3rem}
+.mod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .92rem;border:1px solid color-mix(in srgb,var(--quiz-ink) 43%,var(--line));border-radius:.65rem;background:var(--surface);color:var(--quiz-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mod-btn.mod-main{background:var(--quiz-ink);border-color:var(--quiz-ink);color:var(--surface)}
+.mod-btn:hover{text-decoration:underline}.mod-btn:focus-visible,.m01 input:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:3px}
+.mod-btn:disabled{opacity:.6;cursor:default;text-decoration:none}
+.mod-panel{scroll-margin-top:7rem;margin:1.15rem 0;padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:var(--shadow-soft)}
+.mod-panel h2{margin:0 0 .65rem;font-size:clamp(1.3rem,3vw,1.72rem)}.mod-panel h3{margin:1rem 0 .35rem;font-size:1.1rem}
+.mod-panel p,.mod-panel li{font-size:1rem;line-height:1.55}.mod-panel p{margin:.48rem 0}
+.mod-panel .mod-muted,.mod-muted{color:var(--muted)}
+.mod-example{margin:.9rem 0;padding:.85rem 1rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.65rem}
+.mod-example ol{margin:.4rem 0;padding-inline-start:1.5rem}
+.mod-formula-visual{display:grid;place-items:center;min-width:0}
+.mod-formula-visual span{display:block;padding:clamp(.8rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--primary-strong);font-size:clamp(2rem,5.5vw,4rem);font-weight:800;box-shadow:var(--shadow-soft);white-space:nowrap}
+.mod-question{min-inline-size:0;margin:1rem 0;padding:.72rem;border:1px solid var(--line);border-radius:.72rem}
+.mod-question legend{padding:0 .25rem;font-weight:700;line-height:1.4}
+.mod-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+.mod-choice{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:44px;padding:.35rem .5rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border:1px solid var(--line);border-radius:.48rem;overflow-wrap:anywhere;cursor:pointer}
+.mod-choice:has(input:checked){border-color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 14%,var(--surface))}
+.mod-choice strong,.mod-match th{color:var(--quiz-ink)}
+.m01 input[type=radio]{accent-color:var(--quiz-ink);flex-shrink:0;margin:0}
+.mod-match{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.12rem .2rem;text-align:center;font-size:.92rem}
+.mod-match th,.mod-match td{padding:.12rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border-radius:.38rem;line-height:1.2}
+.mod-match th:first-child{width:29%;text-align:left;padding-inline:.3rem;color:var(--ink)}
+.mod-match th span{display:block;font-weight:400;color:var(--ink)}
+.mod-match label{display:grid;min-height:44px;place-items:center;cursor:pointer}
+.mod-numeric{display:grid;gap:.3rem;max-width:14rem}
+.mod-numeric input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.mod-feedback:not([hidden]),.mod-result:not([hidden]){margin-top:.55rem;padding:.55rem .7rem;border-radius:.52rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface))}
+.mod-feedback[data-state=ok]{border-inline-start:3px solid var(--green)}
+.mod-feedback[data-state=retry]{border-inline-start:3px solid var(--amber)}
+.mod-result{font-weight:700}
+@media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
+.mod-match-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem;margin:.3rem 0 .65rem;padding-left:1.25rem}
+.mod-match th:first-child{width:42%;overflow-wrap:anywhere}
+.mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
+.mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
+.eq-factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.75rem 0}.eq-factors div,.eq-check{border:1px solid var(--line);border-radius:.65rem;padding:.55rem .8rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.eq-factors dt{font-weight:750;color:var(--quiz-ink)}.eq-factors dd{margin:.35rem 0 0;line-height:1.55}.eq-line{font-weight:750;color:var(--quiz-ink);margin:.55rem 0}.eq-line span{white-space:nowrap}.eq-check{margin:.55rem 0}.eq-check summary{font-weight:750;min-height:44px;align-content:center;cursor:pointer}.eq-check summary:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:2px}@media(max-width:570px){.eq-factors{grid-template-columns:minmax(0,1fr)}}.thermo-eq{font-weight:750;color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.5rem;padding:.5rem .65rem}.thermo-eq span{white-space:nowrap}.mod-frac{vertical-align:middle;margin-inline:.14em}</style></head>
+<body>
+<header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Тепловий ефект і термохімічні рівняння</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#general">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
+<main class="m01">
+<section class="page-hero section-hero cashbrain-hero" aria-labelledby="mod-title"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Загальна хімія</p><h1 id="mod-title">Тепловий ефект і термохімічні рівняння</h1><p class="section-lead">Екзотермічні й ендотермічні реакції</p><p class="cashbrain-description">Прочитай знак ΔH, зістав його з напрямом передавання теплоти й обчисли тепловий ефект для заданої кількості речовини.</p><span class="section-status">Теорія · Пам’ятка А4 · 8 тестових завдань</span></div>
+<div class="mod-formula-visual" aria-hidden="true"><span>ΔH &lt; 0<br>ΔH &gt; 0</span></div>
+</div></section>
+<div class="mod-content">
+<nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../topic-map/#general">Карта тем і вмінь</a></li><li><span aria-current="page">Тепловий ефект і термохімічні рівняння</span></li></ol></nav>
+<nav class="mod-jump" aria-label="Розділи модуля"><a class="mod-btn" href="#theory">Теорія</a><a class="mod-btn" href="#practice">Практика</a><a class="mod-btn" href="#memo">Згадати швидко</a><a class="mod-btn mod-main" href="#test">Почати тест</a></nav>
+<section class="mod-panel" id="theory" aria-labelledby="theory-title">
+<h2 id="theory-title">Теорія</h2>
+
+<p class="mod-muted"><strong>За програмою: зміст навчального матеріалу.</strong> Тепловий ефект реакції, екзотермічні й ендотермічні реакції, читання термохімічних рівнянь. Розглядаємо, як знак і значення ΔH пов’язані з напрямом реакції та кількістю речовини.</p>
+<h3>1. Знак ΔH: поглинання чи виділення теплоти</h3>
+<p>За сталого тиску, коли в шкільній моделі немає іншої роботи, крім розширення чи стискання, теплота, отримана системою, дорівнює зміні її ентальпії ΔH. <strong>Екзотермічна</strong> реакція передає теплоту довкіллю, тому ΔH системи <strong>від’ємне</strong>. <strong>Ендотермічна</strong> реакція поглинає теплоту з довкілля, тому ΔH системи <strong>додатне</strong>.</p>
+<p>Фраза «виділилося 394 кДж теплоти» повідомляє додатну кількість переданої теплоти. Для реакційної системи при цьому ΔH = −394 кДж. Знак не визначає швидкості реакції.</p>
+<h3>2. Як читати термохімічне рівняння</h3>
+<p class="thermo-eq"><span>C(графіт, тв.)</span> + <span>O₂(г)</span> → <span>CO₂(г)</span>; <span>ΔH ≈ −394 кДж</span></p>
+<p>ΔH відповідає рівнянню <strong>саме з наведеними коефіцієнтами</strong>: у цьому випадку витрачається 1 моль C і виділяється приблизно 394 кДж. Позначення стану речовин важливі: утворення рідкої води й водяної пари не має однакового теплового ефекту. Якщо записуєш значення на 1 моль, назви речовину або вкажи, що це молярна ентальпія реакції.</p>
+<p class="thermo-eq"><span>CaCO₃(тв.)</span> → <span>CaO(тв.)</span> + <span>CO₂(г)</span>; <span>ΔH ≈ +178 кДж</span></p>
+<p>Для наведеного розкладу ΔH додатне: система поглинає теплоту. Обидва значення ΔH наведено округлено для стандартних станів за 25 °C. Це довідкові значення, а не температура, за якої проводять розклад.</p>
+<h3>3. Як змінити ΔH разом із рівнянням</h3><ul><li>Помножили всі коефіцієнти на k - помнож ΔH на k.</li><li>Поділили всі коефіцієнти на k - поділи ΔH на k.</li><li>Записали зворотну реакцію з тими самими коефіцієнтами й станами - зміни знак ΔH.</li></ul>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібрані приклади крок за кроком</h3>
+<article><h4>Скільки теплоти виділиться при згорянні 6,0 г графіту?</h4><ol><li>Знайди кількість речовини: n(C) = <math class="mod-frac" aria-label="шість грамів поділити на дванадцять грамів на моль"><mfrac><mtext>6,0 г</mtext><mtext>12 г·моль⁻¹</mtext></mfrac></math> = 0,50 моль.</li><li>За рівнянням 1 моль C відповідає ΔH ≈ −394 кДж, отже для 0,50 моль ΔH ≈ −197 кДж.</li><li>Відповідь про тепло: виділиться приблизно 197 кДж. Від’ємний знак належить ΔH системи.</li></ol></article>
+<article><h4>Як змінити масштаб і напрям рівняння</h4><p>Для CaCO₃(тв.) → CaO(тв.) + CO₂(г) задано ΔH ≈ +178 кДж. Для зворотного процесу зі стехіометрією 1 : 1 : 1 знак змінюється на мінус. Якщо одночасно подвоїти всі коефіцієнти, ΔH ≈ −356 кДж:</p><p class="thermo-eq"><span>2CaO(тв.)</span> + <span>2CO₂(г)</span> → <span>2CaCO₃(тв.)</span>; <span>ΔH ≈ −356 кДж</span>.</p></article>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Не став мінус у відповіді «скільки теплоти виділилося». Також не змінюй лише один коефіцієнт, щоб пристосувати рівняння до заданої маси: спочатку зрівняй рівняння, потім застосуй пропорцію.</p></aside></div>
+<section class="mod-practice" id="practice" aria-labelledby="practice-title"><p class="mod-practice-kicker">Практика</p>
+<h3 id="practice-title">Знак, масштаб і кількість теплоти</h3><p>Спочатку запиши свій результат, тоді відкрий пояснення.</p>
+<details class="eq-check" name="thermo-practice"><summary>Реакція виділила 45 кДж. Який знак має ΔH системи?</summary><p>Від’ємний: ΔH = −45 кДж за умов шкільної моделі. Кількість виділеної теплоти - 45 кДж.</p></details>
+<details class="eq-check" name="thermo-practice"><summary>Записали зворотну реакцію й потроїли всі коефіцієнти. Як зміниться ΔH = +50 кДж?</summary><p>Зворотний напрям змінює знак на мінус; множення коефіцієнтів на 3 дає ΔH = −150 кДж.</p></details>
+<div class="mod-actions mod-practice-actions"><a class="mod-btn" href="../13-reaction-calculations/">Повторити обчислення за рівнянням</a><a class="mod-btn" href="../18-chemical-equilibrium/">Як температура впливає на рівновагу</a></div></section>
+<p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
+</section>
+<section class="mod-panel" id="memo" aria-labelledby="memo-title">
+<h2 id="memo-title">Згадати швидко</h2>
+<p>Знак ΔH, коефіцієнти та алгоритм розрахунку теплоти за масою або кількістю речовини.</p>
+<div class="mod-actions"><a class="mod-btn mod-main" href="./memo.pdf" download="Тепловий ефект і термохімічні рівняння - Згадати швидко.pdf">Завантажити пам’ятку А4</a><a class="mod-btn" href="./student-pack.pdf" download="Тепловий ефект і термохімічні рівняння - Навчальний комплект.pdf">Завантажити навчальний комплект</a></div>
+</section>
+<section class="mod-panel" id="test" aria-labelledby="test-title">
+<h2 id="test-title">Тематичний тест</h2>
+<p>Авторські завдання. Формат - за зразком НМТ з хімії.</p>
+<p class="mod-muted">8 завдань, максимум 12 балів. У завданнях 1-5 обери одну відповідь, у №6 - по одній у кожному рядку, у №7-8 введи лише число. Пояснення з’являться після перевірки.</p>
+<p class="mod-muted"><strong>Приватність:</strong> відповіді та результати не зберігаються на сайті й не передаються на сервер. Бал обчислюється у твоєму браузері.</p>
+<noscript><p>Для інтерактивного тесту увімкни JavaScript або <a href="./student-pack.pdf">завантаж навчальний комплект</a>.</p></noscript>
+<form id="mod-form" hidden>
+<div id="mod-questions"></div>
+<div class="mod-actions"><button class="mod-btn mod-main" id="mod-submit" type="submit">Перевірити</button><button class="mod-btn" id="mod-reset" type="reset">Почати заново</button></div>
+<p class="mod-result" id="mod-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<p><a href="https://testportal.gov.ua/himiya-2026/">Офіційний опис типів завдань НМТ з хімії</a></p>
+</section>
+<nav class="mod-module-nav" aria-label="Послідовність модулів"><a class="mod-btn" href="../18-chemical-equilibrium/">← Хімічна рівновага</a><a class="mod-btn mod-main" href="../../topic-map/#general">Інші теми загальної хімії →</a></nav>
+</div></main>
+<footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script type="application/json" id="quiz-data">[{"t":"single","q":"Який знак ΔH має екзотермічна реакція?","opts":["Додатний","Від’ємний","Нульовий","Знак завжди залежить лише від швидкості"],"a":1,"why":"Екзотермічна реакція передає теплоту довкіллю; ентальпія реакційної системи зменшується."},{"t":"single","q":"Для прямої реакції ΔH = +85 кДж. Яке значення має ΔH зворотної реакції з тими самими коефіцієнтами?","opts":["+85 кДж","0 кДж","−85 кДж","−170 кДж"],"a":2,"why":"Зміна напряму реакції змінює знак ΔH, але не модуль."},{"t":"single","q":"Для термохімічного рівняння ΔH = −120 кДж. Яким стане ΔH, якщо всі коефіцієнти рівняння поділити на 2?","opts":["−60 кДж","−240 кДж","+60 кДж","−120 кДж"],"a":0,"why":"Тепловий ефект пропорційний кількості речовини, тому ΔH теж ділимо на 2."},{"t":"single","q":"Чому в термохімічному рівнянні вказують агрегатні стани?","opts":["Вони замінюють коефіцієнти","Завдяки їм реакція стає необоротною","Вони потрібні лише для визначення молярної маси","Речовина в різних станах має різну ентальпію"],"a":3,"why":"Наприклад, тепловий ефект реакції залежить від того, утворилася вода в рідкому чи газоподібному стані."},{"t":"single","q":"Для одного перебігу реакції за термохімічним рівнянням ΔH = −95 кДж. Який запис правильно описує передавання теплоти?","opts":["Система поглинула 95 кДж","Система віддала довкіллю 95 кДж","Система віддала довкіллю −95 кДж","Передавання теплоти не було"],"a":1,"why":"Кількість виділеної теплоти становить 95 кДж, а зміна ентальпії системи дорівнює −95 кДж."},{"t":"match","q":"Початкове рівняння має ΔH = −40 кДж. Зістав зміну рівняння з новим значенням ΔH.","rows":["Подвоїти всі коефіцієнти","Записати зворотне рівняння","Поділити всі коефіцієнти на 2"],"opts":["+40 кДж","−20 кДж","−80 кДж","+80 кДж","−40 кДж"],"a":[2,0,1],"why":"Подвоєння дає −80 кДж, запис у зворотному напрямі +40 кДж, поділ навпіл −20 кДж."},{"t":"numeric","q":"На повний розклад 1 моль CaCO₃ поглинається 178 кДж. Скільки кілоджоулів поглинеться під час розкладу 2 моль CaCO₃ за тих самих умов? Запиши лише число.","a":356,"why":"Для 2 моль потрібно 2 × 178 = 356 кДж."},{"t":"numeric","q":"При повному згорянні 1 моль графіту виділяється 394 кДж. Скільки кілоджоулів виділиться під час згоряння 3,0 г графіту? Візьми M(C) = 12 г·моль⁻¹ і округли до цілого. Запиши лише число.","a":99,"why":"3,0 г відповідає 0,25 моль. 394 × 0,25 = 98,5 кДж; округлюємо до 99 кДж."}]</script>
+<script src="../quiz.js?v=1" defer></script>
+</body>
+</html>
