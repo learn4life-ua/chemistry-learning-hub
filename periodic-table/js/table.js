@@ -64,17 +64,17 @@ function createElementButton(element, position) {
 function createSeriesPlaceholder(text, period, category) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = `element series-jump cat-${category}`;
+  button.className = 'series-jump';
   const name = categoryLabels[category];
   button.style.gridColumn = '4';
   button.style.gridRow = String(period + 1);
-  button.innerHTML = `<span class="element-number">${text}</span><span class="element-symbol" aria-hidden="true">↘</span><span class="element-name series-jump-name">${name.replace('ноїди', '&shy;ноїди')}</span>`;
+  button.innerHTML = `<span>${text}</span><span aria-hidden="true">↓</span>`;
   button.setAttribute('aria-label', `${name}, елементи ${text}. Перейти до ряду нижче`);
   button.title = `${name} (${text}). Перейти до ряду нижче`;
   button.addEventListener('click', () => {
     const target = table.querySelector(`.element[data-number="${period === 6 ? 57 : 89}"]`);
-    target?.focus();
-    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
   table.append(button);
 }
@@ -374,10 +374,6 @@ export function clearSelection() {
 
 export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('uk');
-  // Keep row shortcuts usable, but distinguish them from nonmetal matches.
-  table.querySelectorAll('.series-jump').forEach(button => {
-    button.classList.toggle('is-series-muted', type === 'nonmetals');
-  });
   const buttons = [...table.querySelectorAll('.element[data-number]')];
 
   buttons.forEach(button => {
