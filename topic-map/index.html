@@ -62,6 +62,18 @@ html[data-theme="dark"] .tm-links{--tm-link:#d8b5ff}
 @media(max-width:350px){.tm-nav{grid-template-columns:minmax(0,1fr)}}
 .tm-links a.tm-module-link{background:var(--tm-link);border-color:var(--tm-link);color:var(--surface);text-decoration:none}
 .tm-links a.tm-module-link:hover{text-decoration:underline;text-decoration-color:currentColor}
+
+.tm-tests-hero{margin-top:.9rem}
+.tm-test-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.48rem;padding:.55rem .9rem;border-radius:.72rem;background:#5f38ad;color:white;border:1px solid #5f38ad;font-weight:750;line-height:1.35;text-decoration:none;text-align:center}
+.tm-test-button:hover{text-decoration:underline;text-underline-offset:.16em;color:white}
+.tm-test-button:focus-visible{outline:2px solid #5f38ad;outline-offset:3px}
+html[data-theme="dark"] .tm-test-button{background:#d0b5ff;border-color:#d0b5ff;color:#211438}
+html[data-theme="dark"] .tm-test-button:focus-visible{outline-color:#d0b5ff}
+.tm-tests{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;margin:2.5rem 0 1.25rem;padding:clamp(1.08rem,3vw,1.65rem);border:1px solid color-mix(in srgb,#7b50c8 38%,var(--line));border-inline-start:4px solid #7149ba;border-radius:1rem;background:color-mix(in srgb,#7b50c8 10%,var(--surface));box-shadow:var(--shadow-soft)}
+.tm-tests-icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.8rem;background:color-mix(in srgb,#7b50c8 17%,var(--surface));color:var(--ink)}
+.tm-tests h2{margin:0 0 .38rem;font-size:clamp(1.32rem,3vw,1.85rem);line-height:1.23}
+.tm-tests p{margin:0;color:var(--muted);font-size:1rem;line-height:1.45}
+@media(max-width:640px){.tm-tests{grid-template-columns:auto minmax(0,1fr);gap:.8rem}.tm-tests>.tm-test-button{grid-column:1/-1;justify-self:start}}
 </style></head>
 <body>
 <header class="site-header"><div class="shell section-header-inner">
@@ -69,7 +81,7 @@ html[data-theme="dark"] .tm-links{--tm-link:#d8b5ff}
 <div class="section-header-actions"><a class="section-back-link" href="../">← До хабу</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button></div>
 </div></header>
 <main><section class="page-hero section-hero cashbrain-hero" aria-labelledby="mapTitle"><div class="shell section-hero-grid">
-<div class="section-hero-copy"><p class="eyebrow">Chemistry Learning Hub</p><h1 id="mapTitle">Карта тем і вмінь</h1><p class="section-lead">Від теми до практики</p><p class="cashbrain-description">Обери вміння й відкрий модуль. Усередині є теорія, пам’ятка, практика та тест. Карту створено на основі тем програми зовнішнього незалежного оцінювання з хімії.</p><span class="section-status">4 блоки · 37 навчальних маршрутів</span></div>
+<div class="section-hero-copy"><p class="eyebrow">Chemistry Learning Hub</p><h1 id="mapTitle">Карта тем і вмінь</h1><p class="section-lead">Від теми до практики</p><p class="cashbrain-description">Обери вміння й відкрий модуль. Усередині є теорія, пам’ятка, практика та тест. Карту створено на основі тем програми зовнішнього незалежного оцінювання з хімії.</p><span class="section-status">4 блоки · 37 навчальних маршрутів</span><div class="tm-tests-hero"><a class="tm-test-button" href="../final-tests/">Підсумкові тести <span aria-hidden="true">→</span></a></div></div>
 <div class="section-hero-visual" aria-hidden="true">
 <svg class="tm-diagram" viewBox="0 0 350 245" focusable="false">
 <defs><linearGradient id="map-purple" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8369FA"/><stop offset="1" stop-color="#5033BC"/></linearGradient></defs>
@@ -85,7 +97,7 @@ html[data-theme="dark"] .tm-links{--tm-link:#d8b5ff}
 <nav class="tm-nav" aria-label="Тематичні блоки"><a href="#general"><span aria-hidden="true">01</span>Загальна хімія</a>
 <a href="#inorganic"><span aria-hidden="true">02</span>Неорганічна хімія</a>
 <a href="#organic"><span aria-hidden="true">03</span>Органічна хімія</a>
-<a href="#calculations"><span aria-hidden="true">04</span>Обчислення в хімії</a><a href="../review/">Підсумкові тести</a></nav>
+<a href="#calculations"><span aria-hidden="true">04</span>Обчислення в хімії</a></nav>
 <section class="tm-group" id="general" aria-labelledby="general-title">
 <h2 id="general-title"><span aria-hidden="true">01</span> Загальна хімія</h2>
 <ul class="tm-list">
@@ -135,7 +147,7 @@ html[data-theme="dark"] .tm-links{--tm-link:#d8b5ff}
 <li class="tm-card" data-number="35"><span class="tm-card-number" aria-hidden="true">35</span><div class="tm-card-copy"><p class="tm-kicker">Обчислення для розчинів</p><h3>Розраховувати склад розчину</h3><p class="tm-skill">Знаходити масову частку розчиненої речовини або її масу в розчині</p></div><ul class="tm-links" aria-label="Перейти до модуля"><li><a class="tm-module-link" href="../modules/12-solution-composition/">Згадай і перевір себе<span aria-hidden="true"> →</span></a></li></ul></li>
 <li class="tm-card" data-number="36"><span class="tm-card-number" aria-hidden="true">36</span><div class="tm-card-copy"><p class="tm-kicker">Обчислення за рівнянням реакції</p><h3>Обчислювати за рівнянням реакції</h3><p class="tm-skill">За коефіцієнтами в урівняному рівнянні знаходити кількість речовини чи масу продукту</p></div><ul class="tm-links" aria-label="Перейти до модуля"><li><a class="tm-module-link" href="../modules/13-reaction-calculations/">Згадай і перевір себе<span aria-hidden="true"> →</span></a></li></ul></li>
 <li class="tm-card" data-number="37"><span class="tm-card-number" aria-hidden="true">37</span><div class="tm-card-copy"><p class="tm-kicker">Обчислення в хімії</p><h3>Комбіновані задачі з хімії</h3><p class="tm-skill">Масова й об’ємна частки, формула за даними реакції, двокрокові задачі</p></div><ul class="tm-links" aria-label="Перейти до модуля"><li><a class="tm-module-link" href="../modules/33-combined-calculations/">Згадай і перевір себе<span aria-hidden="true"> →</span></a></li></ul></li></ul></section>
-<aside class="tm-source" aria-label="Підсумкові тести"><p><strong>Самоперевірка після навчання:</strong> <a href="../review/">4 тести за блоками та 2 повні тренувальні варіанти</a>.</p></aside><aside class="tm-source" aria-label="Джерело й обсяг карти"><p>Джерело: <a href="https://testportal.gov.ua/proghim/">програма ЗНО з хімії на сайті Українського центру оцінювання якості освіти</a> (наказ Міністерства освіти і науки України від 26 червня 2018 року № 696). Тут зібрано вибрані теми, для яких у хабі вже є матеріали. Повний перелік вимог подано в програмі.</p></aside>
+<section class="tm-tests" aria-labelledby="tm-tests-title"><div class="tm-tests-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.4"/><path d="m8 14 2.4 2.4L16 11"/></svg></div><div class="tm-tests-copy"><h2 id="tm-tests-title">Підсумкові тести з хімії</h2><p>4 тести за блоками й 2 повні тренувальні варіанти НМТ</p></div><a class="tm-test-button" href="../final-tests/">Перейти до тестів <span aria-hidden="true">→</span></a></section><aside class="tm-source" aria-label="Джерело й обсяг карти"><p>Джерело: <a href="https://testportal.gov.ua/proghim/">програма ЗНО з хімії на сайті Українського центру оцінювання якості освіти</a> (наказ Міністерства освіти і науки України від 26 червня 2018 року № 696). Тут зібрано вибрані теми, для яких у хабі вже є матеріали. Повний перелік вимог подано в програмі.</p></aside>
 </div></main>
 <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
 <script src="../js/theme.js?v=20261014-menu3"></script>
