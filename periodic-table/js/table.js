@@ -374,6 +374,10 @@ export function clearSelection() {
 
 export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('uk');
+  // Detached row shortcuts are not members of a numbered group.
+  table.querySelectorAll('.series-jump').forEach(button => {
+    button.classList.toggle('is-hidden', Boolean(group));
+  });
   const buttons = [...table.querySelectorAll('.element[data-number]')];
 
   buttons.forEach(button => {
