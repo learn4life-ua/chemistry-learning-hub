@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Модуль 17. Швидкість реакцій і каталіз | Chemistry Learning Hub</title>
+<meta name="description" content="Швидкість реакцій і каталіз: теорія, графік виділення газу, пам’ятка А4 та інтерактивний тест.">
+<link rel="canonical" href="https://learn4life-ua.github.io/chemistry-learning-hub/modules/17-reaction-rates/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1">
+<link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../../css/hero-cashbrain-v1.css"><link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
+<link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
+<link rel="stylesheet" href="../practice.css?v=1">
+<style>
+.m01{--quiz-ink:#5b31a7}.m01 [hidden]{display:none!important}
+[data-theme="dark"] .m01{--quiz-ink:#d2b7ff}
+.mod-content{width:min(1040px,calc(100% - 32px));margin-inline:auto;padding:1rem 0 2.7rem}
+.mod-jump,.mod-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mod-jump{margin:1rem 0 1.3rem}
+.mod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .92rem;border:1px solid color-mix(in srgb,var(--quiz-ink) 43%,var(--line));border-radius:.65rem;background:var(--surface);color:var(--quiz-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mod-btn.mod-main{background:var(--quiz-ink);border-color:var(--quiz-ink);color:var(--surface)}
+.mod-btn:hover{text-decoration:underline}.mod-btn:focus-visible,.m01 input:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:3px}
+.mod-btn:disabled{opacity:.6;cursor:default;text-decoration:none}
+.mod-panel{scroll-margin-top:7rem;margin:1.15rem 0;padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:var(--shadow-soft)}
+.mod-panel h2{margin:0 0 .65rem;font-size:clamp(1.3rem,3vw,1.72rem)}.mod-panel h3{margin:1rem 0 .35rem;font-size:1.1rem}
+.mod-panel p,.mod-panel li{font-size:1rem;line-height:1.55}.mod-panel p{margin:.48rem 0}
+.mod-panel .mod-muted,.mod-muted{color:var(--muted)}
+.mod-example{margin:.9rem 0;padding:.85rem 1rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.65rem}
+.mod-example ol{margin:.4rem 0;padding-inline-start:1.5rem}
+.mod-formula-visual{display:grid;place-items:center;min-width:0}
+.mod-formula-visual span{display:block;padding:clamp(.8rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--primary-strong);font-size:clamp(2rem,5.5vw,4rem);font-weight:800;box-shadow:var(--shadow-soft);white-space:nowrap}
+.mod-question{min-inline-size:0;margin:1rem 0;padding:.72rem;border:1px solid var(--line);border-radius:.72rem}
+.mod-question legend{padding:0 .25rem;font-weight:700;line-height:1.4}
+.mod-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+.mod-choice{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:44px;padding:.35rem .5rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border:1px solid var(--line);border-radius:.48rem;overflow-wrap:anywhere;cursor:pointer}
+.mod-choice:has(input:checked){border-color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 14%,var(--surface))}
+.mod-choice strong,.mod-match th{color:var(--quiz-ink)}
+.m01 input[type=radio]{accent-color:var(--quiz-ink);flex-shrink:0;margin:0}
+.mod-match{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.12rem .2rem;text-align:center;font-size:.92rem}
+.mod-match th,.mod-match td{padding:.12rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border-radius:.38rem;line-height:1.2}
+.mod-match th:first-child{width:29%;text-align:left;padding-inline:.3rem;color:var(--ink)}
+.mod-match th span{display:block;font-weight:400;color:var(--ink)}
+.mod-match label{display:grid;min-height:44px;place-items:center;cursor:pointer}
+.mod-numeric{display:grid;gap:.3rem;max-width:14rem}
+.mod-numeric input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.mod-feedback:not([hidden]),.mod-result:not([hidden]){margin-top:.55rem;padding:.55rem .7rem;border-radius:.52rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface))}
+.mod-feedback[data-state=ok]{border-inline-start:3px solid var(--green)}
+.mod-feedback[data-state=retry]{border-inline-start:3px solid var(--amber)}
+.mod-result{font-weight:700}
+@media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
+.mod-match-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem;margin:.3rem 0 .65rem;padding-left:1.25rem}
+.mod-match th:first-child{width:42%;overflow-wrap:anywhere}
+.mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
+.mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
+.kin-figure{margin:.65rem 0}.kin-figure svg{display:block;width:min(100%,540px);height:auto;margin-inline:auto;border:1px solid var(--line,#ded1f0);border-radius:.65rem;background:var(--surface,#fff)}.kin-grid{stroke:var(--line,#ded1f0)}.kin-axes{stroke:var(--ink,#262139)}.kin-axis-label{fill:var(--ink,#262139)}.kin-a{stroke:var(--quiz-ink,#602fa2)}.kin-b{stroke:var(--ink,#262139)}.kin-figure figcaption{margin-top:.45rem;line-height:1.4}.kin-check{border:1px solid var(--line);border-radius:.65rem;margin:.5rem 0;padding:.4rem .75rem}.kin-check summary{font-weight:700;min-height:44px;align-content:center;cursor:pointer}.kin-check summary:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:2px}.kin-data{width:100%;max-width:550px;border-collapse:collapse;margin:.4rem 0}.kin-data th,.kin-data td{border:1px solid var(--line);padding:.36rem;text-align:center}.kin-data caption{font-weight:650;padding:.35rem}.mod-formula-visual .mod-frac{font-size:.86em}.mod-frac{vertical-align:middle;margin-inline:.14em}</style></head>
+<body>
+<header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Модуль 17</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#general">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
+<main class="m01">
+<section class="page-hero section-hero cashbrain-hero" aria-labelledby="mod-title"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Загальна хімія · Модуль 17</p><h1 id="mod-title">Швидкість реакцій і каталіз</h1><p class="section-lead">Від чинників реакції до читання графіка</p><p class="cashbrain-description">Поясни, чому одна реакція відбувається швидше за іншу, і навчися порівнювати швидкість за графіком.</p><span class="section-status">Теорія · Пам’ятка А4 · 8 тестових завдань</span></div>
+<div class="mod-formula-visual" aria-hidden="true"><span><math class="mod-frac"><mfrac><mtext>ΔV</mtext><mtext>Δt</mtext></mfrac></math></span></div>
+</div></section>
+<div class="mod-content">
+<nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../topic-map/#general">Карта тем і вмінь</a></li><li><span aria-current="page">Модуль 17</span></li></ol></nav>
+<nav class="mod-jump" aria-label="Розділи модуля"><a class="mod-btn" href="#theory">Теорія</a><a class="mod-btn" href="#practice">Практика</a><a class="mod-btn" href="#memo">Згадати швидко</a><a class="mod-btn mod-main" href="#test">Почати тест</a></nav>
+<section class="mod-panel" id="theory" aria-labelledby="theory-title">
+<h2 id="theory-title">Теорія</h2>
+
+<p class="mod-muted"><strong>За програмою: зміст навчального матеріалу.</strong> Швидкість хімічної реакції, вплив концентрації, температури й площі поверхні контакту; роль каталізатора. Тепловий ефект і хімічну рівновагу тут не розглядаємо окремо.</p>
+<h3>1. Що вимірюємо</h3>
+<p>Швидкість показує, як швидко витрачається реагент або утворюється продукт. Для простої схеми A → B зі співвідношенням 1 : 1 за сталого об’єму середню швидкість утворення B можна записати як <strong>v̄(B) = <math class="mod-frac" aria-label="зміна концентрації B поділити на проміжок часу"><mfrac><mtext>Δc(B)</mtext><mtext>Δt</mtext></mfrac></math></strong>. Якщо концентрацію подано в моль·л⁻¹, а час у секундах, одиниця - моль·л⁻¹·с⁻¹. Для реагенту концентрація зменшується, тому для додатної швидкості його витрачання ставимо мінус перед дробом. Якщо коефіцієнти різні, швидкості зміни концентрацій різних речовин не рівні між собою.</p>
+<p>Об’єм газу теж може бути <strong>показником перебігу реакції</strong>. На графіку V від t відношення ΔV до Δt дає середню швидкість <em>виділення газу</em>, наприклад у см³·с⁻¹, а не швидкість у моль·л⁻¹·с⁻¹.</p>
+<h3>2. Що впливає на швидкість</h3>
+<ul><li><strong>Природа реагентів.</strong> Різні речовини можуть реагувати з різною швидкістю навіть за однакових зовнішніх умов.</li><li><strong>Концентрація.</strong> У типових прикладах більше частинок реагенту в тому самому об’ємі дає більше зіткнень; точна залежність швидкості від концентрації визначається конкретною реакцією.</li><li><strong>Температура.</strong> За вищої температури більша частка частинок має енергію, достатню для реакції. Не користуйся правилом «завжди вдвічі»: зміна залежить від реакції й умов.</li><li><strong>Площа поверхні контакту.</strong> Для реакції за участю твердої речовини подрібнення тієї самої маси зазвичай збільшує доступну поверхню. Більша площа поверхні не означає більшу початкову кількість речовини.</li></ul>
+<h3>3. Як діє каталізатор</h3>
+<p>Каталізатор відкриває інший шлях реакції, для якого потрібен нижчий енергетичний бар’єр. Він може брати участь в окремих стадіях, але відновлюється в сумарному процесі. Для оборотної реакції каталізатор прискорює встановлення рівноваги, не змінюючи її положення.</p>
+<div class="theory-practice" aria-labelledby="worked-title"><h3 id="worked-title">Розібраний приклад: ціла й подрібнена шипучі таблетки</h3>
+<figure class="kin-figure"><svg viewBox="0 0 500 302" role="img" aria-labelledby="kin-plot-title kin-plot-desc">
+<title id="kin-plot-title">Умовний графік об’єму газу від часу</title><desc id="kin-plot-desc">Крива A для подрібненої таблетки суцільна, крива Б для цілої пунктирна. На 10-й секунді об’єми 18 і 9 кубічних сантиметрів відповідно. Обидві криві мають однакове плато, 30 кубічних сантиметрів.</desc>
+<g class="kin-grid" stroke-width="1"><path d="M 65 254 H 455"/><path d="M 65 184 H 455"/><path d="M 65 114 H 455"/><path d="M 65 44 H 455"/></g>
+<path class="kin-axes" d="M65 38 V254 H460" fill="none" stroke-width="2"/>
+<g class="kin-axis-label" font-family="Inter, DejaVu Sans, sans-serif" font-size="15"><text text-anchor="end" x="52" y="259">0</text><text text-anchor="end" x="52" y="189">10</text><text text-anchor="end" x="52" y="119">20</text><text text-anchor="end" x="52" y="49">30</text><text text-anchor="middle" x="65" y="275">0</text><text text-anchor="middle" x="130" y="275">10</text><text text-anchor="middle" x="195" y="275">20</text><text text-anchor="middle" x="260" y="275">30</text><text text-anchor="middle" x="325" y="275">40</text><text text-anchor="middle" x="390" y="275">50</text><text text-anchor="middle" x="455" y="275">60</text><text x="61" y="24">V, см³</text><text x="415" y="296">t, с</text></g>
+<polyline class="kin-a" points="65,254 130,128 195,72 260,44 325,44 390,44 455,44" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline class="kin-b" points="65,254 130,191 195,142 260,100 325,72 390,51 455,44" fill="none" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round"/>
+<g class="kin-axis-label" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" font-weight="750"><text x="144" y="101">А</text><text x="156" y="158">Б</text></g></svg>
+<figcaption><strong>А (суцільна)</strong> - подрібнена таблетка; <strong>Б (пунктир)</strong> - ціла. Це умовні дані, а не результати вимірювання. У моделі однакові маса й склад таблеток, температура та умови; розчиненням газу нехтуємо.</figcaption></figure>
+<ol><li>На перших 10 с А дає 18 см³, а Б - 9 см³. За цей самий час у моделі А виділяє газ швидше.</li><li>Для А: <strong><math class="mod-frac" aria-label="вісімнадцять кубічних сантиметрів мінус нуль поділити на десять секунд мінус нуль"><mfrac><mtext>18 см³ − 0 см³</mtext><mtext>10 с − 0 с</mtext></mfrac></math> = 1,8 см³·с⁻¹</strong>. Для Б: <strong><math class="mod-frac" aria-label="дев’ять кубічних сантиметрів поділити на десять секунд"><mfrac><mtext>9 см³</mtext><mtext>10 с</mtext></mfrac></math> = 0,9 см³·с⁻¹</strong>.</li><li>На плато обидва об’єми дорівнюють 30 см³. Швидкість різна, а кінцевий об’єм у цій моделі однаковий.</li></ol>
+<aside class="theory-mistake"><strong>Типова помилка</strong><p>Не оцінюй швидкість лише за висотою плато. Порівнюй зміну об’єму за однакові проміжки часу або час, потрібний, щоб досягти одного й того самого об’єму.</p></aside></div>
+<section class="mod-practice" id="practice" aria-labelledby="practice-title"><p class="mod-practice-kicker">Практика</p>
+<h3 id="practice-title">Прочитай графік самостійно</h3><p>Використай умовні числа з графіка. Спочатку запиши власне пояснення.</p>
+<details class="kin-check" name="kin-practice"><summary>Порівняй швидкості від 10 до 20 с</summary><p>А: (26 − 18) см³ за 10 с, тобто 0,8 см³·с⁻¹. Б: (16 − 9) см³ за 10 с, тобто 0,7 см³·с⁻¹. На цьому відрізку А все ще швидша, але різниця менша, ніж у перші 10 с.</p></details>
+<details class="kin-check" name="kin-practice"><summary>На якій позначці часу кожна крива вперше досягає 30 см³?</summary><p>За позначками графіка А досягає 30 см³ на 30-й секунді, а Б - на 60-й. Це різний час для того самого кінцевого об’єму.</p></details>
+<details class="kin-check"><summary>Відкрити таблицю чисел із графіка</summary><table class="kin-data"><caption>Умовні значення з графіка</caption><thead><tr><th scope="col">Час, с</th><th scope="col">А · об’єм, см³</th><th scope="col">Б · об’єм, см³</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>0</td></tr><tr><th scope="row">10</th><td>18</td><td>9</td></tr><tr><th scope="row">20</th><td>26</td><td>16</td></tr><tr><th scope="row">30</th><td>30</td><td>22</td></tr><tr><th scope="row">40</th><td>30</td><td>26</td></tr><tr><th scope="row">50</th><td>30</td><td>29</td></tr><tr><th scope="row">60</th><td>30</td><td>30</td></tr></tbody></table></details>
+<div class="mod-actions mod-practice-actions"><a class="mod-btn" href="../04-reaction-types/">Повторити типи реакцій</a></div></section>
+<p><a href="https://testportal.gov.ua/proghim/">Офіційна програма для підготовки до НМТ з хімії</a>. Тут опрацьовано вибрані вміння з цієї теми.</p>
+</section>
+<section class="mod-panel" id="memo" aria-labelledby="memo-title">
+<h2 id="memo-title">Згадати швидко</h2>
+<p>Чотири чинники, роль каталізатора й алгоритм визначення середньої швидкості за графіком.</p>
+<div class="mod-actions"><a class="mod-btn mod-main" href="./memo.pdf" download>Завантажити пам’ятку А4</a><a class="mod-btn" href="./student-pack.pdf" download="Модуль 17 - Навчальний комплект.pdf">Завантажити навчальний комплект</a></div>
+</section>
+<section class="mod-panel" id="test" aria-labelledby="test-title">
+<h2 id="test-title">Тематичний тест</h2>
+<p>Авторські завдання. Формат - за зразком НМТ з хімії.</p>
+<p class="mod-muted">8 завдань, максимум 12 балів. У завданнях 1-5 обери одну відповідь, у №6 - по одній у кожному рядку, у №7-8 введи лише число. Пояснення з’являться після перевірки.</p>
+<p class="mod-muted"><strong>Приватність:</strong> відповіді та результати не зберігаються на сайті й не передаються на сервер. Бал обчислюється у твоєму браузері.</p>
+<noscript><p>Для інтерактивного тесту увімкни JavaScript або <a href="./student-pack.pdf">завантаж навчальний комплект</a>.</p></noscript>
+<form id="mod-form" hidden>
+<div id="mod-questions"></div>
+<div class="mod-actions"><button class="mod-btn mod-main" id="mod-submit" type="submit">Перевірити</button><button class="mod-btn" id="mod-reset" type="reset">Почати заново</button></div>
+<p class="mod-result" id="mod-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<p><a href="https://testportal.gov.ua/himiya-2026/">Офіційний опис типів завдань НМТ з хімії</a></p>
+</section>
+<nav class="mod-module-nav" aria-label="Послідовність модулів"><a class="mod-btn" href="../04-reaction-types/">← Типи хімічних реакцій</a><a class="mod-btn mod-main" href="../../topic-map/#general">Інші теми загальної хімії →</a></nav>
+</div></main>
+<footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script type="application/json" id="quiz-data">[{"t":"single","q":"Яка зміна безпосередньо збільшує площу контакту твердої речовини з розчином за незмінної маси?","opts":["Подрібнити тверду речовину","Додати розчинник","Зменшити концентрацію розчину","Зменшити температуру"],"a":0,"why":"Подрібнення дає більшу сумарну площу відкритої поверхні тієї самої маси твердої речовини."},{"t":"single","q":"Чому підвищення температури зазвичай прискорює реакцію?","opts":["Атоми мають більшу масу","Речовини стають каталізаторами","Більша частка частинок має енергію, достатню для реакції","Усі зіткнення стають результативними"],"a":2,"why":"За вищої температури більша частка частинок може подолати енергетичний бар’єр."},{"t":"single","q":"Що відбувається з рівновагою оборотної реакції після додавання каталізатора за незмінних інших умов?","opts":["Зміщується до реагентів","Досягається швидше, положення не змінюється","Зміщується до продуктів","Реакція стає необоротною"],"a":1,"why":"Каталізатор прискорює встановлення рівноваги, але не змінює її положення."},{"t":"single","q":"У двох дослідах реакція зрештою дає 30 см³ газу. За перші 10 с у першому виділилося 18 см³, у другому 9 см³. Який висновок правильний?","opts":["Наприкінці в першому вдвічі більше газу","Середні швидкості за перші 10 с однакові","У другому газ виділяється швидше","У першому середня швидкість за перші 10 с удвічі більша"],"a":3,"why":"Проміжки часу однакові, а зміна об’єму в першому досліді вдвічі більша. Кінцеві об’єми однакові."},{"t":"single","q":"Яка одиниця середньої швидкості виділення газу, якщо V вимірюють у см³, а t - у секундах?","opts":["см³·с","см³·с⁻¹","моль·л⁻¹","с·см⁻³"],"a":1,"why":"Показник знаходять діленням зміни об’єму в см³ на час у секундах."},{"t":"match","q":"Зістав умову з поясненням її впливу на швидкість.","rows":["Подрібнення твердої речовини","Підвищення температури","Додавання каталізатора"],"opts":["Збільшується частка частинок із достатньою енергією","Збільшується площа контакту","Змінюється шлях реакції","Зменшується маса кожної частинки","Змінюється положення рівноваги"],"a":[1,0,2],"why":"Подрібнення збільшує площу контакту; нагрівання збільшує частку частинок із достатньою енергією; каталізатор змінює шлях реакції."},{"t":"numeric","q":"За 10 с об’єм зібраного газу зріс з 5 до 25 см³. Яка середня швидкість виділення газу в см³·с⁻¹? Запиши лише число.","a":2,"why":"Зміна об’єму 25 − 5 = 20 см³. Ділимо на 10 с і отримуємо 2 см³·с⁻¹."},{"t":"numeric","q":"За проміжок від 10 до 20 с об’єм газу зріс із 12 до 42 см³. Яка середня швидкість виділення газу в см³·с⁻¹? Запиши лише число.","a":3,"why":"ΔV = 42 − 12 = 30 см³, Δt = 20 − 10 = 10 с. Середня швидкість 3 см³·с⁻¹."}]</script>
+<script src="../quiz.js?v=1" defer></script>
+</body>
+</html>
