@@ -25,12 +25,12 @@ function plain(text){return String(text).replace(/\[\[([^\[\]|]+)\|([^\[\]|]+)\]
  function gradeQuestion(q,value){
    if(q.t==='match')return q.a.filter((correct,i)=>value[i]===String(correct)).length;
    if(q.t==='single')return value===String(q.a)?1:0;
-   return typeof value==='string'&&/^\s*\d+\s*$/.test(value)&&Number(value)===q.a?2:0;
+   return typeof value==='string'&&/^\s*[+−-]?\d+(?:[.,]\d+)?\s*$/.test(value)&&Math.abs(Number(value.trim().replace(',', '.').replace('−','-'))-q.a)<1e-9?2:0;
  }
  function correctText(q){
    if(q.t==='match')return q.a.map((x,i)=>(i+1)+' - '+letters[x]).join(', ');
    if(q.t==='single')return letters[q.a]+': '+q.opts[q.a];
-   return String(q.a);
+   return String(q.a).replace('.',',');
  }
  const feedback=[];
  quiz.forEach((q,i)=>{
@@ -53,7 +53,7 @@ function plain(text){return String(text).replace(/\[\[([^\[\]|]+)\|([^\[\]|]+)\]
      table.append(head,body);field.append(table);
    }else{
      const label=node('label','Відповідь', 'mod-numeric'), input=node('input');
-     input.type='text';input.inputMode='numeric';input.autocomplete='off';input.name=name;input.maxLength=8;
+     input.type='text';input.inputMode='decimal';input.autocomplete='off';input.name=name;input.maxLength=8;
      label.append(input);field.append(label);
    }
    const p=node('p',undefined,'mod-feedback');p.hidden=true;field.append(p);feedback.push(p);area.append(field);
@@ -72,7 +72,7 @@ function plain(text){return String(text).replace(/\[\[([^\[\]|]+)\|([^\[\]|]+)\]
      const value=q.t==='match'?q.a.map((_,j)=>values.get(name+'-'+j)):values.get(name);
      const points=gradeQuestion(q,value), total=max(q);score+=points;
      const p=feedback[i];p.dataset.state=points===total?'ok':'retry';
-     format(p,points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why);p.hidden=false;
+     format(p,points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why);if(points<total && q.topic && q.review && /^\.\.\/\.\.\/modules\/[a-z0-9-]+\/$/.test(q.review)){const a=node('a','Повторити тему: '+q.topic);a.href=q.review;p.append(document.createTextNode(' '),a);}p.hidden=false;
    });
    area.querySelectorAll('input').forEach(e=>{e.disabled=true;});submit.disabled=true;
    result.textContent='Результат: '+score+' із '+quiz.reduce((sum,q)=>sum+max(q),0)+' тестових балів.';result.hidden=false;result.focus();

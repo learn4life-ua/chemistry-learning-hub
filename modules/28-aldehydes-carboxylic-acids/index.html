@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Альдегіди й карбонові кислоти | Chemistry Learning Hub</title>
+<meta name="description" content="Від етаналю до етанової кислоти: будова, окиснення й кислотні властивості">
+<link rel="canonical" href="https://learn4life-ua.github.io/chemistry-learning-hub/modules/28-aldehydes-carboxylic-acids/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1">
+<link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2"><link rel="stylesheet" href="../../css/hero-cashbrain-v1.css"><link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
+<link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4"><link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
+<link rel="stylesheet" href="../practice.css?v=1">
+<style>
+.m01{--quiz-ink:#5b31a7}.m01 [hidden]{display:none!important}
+[data-theme="dark"] .m01{--quiz-ink:#d2b7ff}
+.mod-content{width:min(1040px,calc(100% - 32px));margin-inline:auto;padding:1rem 0 2.7rem}
+.mod-jump,.mod-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mod-jump{margin:1rem 0 1.3rem}
+.mod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.58rem .92rem;border:1px solid color-mix(in srgb,var(--quiz-ink) 43%,var(--line));border-radius:.65rem;background:var(--surface);color:var(--quiz-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.mod-btn.mod-main{background:var(--quiz-ink);border-color:var(--quiz-ink);color:var(--surface)}
+.mod-btn:hover{text-decoration:underline}.mod-btn:focus-visible,.m01 input:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:3px}
+.mod-btn:disabled{opacity:.6;cursor:default;text-decoration:none}
+.mod-panel{scroll-margin-top:7rem;margin:1.15rem 0;padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:var(--surface);box-shadow:var(--shadow-soft)}
+.mod-panel h2{margin:0 0 .65rem;font-size:clamp(1.3rem,3vw,1.72rem)}.mod-panel h3{margin:1rem 0 .35rem;font-size:1.1rem}
+.mod-panel p,.mod-panel li{font-size:1rem;line-height:1.55}.mod-panel p{margin:.48rem 0}
+.mod-panel .mod-muted,.mod-muted{color:var(--muted)}
+.mod-example{margin:.9rem 0;padding:.85rem 1rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.65rem}
+.mod-example ol{margin:.4rem 0;padding-inline-start:1.5rem}
+.mod-formula-visual{display:grid;place-items:center;min-width:0}
+.mod-formula-visual span{display:block;padding:clamp(.8rem,4vw,1.6rem);border:1px solid var(--line);border-radius:1.1rem;background:var(--surface);color:var(--primary-strong);font-size:clamp(2rem,5.5vw,4rem);font-weight:800;box-shadow:var(--shadow-soft);white-space:nowrap}
+.mod-question{min-inline-size:0;margin:1rem 0;padding:.72rem;border:1px solid var(--line);border-radius:.72rem}
+.mod-question legend{padding:0 .25rem;font-weight:700;line-height:1.4}
+.mod-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.42rem}
+.mod-choice{display:flex;align-items:center;gap:.36rem;min-width:0;min-height:44px;padding:.35rem .5rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border:1px solid var(--line);border-radius:.48rem;overflow-wrap:anywhere;cursor:pointer}
+.mod-choice:has(input:checked){border-color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 14%,var(--surface))}
+.mod-choice strong,.mod-match th{color:var(--quiz-ink)}
+.m01 input[type=radio]{accent-color:var(--quiz-ink);flex-shrink:0;margin:0}
+.mod-match{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.12rem .2rem;text-align:center;font-size:.92rem}
+.mod-match th,.mod-match td{padding:.12rem;background:color-mix(in srgb,var(--quiz-ink) 7%,var(--surface));border-radius:.38rem;line-height:1.2}
+.mod-match th:first-child{width:29%;text-align:left;padding-inline:.3rem;color:var(--ink)}
+.mod-match th span{display:block;font-weight:400;color:var(--ink)}
+.mod-match label{display:grid;min-height:44px;place-items:center;cursor:pointer}
+.mod-numeric{display:grid;gap:.3rem;max-width:14rem}
+.mod-numeric input{box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface);color:var(--ink);font:inherit}
+.mod-feedback:not([hidden]),.mod-result:not([hidden]){margin-top:.55rem;padding:.55rem .7rem;border-radius:.52rem;background:color-mix(in srgb,var(--quiz-ink) 9%,var(--surface))}
+.mod-feedback[data-state=ok]{border-inline-start:3px solid var(--green)}
+.mod-feedback[data-state=retry]{border-inline-start:3px solid var(--amber)}
+.mod-result{font-weight:700}
+@media(max-width:650px){.mod-options{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-formula-visual span{font-size:2.1rem;padding:.6rem .9rem}}
+.mod-match-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .65rem;margin:.3rem 0 .65rem;padding-left:1.25rem}
+.mod-match th:first-child{width:42%;overflow-wrap:anywhere}
+.mod-formula-visual span{white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(1.45rem,4.3vw,3.2rem)}
+.mod-module-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 0;justify-content:space-between}.mod-module-nav a:last-child{margin-inline-start:auto}
+.theory-practice{margin:1.2rem 0 .75rem;padding:clamp(.7rem,2vw,1rem);background:color-mix(in srgb,var(--quiz-ink) 5%,var(--surface));border:1px solid var(--line);border-radius:.75rem}
+.theory-practice h3{margin:.1rem 0 .6rem}
+.theory-practice h4{margin:.85rem 0 .35rem;font-size:1.04rem;line-height:1.4;color:var(--quiz-ink)}
+.theory-practice ol{margin:.2rem 0 .65rem;padding-inline-start:1.35rem}
+.theory-practice ol li+li{margin-top:.32rem}
+.theory-mistake{padding:.7rem .85rem;background:var(--surface);border-inline-start:3px solid var(--quiz-ink);border-radius:.4rem}
+.eq-factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.75rem 0}.eq-factors div,.eq-check{border:1px solid var(--line);border-radius:.65rem;padding:.55rem .8rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.eq-factors dt{font-weight:750;color:var(--quiz-ink)}.eq-factors dd{margin:.35rem 0 0;line-height:1.55}.eq-line{font-weight:750;color:var(--quiz-ink);margin:.55rem 0}.eq-line span{white-space:nowrap}.eq-check{margin:.55rem 0}.eq-check summary{font-weight:750;min-height:44px;align-content:center;cursor:pointer}.eq-check summary:focus-visible{outline:2px solid var(--quiz-ink);outline-offset:2px}@media(max-width:570px){.eq-factors{grid-template-columns:minmax(0,1fr)}}.thermo-eq{font-weight:750;color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.5rem;padding:.5rem .65rem}.thermo-eq span{white-space:nowrap}.mod-frac{vertical-align:middle;margin-inline:.14em}.mix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0}.mix-grid div{min-width:0;border:1px solid var(--line);border-radius:.65rem;padding:.6rem .75rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.mix-grid dt{font-weight:750;color:var(--quiz-ink)}.mix-grid dd{margin:.35rem 0 0;line-height:1.55}@media(max-width:570px){.mix-grid{grid-template-columns:minmax(0,1fr)}}.el-eq{font-weight:750;color:var(--quiz-ink);background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface));border-inline-start:3px solid var(--quiz-ink);border-radius:.5rem;padding:.5rem .65rem}.el-eq span{white-space:nowrap}.ion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0}.ion-grid div{min-width:0;border:1px solid var(--line);border-radius:.65rem;padding:.55rem .75rem;background:color-mix(in srgb,var(--quiz-ink) 6%,var(--surface))}.ion-grid dt{font-weight:750;color:var(--quiz-ink)}.ion-grid dd{margin:.3rem 0 0}.ion-grid dd p{margin:.2rem 0}.ion-eq{font-weight:750;color:var(--quiz-ink)}.ion-eq span{white-space:nowrap}@media(max-width:570px){.ion-grid{grid-template-columns:minmax(0,1fr)}}.edu-figure{margin:1rem 0}.edu-figure svg{display:block;max-width:100%;height:auto;color:var(--ink)}.edu-figure figcaption{color:var(--muted)}.mod-formula-visual span{overflow-wrap:anywhere}</style></head>
+<body>
+<header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Альдегіди й карбонові кислоти</small></span></a><div class="section-header-actions"><a class="section-back-link" href="../../topic-map/#organic">← До карти</a><button class="theme-toggle" id="themeToggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
+<main class="m01">
+<section class="page-hero section-hero cashbrain-hero" aria-labelledby="mod-title"><div class="shell section-hero-grid">
+<div class="section-hero-copy"><p class="eyebrow">Органічна хімія</p><h1 id="mod-title">Альдегіди й карбонові кислоти</h1><p class="section-lead">Розпізнавай групи –CHO і –COOH, передбачай продукти перетворень і пояснюй ознаки реакцій</p><p class="cashbrain-description">Від етаналю до етанової кислоти: будова, окиснення й кислотні властивості</p><span class="section-status">Теорія · Пам’ятка А4 · 8 тестових завдань</span></div>
+<div class="mod-formula-visual" aria-hidden="true"><span>Органічна хімія</span></div>
+</div></section>
+<div class="mod-content">
+<nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../../topic-map/#organic">Карта тем і вмінь</a></li><li><span aria-current="page">Альдегіди й карбонові кислоти</span></li></ol></nav>
+<nav class="mod-jump" aria-label="Розділи модуля"><a class="mod-btn" href="#theory">Теорія</a><a class="mod-btn" href="#practice">Практика</a><a class="mod-btn" href="#memo">Згадати швидко</a><a class="mod-btn mod-main" href="#test">Почати тест</a></nav>
+<section class="mod-panel" id="theory" aria-labelledby="theory-title">
+<h2 id="theory-title">Теорія</h2>
+
+<p class="mod-muted"><strong>За програмою:</strong> Від етаналю до етанової кислоти: будова, окиснення й кислотні властивості.</p><h3>Як розрізнити класи</h3><p>Альдегіди містять групу –CHO: атом Карбону має подвійний зв’язок з Оксигеном і зв’язок з Гідрогеном. HCHO - метаналь, CH₃CHO - етаналь. Карбонові кислоти містять групу –COOH, тобто –C(=O)OH. HCOOH - метанова (мурашина) кислота, CH₃COOH - етанова (оцтова) кислота. У назвах обох класів Карбон функціональної групи входить до головного ланцюга.</p><p>Загальна формула насичених ациклічних альдегідів з однією альдегідною групою - CₙH₂ₙO. Для насичених ациклічних одноосновних карбонових кислот - CₙH₂ₙO₂. У цих формулах n ≥ 1 і означає загальну кількість атомів Карбону.</p><h3>Альдегіди: окиснення і відновлення</h3><p>Етаналь утворюється під час контрольованого окиснення етанолу, а при подальшому окисненні дає етанову кислоту: CH₃CH₂OH + [O] → CH₃CHO + H₂O; CH₃CHO + [O] → CH₃COOH. [O] умовно позначає дію окисника. У зворотному напрямку етаналь можна відновити: CH₃CHO + H₂ → CH₃CH₂OH (каталітичне гідрування).</p><p>У віртуальній демонстрації проби «срібного дзеркала» видно осад металічного срібла на стінці посудини. У шкільній моделі реакції етаналю з купрум(II) гідроксидом при нагріванні ознака - цегляно-червоний осад Cu₂O. Синє забарвлення в моделі з гліцеролом і червоний осад у моделі з етаналем - різні спостереження. Ці проби не є однозначним способом визначити будь-яку невідому речовину: позитивну реакцію «срібного дзеркала» може давати й глюкоза.</p><h3>Карбонові кислоти у воді та в реакціях</h3><p>Етанова кислота є слабкою: у воді лише частина її молекул передає протон воді. CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺. «Слабка» характеризує ступінь йонізації, а не концентрацію розчину. У воді карбонові кислоти виявляють кислотні властивості: реагують з лугами, основними оксидами, карбонатами та активними металами за відповідних умов.</p><p>Нейтралізація: CH₃COOH + NaOH → CH₃COONa + H₂O. Реакція з гідрогенкарбонатом: CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O. Рівняння естерифікації: CH₃COOH + CH₃CH₂OH ⇌ CH₃COOCH₂CH₃ + H₂O. Органічний продукт - етилацетат (етилетаноат).</p><h3>Розв’язані приклади</h3><p><strong>1. Як від етанолу перейти до етанової кислоти?</strong> Зберігаємо ланцюг із двох атомів Карбону й послідовно змінюємо групи: CH₃CH₂OH → CH₃CHO → CH₃COOH. Обидва переходи - окиснення. У першому рівнянні CH₃CH₂OH + [O] → CH₃CHO + H₂O вода є продуктом, необхідним для балансу атомів.</p><p><strong>2. Скільки CO₂ утвориться з 0,40 моль етанової кислоти і надлишку натрій карбонату?</strong> 2CH₃COOH + Na₂CO₃ → 2CH₃COONa + CO₂↑ + H₂O. За рівнянням 2 моль кислоти дають 1 моль CO₂. Отже, n(CO₂) = 0,40 моль ÷ 2 = 0,20 моль.</p><section class="mod-practice" id="practice"><p class="mod-practice-kicker">Практика</p><h3>Застосуй і перевір себе</h3><details class="eq-check" name="module-practice"><summary>У віртуальній моделі етаналь і етанова кислота мають однакову кількість атомів Карбону. Як відрізнити їх за формулами?</summary><p>CH₃CHO містить групу –CHO, а CH₃COOH - групу –COOH. Під час окиснення етаналю число атомів Карбону не змінюється.</p></details><details class="eq-check" name="module-practice"><summary>Після взаємодії етанової кислоти з NaHCO₃ у моделі видно бульбашки. Назви газ і запиши рівняння.</summary><p>Виділяється вуглекислий газ: CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O.</p></details></section><p class="micro"><a href="https://testportal.gov.ua/proghim/">Офіційна програма ЗНО з хімії</a></p>
+</section>
+<section class="mod-panel" id="memo" aria-labelledby="memo-title">
+<h2 id="memo-title">Згадати швидко</h2>
+<p>Основні правила й приклади для швидкого повторення.</p>
+<div class="mod-actions"><a class="mod-btn mod-main" href="./memo.pdf" download="Альдегіди й карбонові кислоти - Згадати швидко.pdf">Завантажити пам’ятку А4</a><a class="mod-btn" href="./student-pack.pdf" download="Альдегіди й карбонові кислоти - Навчальний комплект.pdf">Завантажити навчальний комплект</a></div>
+</section>
+<section class="mod-panel" id="test" aria-labelledby="test-title">
+<h2 id="test-title">Тематичний тест</h2>
+<p>Авторські завдання. Формат - за зразком НМТ з хімії.</p>
+<p class="mod-muted">8 завдань, максимум 12 балів. У завданнях 1-5 обери одну відповідь, у №6 - по одній у кожному рядку, у №7-8 введи лише число (кому або крапку можна використати як десятковий роздільник). Пояснення з’являться після перевірки.</p>
+<p class="mod-muted"><strong>Приватність:</strong> відповіді та результати не зберігаються на сайті й не передаються на сервер. Бал обчислюється у твоєму браузері.</p>
+<noscript><p>Для інтерактивного тесту увімкни JavaScript або <a href="./student-pack.pdf">завантаж навчальний комплект</a>.</p></noscript>
+<form id="mod-form" hidden>
+<div id="mod-questions"></div>
+<div class="mod-actions"><button class="mod-btn mod-main" id="mod-submit" type="submit">Перевірити</button><button class="mod-btn" id="mod-reset" type="reset">Почати заново</button></div>
+<p class="mod-result" id="mod-result" role="status" aria-live="polite" tabindex="-1" hidden></p>
+</form>
+<p><a href="https://testportal.gov.ua/himiya-2026/">Офіційний опис типів завдань НМТ з хімії</a></p>
+</section>
+<nav class="mod-module-nav" aria-label="Інші навчальні теми"><a class="mod-btn mod-main" href="../../topic-map/#organic">До карти тем і вмінь →</a></nav>
+</div></main>
+<footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script type="application/json" id="quiz-data">[{"t":"single","q":"Яка формула належить альдегіду?","opts":["CH₃CHO","CH₃COOH","CH₃CH₂OH","CH₃COOCH₃"],"a":0,"why":"У CH₃CHO є альдегідна група –CHO."},{"t":"single","q":"Що утворюється під час окиснення етаналю за схемою CH₃CHO + [O]?","opts":["Етанол","Етанова кислота","Метанова кислота","Етилацетат"],"a":1,"why":"Група –CHO переходить у –COOH, довжина ланцюга не змінюється."},{"t":"single","q":"Яка ознака відповідає пробі «срібного дзеркала» з етаналем у віртуальній моделі?","opts":["Виділення CO₂","Утворення синього розчину","Осад металічного Ag на стінці","Утворення білого осаду NaCl"],"a":2,"why":"Під час проби сполука Аргентуму відновлюється до металічного срібла."},{"t":"single","q":"Який газ утворюється при взаємодії CH₃COOH і NaHCO₃?","opts":["O₂","H₂","N₂","CO₂"],"a":3,"why":"Гідрогенкарбонат реагує з кислотою з утворенням CO₂, води та солі."},{"t":"single","q":"Чому етанову кислоту називають слабкою?","opts":["Вона не реагує з лугами","Вона йонізується у воді лише частково","Вона містить тільки один атом Оксигену","Її завжди використовують у розбавленому вигляді"],"a":1,"why":"Сила кислоти характеризує її здатність віддавати протон, а не концентрацію розчину."},{"t":"match","q":"Установи відповідність між процесом і його результатом.","rows":["Відновлення етаналю","Окиснення етаналю","Нейтралізація етанової кислоти натрій гідроксидом"],"opts":["Етанол","Етанова кислота","Натрій етаноат і вода","Етен і вода","Натрій етаноат і водень"],"a":[0,1,2],"why":"Гідрування відновлює –CHO до –CH₂OH; окиснення переводить –CHO в –COOH; нейтралізація дає сіль і воду."},{"t":"numeric","q":"Обчисли кількість речовини CO₂ (у мілімолях) з 0,60 моль CH₃COOH за надлишку Na₂CO₃. Запиши лише число.","a":300,"why":"2CH₃COOH + Na₂CO₃ → 2CH₃COONa + CO₂ + H₂O; 0,60 моль ÷ 2 = 0,30 моль. Це 300 ммоль."},{"t":"numeric","q":"Яка сумарна кількість атомів у молекулі етанової кислоти CH₃COOH?","a":8,"why":"Два атоми C, чотири атоми H і два атоми O: 2 + 4 + 2 = 8."}]</script>
+<script src="../quiz.js?v=20261207-decimal" defer></script>
+</body>
+</html>
