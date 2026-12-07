@@ -265,7 +265,7 @@ function selectElement(element, button) {
   const config = enriched.config || 'Дані уточнюються';
   const oxidation = enriched.oxidation || 'Дані уточнюються';
   const predicted = detail.configurationPredicted;
-  const massLabel = element.mass.startsWith('[') ? 'Масове число' : 'Ar';
+  const massLabel = element.mass.startsWith('[') ? 'Масове число' : 'Відносна атомна маса';
   const fact = enriched.fact || 'Додаткові відомості про цей елемент уточнюються.';
 
   panel.innerHTML = `
@@ -276,24 +276,26 @@ function selectElement(element, button) {
         <h3>${element.name}</h3>
         ${altLine}
         <span class="category-badge">${categoryLabels[element.category]}</span>
-        <span class="atomic-mass">${massLabel} ${element.mass}</span>
+        <span class="atomic-mass">${massLabel}: <span class="atomic-mass-value">${element.mass}</span></span>
       </div>
     </div>
 
     ${predicted ? `<p class="learning-note">Перехідний метал за класифікацією. Хімічні властивості експериментально мало вивчені; електронна будова та модель оболонок наведені за прогнозом.</p>` : ''}
     <div class="detail-compact-list">
-      <div class="detail-row">
-        <span class="detail-row-label"><b class="detail-icon">ϟ</b>Порядковий номер</span>
-        <strong>${element.number}</strong>
-      </div>
-      <div class="detail-row">
-        <span class="detail-row-label"><b class="detail-icon">▦</b>Група / Період</span>
-        <strong>${element.group} / ${element.period}</strong>
-      </div>
-      <div class="detail-row">
-        <span class="detail-row-label"><b class="detail-icon">◇</b>Електронний блок</span>
-        <strong>${element.block}</strong>
-      </div>
+      <ul class="detail-summary-list" role="list">
+        <li class="detail-row">
+          <span class="detail-row-label"><span class="detail-bullet" aria-hidden="true"></span>Порядковий номер</span>
+          <strong>${element.number}</strong>
+        </li>
+        <li class="detail-row">
+          <span class="detail-row-label"><span class="detail-bullet" aria-hidden="true"></span>Група / період</span>
+          <strong>${element.group} / ${element.period}</strong>
+        </li>
+        <li class="detail-row">
+          <span class="detail-row-label"><span class="detail-bullet" aria-hidden="true"></span>Електронний блок</span>
+          <strong>${element.block}</strong>
+        </li>
+      </ul>
 
       <div class="detail-stack">
         <span class="detail-stack-label">Електронна конфігурація${predicted ? ' (прогноз)' : ''}:</span>

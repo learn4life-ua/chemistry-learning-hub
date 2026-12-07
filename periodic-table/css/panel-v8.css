@@ -347,3 +347,19 @@
   .detail-compact-list { width: calc(100% - 28px); }
   .empty-state-start { min-height: 360px; }
 }
+
+/* Keep the mass distinct from the category; use one marker for each property. */
+.detail-title-wrap .atomic-mass {
+  display: block;
+  margin: 5px 0 0;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.atomic-mass-value { white-space: nowrap; }
+.detail-summary-list { list-style: none; margin: 0; padding: 0; }
+.detail-bullet {
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
