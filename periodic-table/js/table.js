@@ -65,6 +65,7 @@ function createSeriesPlaceholder(text, period, category) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'series-jump';
+  button.dataset.seriesCategory = category;
   const name = categoryLabels[category];
   button.style.gridColumn = '4';
   button.style.gridRow = String(period + 1);
@@ -72,7 +73,7 @@ function createSeriesPlaceholder(text, period, category) {
   button.setAttribute('aria-label', `${name}, елементи ${text}. Перейти до ряду нижче`);
   button.title = `${name} (${text}). Перейти до ряду нижче`;
   button.addEventListener('click', () => {
-    const target = table.querySelector(`.element[data-number="${period === 6 ? 57 : 89}"]`);
+    const target = table.querySelector(`.element[data-category="${category}"]:not(.is-dimmed)`);
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
@@ -374,10 +375,7 @@ export function clearSelection() {
 
 export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('uk');
-  // Detached row shortcuts are not members of a numbered group.
-  table.querySelectorAll('.series-jump').forEach(button => {
-    button.classList.toggle('is-hidden', Boolean(group));
-  });
+  const matchingCategories = new Set();
   const buttons = [...table.querySelectorAll('.element[data-number]')];
 
   buttons.forEach(button => {
@@ -400,8 +398,13 @@ export function applyFilters({ query = '', type = 'all', group = '', period = ''
     const blockMatch = !block || button.dataset.block === block;
     const match = queryMatch && typeMatch && groupMatch && periodMatch && blockMatch;
 
+    if (match) matchingCategories.add(category);
     button.classList.toggle('is-match', match && (q || type !== 'all' || group || period || block));
     button.classList.toggle('is-dimmed', !match);
+  });
+  // Navigation is useful only when the destination row contains a match.
+  table.querySelectorAll('[data-series-category]').forEach(button => {
+    button.classList.toggle('is-hidden', !matchingCategories.has(button.dataset.seriesCategory));
   });
 }
 
