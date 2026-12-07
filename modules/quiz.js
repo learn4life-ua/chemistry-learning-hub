@@ -75,7 +75,13 @@ function plain(text){return String(text).replace(/\[\[([^\[\]|]+)\|([^\[\]|]+)\]
      format(p,points+' із '+total+' б. Правильна відповідь: '+correctText(q)+'. '+q.why);if(points<total && q.topic && q.review && /^\.\.\/\.\.\/modules\/[a-z0-9-]+\/$/.test(q.review)){const a=node('a','Повторити тему: '+q.topic);a.href=q.review;p.append(document.createTextNode(' '),a);}p.hidden=false;
    });
    area.querySelectorAll('input').forEach(e=>{e.disabled=true;});submit.disabled=true;
-   result.textContent='Результат: '+score+' із '+quiz.reduce((sum,q)=>sum+max(q),0)+' тестових балів.';result.hidden=false;result.focus();
+   const maximum=quiz.reduce((sum,q)=>sum+max(q),0);
+   result.textContent='Результат: '+score+' із '+maximum+' тестових балів.';
+   if(form.dataset.gradeScale==='12'){
+     const grade=Math.max(1,Math.round(score*12/maximum));
+     result.textContent+=' Оцінка за 12-бальною шкалою: '+grade+' із 12.';
+   }
+   result.hidden=false;result.focus();
  });
  form.addEventListener('reset',()=>{
    area.querySelectorAll('input').forEach(e=>{e.disabled=false;});submit.disabled=false;
