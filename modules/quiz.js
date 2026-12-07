@@ -1,6 +1,8 @@
 (() => {
  const quiz = JSON.parse(document.getElementById('quiz-data').textContent);
  const letters=['А','Б','В','Г','Д'];
+ // МОН, наказ № 373: додаток 5, таблиця 7 (хімія, 2026). Індекс 0 відповідає 5 балам.
+ const nmtChemistry2026=[100,109,118,125,131,134,137,140,143,145,147,148,149,150,151,152,156,160,164,166,169,173,176,179,184,189,194,200];
  const form=document.getElementById('mod-form'), area=document.getElementById('mod-questions');
  const result=document.getElementById('mod-result'), submit=document.getElementById('mod-submit');
  function format(e, raw){
@@ -89,6 +91,10 @@ function plain(text){return String(text).replace(/\[\[([^\[\]|]+)\|([^\[\]|]+)\]
    if(form.dataset.gradeScale==='12'){
      const grade=Math.max(1,Math.round(score*12/maximum));
      result.textContent+=' Оцінка за 12-бальною шкалою: '+grade+' із 12.';
+   }
+   if(form.dataset.nmtChemistryScale==='2026' && maximum===32){
+     const converted=nmtChemistry2026[score-5];
+     result.append(node('br'),node('span','Орієнтир за шкалою НМТ-2026 (100–200): '+(converted===undefined?'поріг не подолано (потрібно щонайменше 5 тестових балів).':converted+' балів.')));
    }
    result.hidden=false;result.focus();
  });
