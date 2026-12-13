@@ -10,6 +10,21 @@ const studentGroup = document.getElementById('studentGroup');
 const journalDate = document.getElementById('journalDate');
 const conclusion = document.getElementById('conclusionJournal');
 
+function hasContent(values) {
+  return values.some(value => value.trim() !== '');
+}
+
+function isBlank(row) {
+  return !hasContent(Array.from(row.querySelectorAll('textarea'), field => field.value));
+}
+
+function removeBlankRows() {
+  for (const row of [...tableBody.rows]) {
+    if (isBlank(row)) row.remove();
+  }
+  updateRowNumbers();
+}
+
 function updateRowNumbers() {
   [...tableBody.rows].forEach((row, index) => {
     row.querySelector('.journal-row-number').textContent = String(index + 1);
@@ -60,7 +75,7 @@ function buildJournalText() {
     'ДОСЛІДИ:'
   ];
 
-  const rows = [...tableBody.rows];
+  const rows = [...tableBody.rows].filter(row => !isBlank(row));
   if (!rows.length) {
     lines.push('Записів немає.');
   } else {
@@ -101,6 +116,7 @@ async function copyJournal() {
 }
 
 window.addEventListener('beforeprint', () => {
+  removeBlankRows();
   document.querySelectorAll('.journal-sheet textarea').forEach(area => {
     const text = document.createElement('div');
     text.className = 'printed-answer';
@@ -109,12 +125,12 @@ window.addEventListener('beforeprint', () => {
   });
 });
 window.addEventListener('afterprint', () => {
+  if (!tableBody.rows.length) createJournalRow();
   document.querySelectorAll('.printed-answer').forEach(node => node.remove());
 });
 
 addRowButton.addEventListener('click', () => {
-  const row = createJournalRow();
-  saveDraft();
+  const row = [...tableBody.rows].find(isBlank) || createJournalRow();
   row.querySelector('.journal-topic').focus();
 });
 
@@ -138,16 +154,16 @@ function snapshot() {
   return {
     format:labDraft.key,
     meta:meta.map(field => field.value),
-    rows:Array.from(tableBody.rows,row => Array.from(row.querySelectorAll('textarea'),field => field.value))
+    rows:Array.from(tableBody.rows,row => Array.from(row.querySelectorAll('textarea'),field => field.value)).filter(hasContent)
   };
 }
 function renderDraft(data) {
   meta.forEach((field,i) => field.value = data.meta[i]);
   tableBody.replaceChildren();
-  for (const values of data.rows) {
+  for (const values of data.rows.filter(hasContent)) {
     createJournalRow().querySelectorAll('textarea').forEach((field,i) => field.value = values[i]);
   }
-  if (!data.rows.length) createJournalRow();
+  if (!tableBody.rows.length) createJournalRow();
   copyNote.textContent = '';
 }
 function saveDraft() {
@@ -170,6 +186,10 @@ function restoreDraft() {
     statusNote.textContent = 'Не вдалося прочитати чернетку. Автозбереження вимкнено. Збережіть роботу файлом.';
   }
 }
+tableBody.addEventListener('input', event => {
+  const row = event.target.closest('tr');
+  if (row && !isBlank(row) && tableBody.rows.length > 1) removeBlankRows();
+});
 restoreDraft();
 window.addEventListener('storage',e => {
   if (e.key === labDraft.key || e.key === null) restoreDraft();
