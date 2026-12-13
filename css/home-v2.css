@@ -539,3 +539,12 @@ html[data-theme="dark"] .module-card-v2.module-puzzles { --module-accent:#61d1d1
 .about-hub-content p { max-width:90ch; }
 @media(max-width:700px) { .about-hub { padding:0 0 24px; } .about-hub-accordion summary { padding:10px 14px; } .about-hub-content { padding:0 14px 14px; } }
 @media(prefers-reduced-motion:reduce) { .about-hub-chevron { transition:none; } }
+
+/* Refine spacing and readable measure of the About Hub disclosure. */
+#directions { padding-bottom:24px; }
+.about-hub { padding:0 0 28px; }
+.about-hub-accordion summary:focus-visible { outline:1px solid var(--muted); outline-offset:-3px; }
+.about-hub-accordion[open] summary { border-bottom:1px solid var(--line); border-radius:14px 14px 0 0; }
+.about-hub-content { padding:16px 18px 18px; }
+.about-hub-content p { width:100%; max-width:68ch; line-height:1.65; }
+@media(max-width:700px) { #directions { padding-bottom:18px; } .about-hub { padding:0 0 20px; } .about-hub-content { padding:12px 14px 14px; } }
