@@ -175,9 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
          2. ПОСИЛАННЯ НА DOM ТА СТАН
          ======================================================================== */
       const root = document.documentElement;
-      const themeToggle = document.getElementById('themeToggle');
-      const themeLabel = themeToggle.querySelector('.theme-label');
-      const themeIcon = themeToggle.querySelector('.theme-icon');
       const modeExploreBtn = document.getElementById('modeExploreBtn');
       const modeMysteryBtn = document.getElementById('modeMysteryBtn');
       const progressPill = document.getElementById('progressPill');
@@ -251,20 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
       let rafId = null;
       let viewW = 540;
       let viewH = 400;
-      /* ========================================================================
-         3. ПЕРЕМИКАЧ ТЕМИ (СВІТЛА ЗА ЗАМОВЧУВАННЯМ)
-         ======================================================================== */
-      function applyTheme(theme) {
-        root.dataset.theme = theme;
-        const isDark = theme === 'dark';
-        themeToggle.setAttribute('aria-pressed', String(isDark));
-        themeLabel.textContent = isDark ? 'Світла тема' : 'Темна тема';
-        themeIcon.textContent = isDark ? '☀' : '◐';
-        renderScene();
-      }
-      themeToggle.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
+      new MutationObserver(() => renderScene()).observe(root, {
+        attributes: true, attributeFilter: ['data-theme']
       });
       /* ========================================================================
          4. ФІЗИЧНА МОДЕЛЬ СИМУЛЯЦІЇ
@@ -1407,7 +1392,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       window.addEventListener('resize', resizeCanvas);
       // Ініціалізація при завантаженні
-      applyTheme('light');
+      renderScene();
       resizeCanvas();
       updateProgressUI();
       resetExperiment(false);
