@@ -468,3 +468,61 @@ html[data-theme="dark"] .hero-atom-stage::before {
 
 .module-puzzles .life-overview-link,.module-puzzles .puzzles-home-card .card-link {color:var(--module-accent)}
 html[data-theme="dark"] .module-card-v2.module-puzzles{--module-accent:#61d1d1}
+
+/* Homepage accessibility and responsive refinements. */
+.module-card-v2.module-purple { --module-accent:#6f4ef6; --module-link:#5939ce; }
+html[data-theme="dark"] .module-card-v2.module-purple { --module-accent:#ad97ff; --module-link:#ad97ff; }
+.module-card-v2.module-mint { --module-accent:#1da58a; --module-link:#087361; }
+html[data-theme="dark"] .module-card-v2.module-mint { --module-accent:#5dd6b9; --module-link:#5dd6b9; }
+.module-card-v2.module-blue { --module-accent:#3a83e5; --module-link:#2465b8; }
+html[data-theme="dark"] .module-card-v2.module-blue { --module-accent:#83b4ff; --module-link:#83b4ff; }
+.module-card-v2.module-lime { --module-accent:#78a92d; --module-link:#527419; }
+html[data-theme="dark"] .module-card-v2.module-lime { --module-accent:#b3d776; --module-link:#b3d776; }
+.module-card-v2.module-pink { --module-accent:#c75aa9; --module-link:#a33b85; }
+html[data-theme="dark"] .module-card-v2.module-pink { --module-accent:#e99bce; --module-link:#e99bce; }
+.module-card-v2.module-sand { --module-accent:#c88a2e; --module-link:#895714; }
+html[data-theme="dark"] .module-card-v2.module-sand { --module-accent:#ecc079; --module-link:#ecc079; }
+.module-card-v2.module-green { --module-accent:#31915a; --module-link:#236d43; }
+html[data-theme="dark"] .module-card-v2.module-green { --module-accent:#7bd9a0; --module-link:#7bd9a0; }
+.module-card-v2.module-puzzles { --module-accent:#168d92; --module-link:#126c72; }
+html[data-theme="dark"] .module-card-v2.module-puzzles { --module-accent:#61d1d1; --module-link:#61d1d1; }
+.module-card-v2.module-featured { background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 86%,var(--module-accent) 14%),var(--surface)); }
+.module-card-v2.module-life { background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--module-accent) 12%,var(--surface))); }
+.module-card-v2 .card-link, .module-card-v2 .life-overview-link, .module-puzzles .puzzles-home-card .card-link { color:var(--module-link,var(--primary-strong)); }
+.module-card-v2 .module-icon { color:var(--module-link,var(--primary-strong)); }
+.module-life .life-home-card:hover { border-color:var(--module-accent); }
+.module-life .life-home-card:focus-visible, .module-life .life-overview-link:focus-visible { outline-color:var(--module-link); }
+.atom-controls, .atom-switcher { gap:6px; }
+.atom-controls { margin-top:0; flex-wrap:wrap; }
+.atom-switcher { flex-wrap:wrap; min-width:0; }
+.atom-switcher button, .atom-pause { min-width:44px; min-height:44px; height:44px; font-size:.82rem; }
+.atom-pause { width:44px; flex-basis:44px; }
+.atom-switcher button.is-active, .atom-pause[aria-pressed="true"] { background:linear-gradient(135deg,#6346cf,#425fc2) !important; background-image:linear-gradient(135deg,#6346cf,#425fc2) !important; }
+.atom-switcher button.is-active:hover, .atom-pause[aria-pressed="true"]:hover { background:linear-gradient(135deg,#593dc2,#3855b6) !important; }
+.about-hub { padding:24px 0 32px; box-shadow:none; }
+.about-hub .section-heading { margin-bottom:10px; }
+.about-hub h2 { font-size:1.25rem; }
+.about-hub p { max-width:78ch; margin:0; color:var(--muted); font-size:.9rem; line-height:1.65; }
+@media (max-width:700px) {
+  .header-inner-clean { grid-template-columns:minmax(0,1fr) auto; }
+  .header-inner-clean .brand { min-width:0; gap:8px; }
+  .header-inner-clean .brand-mark { flex:0 0 44px; }
+  .header-inner-clean .brand-copy { min-width:0; overflow-wrap:anywhere; }
+  .hero-grid-v2 { padding:24px 0 20px; }
+  .hero-atom-panel { min-height:0; }
+  .directions-section { padding:30px 0 34px; }
+  .section-heading-simple { margin-bottom:18px; }
+  .module-grid-v2 { gap:12px; }
+  .module-card-v2, .module-card-v2.module-puzzles { min-height:0; padding:16px; border-radius:18px; }
+  .module-top { margin-bottom:12px; }
+  .module-card-v2 p { max-width:100%; }
+  .life-home-grid, .puzzles-home-grid { gap:10px; margin-bottom:12px; }
+  .about-hub { padding:18px 0 24px; }
+  .about-hub .section-heading { margin-bottom:8px; }
+}
+@media (max-width:480px) {
+  .hero-v2 .hero-actions { flex-direction:column; align-items:stretch; }
+  .hero-v2 .hero-actions a { width:100%; text-align:center; }
+  .hero-v2 h1 { overflow-wrap:anywhere; }
+  .atom-controls, .atom-switcher { gap:4px; }
+}
