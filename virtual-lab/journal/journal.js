@@ -23,12 +23,13 @@ function createJournalRow() {
     <td class="journal-row-number"></td>
     <td><textarea class="journal-cell-input journal-topic" rows="3" aria-label="Тема досліду" placeholder="Назва або тема"></textarea></td>
     <td><textarea class="journal-cell-input equation-input journal-equation" rows="3" aria-label="Хімізм або рівняння" placeholder="Рівняння реакції"></textarea></td>
-    <td><textarea class="journal-cell-input journal-observation" rows="3" aria-label="Спостереження" placeholder="Колір, осад, газ, зміна температури тощо"></textarea></td>
+    <td><textarea class="journal-cell-input journal-observation" rows="3" aria-label="Спостереження" placeholder="Колір, осад, газ, зміна температури тощо"></textarea><textarea class="journal-cell-input journal-reason" rows="3" aria-label="Пояснення" placeholder="Поясніть результат"></textarea></td>
     <td><textarea class="journal-cell-input journal-row-conclusion" rows="3" aria-label="Висновок до досліду" placeholder="Короткий висновок за результатами досліду"></textarea></td>
     <td class="no-print"><button class="journal-remove-row" type="button" aria-label="Видалити рядок" title="Видалити рядок">×</button></td>
   `;
   row.querySelector('.journal-remove-row').addEventListener('click', () => {
     row.remove();
+    saveDraft();
     updateRowNumbers();
   });
   tableBody.appendChild(row);
@@ -71,6 +72,7 @@ function buildJournalText() {
       lines.push(`${index + 1}. ${topic}`);
       lines.push(`   Хімізм / рівняння: ${equation}`);
       lines.push(`   Спостереження: ${observation}`);
+      lines.push(`   Пояснення: ${row.querySelector('.journal-reason').value.trim()}`);
       lines.push(`   Висновок: ${rowConclusion}`);
     });
   }
@@ -98,34 +100,102 @@ async function copyJournal() {
   }
 }
 
-function expandTextareasForPrint() {
+window.addEventListener('beforeprint', () => {
   document.querySelectorAll('.journal-sheet textarea').forEach(area => {
-    area.dataset.originalHeight = area.style.height;
-    area.style.height = 'auto';
-    area.style.height = `${area.scrollHeight}px`;
+    const text = document.createElement('div');
+    text.className = 'printed-answer';
+    text.textContent = area.value;
+    area.after(text);
   });
-}
-
-function restoreTextareasAfterPrint() {
-  document.querySelectorAll('.journal-sheet textarea').forEach(area => {
-    area.style.height = area.dataset.originalHeight || '';
-    delete area.dataset.originalHeight;
-  });
-}
+});
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('.printed-answer').forEach(node => node.remove());
+});
 
 addRowButton.addEventListener('click', () => {
   const row = createJournalRow();
+  saveDraft();
   row.querySelector('.journal-topic').focus();
 });
 
-clearButton.addEventListener('click', clearJournal);
-copyButton.addEventListener('click', copyJournal);
-printButton.addEventListener('click', () => {
-  expandTextareasForPrint();
-  window.print();
-  window.setTimeout(restoreTextareasAfterPrint, 300);
+clearButton.addEventListener('click', () => {
+  if (!confirm('Очистити всі записи й видалити чернетку з цього браузера?')) return;
+  clearJournal();
+  try {
+    localStorage.removeItem(labDraft.key);
+    statusNote.textContent = 'Журнал очищено.';
+    blocked = false;
+  } catch { statusNote.textContent = 'Не вдалося видалити локальні дані. Очистьте дані сайту в браузері.'; }
 });
+copyButton.addEventListener('click', copyJournal);
+printButton.addEventListener('click', () => window.print());
 
-window.addEventListener('afterprint', restoreTextareasAfterPrint);
-
-createJournalRow();
+const statusNote = document.getElementById('draftStatus');
+const meta = [studentName,studentGroup,journalDate,conclusion];
+const fileInput = document.getElementById('draftFile');
+let blocked = false;
+function snapshot() {
+  return {
+    format:labDraft.key,
+    meta:meta.map(field => field.value),
+    rows:Array.from(tableBody.rows,row => Array.from(row.querySelectorAll('textarea'),field => field.value))
+  };
+}
+function renderDraft(data) {
+  meta.forEach((field,i) => field.value = data.meta[i]);
+  tableBody.replaceChildren();
+  for (const values of data.rows) {
+    createJournalRow().querySelectorAll('textarea').forEach((field,i) => field.value = values[i]);
+  }
+  if (!data.rows.length) createJournalRow();
+  copyNote.textContent = '';
+}
+function saveDraft() {
+  if (blocked) return;
+  try {
+    labDraft.write(snapshot());
+    statusNote.textContent = 'Чернетку збережено в цьому браузері.';
+  } catch {
+    statusNote.textContent = 'Автозбереження недоступне. Збережіть чернетку файлом.';
+  }
+}
+function restoreDraft() {
+  try {
+    renderDraft(labDraft.read());
+    statusNote.textContent = 'Автозбереження ввімкнено.';
+    blocked = false;
+  } catch {
+    blocked = true;
+    if (!tableBody.rows.length) createJournalRow();
+    statusNote.textContent = 'Не вдалося прочитати чернетку. Автозбереження вимкнено. Збережіть роботу файлом.';
+  }
+}
+restoreDraft();
+window.addEventListener('storage',e => {
+  if (e.key === labDraft.key || e.key === null) restoreDraft();
+});
+window.addEventListener('pageshow',e => { if (e.persisted) restoreDraft(); });
+document.querySelector('.journal-sheet').addEventListener('input',saveDraft);
+document.getElementById('downloadDraft').onclick = () => {
+  const link = document.createElement('a');
+  link.download = 'Chemistry-journal.json';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),30000);
+};
+document.getElementById('openDraft').onclick = () => fileInput.click();
+fileInput.onchange = async () => {
+  const file = fileInput.files[0];
+  fileInput.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 16000000) throw Error('size');
+    const data = labDraft.parse(await file.text());
+    if (!confirm('Замінити поточний журнал записами з файлу?')) return;
+    renderDraft(data);
+    blocked = false;
+    saveDraft();
+  } catch {
+    statusNote.textContent = 'Файл не розпізнано. Виберіть чернетку JSON, збережену в журналі.';
+  }
+};
