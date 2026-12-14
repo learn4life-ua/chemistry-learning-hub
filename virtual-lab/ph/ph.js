@@ -7,49 +7,68 @@ const samples = {
   naoh:{name:'Розчин NaOH',ph:11.0,medium:'basic',mediumLabel:'Лужне середовище',note:'0,001 моль/л натрій гідроксиду; модельне значення за 25 °C.',liquid:'rgba(226,232,240,.18)',universal:['Фіолетовий','#7c3aed'],litmus:['Синій','#1d4ed8'],methyl:['Жовтий','#facc15'],phenol:['Малиновий','#e11d48']}
 };
 
-let currentSample='hcl';
-const sampleButtons=[...document.querySelectorAll('.ph-sample')];
-const stepItems=[...document.querySelectorAll('.ph-steps span')];
-const predictionSelect=document.getElementById('predictionSelect');
-const predictionFeedback=document.getElementById('predictionFeedback');
-const runButton=document.getElementById('runExperiment');
-const resetButton=document.getElementById('resetExperiment');
-const status=document.getElementById('experimentStatus');
-const phDisplay=document.getElementById('phDisplay');
-const beakerLiquid=document.getElementById('beakerLiquid');
-const sampleBadge=document.getElementById('sampleBadge');
-const resultPanel=document.getElementById('resultPanel');
-const predictionResult=document.getElementById('predictionResult');
-const resultPh=document.getElementById('resultPh');
-const resultMedium=document.getElementById('resultMedium');
-const resultSample=document.getElementById('resultSample');
-const resultNote=document.getElementById('resultNote');
-const resultExplanation=document.getElementById('resultExplanation');
-const conclusion=document.getElementById('studentConclusion');
-const studentFields=['studentIndicators','studentObservation','studentReason','studentConclusion'].map(id=>document.getElementById(id));
-const record=document.getElementById('recordExperiment'), recordNote=document.getElementById('recordNote');
-let runId=0, measurement=null;
-record.onclick=()=>{
-  if(!measurement||resultPanel.hidden||record.disabled)return;
-  if(!studentFields.some(field=>field.value.trim())){recordNote.textContent='Спочатку внесіть власні записи.';studentFields[0].focus();return;}
-  try{
-    if(labDraft.id!=='ph')throw Error('journal');
-    const data=labDraft.read();
-    data.rows=data.rows.filter(row=>row.some(value=>value.trim()));
-    data.rows.push([measurement.sample.name+'\nМій прогноз: '+predictionLabels[measurement.prediction],...studentFields.map(field=>field.value.trim())]);
-    labDraft.write(data);record.disabled=true;recordNote.textContent='Запис додано до журналу «Індикатори та pH».';
-  }catch{recordNote.textContent='Не вдалося зберегти запис. Скопіюйте результати вручну.';}
-};
-const indicatorEls={universal:[document.getElementById('universalText'),document.getElementById('universalPatch')],litmus:[document.getElementById('litmusText'),document.getElementById('litmusPatch')],methyl:[document.getElementById('methylText'),document.getElementById('methylPatch')],phenol:[document.getElementById('phenolText'),document.getElementById('phenolPatch')]};
-const predictionLabels={acidic:'Кисле середовище',neutral:'Нейтральне середовище',basic:'Лужне середовище'};
 
-function setActiveStep(index){stepItems.forEach((item,i)=>item.classList.toggle('is-active',i===index));}
-function formatPh(value,digits=1){return value.toFixed(digits).replace('.',',');}
-function getExplanation(sample){if(sample.medium==='acidic')return `pH ≈ ${formatPh(sample.ph)} менший за 7, тому середовище кисле. Індикатори змінюють забарвлення відповідно до своїх інтервалів переходу.`;if(sample.medium==='neutral')return 'За 25 °C модельне значення pH чистої води дорівнює 7, тому середовище нейтральне. Різні індикатори при цьому мають характерне для нейтрального середовища забарвлення.';return `pH ≈ ${formatPh(sample.ph)} більший за 7, тому середовище лужне. Забарвлення індикаторів відповідає їхній реакції на лужне середовище.`;}
-function selectSample(id){currentSample=id;sampleButtons.forEach(button=>{const selected=button.dataset.sample===id;button.classList.toggle('is-selected',selected);button.setAttribute('aria-checked',String(selected));});resetExperiment(true);setActiveStep(1);}
-function resetExperiment(clearPrediction=true){runId++;measurement=null;record.disabled=false;recordNote.textContent='';studentFields.forEach(field=>field.value='');const sample=samples[currentSample];phDisplay.textContent='--.--';beakerLiquid.style.background=sample.liquid;sampleBadge.textContent=`Обрано: ${sample.name}`;status.textContent='Готово до досліду';resultPanel.hidden=true;predictionResult.textContent='';predictionResult.removeAttribute('data-state');runButton.disabled=false;conclusion.value='';if(clearPrediction)predictionSelect.value='';predictionFeedback.removeAttribute('data-state');predictionFeedback.innerHTML=predictionSelect.value?`<strong>Прогноз зафіксовано.</strong><span>${predictionLabels[predictionSelect.value]}</span>`:'<strong>Прогноз ще не обрано.</strong><span>Оберіть середовище, яке очікуєте для цього зразка.</span>';setActiveStep(predictionSelect.value?2:1);}
-function applyIndicator(key,data){const [textEl,patchEl]=indicatorEls[key];textEl.textContent=data[0];patchEl.style.background=data[1];}
-function runExperiment(){const sample=samples[currentSample];const prediction=predictionSelect.value;if(!prediction){status.textContent='Спочатку зробіть прогноз';predictionFeedback.innerHTML='<strong>Оберіть прогноз.</strong><span>Перед вимірюванням зафіксуйте очікуване середовище.</span>';setActiveStep(1);predictionSelect.focus();return;}const activeRun=++runId;measurement=null;record.disabled=false;recordNote.textContent='';studentFields.forEach(field=>field.value='');runButton.disabled=true;resultPanel.hidden=true;setActiveStep(2);status.textContent='Вимірюємо pH...';phDisplay.textContent='...';sampleBadge.textContent=`Вимірюємо: ${sample.name}`;window.setTimeout(()=>{if(activeRun!==runId)return;measurement={sample,prediction};phDisplay.textContent=sample.ph.toFixed(2).replace('.',',');sampleBadge.textContent=`${sample.name} • pH ≈ ${formatPh(sample.ph)} • ${sample.mediumLabel.toLowerCase()}`;status.textContent='Вимірювання завершено';resultPh.textContent=`pH ≈ ${formatPh(sample.ph)}`;resultMedium.textContent=sample.mediumLabel;resultSample.textContent=sample.name;resultNote.textContent=sample.note;resultExplanation.textContent=getExplanation(sample);applyIndicator('universal',sample.universal);applyIndicator('litmus',sample.litmus);applyIndicator('methyl',sample.methyl);applyIndicator('phenol',sample.phenol);const correct=prediction===sample.medium;predictionResult.textContent=correct?'✓ Прогноз правильний':'✕ Прогноз не підтвердився';predictionResult.dataset.state=correct?'correct':'review';predictionFeedback.dataset.state=correct?'correct':'review';predictionFeedback.innerHTML=correct?`<strong>✓ Прогноз правильний.</strong><span>Ваш вибір: ${predictionLabels[prediction]}.</span>`:`<strong>✕ Прогноз не підтвердився.</strong><span>Ваш вибір: ${predictionLabels[prediction]}. Фактично: ${sample.mediumLabel.toLowerCase()}.</span>`;resultPanel.hidden=false;setActiveStep(3);resultPanel.scrollIntoView({behavior:'smooth',block:'nearest'});runButton.disabled=false;},850);}
-sampleButtons.forEach(button=>button.addEventListener('click',()=>selectSample(button.dataset.sample)));
-predictionSelect.addEventListener('change',()=>{if(!resultPanel.hidden||runButton.disabled)resetExperiment(false);predictionFeedback.removeAttribute('data-state');predictionFeedback.innerHTML=predictionSelect.value?`<strong>Прогноз зафіксовано.</strong><span>${predictionLabels[predictionSelect.value]}</span>`:'<strong>Прогноз ще не обрано.</strong><span>Оберіть середовище, яке очікуєте для цього зразка.</span>';setActiveStep(predictionSelect.value?2:1);});
-runButton.addEventListener('click',runExperiment);resetButton.addEventListener('click',()=>resetExperiment(true));resetExperiment(false);
+const $=id=>document.getElementById(id);
+const keys=['universal','litmus','methyl','phenol'];
+const labels={acidic:'Кисле середовище',neutral:'Нейтральне середовище',basic:'Лужне середовище'};
+const sampleButtons=[...document.querySelectorAll('.ph-sample')], reagentButtons=[...document.querySelectorAll('.ph-reagent')], steps=[...document.querySelectorAll('.ph-steps span')];
+const fields=['studentIndicators','studentObservation','studentReason','studentConclusion'].map($);
+let mode='known', sampleId='hcl', mysteryNumber=0, mysteryBag=[], generation=0, filled=false, busy=false, measured=false, saved=false, prediction='', answer='';
+let tested=new Set(), knownDone=new Set(), unknownDone=0, unknownCorrect=0;
+const sample=()=>samples[sampleId];
+const title=()=>mode==='known'?sample().name:'Невідомий зразок №'+mysteryNumber;
+const formatPh=n=>n.toFixed(1).replace('.',',');
+const step=n=>steps.forEach((s,i)=>s.classList.toggle('is-active',i===n));
+const say=t=>$('experimentStatus').textContent=t;
+function progress(){ $('phProgress').textContent=mode==='known'?'Досліджено '+knownDone.size+' з 6':'Перевірено: '+unknownDone+' · Правильно: '+unknownCorrect; }
+function sourceColor(){return sampleId==='coffee'?'#70432b':'#dbeafe';}
+function sync(){
+  $('fillTubes').disabled=filled||busy||(mode==='known'&&!$('predictionSelect').value);
+  $('predictionSelect').disabled=filled;
+  reagentButtons.forEach(b=>b.disabled=!filled||busy||tested.has(b.dataset.indicator));
+  $('mediumAnswer').disabled=tested.size!==4||busy||measured;
+  $('runExperiment').disabled=tested.size!==4||!$('mediumAnswer').value||busy||measured;
+  $('recordExperiment').disabled=!measured||saved;
+  $('coffeeWarning').hidden=sampleId!=='coffee'||!filled;
+}
+function reset(){
+  generation++;filled=false;busy=false;measured=false;saved=false;prediction='';answer='';tested.clear();
+  $('predictionSelect').value='';$('mediumAnswer').value='';$('phDisplay').textContent='--.--';$('sampleBadge').textContent=title();
+  $('sourceLiquid').setAttribute('fill',sourceColor());$('phProbe').classList.remove('is-lowered');
+  $('resultPanel').hidden=true;$('recordNote').textContent='';fields.forEach(f=>f.value='');
+  $('predictionFeedback').textContent='Оберіть прогноз, щоб розпочати дослід.';
+  $('interpretationNote').textContent='Спочатку дослідіть усі чотири порції.';
+  document.querySelectorAll('.ph-tube-unit').forEach(u=>{u.classList.remove('is-filling','is-dosing');u.querySelector('.tube-liquid').setAttribute('fill','transparent');u.querySelector('.tube-meniscus').setAttribute('fill','transparent');u.querySelector('.ph-tube-state').textContent='Порожня';});
+  sampleButtons.forEach(b=>{const selected=b.dataset.sample===sampleId;b.classList.toggle('is-selected',selected);b.setAttribute('aria-checked',String(selected));});
+  step(0);say('Підготуйте зразок');sync();progress();
+}
+function newUnknown(){
+  if(!mysteryBag.length){mysteryBag=['hcl','vinegar','water','soda','naoh'];for(let i=mysteryBag.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[mysteryBag[i],mysteryBag[k]]=[mysteryBag[k],mysteryBag[i]];}if(mysteryBag.at(-1)===sampleId)[mysteryBag[0],mysteryBag[mysteryBag.length-1]]=[mysteryBag.at(-1),mysteryBag[0]];}
+  sampleId=mysteryBag.pop();mysteryNumber++;reset();
+}
+function setMode(next){if(next===mode)return;mode=next;$('knownMode').setAttribute('aria-pressed',String(mode==='known'));$('unknownMode').setAttribute('aria-pressed',String(mode==='unknown'));document.querySelector('.ph-samples').hidden=mode==='unknown';$('initialPrediction').hidden=mode==='unknown';$('unknownControls').hidden=mode==='known';$('choiceTitle').textContent=mode==='known'?'Оберіть досліджуваний розчин':'Дослідіть невідомий розчин';if(mode==='unknown')newUnknown();else{sampleId='hcl';reset();}}
+function fill(){
+  if($('fillTubes').disabled)return;
+  prediction=$('predictionSelect').value;filled=true;busy=true;const g=++generation;step(2);say('Розподіляємо зразок…');sync();
+  document.querySelectorAll('.ph-tube-unit').forEach(u=>{u.classList.add('is-filling');u.querySelector('.tube-liquid').setAttribute('fill',sourceColor());u.querySelector('.tube-meniscus').setAttribute('fill',sourceColor());});
+  setTimeout(()=>{if(g!==generation)return;busy=false;document.querySelectorAll('.ph-tube-unit').forEach(u=>{u.classList.remove('is-filling');u.querySelector('.ph-tube-state').textContent='Зразок додано';});say('Оберіть індикатор');sync();},500);
+}
+function dose(button){
+  if(button.disabled)return;const key=button.dataset.indicator, unit=button.closest('.ph-tube-unit'), g=generation;busy=true;unit.classList.add('is-dosing');say('Додаємо індикатор…');sync();
+  setTimeout(()=>{if(g!==generation)return;tested.add(key);busy=false;unit.classList.remove('is-dosing');const [name,color]=sample()[key];const isCoffee=sampleId==='coffee';const liquid=isCoffee?'#70432b':name==='Безбарвний'?'#dbeafe':color;unit.querySelector('.tube-liquid').setAttribute('fill',liquid);unit.querySelector('.tube-meniscus').setAttribute('fill',liquid);unit.querySelector('.ph-tube-state').textContent=isCoffee?'Еталон: '+name:name;say('Індикатори: '+tested.size+' з 4');if(tested.size===4)$('interpretationNote').textContent='Оберіть середовище за спостереженнями, потім виміряйте pH.';sync();},650);
+}
+function measure(){
+  if($('runExperiment').disabled)return;answer=$('mediumAnswer').value;busy=true;const g=++generation;sync();$('phProbe').classList.add('is-lowered');$('phDisplay').textContent='…';say('Вимірюємо pH…');
+  setTimeout(()=>{if(g!==generation)return;busy=false;measured=true;const s=sample(),correct=answer===s.medium;$('phDisplay').textContent=formatPh(s.ph);say('Вимірювання завершено');$('resultPh').textContent='pH ≈ '+formatPh(s.ph);$('resultMedium').textContent=s.mediumLabel;$('resultSample').textContent=title();$('resultNote').textContent=mode==='known'?s.note:'Завдання - визначити середовище, а не встановити речовину за одним показником.';
+  const ids={universal:'universal',litmus:'litmus',methyl:'methyl',phenol:'phenol'};for(const key of keys){$(ids[key]+'Text').textContent=s[key][0];$(ids[key]+'Patch').style.background=s[key][1];}
+  $('resultExplanation').textContent='За 25 °C pH '+(s.ph<7?'менший за 7':s.ph>7?'більший за 7':'дорівнює 7')+', тому середовище '+(s.medium==='acidic'?'кисле':s.medium==='basic'?'лужне':'нейтральне')+'. Індикатори мають різні інтервали переходу забарвлення.';
+  $('predictionResult').textContent=correct?'Висновок підтвердився':'Перегляньте висновок';$('predictionResult').dataset.state=correct?'correct':'review';$('interpretationNote').textContent='Ваш висновок: '+labels[answer]+'. Результат: '+s.mediumLabel+'.';
+  if(mode==='known'){$('predictionFeedback').textContent=prediction===s.medium?'Початковий прогноз підтвердився.':'Початковий прогноз не підтвердився.';knownDone.add(sampleId);}else{unknownDone++;if(correct)unknownCorrect++;}
+  $('resultPanel').hidden=false;step(3);progress();sync();},800);
+}
+$('recordExperiment').onclick=()=>{if(!measured||saved)return;const missing=fields.find(f=>!f.value.trim());if(missing){$('recordNote').textContent='Заповніть усі поля власних результатів.';missing.focus();return;}try{if(labDraft.id!=='ph')throw Error('journal');const data=labDraft.read();data.rows=data.rows.filter(row=>row.some(v=>v.trim()));data.rows.push([title()+(prediction?'\nПрогноз: '+labels[prediction]:'')+'\nВисновок за індикаторами: '+labels[answer],...fields.map(f=>f.value.trim())]);labDraft.write(data);saved=true;$('recordNote').textContent='Запис додано до журналу «Індикатори та pH».';sync();}catch{$('recordNote').textContent='Не вдалося зберегти запис. Скопіюйте результати вручну.';}};
+sampleButtons.forEach(b=>b.onclick=()=>{if(mode==='known'){sampleId=b.dataset.sample;reset();}});
+reagentButtons.forEach(b=>b.onclick=()=>dose(b));
+$('knownMode').onclick=()=>setMode('known');$('unknownMode').onclick=()=>setMode('unknown');$('newUnknown').onclick=newUnknown;$('resetExperiment').onclick=()=>{if(mode==='unknown'&&measured)newUnknown();else reset();};
+$('predictionSelect').onchange=()=>{$('predictionFeedback').textContent=$('predictionSelect').value?'Прогноз зафіксовано. Розподіліть зразок.':'Оберіть прогноз.';step(1);sync();};
+$('mediumAnswer').onchange=sync;$('fillTubes').onclick=fill;$('runExperiment').onclick=measure;reset();
