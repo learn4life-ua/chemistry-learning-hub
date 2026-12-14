@@ -25,12 +25,15 @@ function sourceColor(){return sampleId==='coffee'?'#70432b':'#dbeafe';}
 function sync(){
   $('fillTubes').disabled=filled||busy||(mode==='known'&&!$('predictionSelect').value);
   $('predictionSelect').disabled=filled;
-  reagentButtons.forEach(b=>b.disabled=!filled||busy||tested.has(b.dataset.indicator));
+  $('fillTubes').textContent=filled?'Зразок розподілено':'Розподілити зразок';
+  reagentButtons.forEach(b=>{const done=tested.has(b.dataset.indicator);b.disabled=!filled||busy||done;b.querySelector('.ph-dose-label').textContent=done?'Додано':'Додати';b.classList.toggle('is-dosed',done);});
   $('mediumAnswer').disabled=tested.size!==4||busy||measured;
   $('runExperiment').disabled=tested.size!==4||!$('mediumAnswer').value||busy||measured;
   $('runExperiment').textContent=measured?'pH виміряно':'Занурити електрод і виміряти pH';
   $('recordExperiment').disabled=!measured||saved;
   $('coffeeWarning').hidden=sampleId!=='coffee'||!filled;
+  $('phResultLink').hidden=!measured;
+  $('nextAction').textContent=busy?'Дочекайтеся завершення поточної дії.':saved?'Запис збережено. Оберіть інший зразок або повторіть дослід.':measured?'Перейдіть до результатів. Запишіть власні спостереження, пояснення та висновок у журнал.':!filled?(mode==='known'&&!$('predictionSelect').value?'Оберіть зразок і прогноз у полі «Крок 2».':'Натисніть «Розподілити зразок».'):tested.size<4?'Натисніть «Додати» під флаконом індикатора. Залишилося: '+(4-tested.size)+' з 4.':!$('mediumAnswer').value?'Оберіть характер середовища під пробірками.':'Натисніть «Занурити електрод і виміряти pH».';
 }
 function reset(){
   generation++;filled=false;busy=false;measured=false;saved=false;prediction='';answer='';tested.clear();
@@ -56,7 +59,7 @@ function fill(){
 }
 function dose(button){
   if(button.disabled)return;const key=button.dataset.indicator, unit=button.closest('.ph-tube-unit'), g=generation;busy=true;unit.classList.add('is-dosing');say('Додаємо індикатор…');sync();
-  setTimeout(()=>{if(g!==generation)return;tested.add(key);busy=false;unit.classList.remove('is-dosing');const [name,color]=sample()[key];const isCoffee=sampleId==='coffee';const liquid=isCoffee?'#70432b':name==='Безбарвний'?'#dbeafe':color;unit.querySelector('.tube-liquid').setAttribute('fill',liquid);unit.querySelector('.tube-meniscus').setAttribute('fill',liquid);unit.querySelector('.ph-tube-state').textContent=isCoffee?'Еталон: '+name:name;say('Індикатори: '+tested.size+' з 4');if(tested.size===4){$('interpretationNote').textContent='Оберіть середовище за спостереженнями. Після цього стане доступним вимірювання pH.';$('mediumAnswer').focus({preventScroll:true});}sync();},650);
+  setTimeout(()=>{if(g!==generation)return;tested.add(key);busy=false;unit.classList.remove('is-dosing');const [name,color]=sample()[key];const isCoffee=sampleId==='coffee';const liquid=isCoffee?'#70432b':name==='Безбарвний'?'#dbeafe':color;unit.querySelector('.tube-liquid').setAttribute('fill',liquid);unit.querySelector('.tube-meniscus').setAttribute('fill',liquid);unit.querySelector('.ph-tube-state').textContent=isCoffee?'Еталон: '+name:name;say('Індикатори: '+tested.size+' з 4');if(tested.size===4){$('interpretationNote').textContent='Оберіть середовище за спостереженнями. Після цього стане доступним вимірювання pH.';}sync();if(tested.size===4)$('mediumAnswer').focus({preventScroll:true});},650);
 }
 function measure(){
   if($('runExperiment').disabled)return;answer=$('mediumAnswer').value;busy=true;const g=++generation;sync();$('probeStatus').textContent='Занурюємо електрод…';$('phDisplay').textContent='…';say('Вимірюємо pH…');
