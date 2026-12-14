@@ -614,3 +614,13 @@
     .guide-parts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:16px 0}
     .guide-note {background:var(--primary-soft);padding:12px 14px;border-radius:10px}
     @media(max-width:760px){.guide-parts{grid-template-columns:1fr}.guide-body{padding:14px}}
+
+/* Independent observations and optional reference answers. */
+.student-work { margin:16px 0; display:grid; gap:8px; }
+.student-work p { color:var(--muted); margin:0 0 4px; line-height:1.6; }
+.student-work .field-label { margin-top:5px; }
+.student-work textarea { width:100%; min-width:0; }
+.result-reference { margin:16px 0 0; box-shadow:none; }
+.result-reference .result-grid { margin-top:0; }
+.practical-use { margin:18px 0 0; }
+.practical-use .guide-parts { margin-top:0; }

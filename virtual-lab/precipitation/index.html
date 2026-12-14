@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Утворення осаду | Віртуальна лабораторія</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=2"><link rel="stylesheet" href="./precipitation.css?v=9">
+  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=2"><link rel="stylesheet" href="./precipitation.css?v=10">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any"><link rel="icon" type="image/png" href="../../assets/favicon.png?v=20261014-atom" sizes="192x192">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -42,7 +42,7 @@
                   <li>Оберіть пару розчинів. Визначте, які йони містяться в кожному з них. За таблицею розчинності спрогнозуйте, чи утвориться осад.</li>
                   <li>Оберіть прогноз. Увімкніть «Погляд на йони» й розгляньте склад розчину до додавання реактиву.</li>
                   <li>Натисніть «Провести дослід» або додавайте реактив по одній краплі. Порівняйте зміни в пробірці та в йонній моделі.</li>
-                  <li>Зіставте результат із прогнозом. Запишіть, які йони утворили осад, а які залишилися в розчині. Якщо осаду немає, поясніть чому.</li>
+                  <li>Запишіть власні спостереження, рівняння та пояснення. Звірте їх зі зразком, сформулюйте висновок і додайте запис до журналу.</li>
                 </ol>
               </div>
               <div>
@@ -129,7 +129,7 @@
             <div id="mysteryControls" hidden>
               <p class="eyebrow">Міні-квест</p>
               <h2>Невідома пробірка</h2>
-              <p class="panel-lead">Додайте три краплі реактиву. За початковим кольором розчину та змінами в пробірці визначте, розчин якої речовини в ній був. Маєте дві спроби.</p>
+              <p class="panel-lead">Додайте три краплі реактиву. За початковим кольором розчину та змінами в пробірці визначте серед запропонованих варіантів, розчин якої речовини в ній був. Маєте дві спроби.</p>
               <div class="mystery-card">
                 <div class="mystery-card-head">
                   <strong id="mysteryTubeLabel">Пробірка №1</strong>
@@ -206,6 +206,18 @@
             </div>
             <span class="status-badge" id="predictionResult"></span>
           </div>
+          <div class="student-work">
+            <p>Спочатку запишіть власні спостереження та спробуйте скласти рівняння. Потім звірте записи зі зразком. Якщо реакція не відбувається, поясніть чому.</p>
+            <label class="field-label" for="studentObservation">Мої спостереження</label>
+            <textarea class="precip-textarea" id="studentObservation" rows="3" placeholder="Що змінилося в пробірці?"></textarea>
+            <label class="field-label" for="studentEquations">Мої рівняння</label>
+            <textarea class="precip-textarea" id="studentEquations" rows="3" placeholder="Молекулярне та скорочене йонне рівняння або пояснення відсутності реакції"></textarea>
+            <label class="field-label" for="studentReason">Моє пояснення</label>
+            <textarea class="precip-textarea" id="studentReason" rows="3" placeholder="Які йони взаємодіяли? Які залишилися в розчині?"></textarea>
+          </div>
+          <details class="lab-guide result-reference" id="resultReference">
+            <summary>Звірити зі зразком</summary>
+            <div class="guide-body">
           <div class="result-grid">
             <div class="result-card result-card-full">
               <span class="result-label">Спостереження</span>
@@ -224,15 +236,29 @@
             <strong>Чому так?</strong>
             <p id="resultExplanation"></p>
           </div>
+            </div>
+          </details>
           <div class="precip-reflection">
             <label class="field-label" for="studentConclusion">Сформулюйте висновок</label>
             <textarea class="precip-textarea" id="studentConclusion" rows="3" placeholder="Запишіть, що ви спостерігали та який висновок можна зробити за результатами досліду."></textarea>
-            <small>До журналу перейдуть тема, рівняння, ваш прогноз або вибране спостереження та введений висновок. Пояснення додайте самостійно.</small>
+            <small>До журналу перейдуть тема, прогноз або вибране спостереження та ваші записи: рівняння, спостереження, пояснення і висновок. За потреби доповніть їх у журналі.</small>
             <button class="primary-button" type="button" id="recordExperiment">Додати до лабораторного журналу</button>
             <a href="../journal/" style="color:inherit">Відкрити журнал</a>
             <p id="recordNote" role="status"></p>
           </div>
         </section>
+        <details class="lab-guide practical-use">
+          <summary>Де це застосовують?</summary>
+          <div class="guide-body">
+            <div class="guide-parts">
+              <div><h3>Агрохімія</h3><p>Реакції осадження використовують у якісному аналізі йонів у ґрунтових витяжках і розчинах добрив. Склад складних проб потребує додаткових перевірок.</p></div>
+              <div><h3>Аналіз води</h3><p>Характерні осади допомагають виявляти окремі йони, наприклад хлорид-іони або сульфат-іони, за відповідних умов аналізу.</p></div>
+              <div><h3>Очищення стічних вод</h3><p>Деякі розчинені забруднювачі переводять у малорозчинні сполуки, які потім відокремлюють.</p></div>
+              <div><h3>Аналітична хімія</h3><p>Відмінності в розчинності використовують для якісного виявлення та розділення йонів.</p></div>
+            </div>
+            <p>Поміркуйте: чому для встановлення складу невідомої проби одного спостереження не завжди достатньо?</p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
@@ -245,6 +271,6 @@
   </footer>
   <script src="../../js/theme.js?v=20261014-menu3"></script>
   <script src="../draft.js"></script>
-  <script src="./precipitation.js?v=7"></script>
+  <script src="./precipitation.js?v=8"></script>
 </body>
 </html>

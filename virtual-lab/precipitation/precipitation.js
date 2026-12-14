@@ -217,11 +217,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const exp = experiments[currentExperiment];
         const topic = 'Утворення осаду. ' + exp.title + (mode === 'explore'
           ? '\nМій прогноз: ' + predictionLabels[predictionSelect.value] : '\nНевідома пробірка');
-        const seen = mode === 'mystery' ? answers[0].selectedOptions[0].textContent : '';
+        const seen = [mode === 'mystery' ? 'Обране спостереження: ' + answers[0].selectedOptions[0].textContent : '', studentObservation.value.trim()].filter(Boolean).join('\n');
         try {
           const data = labDraft.read();
-          data.rows = data.rows.filter(row => row.some(Boolean));
-          data.rows.push([topic,exp.molecular + '\n' + exp.ionic,seen,'',conclusionEl.value]);
+          data.rows = data.rows.filter(row => row.some(value => value.trim()));
+          data.rows.push([topic,studentEquations.value.trim(),seen,studentReason.value.trim(),conclusionEl.value.trim()]);
           labDraft.write(data);
           record.disabled = true;
           recordNote.textContent = 'Дослід додано. Подальші зміни внесіть у журналі.';
@@ -230,6 +230,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       };
       const conclusionEl = document.getElementById('studentConclusion');
+      const studentObservation = document.getElementById('studentObservation');
+      const studentEquations = document.getElementById('studentEquations');
+      const studentReason = document.getElementById('studentReason');
+      const resultReference = document.getElementById('resultReference');
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       let mode = 'explore';
       let currentExperiment = 'agcl';
@@ -1145,7 +1149,7 @@ document.addEventListener('DOMContentLoaded', () => {
           statusEl.textContent = 'Осад не утворився';
           molecularLabel.textContent = 'Результат змішування';
         }
-        observationEl.textContent = mode === 'mystery' ? 'Що ви спостерігаєте?' : exp.observation;
+        observationEl.textContent = 'Що ви спостерігаєте? Зафіксуйте зміни у власних записах.';
         if (mode === 'mystery') {
           lockAnswers(false);
           mysteryHint.textContent='Зафіксуйте спостереження, визначте речовину й оберіть результат реакції.';
@@ -1167,7 +1171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         predictionFeedback.dataset.state = correct ? 'correct' : 'review';
         predictionFeedback.innerHTML = correct
           ? `<strong>✓ Прогноз правильний.</strong><span>Ваш вибір: ${predictionLabels[prediction]}.</span>`
-          : `<strong>✕ Прогноз не підтвердився.</strong><span>Ваш вибір: ${predictionLabels[prediction]}. Фактичний результат: ${predictionLabels[exp.correct].toLowerCase()}.</span>`;
+          : `<strong>✕ Прогноз не підтвердився.</strong><span>Ваш вибір: ${predictionLabels[prediction]}. Зіставте спостереження зі зразком після власного запису.</span>`;
         resultPanel.hidden = false;
         setActiveStep(3);
       }
@@ -1196,6 +1200,10 @@ document.addEventListener('DOMContentLoaded', () => {
         molecularLabel.textContent = 'Молекулярне рівняння';
         ionicLabel.textContent = 'Скорочене йонне рівняння';
         conclusionEl.value = '';
+        studentObservation.value = '';
+        studentEquations.value = '';
+        studentReason.value = '';
+        resultReference.open = false;
         record.disabled = false;
         recordNote.textContent = '';
         runButton.disabled = false;
