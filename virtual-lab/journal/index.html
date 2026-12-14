@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../css/style.css?v=4">
   <link rel="stylesheet" href="../../css/section-hero.css?v=1">
   <link rel="stylesheet" href="../lab.css?v=2">
-  <link rel="stylesheet" href="./journal.css?v=6">
+  <link rel="stylesheet" href="./journal.css?v=7">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -37,17 +37,22 @@
     <div class="shell journal-hero-inner">
       
       <h1>Лабораторний журнал</h1>
-      <p>Додавайте записи з досліду «Утворення осаду» або заповнюйте їх вручну. Готовий журнал можна скопіювати, надрукувати або зберегти як PDF через меню друку браузера.</p>
+      <p>Оберіть дослід. Заповнюйте окремі журнали, зберігайте чернетки та готові роботи у PDF через меню друку браузера.</p>
     <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Віртуальна лабораторія</a></li><li><span aria-current="page">Лабораторний журнал</span></li></ol></nav>
 </div>
   </section>
 
   <section class="journal-workspace">
     <div class="shell">
+      <section class="journal-chooser no-print" aria-labelledby="chooseJournalTitle"><h2 id="chooseJournalTitle">Оберіть журнал досліду</h2><div class="journal-choice-grid"><a class="journal-choice" href="?experiment=precipitation"><span class="journal-kicker">Дослід 01</span><h3>Утворення осаду</h3><span>Відкрити журнал →</span></a>
+<a class="journal-choice" href="?experiment=ph"><span class="journal-kicker">Дослід 02</span><h3>Індикатори та pH</h3><span>Відкрити журнал →</span></a>
+<a class="journal-choice" href="?experiment=neutralization"><span class="journal-kicker">Дослід 03</span><h3>Кислота + луг</h3><span>Відкрити журнал →</span></a>
+<a class="journal-choice" href="?experiment=reaction-signs"><span class="journal-kicker">Дослід 04</span><h3>Ознаки хімічних реакцій</h3><span>Відкрити журнал →</span></a></div></section>
+      <div id="journalEditor" hidden>
       <div class="journal-toolbar no-print">
         <p>Чернетка зберігається лише в цьому браузері. Для роботи на іншому пристрої збережіть файл JSON і відкрийте його в журналі. На спільному комп’ютері після збереження роботи очистьте журнал і видаліть свої завантажені файли.</p>
         <p role="status" id="draftStatus"></p>
-        <p><a href="../precipitation/">До досліду «Утворення осаду»</a></p>
+        <p><a href="./">← Усі журнали</a> · <a id="backToExperiment" href="../precipitation/">До досліду</a></p>
         <div class="journal-toolbar-actions">
           <button class="secondary-button" id="downloadDraft">Зберегти чернетку</button>
           <button class="secondary-button" id="openDraft">Відкрити чернетку</button>
@@ -62,7 +67,7 @@
         <div class="journal-sheet-head">
           <div>
             <span class="journal-kicker">Chemistry Learning Hub</span>
-            <h2>Лабораторний журнал</h2>
+            <h2 id="journalWorkTitle">Лабораторний журнал</h2>
           </div>
           <div class="journal-date-field">
             <label for="journalDate">Дата виконання</label>
@@ -116,6 +121,7 @@
 
         <p class="journal-copy-note no-print" id="copyNote" aria-live="polite"></p>
       </article>
+      </div>
     </div>
   </section>
 </main>
@@ -123,7 +129,7 @@
 <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
 
 <script src="../../js/theme.js?v=20261014-menu3" defer></script>
-<script src="../draft.js" defer></script>
-<script src="./journal.js?v=5" defer></script>
+<script src="../draft.js?v=2" defer></script>
+<script src="./journal.js?v=6" defer></script>
 </body>
 </html>

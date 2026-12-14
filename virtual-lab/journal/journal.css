@@ -86,3 +86,10 @@
   .journal-reason + .printed-answer:not(:empty){border-top:1px solid #aaa}
 }
 @media print{html,body.journal-page,main{min-height:0!important;height:auto!important;margin:0!important;padding:0!important}}
+
+.journal-chooser[hidden],#journalEditor[hidden]{display:none!important}
+.journal-chooser h2{margin:0 0 20px;font-size:1.35rem}
+.journal-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.journal-choice{display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-soft)}
+.journal-choice h3{margin:0;font-size:1.15rem}.journal-choice>span:last-child{color:var(--primary-strong);font-size:.88rem;font-weight:650;margin-top:auto}.journal-choice:hover{border-color:var(--primary)}.journal-choice:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:600px){.journal-choice-grid{grid-template-columns:minmax(0,1fr);gap:12px}.journal-choice{padding:16px}}

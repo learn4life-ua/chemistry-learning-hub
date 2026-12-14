@@ -1,3 +1,15 @@
+const journalConfigs={"precipitation":{"title":"Утворення осаду","labels":["Реактиви, прогноз","Хімізм / рівняння","Спостереження та пояснення","Висновок"]},"ph":{"title":"Індикатори та pH","labels":["Розчин / прогноз","Індикатори та їх забарвлення","pH, середовище та пояснення","Висновок"]},"neutralization":{"title":"Кислота + луг","labels":["Реактиви / прогноз","Об’єм HCl та рівняння","pH, забарвлення та пояснення","Висновок"]},"reaction-signs":{"title":"Ознаки хімічних реакцій","labels":["Назва досліду / прогноз","Хімізм / рівняння","Ознаки та пояснення","Висновок"]}};
+const selectedJournal=new URLSearchParams(location.search).get('experiment');
+if(Object.hasOwn(journalConfigs,selectedJournal)) {
+const config=journalConfigs[selectedJournal];
+document.getElementById('journalEditor').hidden=false;
+document.querySelector('.journal-chooser').hidden=true;
+document.getElementById('journalWorkTitle').textContent='Лабораторний журнал. '+config.title;
+document.querySelector('.journal-hero h1').textContent=config.title;
+document.title=config.title+' | Лабораторний журнал';
+document.getElementById('backToExperiment').href='../'+selectedJournal+'/';
+const heads=document.querySelectorAll('.journal-table th');
+config.labels.forEach((label,i)=>heads[i+1].textContent=label);
 const printButton = document.getElementById('printJournal');
 const clearButton = document.getElementById('clearJournal');
 const copyButton = document.getElementById('copyJournal');
@@ -42,6 +54,14 @@ function createJournalRow() {
     <td><textarea class="journal-cell-input journal-row-conclusion" rows="3" aria-label="Висновок до досліду" placeholder="Короткий висновок за результатами досліду"></textarea></td>
     <td class="no-print"><button class="journal-remove-row" type="button" aria-label="Видалити рядок" title="Видалити рядок">×</button></td>
   `;
+  const fields=row.querySelectorAll('textarea');
+  const hints={
+    precipitation:['Реактиви та прогноз','Молекулярне та йонне рівняння','Колір, осад, прозорість','Які йони взаємодіють?','Висновок'],
+    ph:['Назва розчину та прогноз','Індикатори та їх забарвлення','pH і характер середовища','Поясніть результат','Висновок'],
+    neutralization:['Реактиви та прогноз','Об’єм HCl, рівняння реакції','pH, середовище, фенолфталеїн','Поясніть зміни','Висновок'],
+    'reaction-signs':['Назва досліду та прогноз','Рівняння за наявності','Спостережувані ознаки','Поясніть зміни','Висновок']
+  }[selectedJournal];
+  fields.forEach((field,i)=>{field.placeholder=hints[i];field.setAttribute('aria-label',hints[i]);});
   row.querySelector('.journal-remove-row').addEventListener('click', () => {
     row.remove();
     saveDraft();
@@ -67,7 +87,8 @@ function buildJournalText() {
   const group = studentGroup.value.trim() || 'Не вказано';
   const date = journalDate.value || 'Не вказано';
   const lines = [
-    'ЛАБОРАТОРНИЙ ЖУРНАЛ — CHEMISTRY LEARNING HUB',
+    'ЛАБОРАТОРНИЙ ЖУРНАЛ - CHEMISTRY LEARNING HUB',
+    config.title,
     `Здобувач освіти: ${name}`,
     `Група / клас: ${group}`,
     `Дата: ${date}`,
@@ -85,7 +106,7 @@ function buildJournalText() {
       const observation = row.querySelector('.journal-observation').value.trim() || '—';
       const rowConclusion = row.querySelector('.journal-row-conclusion').value.trim() || '—';
       lines.push(`${index + 1}. ${topic}`);
-      lines.push(`   Хімізм / рівняння: ${equation}`);
+      lines.push(`   ${config.labels[1]}: ${equation}`);
       lines.push(`   Спостереження: ${observation}`);
       lines.push(`   Пояснення: ${row.querySelector('.journal-reason').value.trim()}`);
       lines.push(`   Висновок: ${rowConclusion}`);
@@ -135,10 +156,12 @@ addRowButton.addEventListener('click', () => {
 });
 
 clearButton.addEventListener('click', () => {
-  if (!confirm('Очистити всі записи й видалити чернетку з цього браузера?')) return;
+  if (!confirm('Очистити записи лише цього журналу?')) return;
+  const sharedName=studentName.value, sharedGroup=studentGroup.value;
   clearJournal();
+  studentName.value=sharedName; studentGroup.value=sharedGroup;
   try {
-    localStorage.removeItem(labDraft.key);
+    labDraft.clear();
     statusNote.textContent = 'Журнал очищено.';
     blocked = false;
   } catch { statusNote.textContent = 'Не вдалося видалити локальні дані. Очистьте дані сайту в браузері.'; }
@@ -192,13 +215,13 @@ tableBody.addEventListener('input', event => {
 });
 restoreDraft();
 window.addEventListener('storage',e => {
-  if (e.key === labDraft.key || e.key === null) restoreDraft();
+  if (e.key === labDraft.key || e.key === labDraft.profileKey || e.key === null) restoreDraft();
 });
 window.addEventListener('pageshow',e => { if (e.persisted) restoreDraft(); });
 document.querySelector('.journal-sheet').addEventListener('input',saveDraft);
 document.getElementById('downloadDraft').onclick = () => {
   const link = document.createElement('a');
-  link.download = 'Chemistry-journal.json';
+  link.download = 'Chemistry-journal-'+selectedJournal+'.json';
   link.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href),30000);
@@ -216,6 +239,8 @@ fileInput.onchange = async () => {
     blocked = false;
     saveDraft();
   } catch {
-    statusNote.textContent = 'Файл не розпізнано. Виберіть чернетку JSON, збережену в журналі.';
+    statusNote.textContent = 'Файл не розпізнано. Виберіть чернетку JSON саме цього досліду.';
   }
 };
+
+}
