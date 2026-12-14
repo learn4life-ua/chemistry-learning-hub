@@ -28,13 +28,14 @@ function sync(){
   reagentButtons.forEach(b=>b.disabled=!filled||busy||tested.has(b.dataset.indicator));
   $('mediumAnswer').disabled=tested.size!==4||busy||measured;
   $('runExperiment').disabled=tested.size!==4||!$('mediumAnswer').value||busy||measured;
+  $('runExperiment').textContent=measured?'pH виміряно':'Занурити електрод і виміряти pH';
   $('recordExperiment').disabled=!measured||saved;
   $('coffeeWarning').hidden=sampleId!=='coffee'||!filled;
 }
 function reset(){
   generation++;filled=false;busy=false;measured=false;saved=false;prediction='';answer='';tested.clear();
   $('predictionSelect').value='';$('mediumAnswer').value='';$('phDisplay').textContent='--.--';$('sampleBadge').textContent=title();
-  $('sourceLiquid').setAttribute('fill',sourceColor());$('phProbe').classList.remove('is-lowered');
+  $('sourceLiquid').setAttribute('fill',sourceColor());$('sourceMeniscus').setAttribute('fill',sourceColor());$('phProbe').setAttribute('transform','translate(0 0)');$('phCable').setAttribute('d','M160 106 C190 106 187 20 234 20 L234 42');$('probeStatus').textContent='Електрод над розчином';
   $('resultPanel').hidden=true;$('recordNote').textContent='';fields.forEach(f=>f.value='');
   $('predictionFeedback').textContent='Оберіть прогноз, щоб розпочати дослід.';
   $('interpretationNote').textContent='Спочатку дослідіть усі чотири порції.';
@@ -46,7 +47,7 @@ function newUnknown(){
   if(!mysteryBag.length){mysteryBag=['hcl','vinegar','water','soda','naoh'];for(let i=mysteryBag.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[mysteryBag[i],mysteryBag[k]]=[mysteryBag[k],mysteryBag[i]];}if(mysteryBag.at(-1)===sampleId)[mysteryBag[0],mysteryBag[mysteryBag.length-1]]=[mysteryBag.at(-1),mysteryBag[0]];}
   sampleId=mysteryBag.pop();mysteryNumber++;reset();
 }
-function setMode(next){if(next===mode)return;mode=next;$('knownMode').setAttribute('aria-pressed',String(mode==='known'));$('unknownMode').setAttribute('aria-pressed',String(mode==='unknown'));document.querySelector('.ph-samples').hidden=mode==='unknown';$('initialPrediction').hidden=mode==='unknown';$('unknownControls').hidden=mode==='known';$('choiceTitle').textContent=mode==='known'?'Оберіть досліджуваний розчин':'Дослідіть невідомий розчин';if(mode==='unknown')newUnknown();else{sampleId='hcl';reset();}}
+function setMode(next){if(next===mode)return;mode=next;document.querySelector('.ph-steps').hidden=mode==='unknown';$('knownMode').setAttribute('aria-pressed',String(mode==='known'));$('unknownMode').setAttribute('aria-pressed',String(mode==='unknown'));document.querySelector('.ph-samples').hidden=mode==='unknown';$('initialPrediction').hidden=mode==='unknown';$('unknownControls').hidden=mode==='known';$('choiceTitle').textContent=mode==='known'?'Оберіть досліджуваний розчин':'Дослідіть невідомий розчин';if(mode==='unknown')newUnknown();else{sampleId='hcl';reset();}}
 function fill(){
   if($('fillTubes').disabled)return;
   prediction=$('predictionSelect').value;filled=true;busy=true;const g=++generation;step(2);say('Розподіляємо зразок…');sync();
@@ -55,11 +56,14 @@ function fill(){
 }
 function dose(button){
   if(button.disabled)return;const key=button.dataset.indicator, unit=button.closest('.ph-tube-unit'), g=generation;busy=true;unit.classList.add('is-dosing');say('Додаємо індикатор…');sync();
-  setTimeout(()=>{if(g!==generation)return;tested.add(key);busy=false;unit.classList.remove('is-dosing');const [name,color]=sample()[key];const isCoffee=sampleId==='coffee';const liquid=isCoffee?'#70432b':name==='Безбарвний'?'#dbeafe':color;unit.querySelector('.tube-liquid').setAttribute('fill',liquid);unit.querySelector('.tube-meniscus').setAttribute('fill',liquid);unit.querySelector('.ph-tube-state').textContent=isCoffee?'Еталон: '+name:name;say('Індикатори: '+tested.size+' з 4');if(tested.size===4)$('interpretationNote').textContent='Оберіть середовище за спостереженнями, потім виміряйте pH.';sync();},650);
+  setTimeout(()=>{if(g!==generation)return;tested.add(key);busy=false;unit.classList.remove('is-dosing');const [name,color]=sample()[key];const isCoffee=sampleId==='coffee';const liquid=isCoffee?'#70432b':name==='Безбарвний'?'#dbeafe':color;unit.querySelector('.tube-liquid').setAttribute('fill',liquid);unit.querySelector('.tube-meniscus').setAttribute('fill',liquid);unit.querySelector('.ph-tube-state').textContent=isCoffee?'Еталон: '+name:name;say('Індикатори: '+tested.size+' з 4');if(tested.size===4){$('interpretationNote').textContent='Оберіть середовище за спостереженнями. Після цього стане доступним вимірювання pH.';$('mediumAnswer').focus({preventScroll:true});}sync();},650);
 }
 function measure(){
-  if($('runExperiment').disabled)return;answer=$('mediumAnswer').value;busy=true;const g=++generation;sync();$('phProbe').classList.add('is-lowered');$('phDisplay').textContent='…';say('Вимірюємо pH…');
-  setTimeout(()=>{if(g!==generation)return;busy=false;measured=true;const s=sample(),correct=answer===s.medium;$('phDisplay').textContent=formatPh(s.ph);say('Вимірювання завершено');$('resultPh').textContent='pH ≈ '+formatPh(s.ph);$('resultMedium').textContent=s.mediumLabel;$('resultSample').textContent=title();$('resultNote').textContent=mode==='known'?s.note:'Завдання - визначити середовище, а не встановити речовину за одним показником.';
+  if($('runExperiment').disabled)return;answer=$('mediumAnswer').value;busy=true;const g=++generation;sync();$('probeStatus').textContent='Занурюємо електрод…';$('phDisplay').textContent='…';say('Вимірюємо pH…');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const started=performance.now();
+  function lower(now){if(g!==generation)return;const t=reduced?1:Math.min(1,(now-started)/550);const y=72*(1-Math.pow(1-t,3));$('phProbe').setAttribute('transform','translate(0 '+y+')');$('phCable').setAttribute('d','M160 106 C190 106 187 '+(20+y*.4)+' 234 '+(20+y)+' L234 '+(42+y));if(t<1)requestAnimationFrame(lower);else $('probeStatus').textContent='Електрод занурено у вихідний розчин';}
+  requestAnimationFrame(lower);
+  setTimeout(()=>{if(g!==generation)return;busy=false;measured=true;const s=sample(),correct=answer===s.medium;$('phDisplay').textContent=formatPh(s.ph);$('probeStatus').textContent='Електрод занурено · показ стабілізувався';say('Вимірювання завершено');$('resultPh').textContent='pH ≈ '+formatPh(s.ph);$('resultMedium').textContent=s.mediumLabel;$('resultSample').textContent=title();$('resultNote').textContent=mode==='known'?s.note:'Завдання - визначити середовище, а не встановити речовину за одним показником.';
   const ids={universal:'universal',litmus:'litmus',methyl:'methyl',phenol:'phenol'};for(const key of keys){$(ids[key]+'Text').textContent=s[key][0];$(ids[key]+'Patch').style.background=s[key][1];}
   $('resultExplanation').textContent='За 25 °C pH '+(s.ph<7?'менший за 7':s.ph>7?'більший за 7':'дорівнює 7')+', тому середовище '+(s.medium==='acidic'?'кисле':s.medium==='basic'?'лужне':'нейтральне')+'. Індикатори мають різні інтервали переходу забарвлення.';
   $('predictionResult').textContent=correct?'Висновок підтвердився':'Перегляньте висновок';$('predictionResult').dataset.state=correct?'correct':'review';$('interpretationNote').textContent='Ваш висновок: '+labels[answer]+'. Результат: '+s.mediumLabel+'.';
