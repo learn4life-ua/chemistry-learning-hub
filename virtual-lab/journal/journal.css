@@ -95,8 +95,8 @@
 @media(max-width:600px){.journal-choice-grid{grid-template-columns:minmax(0,1fr);gap:12px}.journal-choice{padding:16px}}
 
 /* Shared journal design: one set of fields, responsive screen and classic print. */
-.journal-page{--journal-accent:#087361;--journal-stripe:#1da58a;--journal-button:#087361;--journal-danger:#a62335}
-html[data-theme="dark"] .journal-page{--journal-accent:#5dd6b9;--journal-stripe:#5dd6b9;--journal-button:#087361;--journal-danger:#ffacb5}
+.journal-page{--journal-accent:var(--primary-strong);--journal-stripe:var(--primary);--journal-danger:#a62335}
+html[data-theme="dark"] .journal-page{--journal-danger:#ffacb5}
 .journal-hero{background:var(--page-hero-background);border-bottom:1px solid var(--page-hero-border);padding:0}
 .journal-hero-inner{padding:22px 0 0}
 .journal-hero .journal-hero-kicker{color:var(--journal-accent);font-size:.78rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
@@ -108,7 +108,7 @@ html[data-theme="dark"] .journal-page{--journal-accent:#5dd6b9;--journal-stripe:
 .journal-page .hub-breadcrumbs [aria-current=page]{color:var(--ink)}
 .journal-workspace{padding:24px 0 40px}
 .journal-chooser h2{margin-bottom:16px}
-.journal-choice{position:relative;overflow:hidden;padding:20px;border-top:4px solid var(--journal-stripe);gap:8px}
+.journal-choice{position:relative;overflow:hidden;padding:20px;border-top:1px solid var(--line);gap:8px}
 .journal-choice p{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0 0 8px}
 .journal-kicker,.journal-choice>span:last-child{color:var(--journal-accent)}
 .journal-choice:hover{border-color:var(--journal-accent)}
@@ -118,7 +118,7 @@ html[data-theme="dark"] .journal-page{--journal-accent:#5dd6b9;--journal-stripe:
 .journal-toolbar-nav a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
 .journal-toolbar-actions{width:100%;flex:initial;gap:8px}
 .journal-toolbar-actions button{min-height:44px;white-space:normal}
-.journal-toolbar-actions .primary-button{background:var(--journal-button);color:#fff;box-shadow:none}
+.journal-toolbar-actions .primary-button{color:#fff}
 .journal-toolbar-actions .journal-clear{color:var(--journal-danger);margin-inline-start:auto}
 .journal-storage-help{width:100%;border-top:1px solid var(--line);padding-top:4px}
 .journal-storage-help summary{color:var(--journal-accent);cursor:pointer;font-size:.85rem;font-weight:650;min-height:44px;padding:12px 0}
@@ -178,3 +178,17 @@ html[data-theme="dark"] .journal-page{--journal-accent:#5dd6b9;--journal-stripe:
   .journal-date-field{width:auto;min-width:150px}
   .journal-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Match the established hub hero and use the shared purple design tokens. */
+.journal-hero.cashbrain-hero .journal-hero-inner{padding:0}
+.journal-hero.cashbrain-hero .hub-breadcrumbs{margin-top:16px}
+.journal-choice{border-radius:22px;background:var(--surface);box-shadow:var(--shadow-soft)}
+.journal-choice .journal-kicker{align-self:flex-start;padding:5px 10px;border:1px solid color-mix(in srgb,var(--primary) 16%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--primary) 6%,var(--surface));color:var(--primary-strong);margin-bottom:8px}
+.journal-choice h3{font-size:clamp(1.2rem,2vw,1.45rem)}
+.journal-detail-page .journal-hero .journal-hero-grid{display:block!important;min-height:0!important}
+.journal-detail-page .journal-hero .journal-hero-visual{display:none!important}
+.journal-detail-page .journal-hero-inner{padding:0}
+.journal-detail-page .journal-hero h1{max-width:900px!important}
+.journal-detail-page .journal-hero .section-lead{margin-bottom:0!important}
+.journal-detail-page #journalHeroDescription[hidden]{display:none!important}
+@media print{.journal-hero.cashbrain-hero,.journal-detail-page .journal-hero{display:none!important}}
