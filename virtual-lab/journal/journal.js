@@ -6,6 +6,15 @@ document.getElementById('journalEditor').hidden=false;
 document.querySelector('.journal-chooser').hidden=true;
 document.getElementById('journalWorkTitle').textContent='Лабораторний журнал. '+config.title;
 document.querySelector('.journal-hero h1').textContent=config.title;
+document.getElementById('journalHeroKicker').textContent='Лабораторний журнал · Дослід 0'+(Object.keys(journalConfigs).indexOf(selectedJournal)+1);
+document.getElementById('journalHeroLead').textContent='Записуйте спостереження, пояснення та висновки за результатами цього досліду.';
+const currentCrumb=document.querySelector('.hub-breadcrumbs [aria-current="page"]');
+const previous=document.createElement('a');
+previous.href='./';previous.textContent='Лабораторний журнал';
+currentCrumb.replaceWith(previous);
+const crumb=document.createElement('li');
+const crumbText=document.createElement('span');crumbText.setAttribute('aria-current','page');crumbText.textContent=config.title;crumb.append(crumbText);
+previous.closest('ol').append(crumb);
 document.title=config.title+' | Лабораторний журнал';
 document.getElementById('backToExperiment').href='../'+selectedJournal+'/';
 const heads=document.querySelectorAll('.journal-table th');
@@ -46,6 +55,7 @@ function updateRowNumbers() {
 
 function createJournalRow() {
   const row = document.createElement('tr');
+  row.setAttribute('role','row');
   row.innerHTML = `
     <td class="journal-row-number"></td>
     <td><textarea class="journal-cell-input journal-topic" rows="3" aria-label="Тема досліду" placeholder="Назва або тема"></textarea></td>
@@ -54,6 +64,7 @@ function createJournalRow() {
     <td><textarea class="journal-cell-input journal-row-conclusion" rows="3" aria-label="Висновок до досліду" placeholder="Короткий висновок за результатами досліду"></textarea></td>
     <td class="no-print"><button class="journal-remove-row" type="button" aria-label="Видалити рядок" title="Видалити рядок">×</button></td>
   `;
+  [...row.cells].forEach(cell=>cell.setAttribute('role','cell'));
   const fields=row.querySelectorAll('textarea');
   const hints={
     precipitation:['Реактиви та прогноз','Молекулярне та йонне рівняння','Колір, осад, прозорість','Які йони взаємодіють?','Висновок'],
@@ -61,7 +72,13 @@ function createJournalRow() {
     neutralization:['Реактиви та прогноз','Об’єм HCl, рівняння реакції','pH, середовище, фенолфталеїн','Поясніть зміни','Висновок'],
     'reaction-signs':['Назва досліду та прогноз','Рівняння за наявності','Спостережувані ознаки','Поясніть зміни','Висновок']
   }[selectedJournal];
-  fields.forEach((field,i)=>{field.placeholder=hints[i];field.setAttribute('aria-label',hints[i]);});
+  fields.forEach((field,i)=>{
+    field.placeholder=hints[i];field.setAttribute('aria-label',hints[i]);
+    const label=document.createElement('label');
+    label.className='journal-field-wrapper';const labelText=document.createElement('span');labelText.className='journal-mobile-label';labelText.textContent=hints[i];label.append(labelText);
+    const cell=field.parentElement;
+    cell.insertBefore(label,field);label.append(field);
+  });
   row.querySelector('.journal-remove-row').addEventListener('click', () => {
     row.remove();
     saveDraft();

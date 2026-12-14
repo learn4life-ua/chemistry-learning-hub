@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../css/style.css?v=4">
   <link rel="stylesheet" href="../../css/section-hero.css?v=1">
   <link rel="stylesheet" href="../lab.css?v=2">
-  <link rel="stylesheet" href="./journal.css?v=7">
+  <link rel="stylesheet" href="./journal.css?v=8">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -33,34 +33,35 @@
 </header>
 
 <main>
-  <section class="journal-hero">
+  <section class="page-hero section-hero journal-hero" aria-labelledby="journalHeroTitle">
     <div class="shell journal-hero-inner">
       
-      <h1>Лабораторний журнал</h1>
-      <p>Оберіть дослід. Заповнюйте окремі журнали, зберігайте чернетки та готові роботи у PDF через меню друку браузера.</p>
+      <p class="eyebrow journal-hero-kicker" id="journalHeroKicker">Chemistry Learning Hub</p>
+      <h1 id="journalHeroTitle">Лабораторний журнал</h1>
+      <p class="section-lead" id="journalHeroLead">Фіксуйте результати досліджень, аналізуйте спостереження та зберігайте виконані лабораторні роботи.</p>
     <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Віртуальна лабораторія</a></li><li><span aria-current="page">Лабораторний журнал</span></li></ol></nav>
 </div>
   </section>
 
   <section class="journal-workspace">
     <div class="shell">
-      <section class="journal-chooser no-print" aria-labelledby="chooseJournalTitle"><h2 id="chooseJournalTitle">Оберіть журнал досліду</h2><div class="journal-choice-grid"><a class="journal-choice" href="?experiment=precipitation"><span class="journal-kicker">Дослід 01</span><h3>Утворення осаду</h3><span>Відкрити журнал →</span></a>
-<a class="journal-choice" href="?experiment=ph"><span class="journal-kicker">Дослід 02</span><h3>Індикатори та pH</h3><span>Відкрити журнал →</span></a>
-<a class="journal-choice" href="?experiment=neutralization"><span class="journal-kicker">Дослід 03</span><h3>Кислота + луг</h3><span>Відкрити журнал →</span></a>
-<a class="journal-choice" href="?experiment=reaction-signs"><span class="journal-kicker">Дослід 04</span><h3>Ознаки хімічних реакцій</h3><span>Відкрити журнал →</span></a></div></section>
+      <section class="journal-chooser no-print" aria-labelledby="chooseJournalTitle"><h2 id="chooseJournalTitle">Оберіть журнал досліду</h2><div class="journal-choice-grid"><a class="journal-choice" href="?experiment=precipitation"><span class="journal-kicker">Дослід 01</span><h3>Утворення осаду</h3><p>Реактиви, рівняння та спостереження.</p><span>Відкрити журнал →</span></a>
+<a class="journal-choice" href="?experiment=ph"><span class="journal-kicker">Дослід 02</span><h3>Індикатори та pH</h3><p>Забарвлення індикаторів і середовище розчинів.</p><span>Відкрити журнал →</span></a>
+<a class="journal-choice" href="?experiment=neutralization"><span class="journal-kicker">Дослід 03</span><h3>Кислота + луг</h3><p>Зміни pH та процес нейтралізації.</p><span>Відкрити журнал →</span></a>
+<a class="journal-choice" href="?experiment=reaction-signs"><span class="journal-kicker">Дослід 04</span><h3>Ознаки хімічних реакцій</h3><p>Спостереження, пояснення та висновки.</p><span>Відкрити журнал →</span></a></div><p class="journal-local-note">Записи кожного журналу зберігаються окремо в цьому браузері.</p></section>
       <div id="journalEditor" hidden>
       <div class="journal-toolbar no-print">
-        <p>Чернетка зберігається лише в цьому браузері. Для роботи на іншому пристрої збережіть файл JSON і відкрийте його в журналі. На спільному комп’ютері після збереження роботи очистьте журнал і видаліть свої завантажені файли.</p>
+        <nav class="journal-toolbar-nav" aria-label="Навігація журналу"><a href="./">← Усі журнали</a><a id="backToExperiment" href="../precipitation/">До досліду →</a></nav>
         <p role="status" id="draftStatus"></p>
-        <p><a href="./">← Усі журнали</a> · <a id="backToExperiment" href="../precipitation/">До досліду</a></p>
         <div class="journal-toolbar-actions">
           <button class="secondary-button" id="downloadDraft">Зберегти чернетку</button>
           <button class="secondary-button" id="openDraft">Відкрити чернетку</button>
           <input type="file" id="draftFile" accept=".json,application/json" hidden>
-          <button class="secondary-button" id="clearJournal" type="button">Очистити</button>
           <button class="secondary-button" id="copyJournal" type="button">Копіювати текст</button>
           <button class="primary-button" id="printJournal" type="button">Друк / PDF</button>
+          <button class="secondary-button journal-clear" id="clearJournal" type="button">Очистити</button>
         </div>
+        <details class="journal-storage-help"><summary>Як зберігаються мої записи?</summary><p>Чернетка зберігається лише в цьому браузері. Для роботи на іншому пристрої збережіть файл JSON і відкрийте його у відповідному журналі. На спільному комп’ютері після збереження робіт очистьте журнали та спільні дані (у налаштуваннях браузера для цього сайту), а також видаліть свої завантажені файли.</p></details>
       </div>
 
       <article class="journal-sheet" aria-label="Форма лабораторного журналу">
@@ -94,21 +95,21 @@
           <button class="secondary-button no-print" id="addJournalRow" type="button">+ Додати рядок</button>
         </div>
 
-        <p class="journal-swipe-note no-print">На вузькому екрані проведіть пальцем по таблиці, щоб переглянути всі поля.</p>
+        <p class="journal-swipe-note no-print">На вузькому екрані кожен запис відображається як окрема картка. Для PDF використовується таблиця.</p>
 
         <div class="journal-table-wrap">
-          <table class="journal-table">
-            <thead>
-              <tr>
-                <th class="journal-col-number">№</th>
-                <th>Тема досліду</th>
-                <th>Хімізм / рівняння</th>
-                <th>Спостереження та пояснення</th>
-                <th>Висновок</th>
-                <th class="journal-col-remove no-print">×</th>
+          <table class="journal-table" role="table" aria-label="Журнал спостережень">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col" class="journal-col-number">№</th>
+                <th role="columnheader" scope="col">Тема досліду</th>
+                <th role="columnheader" scope="col">Хімізм / рівняння</th>
+                <th role="columnheader" scope="col">Спостереження та пояснення</th>
+                <th role="columnheader" scope="col">Висновок</th>
+                <th role="columnheader" scope="col" class="journal-col-remove no-print">×</th>
               </tr>
             </thead>
-            <tbody id="journalTableBody"></tbody>
+            <tbody id="journalTableBody" role="rowgroup"></tbody>
           </table>
         </div>
 
@@ -130,6 +131,6 @@
 
 <script src="../../js/theme.js?v=20261014-menu3" defer></script>
 <script src="../draft.js?v=2" defer></script>
-<script src="./journal.js?v=6" defer></script>
+<script src="./journal.js?v=7" defer></script>
 </body>
 </html>
