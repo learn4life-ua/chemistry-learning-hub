@@ -29,22 +29,6 @@ const CROSSWORDS = {
   const cwSelect = $("crosswordSelect");
   const cwFeedback = $("cwFeedback");
   const saved = new Map();
-  const STORAGE_KEY = "clh-crosswords-v2";
-  function persistProgress(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(saved))); }
-    catch (_) { /* Розгадування працює навіть без доступу до сховища. */ }
-  }
-  function loadProgress(){
-    try {
-      const snapshot=JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      for(const key of Object.keys(CROSSWORDS)){
-        const value=snapshot?.[key];
-        if(value && typeof value==="object" && value.letters && typeof value.letters==="object"){
-          saved.set(key,{letters:value.letters,hints:Math.max(0,Number(value.hints)||0)});
-        }
-      }
-    } catch (_) { /* Пошкоджені або заборонені локальні дані ігноруються. */ }
-  }
   let cwKey = "basics";
   let cwWords, cwMap, cwInputs = new Map(), cwActive = 0, cwHints = 0, cwStart = new Map();
 
@@ -80,7 +64,7 @@ const CROSSWORDS = {
   function saveCrossword() {
     if (!cwWords) return;
     saved.set(cwKey, { letters: Object.fromEntries([...cwInputs].map(([k,v]) => [k,v.value])), hints: cwHints });
-    persistProgress();
+
   }
   function showClues() {
     for (const [direction,target] of [["a",$("cluesAcross")],["d",$("cluesDown")]]) {
@@ -256,13 +240,17 @@ const CROSSWORDS = {
     input.focus();
   });
   $("cwReset").addEventListener("click",()=>{
-    saved.delete(cwKey);persistProgress();renderCrossword();
+    saved.delete(cwKey);renderCrossword();
   });
   cwSelect.addEventListener("change",()=>{
     saveCrossword();cwKey=cwSelect.value;renderCrossword();
   });
 
-  
-loadProgress();
+
+const task=Number(new URLSearchParams(location.search).get('task'));
+if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&task>=0&&task<cwSelect.options.length){
+ cwSelect.selectedIndex=task;cwKey=cwSelect.value;
+ window.addEventListener('load',()=>{const el=$('crosswordTitle');el.style.scrollMarginTop='126px';el.scrollIntoView({block:'start'})});
+}
 renderCrossword();
 })();

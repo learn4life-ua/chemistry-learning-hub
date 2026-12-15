@@ -1,0 +1,59 @@
+.challenge{padding-block:22px;scroll-margin-top:110px;color:var(--ink)}
+.challenge [hidden],#feedback:empty,#log:empty,#near:empty{display:none!important}
+.challenge :is(.switches,.playTop,#tools,#choices){display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.challenge .playTop{justify-content:space-between;margin-bottom:16px}
+.challenge :is(button,select){font-family:inherit;cursor:pointer}
+.challenge .puzzle-button{min-height:46px}
+.challenge :is(select,#choices label){border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.9rem;font-weight:600;padding:11px 14px;border-radius:11px;cursor:pointer;max-width:100%}
+.challenge #choices label:has(:checked),#tools button[aria-pressed=true]{border-color:var(--primary);color:var(--primary-strong);background:var(--primary-soft)}
+.challenge input{accent-color:var(--primary)}
+.challenge #play{margin-top:18px;line-height:1.55;font-size:.92rem}
+.challenge #choices,.challenge #decision{margin:14px 0}
+#bench{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px 28px}
+#bench>*{min-width:0}
+#challenge .rackBox{text-align:center}
+#rack{display:block;width:100%;max-width:400px;margin:auto;background:linear-gradient(135deg,#f5f5ff,#e0e3f6);border-radius:18px}
+.rackBox:has(#dose:enabled) canvas{cursor:pointer}
+#challenge #dose{margin-top:10px;width:100%;max-width:400px}
+#challenge :is(#near,#prompt,#probePlan){font-weight:700;margin:12px 0}
+#probePlan{color:var(--primary-strong)}
+#challenge #tools button{flex:1;padding:10px 5px;min-width:82px}
+#tools button:before{display:block;content:"";margin:0 auto 9px;width:46px;height:65px;clip-path:polygon(26% 0,74% 0,74% 20%,68% 20%,68% 32%,96% 42%,96% 96%,90% 100%,10% 100%,4% 96%,4% 42%,32% 32%,32% 20%,26% 20%);background:linear-gradient(#303550 20%,transparent 20%),linear-gradient(90deg,#452213,#b57239 17%,#ffe0a6 23%,#88451d 38%,#5c2b10 80%,#a5622b 92%,#482512)}
+#challenge #labLink{margin-top:14px}
+#challenge :is(#why,#how,#log li){padding:12px 15px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--line);margin:12px 0}
+#challenge #how summary{cursor:pointer;font-weight:650}
+#challenge :is(#why,#how) :is(ul,ol){padding-left:20px}
+#challenge :is(#why,#how) li,#challenge #why h3{margin:8px 0}
+#challenge #log{list-style:none;padding:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+#challenge #log li{margin:0;color:var(--primary-strong);font-weight:600;background:var(--primary-soft)}
+.puzzles-page .puzzle-catalog-card.code-card{grid-column:1/-1;min-height:0}
+@media(max-width:760px){.puzzles-page .catalog-hero .section-hero-visual{display:none!important}.puzzles-page .catalog-hero,.puzzles-page .catalog-hero .section-hero-grid{min-height:0!important}.challenge button{flex:auto}#challenge #bench{display:flex;flex-direction:column;align-items:stretch;gap:10px}#challenge #tools button{min-width:70px}#tools button:before{height:45px;width:33px}#challenge #choices label{flex:auto}}
+
+html[data-theme="dark"] #challenge .puzzle-button.primary{color:var(--surface)}
+#challenge #feedback:empty{display:none}
+#challenge #workspace:has(#bench:not([hidden])){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(20px,4vw,64px);align-items:start;grid-template-rows:auto auto 1fr}
+#challenge #workspace #bench:not([hidden]){display:contents}
+#workspace .rackBox{grid-column:2;grid-row:1/4}
+#workspace #log,#workspace #response,#workspace #bench>div:first-child{grid-column:1}
+#challenge #log{grid-template-columns:1fr;margin:0}
+#challenge #play .game-top{margin-bottom:10px}
+#challenge #instruction{font-size:1rem;margin:0}
+#challenge #decisionText h3{font-size:1.08rem;line-height:1.4;margin:8px 0}
+#verified{margin:16px 0 0;font-weight:600;color:var(--ink)}
+#challenge #decision{margin:12px 0}
+#challenge #response .switches:has(#checkAnswer[hidden]) #clue:enabled{color:var(--primary-strong);border-color:transparent;padding:4px 0;min-height:32px;background:transparent;flex:none}
+#challenge #probePlan{margin-top:0}
+@media(max-width:760px){
+ #challenge #workspace:has(#bench:not([hidden])){display:block}
+ #workspace .rackBox{margin:12px 0}
+ #challenge #decisionText h3{font-size:1rem}
+}
+
+#challenge #handbook{margin:12px 0;padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface-muted)}
+#handbook summary{cursor:pointer;font-weight:650}
+#handbook dt{font-weight:700;color:var(--primary-strong);margin-top:12px}
+#handbook dd{margin:3px 0}
+#challenge #story{margin-bottom:10px}
+#challenge #choices.evidence{display:grid;grid-template-columns:1fr}
+#challenge #choices.evidence label{display:flex;align-items:center;gap:12px}
+#challenge .evidence input{flex:none}

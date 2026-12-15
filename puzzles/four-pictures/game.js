@@ -24,6 +24,12 @@
   const input = $('extraInput'), visual = $('extraVisual'), feedback = $('extraFeedback');
   const states = tasks.map(() => ({ answer: '', solved: false, hinted: false }));
   let index = 0;
+ const clues=['Зверніть увагу на агрегатні стани.','Деякі з цих матеріалів складаються з атомів одного елемента.','Що є основою більшості сталей?','Подумайте про властивості матеріалу.','Шукайте спільну приправу.','Чи видно окремі компоненти суміші?'];
+ const task=Number(new URLSearchParams(location.search).get('task'));
+if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&task>=0&&task<tasks.length){
+ index=task;
+ window.addEventListener('load',()=>{const el=$('extraTitle');el.style.scrollMarginTop='126px';el.scrollIntoView({block:'start'})});
+}
   const normalize = text => text.normalize('NFC').trim().toLocaleUpperCase('uk-UA');
   const score = () => states.filter(state => state.solved).length;
   function message(text, mood = '') {
@@ -40,7 +46,7 @@
     input.disabled = state.solved;
     input.removeAttribute('aria-invalid');
     $('extraCheck').disabled = state.solved;
-    $('extraHint').disabled = state.solved || state.hinted;
+    $('extraHint').disabled = state.solved || state.hinted>=2;
     $('extraPrev').disabled = index === 0;
     $('extraNext').disabled = index === tasks.length - 1;
     $('fourWordLength').textContent = `${task.word.length} ${task.word.length === 4 ? 'літери' : 'літер'}`;
@@ -74,7 +80,7 @@
       else button.removeAttribute('aria-current');
     });
     if (state.solved) message(`Правильно: ${task.word}. ${task.fact}`, 'success');
-    else if (state.hinted) message(`Підказка: ${task.hint}`);
+    else if (state.hinted) message(state.hinted===1?clues[index]:task.hint);
     else message('Що спільного між цими чотирма зображеннями?');
     $('fourCompletion').hidden = score() !== tasks.length;
     if (focus) {
@@ -113,8 +119,9 @@
   });
   input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
   $('extraHint').addEventListener('click', () => {
-    states[index].hinted = true; $('extraHint').disabled = true;
-    message(`Підказка: ${tasks[index].hint}`);
+    const count=++states[index].hinted;
+    $('extraHint').disabled=count>=2;
+    message(count===1?clues[index]:tasks[index].hint);
   });
   $('extraPrev').addEventListener('click', () => { if (index > 0) goTo(index - 1); });
   $('extraNext').addEventListener('click', () => { if (index < tasks.length - 1) goTo(index + 1); });

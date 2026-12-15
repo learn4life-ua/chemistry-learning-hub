@@ -66,7 +66,6 @@ const PICTURES=[
     "fact": "Горіння - екзотермічна реакція з окисником, що часто супроводжується виділенням світла і тепла."
   }
 ];
-const STORAGE_KEY="clh-picture-quiz-20261018";
 const normal=value=>String(value||"").toLocaleUpperCase("uk-UA").replace(/[^А-ЯІЇЄҐ]/g,"");
 const answers=PICTURES.map(()=>"");
 const hints=PICTURES.map(()=>0);
@@ -75,16 +74,7 @@ let index=0;
 let bank=[];
 const input=$("pictureAnswer"), feedback=$("picFeedback"), art=$("pictureArt");
 const notify=(message,mood="")=>{feedback.textContent=message;feedback.className="game-feedback"+(mood?" is-"+mood:"");};
-const persist=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({answers,hints,solved:[...solved],index}));}catch(_){/* Browser storage may be restricted. */}};
-function restore(){
- try{
-  const state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-  if(Array.isArray(state.answers))state.answers.slice(0,PICTURES.length).forEach((v,i)=>answers[i]=normal(v).slice(0,PICTURES[i].word.length));
-  if(Array.isArray(state.hints))state.hints.slice(0,PICTURES.length).forEach((v,i)=>hints[i]=Math.min(2,Math.max(0,Number(v)||0)));
-  if(Array.isArray(state.solved))state.solved.forEach(v=>{if(Number.isInteger(v)&&v>=0&&v<PICTURES.length)solved.add(v);});
-  if(Number.isInteger(state.index)&&state.index>=0&&state.index<PICTURES.length)index=state.index;
- }catch(_){/* Ignore invalid browser state. */}
-}
+const clues=['Зверніть увагу на форму посудини.','Пригадайте, як час змінює поверхню металу.','Цей матеріал часто є всередині кабелів.','Придивіться до граней.','Згадайте, як досліджують pH.','Що опустилося на дно?','Зверніть увагу на виділення енергії.'];
 function shuffle(item,seed){
  const letters=[...item.word,...item.extras];
  for(let i=letters.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[letters[i],letters[j]]=[letters[j],letters[i]];}
@@ -97,7 +87,7 @@ function renderNavigation(){
   button.textContent=String(i+1);button.setAttribute("aria-label",`Перейти до завдання ${i+1}${solved.has(i)?", виконано":""}`);
   button.classList.toggle("is-current",i===index);button.classList.toggle("is-complete",solved.has(i));
   if(i===index)button.setAttribute("aria-current","step");
-  button.addEventListener("click",()=>{index=i;persist();render();});
+  button.addEventListener("click",()=>{index=i;render();});
   node.append(button);
  });
 }
@@ -117,7 +107,7 @@ function renderAnswer(){
  }
  input.disabled=done;$("picCheck").disabled=done;
  $("picErase").disabled=done||!word;
- $("picHint").disabled=done||hints[index]>=2;
+ $("picHint").disabled=done||hints[index]>=3;
 }
 function render(){
  const item=PICTURES[index];
@@ -137,7 +127,7 @@ function render(){
   button.setAttribute("aria-label","Додати літеру "+c);
   button.addEventListener("click",()=>{
    if(solved.has(index)||answers[index].length>=item.word.length)return;
-   answers[index]+=c;persist();renderAnswer();notify("Складіть слово та натисніть «Перевірити».");
+   answers[index]+=c;renderAnswer();notify("Складіть слово та натисніть «Перевірити».");
   });
   area.append(button);
  }
@@ -145,40 +135,44 @@ function render(){
  $("picNext").textContent=index===PICTURES.length-1?"До першого завдання →":"Наступне завдання →";
  renderNavigation();renderAnswer();
  if(solved.has(index))notify(`Правильно: ${item.word}. ${item.fact}`,"success");
- else if(hints[index]===1)notify("Підказка: "+item.hint);
- else if(hints[index]===2)notify("Першу літеру відкрито. Продовжуйте розгадування.");
+ else if(hints[index]===1)notify(clues[index]);else if(hints[index]===2)notify("Підказка: "+item.hint);
+ else if(hints[index]===3)notify("Першу літеру відкрито. Продовжуйте розгадування.");
  else notify("Розгляньте зображення та відгадайте слово. Завдання можна виконувати в довільному порядку.");
 }
 input.addEventListener("input",()=>{
  if(solved.has(index))return;
  answers[index]=normal(input.value).slice(0,PICTURES[index].word.length);
- persist();renderAnswer();
+ renderAnswer();
 });
 input.addEventListener("keydown",event=>{if(event.key==="Enter"){$("picCheck").click();}});
 $("picErase").addEventListener("click",()=>{
  if(solved.has(index))return;
- answers[index]=answers[index].slice(0,-1);persist();renderAnswer();
+ answers[index]=answers[index].slice(0,-1);renderAnswer();
 });
 $("picHint").addEventListener("click",()=>{
- if(solved.has(index)||hints[index]>=2)return;
+ if(solved.has(index)||hints[index]>=3)return;
  const item=PICTURES[index];hints[index]++;
- if(hints[index]===1)notify("Підказка: "+item.hint);
+ if(hints[index]===1)notify(clues[index]);else if(hints[index]===2)notify("Підказка: "+item.hint);
  else {
   answers[index]=item.word[0]+answers[index].slice(1);
   notify("Першу літеру відкрито. Продовжуйте розгадування.");
  }
- persist();renderAnswer();
+ renderAnswer();
 });
 $("picCheck").addEventListener("click",()=>{
  if(solved.has(index))return;
  const item=PICTURES[index];
  if(answers[index]===item.word){
-  solved.add(index);persist();render();
+  solved.add(index);render();
   if(solved.size===PICTURES.length)notify(`Усі ${PICTURES.length} завдань виконано! ${item.fact}`,"success");
  }else{
   notify(`У слові ще є пропуски або помилки. Перевірте ${item.word.length} літер або скористайтеся підказкою.`,"error");
  }
 });
-$("picNext").addEventListener("click",()=>{index=(index+1)%PICTURES.length;persist();render();});
-restore();render();
+$("picNext").addEventListener("click",()=>{index=(index+1)%PICTURES.length;render();});
+const task=Number(new URLSearchParams(location.search).get('task'));
+if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&task>=0&&task<PICTURES.length){
+ index=task;
+ window.addEventListener('load',()=>{const el=$('pictureTitle');el.style.scrollMarginTop='126px';el.scrollIntoView({block:'start'})});
+}render();
 })();
