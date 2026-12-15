@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Віртуальний дослід: ознаки хімічних реакцій - виділення газу, утворення осаду, зміна кольору, виділення світла і теплоти."><meta name="color-scheme" content="light dark">
   <title>Ознаки хімічних реакцій | Віртуальна лабораторія</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=2"><link rel="stylesheet" href="./reaction-signs.css?v=2">
+  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=2"><link rel="stylesheet" href="./reaction-signs.css?v=3">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any"><link rel="icon" type="image/png" href="../../assets/favicon.png?v=20261014-atom" sizes="192x192">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -17,18 +17,82 @@
 <section class="signs-hero" aria-labelledby="experimentTitle"><div class="shell signs-hero-inner"><p class="eyebrow">Дослід 04 • Спостереження</p><h1 id="experimentTitle">Ознаки хімічних реакцій</h1><p>Оберіть дослід, спрогнозуйте головну видиму ознаку, проведіть віртуальне спостереження та поясніть, що саме свідчить про перебіг хімічної реакції.</p><span class="signs-virtual-label">Віртуальна симуляція</span><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Віртуальна лабораторія</a></li><li><span aria-current="page">Ознаки хімічних реакцій</span></li></ol></nav>
 </div></section>
 <section class="signs-workspace"><div class="shell">
-<div class="signs-steps" aria-label="Етапи роботи"><span class="is-active">1. Оберіть дослід</span><span>2. Спрогнозуйте</span><span>3. Спостерігайте</span><span>4. Поясніть і зробіть висновок</span></div>
+<details class="signs-guide"><summary>Перед початком досліду</summary><div class="signs-guide-body">
+<p><strong>Мета:</strong> розрізняти те, що можна спостерігати, і те, що пояснюємо за складом речовин та умовами досліду.</p>
+<p><strong>Після роботи ви зможете</strong> спрогнозувати ознаки, описати зміни без припущень про склад продуктів і обґрунтувати висновок рівнянням.</p>
+<p><strong>Обладнання в моделі:</strong> для водних розчинів - скляна посудина; для горіння магнію - окрема суха сцена. Перебіг змін прискорено, температурний ефект показано умовно, без числових даних.</p>
+<p><strong>Безпека:</strong> це віртуальна підготовка, а не інструкція для самостійного повторення. У лабораторії працюйте після інструктажу й під наглядом викладача; не дивіться прямо на магній, що горить.</p></div></details>
+<div class="signs-steps" aria-label="Етапи роботи"><span class="is-active">1. Оберіть дослід</span><span>2. Спрогнозуйте</span><span>3. Спостерігайте</span><span>4. Поясніть і зробіть висновок</span></div><p class="signs-next" id="nextAction" role="status">Оберіть дослід і зробіть прогноз.</p>
 <div class="signs-grid">
-<section class="signs-panel" aria-labelledby="choiceTitle"><div class="signs-panel-heading"><p class="eyebrow">Крок 1</p><h2 id="choiceTitle">Оберіть дослід</h2><p>У кожному прикладі зверніть увагу на спостережувані зміни. Одна реакція може мати кілька ознак.</p></div>
-<div class="signs-experiments" role="radiogroup" aria-label="Досліди"><button class="signs-experiment is-selected" type="button" data-exp="gas" role="radio" aria-checked="true"><strong>NaHCO₃ + HCl</strong><span>Кислота і гідрогенкарбонат</span></button><button class="signs-experiment" type="button" data-exp="precipitate" role="radio" aria-checked="false"><strong>CuSO₄ + NaOH</strong><span>Два розчини електролітів</span></button><button class="signs-experiment" type="button" data-exp="color" role="radio" aria-checked="false"><strong>Fe + CuSO₄</strong><span>Метал у розчині солі</span></button><button class="signs-experiment" type="button" data-exp="energy" role="radio" aria-checked="false"><strong>Mg + O₂</strong><span>Горіння магнію</span></button></div>
+<section class="signs-panel" aria-labelledby="choiceTitle"><div class="signs-panel-heading"><p class="eyebrow">Крок 1</p><h2 id="choiceTitle">Оберіть дослід</h2><p>Порівняйте початковий і кінцевий стани. Одна реакція може мати кілька ознак.</p></div>
+<div class="signs-experiments" role="radiogroup" aria-label="Досліди"><button class="signs-experiment is-selected" type="button" data-exp="gas" role="radio" aria-checked="true"><strong>NaHCO₃ + HCl</strong><span>Кислота і гідрогенкарбонат</span></button><button class="signs-experiment" type="button" data-exp="precipitate" role="radio" aria-checked="false"><strong>CuSO₄ + NaOH</strong><span>Два розчини електролітів</span></button><button class="signs-experiment" type="button" data-exp="color" role="radio" aria-checked="false"><strong>Fe + CuSO₄</strong><span>Метал у розчині солі</span></button><button class="signs-experiment" type="button" data-exp="energy" role="radio" aria-checked="false"><strong>Mg + O₂</strong><span>Магній і кисень</span></button></div>
 <p class="signs-selected" id="selectedExperiment">Обрано: NaHCO₃ + HCl</p>
-<div class="signs-prediction"><label for="predictionSelect">Крок 2. Яка головна ознака буде найпомітнішою?</label><select id="predictionSelect"><option value="">Оберіть прогноз</option><option value="gas">Виділення газу</option><option value="precipitate">Утворення осаду</option><option value="color">Зміна кольору / поява нового забарвлення</option><option value="energy">Виділення світла і теплоти</option></select><div class="signs-feedback" id="predictionFeedback" aria-live="polite"><strong>Прогноз ще не обрано.</strong><span>Оберіть головну ознаку, яку очікуєте побачити.</span></div></div>
+<div class="signs-prediction"><label for="predictionSelect">Крок 2. Яку зміну очікуєте в цій моделі?</label><select id="predictionSelect"><option value="">Оберіть прогноз</option><option value="gas">Виділення газу</option><option value="precipitate">Утворення осаду</option><option value="color">Зміна забарвлення розчину або поверхні</option><option value="energy">Яскраве світіння</option></select><div class="signs-feedback" id="predictionFeedback" aria-live="polite"><strong>Прогноз ще не обрано.</strong><span>Оберіть головну ознаку, яку очікуєте побачити.</span></div></div>
 <div class="signs-actions"><button class="primary-button" id="runExperiment" type="button">Провести дослід</button><button class="secondary-button" id="resetExperiment" type="button">Скинути</button></div></section>
-<section class="signs-stage" aria-labelledby="stageTitle"><div class="signs-stage-top"><div><p class="eyebrow">Крок 3</p><h2 id="stageTitle">Спостереження</h2></div><span class="signs-status" id="experimentStatus">Готово до досліду</span></div><div class="signs-scene" id="scene" aria-live="polite"><div class="signs-vessel"><div class="signs-liquid" id="liquid"></div><div class="signs-effect" id="effect" aria-hidden="true"></div></div><div class="signs-scene-label" id="sceneLabel">NaHCO₃ + HCl</div></div><div class="signs-observation"><strong id="observationTitle">Що спостерігаємо?</strong><span id="observationText">Запустіть дослід, щоб побачити зміни.</span><p id="chemistryExplanation">Після досліду тут з’явиться коротке пояснення: що утворилося і чому виникла саме така ознака.</p></div></section>
+<section class="signs-stage" aria-labelledby="stageTitle"><div class="signs-stage-top"><div><p class="eyebrow">Крок 3</p><h2 id="stageTitle">Спостереження</h2></div><span class="signs-status" id="experimentStatus" role="status">Готово до досліду</span></div><div class="signs-scene" id="scene" data-case="gas" data-phase="ready" aria-hidden="true">
+<svg class="signs-graphic" viewBox="0 0 360 216" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="signsGlass"><stop stop-color="#91a9cc" stop-opacity=".46"/><stop offset=".24" stop-color="#fff" stop-opacity=".17"/><stop offset=".76" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#9fb8d8" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="signsSteel"><stop stop-color="#718096"/><stop offset=".45" stop-color="#dce7f0"/><stop offset="1" stop-color="#68798c"/></linearGradient>
+ <radialGradient id="signsGlow"><stop stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".96"/><stop offset=".54" stop-color="#eef0ff" stop-opacity=".86"/><stop offset="1" stop-color="#b9c8ff" stop-opacity="0"/></radialGradient>
+ <clipPath id="signsBeaker"><path d="M110 54H250V171Q250 187 231 187H129Q110 187 110 171Z"/></clipPath>
+</defs>
+<ellipse cx="180" cy="194" rx="128" ry="9" fill="#425b7e" opacity=".16"/>
+<g class="signs-wet">
+ <path d="M104 51H110V171Q110 187 129 187H231Q250 187 250 171V51H257" fill="url(#signsGlass)" stroke="#7c98ba" stroke-width="2.5"/>
+ <g clip-path="url(#signsBeaker)">
+  <rect class="signs-solution" x="111" y="101" width="138" height="88"/>
+  <ellipse class="signs-solution" cx="180" cy="101" rx="69" ry="7"/>
+  <g class="signs-case-gas" fill="none" stroke="#3a6d9e" stroke-width="1.6">
+   <circle cx="143" cy="161" r="5"/><circle cx="164" cy="143" r="7"/><circle cx="183" cy="163" r="4"/><circle cx="203" cy="133" r="6"/><circle cx="222" cy="153" r="4"/><circle cx="190" cy="118" r="4"/>
+  </g>
+  <g class="signs-case-precip" fill="#5fbddc">
+   <path d="M121 175Q135 151 153 168Q170 148 192 163Q218 151 239 175L237 187H123Z"/>
+   <circle cx="144" cy="140" r="4"/><circle cx="167" cy="146" r="3"/><circle cx="198" cy="136" r="3"/><circle cx="218" cy="150" r="4"/>
+  </g>
+  <g class="signs-case-color">
+   <path d="M174 63l16 1-5 109-12 2z" fill="url(#signsSteel)" stroke="#526274" stroke-width="1.5"/>
+   <path class="signs-copper" d="M175 112l6 4 5-3-2 43-3 15-7 3 1-22z" fill="#ae512a" stroke="#823718" stroke-width="1.5"/>
+  </g>
+ </g>
+ <ellipse cx="180" cy="52" rx="70" ry="8" fill="none" stroke="#7c98ba" stroke-width="2"/>
+ <path d="M120 63V171M239 77H222M239 95H230M239 114H222M239 133H230M239 152H222" stroke="#9db3cb" fill="none" stroke-width="2"/>
+ <path d="M124 119V166" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+ <path class="signs-drop" d="M180 28q9 11 8 16a8 8 0 0 1-16 0q0-5 8-16Z" fill="#dbeaff" stroke="#638aba" stroke-width="2"/>
+</g>
+<g class="signs-dry">
+ <path d="M118 166Q180 155 242 166L227 180H133Z" fill="#7d8a9c" stroke="#526177" stroke-width="2"/>
+ <ellipse cx="180" cy="166" rx="62" ry="8" fill="#b2bfd0" stroke="#65758b" stroke-width="2"/>
+ <path class="signs-magnesium" d="M145 162q25-29 59-12l12 11-12 4q-23-18-53 2z" fill="url(#signsSteel)" stroke="#526274" stroke-width="2"/>
+ <g class="signs-oxide" fill="#f8fbff" stroke="#718298"><path d="M148 164l11-9 13 1 13-6 12 4 15 9z"/><circle cx="216" cy="163" r="2"/><circle cx="145" cy="162" r="2"/></g>
+ <circle class="signs-glow" cx="180" cy="144" r="72" fill="url(#signsGlow)"/>
+</g>
+</svg><div class="signs-scene-label" id="sceneLabel">Початковий стан</div></div>
+<div class="signs-observation" aria-live="polite"><strong id="observationTitle">Що спостерігаємо?</strong><span id="observationText">Запустіть дослід, щоб побачити зміни.</span></div>
+<a class="secondary-button signs-result-link" id="resultLink" href="#resultPanel" hidden>До записів і висновку ↓</a></section>
 </div>
-<section class="signs-result" id="resultPanel" aria-labelledby="resultTitle" hidden><div class="signs-result-heading"><div><p class="eyebrow">Крок 4</p><h2 id="resultTitle">Поясніть результат</h2></div><span class="signs-prediction-result" id="predictionResult"></span></div><div class="signs-summary-grid"><div><span>Головна ознака</span><strong id="resultSign"></strong><p id="resultDetail"></p></div><div><span>Рівняння реакції</span><strong id="resultEquation"></strong><p id="resultNote"></p></div></div><div class="signs-explanation"><strong>Чому спостерігаємо цю ознаку?</strong><p id="resultExplanation"></p></div><div class="signs-method-note"><strong>Методично важливо:</strong> виділення газу, утворення осаду, зміна забарвлення, світловий або тепловий ефект є типовими ознаками хімічних реакцій. Проте окрема видима зміна не завжди сама по собі доводить перебіг реакції - її потрібно тлумачити разом зі складом речовин та умовами досліду.</div><div class="signs-reflection"><label for="studentConclusion">Сформулюйте висновок</label><textarea id="studentConclusion" rows="3" placeholder="Запишіть, що ви спостерігали та який висновок можна зробити за результатами досліду."></textarea><small>Висновок у цьому полі не зберігається. Сформулюйте 1–3 речення та перенесіть їх до <a href="../journal/?experiment=reaction-signs">Лабораторного журналу</a> або свого звіту.</small></div></section>
+<section class="signs-result" id="resultPanel" tabindex="-1" aria-labelledby="resultTitle" hidden>
+<div class="signs-result-heading"><div><p class="eyebrow">Крок 4</p><h2 id="resultTitle">Запишіть і поясніть зміни</h2></div><span class="signs-prediction-result" id="predictionResult"></span></div>
+<p class="signs-result-intro">Спочатку запишіть те, що можна побачити. Потім поясніть зміни за складом речовин і умовами досліду.</p>
+<div class="signs-reflection">
+<div class="signs-fields"><div><label for="studentObservation">Моє спостереження</label><textarea id="studentObservation" rows="3" placeholder="Що змінилося порівняно з початковим станом?"></textarea></div>
+<div><label for="studentExplanation">Моє пояснення</label><textarea id="studentExplanation" rows="3" placeholder="Що могло утворитися за цих умов?"></textarea></div>
+<div><label for="studentEquation">Моє рівняння реакції</label><textarea id="studentEquation" rows="2" placeholder="Запишіть формули й коефіцієнти"></textarea></div>
+<div><label for="studentConclusion">Мій висновок</label><textarea id="studentConclusion" rows="2" placeholder="Які спостереження підтримують висновок про реакцію?"></textarea></div></div>
+</div>
+<details class="signs-guide signs-reference" id="resultReference"><summary>Звірити зі зразком</summary><div class="signs-guide-body">
+<div class="signs-summary-grid"><div><span>Видимі зміни</span><strong id="resultSign"></strong><p id="resultDetail"></p></div><div><span>Рівняння реакції</span><strong id="resultEquation"></strong><p id="resultNote"></p></div></div>
+<p class="signs-state-key">Позначення: (водн.) - у водному розчині; (тв.) - тверда речовина; (р.) - рідина; (г.) - газ.</p><div class="signs-explanation"><strong>Як пояснюємо зміни</strong><p id="resultExplanation"></p></div></div></details>
+<p class="signs-method-note"><strong>Пам’ятайте:</strong> поява бульбашок, зміна кольору чи температури самі по собі не доводять хімічної реакції. Важливо, чи утворилися нові речовини.</p>
+<div class="signs-actions signs-journal-actions"><button type="button" class="primary-button" id="recordExperiment">Додати до лабораторного журналу</button><a class="secondary-button" href="../journal/?experiment=reaction-signs">Відкрити журнал</a></div><small class="signs-privacy">У журнал потраплять лише ваші записи. Вони зберігаються в цьому браузері й не передаються на сервер.</small><p class="signs-record-note" id="recordNote" role="status"></p>
+</section>
+<details class="signs-guide signs-extension"><summary>Порівняйте: однакова ознака, різні процеси</summary><div class="signs-guide-body">
+<p>У двох посудинах з’являються бульбашки: у першій кипить чиста вода, у другій модель показує взаємодію гідрогенкарбонату з кислотою. Чи доводять бульбашки, що в обох випадках утворилася нова речовина?</p>
+<div class="signs-comparison" role="group" aria-label="Виберіть висновок"><button class="secondary-button" id="comparisonYes" type="button" aria-pressed="false">Так, в обох випадках</button><button class="secondary-button" id="comparisonNo" type="button" aria-pressed="false">Ні, бульбашок недостатньо</button></div><p id="comparisonFeedback" class="signs-record-note" role="status"></p>
+<p><strong>Де це знадобиться:</strong> якщо після змішування двох розчинів добрив з’явилася каламуть, не визначайте склад осаду за кольором. Це сигнал перевірити сумісність і склад за етикетками та звернутися до фахівця.</p><p><a class="signs-inline-link" href="../precipitation/">Дослідити умови утворення осаду</a></p>
+</div></details>
 </div></section>
 </main>
 <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
-<script src="../../js/theme.js?v=20261014-menu3" defer></script><script src="./reaction-signs.js?v=3" defer></script>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script><script src="../draft.js?v=2" defer></script><script src="./reaction-signs.js?v=4" defer></script>
 </body></html>

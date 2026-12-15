@@ -15,13 +15,13 @@
 .ph-modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}.ph-modebar button[aria-pressed=true]{background:var(--primary-soft);color:var(--primary-strong);border-color:var(--primary)}.ph-modebar span{margin-left:auto;font-size:.85rem;color:var(--muted)}
 .ph-samples[hidden],#unknownControls[hidden],#initialPrediction[hidden],#coffeeWarning[hidden]{display:none!important}
 .ph-bench{display:grid;grid-template-columns:minmax(145px,.85fr) minmax(0,1.8fr);gap:16px;margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--surface),var(--surface-muted));align-items:end}
-.ph-meter-work{display:grid;gap:10px;justify-items:center;min-width:0}.ph-meter-work .ph-meter{width:100%;max-width:220px}.ph-meter-work .primary-button{width:100%;padding:8px;min-height:48px;white-space:normal}.ph-source{width:100%;max-width:150px;text-align:center}.ph-source svg{display:block;width:100%;height:auto}.ph-source span{display:block;font-size:.8rem;font-weight:650;overflow-wrap:anywhere}.ph-source #phProbe{transform:translateY(-27px);transition:transform .45s ease}.ph-source #phProbe.is-lowered{transform:translateY(0)}
+.ph-meter-work{display:grid;gap:10px;justify-items:center;min-width:0}.ph-meter-work .ph-meter{width:100%;max-width:220px}.ph-meter-work .primary-button{width:100%;padding:8px;min-height:48px;white-space:normal}.ph-source{width:100%;max-width:150px;text-align:center}.ph-source svg{display:block;width:100%;height:auto}.ph-source span{display:block;font-size:.8rem;font-weight:650;overflow-wrap:anywhere}
 .ph-rack-area{min-width:0}.ph-bench-label,.ph-rack-caption{margin:0 0 8px;color:var(--muted);font-size:.79rem;line-height:1.5}.ph-rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative}.ph-tube-unit{display:flex;flex-direction:column;align-items:center;min-width:0;gap:5px;padding-bottom:5px}.ph-reagent{width:100%;min-width:0;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:5px 2px;cursor:pointer;font:inherit}.ph-reagent svg{width:min(60px,100%);height:auto}.ph-reagent span{font-size:.67rem;font-weight:650;overflow-wrap:anywhere;text-align:center;line-height:1.25}.ph-reagent:not(:disabled):hover{border-color:var(--primary);background:var(--primary-soft)}.ph-reagent:disabled{opacity:.72;cursor:default}.ph-tube{width:min(76px,100%);height:auto;overflow:visible}.tube-liquid,.tube-meniscus{transition:fill .6s ease}.tube-drop{opacity:0}.is-dosing .tube-drop{animation:ph-drop .65s ease-in forwards}.is-filling .tube-liquid{transform-box:fill-box;transform-origin:center bottom;animation:ph-fill .5s ease-out}.ph-tube-state{font-size:.72rem;color:var(--ink);text-align:center;min-height:3em;overflow-wrap:anywhere}.ph-rack-caption{margin:8px 0 0}
 @keyframes ph-drop{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(78px)}}@keyframes ph-fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .ph-interpretation{margin-top:16px;display:grid;gap:8px}.ph-interpretation label{font-weight:650;font-size:.9rem}.ph-interpretation select{width:100%;min-height:44px;padding:8px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit}.ph-interpretation p{font-size:.82rem;color:var(--muted);margin:0}.ph-page button:disabled{cursor:not-allowed}.ph-page button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 @media(max-width:1250px) and (min-width:981px){.ph-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.ph-bench{grid-template-columns:1fr}.ph-meter-work{grid-template-columns:1fr 1fr}.ph-meter-work .primary-button{grid-column:1/-1}}
 @media(max-width:650px){.ph-bench{grid-template-columns:minmax(0,1fr);padding:12px}.ph-meter-work{grid-template-columns:1fr 1fr;align-items:center}.ph-meter-work .primary-button{grid-column:1/-1}.ph-rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ph-reagent{min-height:44px}.ph-reagent span{font-size:.8rem}.ph-tube-state{font-size:.82rem}.ph-modebar span{width:100%;margin-left:0}.ph-modebar button{flex:1;white-space:normal}.ph-interpretation select{font-size:1rem}}
-@media(prefers-reduced-motion:reduce){.is-dosing .tube-drop,.is-filling .tube-liquid{animation:none}.ph-source #phProbe,.tube-liquid,.tube-meniscus{transition:none}}
+@media(prefers-reduced-motion:reduce){.is-dosing .tube-drop,.is-filling .tube-liquid{animation:none}.tube-liquid,.tube-meniscus{transition:none}}
 
 /* One visual language with the precipitation experiment. */
 .ph-modebar{justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-soft)}
@@ -35,7 +35,7 @@
 .ph-meter-work{display:block;min-width:0;text-align:center}
 .ph-source{max-width:350px;width:100%;margin-inline:auto}
 .ph-source svg{width:100%;height:auto;display:block}
-.ph-source #phProbe{transform:none;transition:none}
+
 .ph-probe-status{font-size:.8rem;color:var(--muted);margin:5px 0 0}
 .ph-rack{gap:8px;isolation:isolate}
 .ph-rack::before,.ph-rack::after{content:"";position:absolute;left:0;right:0;height:10px;background:linear-gradient(180deg,#aab8ca,#71849e);border-radius:5px;z-index:-1;pointer-events:none}
@@ -69,3 +69,32 @@
 
 /* Methodical sequence: indicators first, interpretation, then instrumental check. */
 .ph-coffee-task{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-muted)}.ph-coffee-task p{margin:0 0 8px;font-size:.85rem;line-height:1.5}.ph-coffee-task button{white-space:normal;min-height:44px}.ph-coffee-task button[aria-pressed=true]{border-color:var(--primary);color:var(--primary-strong);background:var(--primary-soft)}.ph-coffee-task[hidden]{display:none!important}.ph-meter-section{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface-muted);padding:16px;display:grid;gap:10px}.ph-meter-section h3,.ph-interpretation h3{margin:0;color:var(--ink);font-size:1rem}.ph-meter-section>p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.5}.ph-meter-section .primary-button,.ph-meter-section .secondary-button{min-height:44px;white-space:normal;text-align:center;justify-self:stretch}.ph-indicator-guide,.ph-result-reference{margin:14px 0 0}.ph-guide-table-wrap{overflow-x:auto;margin:12px 0}.ph-guide-table{width:100%;min-width:430px;border-collapse:collapse;font-size:.79rem}.ph-guide-table th,.ph-guide-table td{padding:9px;border:1px solid var(--line);text-align:left;vertical-align:top}.ph-guide-table thead{background:var(--surface-muted)}.ph-guide-table i,.ph-reference-scale i{display:block;width:28px;height:17px;border:1px solid var(--line);border-radius:4px;background:var(--swatch);margin-bottom:3px}.ph-reference-scale{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:12px 0}.ph-reference-scale span{text-align:center;font-size:.73rem}.ph-reference-scale i{width:100%}.ph-reagent{box-sizing:border-box;grid-template-rows:68px 2.6em 30px;justify-content:stretch;overflow:hidden}.ph-reagent .ph-dose-label{min-width:0}.ph-interpretation{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+
+/* Видимі етапи, модель вимірювання і окремий проблемний зразок */
+.ph-meter-section .eyebrow,.ph-coffee-task .eyebrow{color:var(--primary-strong);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.ph-meter-section{scroll-margin-top:96px}
+.ph-source{max-width:420px}
+.ph-source svg{overflow:visible}
+.ph-coffee-task{margin-top:18px;padding:clamp(16px,3vw,24px)}
+.ph-coffee-task h2{margin:.25rem 0 .5rem;font-size:clamp(1.2rem,2vw,1.55rem)}
+.ph-coffee-task .secondary-button{min-height:44px;margin-top:.4rem}
+#coffeeTaskState:empty{display:none}
+#coffeeTaskState{margin:.6rem 0 0}
+#choiceTitle,#resultPanel{scroll-margin-top:100px}
+.ph-tube-unit .tube-liquid,.ph-tube-unit .tube-meniscus{transition:fill .24s ease}
+@media(prefers-reduced-motion:reduce){.ph-tube-unit .tube-liquid,.ph-tube-unit .tube-meniscus{transition:none}.is-dosing .tube-drop{animation:none}}
+
+/* Keep the dosage label inside its card and show all indicator fields on phones. */
+.ph-tube-unit{--ph-reagent-height:160px;grid-template-rows:var(--ph-reagent-height) auto minmax(48px,auto)}
+.ph-reagent{height:var(--ph-reagent-height)}
+.ph-narrow-label{display:none}
+@media(max-width:600px){
+  .ph-guide-table-wrap{overflow:visible}
+  .ph-guide-table{display:block;min-width:0;width:100%}
+  .ph-guide-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ph-guide-table tbody{display:grid;gap:10px}
+  .ph-guide-table tbody tr{display:grid;min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .ph-guide-table tbody th,.ph-guide-table tbody td{display:block;min-width:0;border:0;padding:7px 10px;text-align:left}
+  .ph-guide-table tbody tr td + td{border-top:1px solid var(--line)}
+  .ph-narrow-label{display:block;color:var(--muted);font-size:.82rem;font-weight:650;margin:0 0 3px}
+}
