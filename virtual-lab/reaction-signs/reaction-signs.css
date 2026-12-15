@@ -57,8 +57,8 @@
  .signs-scene{min-height:210px;padding:10px}
  .signs-stage-top{gap:3px}
 }
-@media(prefers-reduced-motion:reduce){
- .signs-page *, .signs-page *::before,.signs-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media all{
+ .signs-page.lab-still *, .signs-page.lab-still *::before,.signs-page.lab-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 .signs-guide-body .signs-state-key{margin:8px 0 0;color:var(--muted);font-size:.875rem}
 .signs-inline-link{color:var(--primary-strong);font-weight:700}
@@ -69,3 +69,63 @@
 .signs-scene[data-phase="running"] .signs-case-precip{animation-delay:.4s;animation-duration:1.38s}
 @keyframes signs-drop{from{transform:translateY(0);opacity:.95}92%{opacity:.9}to{transform:translateY(57px);opacity:0}}
 .signs-page .signs-result[id]{scroll-margin-top:108px}
+
+#compareScene:not([hidden]){display:flex;margin:12px auto 0;border-radius:16px;max-width:360px;background:var(--surface-muted);border:1px solid var(--line);padding:4px;gap:4px}
+#compareScene button{flex:1;min-height:44px;cursor:pointer;background:transparent;border:0;border-radius:12px;color:inherit;font:inherit;font-size:.85rem;font-weight:700}
+#compareScene button[aria-pressed=true]{color:white;background:#6443bf}
+#compareScene button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+#sceneAction{width:100%;min-height:46px;margin-top:10px;white-space:normal}
+#sceneAction:disabled{opacity:.68;cursor:default}
+.signs-scene.can-act .signs-graphic{cursor:pointer}
+.signs-scene:not([data-case="gas"],[data-case="precipitate"]) .signs-pipette,.heat-cue{display:none}
+.signs-scene[data-case="energy"][data-phase="warming"] .heat-cue{display:inline}
+.signs-scene[data-case="color"][data-phase="ready"] .signs-case-color{transform:translateY(-123px)}
+.signs-scene[data-phase="placing"] .signs-case-color{animation:lower-metal 1.35s ease-in-out both}
+@keyframes lower-metal{from{transform:translateY(-123px)}to{transform:translateY(0)}}
+.signs-scene[data-phase="adding"] .signs-drop{display:inline;animation:visible-drop 1.3s linear both}
+@keyframes visible-drop{0%{transform:translateY(-9px);opacity:0}25%{transform:translateY(-6px);opacity:1}50%{transform:translateY(2px)}77%{transform:translateY(22px);opacity:1}100%{transform:translateY(56px);opacity:1}}
+#scene[data-phase="adding"]:not(.again) :is(.signs-case-gas,.signs-case-precip),#scene[data-phase="placing"] .signs-copper,#scene[data-phase="running"] .signs-drop{display:none}
+#scene[data-phase="partial"] .signs-case-gas circle:nth-child(even),#scene.again .signs-case-gas circle:nth-child(even){display:none}
+#scene[data-phase="partial"] .signs-case-precip path,#scene.again .signs-case-precip path{opacity:.15}
+#scene[data-phase="partial"] .signs-case-precip circle,#scene.again .signs-case-precip circle{transform:translateY(-25px)}
+#scene[data-phase="running"] :is(.signs-case-gas circle,.signs-case-precip){animation-delay:0s}
+#scene[data-phase="partial"] .signs-case-gas circle{animation:signs-rise 1.5s ease-out}
+#scene[data-phase="partial"] .signs-case-precip{animation:signs-reveal .65s ease-out}
+#scene[data-case="color"][data-phase="running"] .signs-copper{animation-duration:2.25s}
+
+
+.motion-control{display:flex;align-items:center;gap:9px;min-height:44px;font-size:.87rem;cursor:pointer;margin:6px 0;color:inherit}
+.motion-control input[type=checkbox]{margin:0;width:19px;height:19px;flex:none;accent-color:var(--primary)}
+
+.lab-still #scene[data-phase="adding"] .signs-drop{transform:translateY(25px)}
+.lab-still #scene[data-phase="placing"] .signs-case-color{transform:translateY(-60px)}
+#liftIron[hidden]{display:none}
+#liftIron:not([hidden]){display:block;width:100%;margin:10px 0;min-height:44px;white-space:normal}
+#scene[data-phase="observed"] .signs-case-color{transition:transform 1.1s ease-in-out}
+#scene[data-phase="observed"] .signs-case-color.raised{transform:translateY(-123px)}
+#scene .signs-case-precip .flakes circle{transform:none}
+#scene[data-phase="observed"] .flakes{transform:translateY(44px)}
+#scene[data-phase="running"] .flakes{animation:flakeFall 2.4s ease-out both}
+@keyframes flakeFall{to{transform:translateY(44px)}}
+#scene[data-phase="running"] .signs-case-precip{animation:none}
+#scene[data-phase="running"] .signs-case-precip>path{animation:signs-reveal 2s ease-in both}
+#scene[data-phase="partial"] .signs-case-precip>path,#scene.again .signs-case-precip>path{opacity:0}
+#scene[data-phase="partial"] .signs-case-precip .flakes path,#scene.again .signs-case-precip .flakes path{opacity:1}
+
+#scene.can-act svg{outline:2px solid var(--primary);outline-offset:-3px;border-radius:16px}
+#scene .signs-case-gas circle{transform-box:fill-box;transform-origin:center;--drift:4px;--start:12px;--end:-46px;--delay:0s}
+#scene .signs-case-gas circle:nth-child(even){--drift:-5px;--start:30px;--end:-27px;--delay:.16s}
+#scene .signs-case-gas circle:nth-child(3n){--delay:.31s}
+#scene .signs-case-gas circle:last-child{--start:50px;--end:-9px}
+#scene:is([data-phase=running],[data-phase=partial]) .signs-case-gas circle{animation:riseBubble 1s ease-in var(--delay) 2 both}
+@keyframes riseBubble{from{opacity:0;transform:translateY(var(--start)) scale(.35)}22%{opacity:.96}80%{opacity:.8}to{opacity:0;transform:translate(var(--drift),var(--end)) scale(1.12)}}
+#scene[data-phase=running] .signs-case-precip>path{transform-origin:center bottom;transform-box:fill-box;animation:sediment 2.4s ease-out both}
+@keyframes sediment{from{transform:scaleY(.05);opacity:.2}to{transform:scaleY(1);opacity:1}}
+#scene[data-case=color][data-phase=running] .signs-copper{animation:deposit 2.2s ease-out both}
+@keyframes deposit{from{opacity:.1;clip-path:inset(100% 0 0) fill-box}to{opacity:1;clip-path:inset(0) fill-box}}
+#scene[data-phase=running] .signs-glow{transform-box:fill-box;transform-origin:center;animation:lightUp 2s ease both}
+@keyframes lightUp{from{opacity:0;transform:scale(.38)}42%,65%{opacity:.94;transform:scale(1)}to{opacity:0;transform:scale(.9)}}
+
+#scene:is([data-case=gas],[data-case=precipitate]):is([data-phase=partial],[data-phase=running]) .impact{transform-origin:center;transform-box:fill-box;animation:surfaceWave .78s ease-out}
+@keyframes surfaceWave{from{transform:scale(.08);opacity:1}to{transform:scale(1);opacity:0}}

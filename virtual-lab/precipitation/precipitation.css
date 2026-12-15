@@ -624,3 +624,7 @@
 .result-reference .result-grid { margin-top:0; }
 .practical-use { margin:18px 0 0; }
 .practical-use .guide-parts { margin-top:0; }
+
+#dropHere{width:100%;background:var(--primary-soft);margin:0 0 8px}
+.lens-btn.lens-ready{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.precip-actions #runExperiment,.precip-actions #addDropBtn{white-space:normal;line-height:1.3;padding:10px 8px}

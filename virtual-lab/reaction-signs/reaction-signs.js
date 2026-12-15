@@ -8,7 +8,7 @@ const signsCases = {
     main: 'Виділення газу', detail: 'Видимі бульбашки, але за самим виглядом визначити склад газу неможливо.',
     equation: 'NaHCO₃(водн.) + HCl(водн.) → NaCl(водн.) + H₂O(р.) + CO₂(г.)',
     ionic: 'HCO₃⁻ + H⁺ → H₂O + CO₂↑',
-    why: 'За складом реагентів пояснюємо, що гідрогенкарбонат-іони реагують з йонами H⁺, а виділений газ - карбон(IV) оксид CO₂.'
+    why: 'За складом реагентів пояснюємо, що гідрогенкарбонат-йони реагують з йонами H⁺, а виділений газ - карбон(IV) оксид CO₂.'
   },
   precipitate: {
     label: 'CuSO₄ + NaOH', prediction: 'precipitate',
@@ -21,7 +21,7 @@ const signsCases = {
   },
   color: {
     label: 'Fe + CuSO₄', prediction: 'color',
-    before: 'Початково сіра залізна пластинка занурена в блакитний водний розчин.',
+    before: 'Сіра залізна пластинка розташована над блакитним розчином купрум(II) сульфату.',
     seen: 'На зануреній частині пластинки з’являється червоно-бурий шар; блакитне забарвлення розчину слабшає.',
     main: 'Зміна забарвлення і твердий шар на металі', detail: 'Розрізняйте шар на поверхні металу і осад, який утворився в об’ємі розчину.',
     equation: 'Fe(тв.) + CuSO₄(водн.) → FeSO₄(водн.) + Cu(тв.)',
@@ -30,10 +30,10 @@ const signsCases = {
   },
   energy: {
     label: 'Mg + O₂', prediction: 'energy',
-    before: 'Початково видно сріблясту стрічку магнію. Рідини в цьому досліді немає.',
+    before: 'Початково видно сріблясту стрічку магнію. Модель показує горіння після нагрівання стрічки до займання.',
     seen: 'Під час реакції видно яскраве біле світіння, після нього залишається білий твердий продукт. Тепловий ефект у моделі позначено словами.',
     main: 'Яскраве світіння і білий твердий залишок', detail: 'Світло спостерігаємо, а виділення теплоти описуємо окремо. Температуру в цій моделі не вимірюємо.',
-    equation: '2Mg(тв.) + O₂(г.) → 2MgO(тв.)',
+    equation: '2Mg(тв.) + O₂(г.) → 2MgO(тв.)  (після нагрівання до займання)',
     ionic: '',
     why: 'У моделі магній реагує з киснем і утворює магній оксид MgO. Реакція екзотермічна й супроводжується інтенсивним світінням.'
   }
@@ -51,7 +51,7 @@ const result = byId('resultPanel');
 const reference = byId('resultReference');
 const record = byId('recordExperiment');
 const fields = ['studentObservation','studentExplanation','studentEquation','studentConclusion'].map(byId);
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
 let selected = 'gas', phase = 'ready', predictionAtRun = '', saved = false, timer = null, revision = 0;
 
 function show(id, text) { byId(id).textContent = text; }
@@ -73,16 +73,64 @@ function allowDiscard() {
   return saved || !fields.some(field => field.value.trim()) ||
     window.confirm('Незбережені записи цього досліду буде втрачено. Продовжити?');
 }
+const sceneAction=byId('sceneAction');
+const verbs={gas:'Додати краплю HCl',precipitate:'Додати краплю NaOH',color:'Занурити пластинку Fe',energy:'Почати нагрівання в моделі'};
+byId('repeatScene').onclick=()=>{
+  if(phase!=='observed')return;
+  compareScene.hidden=byId('liftIron').hidden=true;
+  scene.querySelector('.signs-case-color').classList.remove('raised');
+  phase=scene.dataset.phase='ready';
+  byId('resultReference').open=false;
+  start();
+};
+function controls(){
+  byId('repeatScene').hidden=phase!=='observed';
+  byId('showMotion').disabled=!['ready','partial','observed'].includes(phase);
+  const active=!!prediction.value && (phase==='ready'||phase==='partial');
+  const label=phase==='partial'?'Додати другу краплю':verbs[selected];
+  run.disabled=sceneAction.disabled=!active;
+  run.textContent=label;
+  sceneAction.textContent=!prediction.value?'Спочатку зробіть прогноз':phase==='observed'?'Дослід завершено':active?label:'Спостерігайте за змінами…';
+  sceneAction.hidden=phase==='observed';
+  scene.classList.toggle('can-act',active);
+  show('pipetteName',selected==='gas'?'HCl':'NaOH');
+}
+scene.querySelector('svg').addEventListener('click',()=>sceneAction.click());
+sceneAction.addEventListener('click',start);
 function syncPrediction() {
-  run.disabled = !prediction.value || phase !== 'ready';
+  controls();
   prediction.disabled = phase !== 'ready';
   if (phase !== 'ready') return;
   showFeedback('', prediction.value ? 'Прогноз зафіксовано' : 'Прогноз ще не обрано',
     prediction.value ? signsLabels[prediction.value] : 'Оберіть зміну, яку очікуєте побачити.');
-  show('nextAction', prediction.value ? 'Запустіть модель і порівняйте, що змінилося.' : 'Оберіть дослід і зробіть прогноз.');
+  show('nextAction', prediction.value ? 'Натисніть на обладнання в моделі або кнопку дії.' : 'Оберіть дослід і зробіть прогноз.');
   step(prediction.value ? 2 : 1);
 }
+const compareScene = byId('compareScene');
+function setView(view) {
+  const before=view==='ready';
+  scene.dataset.phase=view;
+  for(const button of compareScene.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.view===view));
+  }
+  scene.querySelector('.signs-case-color').classList.remove('raised');
+  byId('liftIron').hidden=before||selected!=='color';
+  byId('liftIron').textContent='Підняти пластинку й оглянути';
+  show('sceneLabel',before?'Початковий стан':selected==='gas'?'Бульбашки · кадр спостереження':'Стан після взаємодії');
+  show('observationTitle',before?'Що видно до початку?':'Що спостерігали?');
+  show('observationText',before?signsCases[selected].before:signsCases[selected].seen);
+}
+byId('liftIron').onclick=()=>{
+  const up=scene.querySelector('.signs-case-color').classList.toggle('raised');
+  byId('liftIron').textContent=up?'Знову занурити пластинку':'Підняти пластинку й оглянути';
+  show('sceneLabel',up?'Огляньте нижню частину пластинки':'Стан після взаємодії');
+};
+compareScene.addEventListener('click',event=>{
+  if(phase==='observed' && event.target.dataset.view) setView(event.target.dataset.view);
+});
 function reset() {
+  byId('liftIron').hidden=true;scene.querySelector('.signs-case-color').classList.remove('raised');
+  compareScene.hidden=true;scene.classList.remove('again');
   clearTimeout(timer);
   timer = null;
   revision++;
@@ -103,7 +151,7 @@ function reset() {
   predictionAtRun = '';
   saved = false;
   record.disabled = false;
-  fields.forEach(field => { field.value = ''; field.readOnly = false; });
+  fields.forEach(field => { field.value = ''; field.readOnly = false; });reflectionGuide.reset();
   experiments.forEach(button => {
     const active = button.dataset.exp === selected;
     button.classList.toggle('is-selected',active);
@@ -120,30 +168,52 @@ function choose(button, focus = false) {
   if (focus) experiments.find(b => b.dataset.exp === selected).focus();
 }
 function start() {
-  if (phase !== 'ready' || !prediction.value) return;
+  if (!['ready','partial'].includes(phase)||!prediction.value)return;
   const item = signsCases[selected];
   const runRevision = ++revision;
   predictionAtRun = prediction.value;
-  phase = scene.dataset.phase = 'running';
+  const again=phase==='partial', drop=selected==='gas'||selected==='precipitate';
+  scene.classList.toggle('again',again);
+  scene.querySelector('svg').scrollIntoView({block:'center',behavior:'instant'});
+  phase=scene.dataset.phase=drop?'adding':selected==='color'?'placing':'warming';
+  syncPrediction();
+  show('sceneLabel',drop?(again?'Друга крапля':'Перша крапля'):selected==='color'?'Занурення пластинки':'Нагрівання стрічки');
+  show('experimentStatus','Виконуємо дію');
+  show('nextAction','Простежте за зміною у посудині.');
+  timer=setTimeout(()=>{
+    if(runRevision!==revision)return;
+    if(drop&&!again){
+      phase=scene.dataset.phase='partial';
+      show('experimentStatus','Додано одну краплю');
+      show('sceneLabel','Після першої краплі');
+      show('observationTitle','Що змінилося?');
+      show('observationText','Порівняйте місце контакту розчинів з рештою рідини. Додайте ще одну краплю.');
+      show('nextAction','Натисніть на піпетку, щоб додати другу краплю.');
+      controls();return;
+    }
+    scene.classList.remove('again');
+    phase = scene.dataset.phase = 'running';
+    show('observationTitle','Спостерігайте за змінами');
+    show('observationText',drop?'Порівняйте результат після першої та другої крапель.':selected==='color'?'Придивіться до зануреної частини пластинки.':'У моделі показано світіння після нагрівання.');
   show('experimentStatus','Модель активна');
   show('sceneLabel',selected === 'energy' ? 'Біле світіння · виділення теплоти' : 'Під час взаємодії');
   show('nextAction','Спостерігайте за змінами. Ще не робіть висновку про склад речовин.');
   syncPrediction();
-  // On a narrow screen the control is above the model; bring the actual observation into view.
-  if (matchMedia('(max-width: 980px)').matches)
-    byId('stageTitle').scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth', block:'start'});
   timer = setTimeout(() => {
     if (runRevision !== revision) return;
     phase = scene.dataset.phase = 'observed';
-    show('sceneLabel',selected === 'gas' ? 'Бульбашки · кадр спостереження' : 'Стан після взаємодії');
-    show('observationTitle','Що спостерігали?');
-    show('observationText',item.seen);
+    controls();compareScene.hidden=false;
+    setView('observed');
     show('experimentStatus','Спостереження завершено');
     show('nextAction','Запишіть власні спостереження й висновок, потім звірте зі зразком.');
     const correct = predictionAtRun === item.prediction;
     // A secondary change can also be real, e.g. blue precipitate adds a new color.
     const secondary = selected === 'precipitate' && predictionAtRun === 'color';
-    const verdict = correct ? 'Прогноз підтвердився' : secondary ? 'Частково підтвердився' : 'Порівняйте з прогнозом';
+    const verdict = correct ? 'Прогноз підтвердився' : secondary ? 'Частково підтвердився' : 'Прогноз не підтвердився';
+    labComparison.display([
+      ['Мій прогноз',signsLabels[predictionAtRun],verdict,correct],
+      ['Основна ознака',item.main,'Спостереження']
+    ],'Що змінилося від початку досліду? Які спостереження обґрунтовують ваш висновок?');
     show('predictionResult',verdict);
     byId('predictionResult').dataset.state = correct ? 'correct' : 'review';
     showFeedback(correct ? 'correct' : 'review',verdict,
@@ -158,7 +228,8 @@ function start() {
     result.hidden = false;
     byId('resultLink').hidden = false;
     step(3);
-  }, reduced.matches ? 0 : 1800);
+  }, !byId('showMotion').checked ? 950 : 2550);
+  },!byId('showMotion').checked?1000:drop?1300:1400);
 }
 function saveRecord() {
   if (phase !== 'observed' || saved) return;
@@ -173,10 +244,10 @@ function saveRecord() {
     const data = labDraft.read();
     data.rows = data.rows.filter(row => row.some(value => value.trim()));
     data.rows.push([
-      signsCases[selected].label + '\nПрогноз: ' + signsLabels[predictionAtRun],
+      signsCases[selected].label + '\nПрогноз: ' + signsLabels[predictionAtRun]+'\n'+byId('predictionResult').textContent+'\nОсновна ознака: '+signsCases[selected].main,
       fields[2].value.trim(), fields[0].value.trim(), fields[1].value.trim(), fields[3].value.trim()
     ]);
-    labDraft.write(data);
+    studyMode.stamp(data);labDraft.write(data);
     saved = true;
     record.disabled = true;
     fields.forEach(field => { field.readOnly = true; });

@@ -128,7 +128,7 @@ function buildJournalText() {
       lines.push(`${index + 1}. ${topic}`);
       lines.push(`   ${config.labels[1]}: ${equation}`);
       lines.push(`   Спостереження: ${observation}`);
-      lines.push(`   Пояснення: ${row.querySelector('.journal-reason').value.trim()}`);
+      lines.push(`   Пояснення: ${row.querySelector('.journal-reason').value.trim() || '—'}`);
       lines.push(`   Висновок: ${rowConclusion}`);
     });
   }
@@ -156,20 +156,72 @@ async function copyJournal() {
   }
 }
 
-window.addEventListener('beforeprint', () => {
-  removeBlankRows();
-  document.querySelectorAll('.journal-sheet textarea').forEach(area => {
-    const text = document.createElement('div');
-    text.className = 'printed-answer';
-    text.textContent = area.value;
-    area.after(text);
-  });
-});
-window.addEventListener('afterprint', () => {
-  if (!tableBody.rows.length) createJournalRow();
-  document.querySelectorAll('.printed-answer').forEach(node => node.remove());
-});
-
+// Prepare a separate snapshot. Printing must never alter editable rows or drafts.
+let blankCopy = false;
+const printSheet = document.createElement('article');
+printSheet.id = 'journalPrint';
+document.body.append(printSheet);
+function printNode(parent,tag,cls,value=''){
+  const node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=value;
+  parent.append(node);
+  return node;
+}
+function preparePrint(){
+  printSheet.replaceChildren();
+  const rows=blankCopy?[]:Array.from(tableBody.rows,row=>
+    Array.from(row.querySelectorAll('textarea'),field=>field.value.trim())
+  ).filter(hasContent);
+  const blank=rows.length===0;
+  const finalText=blankCopy?'':conclusion.value.trim();
+  printSheet.className=blank&&!finalText?'worksheet':'';
+  const header=printNode(printSheet,'header','print-heading');
+  printNode(header,'div','print-brand','CHEMISTRY LEARNING HUB     /     ЛАБОРАТОРНИЙ ЖУРНАЛ');
+  printNode(header,'h1','',config.title);
+  const identity=printNode(header,'div','print-meta');
+  for(const [key,value] of [['Здобувач освіти',studentName.value],['Група / клас',studentGroup.value],['Дата',journalDate.value.split('-').reverse().join('.')]]){
+    const field=printNode(identity,'div','');
+    printNode(field,'b','',key);
+    printNode(field,'span','',blankCopy?'':value);
+  }
+  const long=rows.some(row=>row.some(v=>v.length>155||v.split('\n').length>5)||row.join('').length>440);
+  if(long){
+    const labels=[config.labels[0],config.labels[1],selectedJournal==='ph'?'Покази та спостереження':'Спостереження','Пояснення','Висновок'];
+    rows.forEach((row,index)=>{
+      const entry=printNode(printSheet,'section','print-entry');
+      printNode(entry,'h2','','Дослід '+(index+1)+'  /  '+config.title);
+      row.forEach((value,k)=>{
+        const block=printNode(entry,'div',value.length<480?'print-pair':'print-pair splittable');
+        printNode(block,'b','',labels[k]);
+        printNode(block,'p','',value||'—');
+      });
+    });
+  }else{
+    const table=printNode(printSheet,'table','');
+    const head=table.createTHead().insertRow();
+    for(const label of ['№',...config.labels])printNode(head,'th','',label);
+    const body=table.createTBody();
+    const count=blank?Math.max(4,blankCopy?0:tableBody.rows.length):rows.length;
+    for(let i=0;i<count;i++){
+      const row=body.insertRow();
+      const data=rows[i]||['','','','',''];
+      printNode(row,'td','number',String(i+1));
+      printNode(row,'td','',data[0]);
+      printNode(row,'td','',data[1]);
+      const notes=printNode(row,'td','');
+      printNode(notes,'div','',data[2]);
+      if(data[3])printNode(notes,'div','reason','Пояснення. '+data[3]);
+      printNode(row,'td','',data[4]);
+    }
+  }
+  const end=printNode(printSheet,'section',finalText.length>500?'summary splittable':'summary');
+  printNode(end,'h2','','Загальний висновок за роботою');
+  printNode(end,'div','answer',finalText);
+}
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',()=>{blankCopy=false;printSheet.replaceChildren()});
+document.getElementById('printBlank').onclick=()=>{blankCopy=true;window.print()};
 addRowButton.addEventListener('click', () => {
   const row = [...tableBody.rows].find(isBlank) || createJournalRow();
   row.querySelector('.journal-topic').focus();

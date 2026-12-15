@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css?v=4">
   <link rel="stylesheet" href="../../css/section-hero.css?v=1">
-  <link rel="stylesheet" href="../lab.css?v=2">
+  <link rel="stylesheet" href="../lab.css?v=20261215b">
   <link rel="stylesheet" href="../../css/hero-consistency-v2.css?v=2">
   <link rel="stylesheet" href="../../css/hero-cashbrain-v1.css">
-  <link rel="stylesheet" href="./journal.css?v=9">
+  <link rel="stylesheet" href="./journal.css?v=20261215e">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -62,7 +62,7 @@
           <button class="secondary-button" id="openDraft">Відкрити чернетку</button>
           <input type="file" id="draftFile" accept=".json,application/json" hidden>
           <button class="secondary-button" id="copyJournal" type="button">Копіювати текст</button>
-          <button class="primary-button" id="printJournal" type="button">Друк / PDF</button>
+          <button class="primary-button" id="printJournal" type="button">Друк / PDF</button><button type="button" class="secondary-button" id="printBlank">Друк чистого бланка</button>
           <button class="secondary-button journal-clear" id="clearJournal" type="button">Очистити</button>
         </div>
         <details class="journal-storage-help"><summary>Як зберігаються мої записи?</summary><p>Чернетка зберігається лише в цьому браузері. Для роботи на іншому пристрої збережіть файл JSON і відкрийте його у відповідному журналі. На спільному комп’ютері після збереження робіт очистьте журнали та спільні дані (у налаштуваннях браузера для цього сайту), а також видаліть свої завантажені файли.</p></details>
@@ -99,7 +99,7 @@
           <button class="secondary-button no-print" id="addJournalRow" type="button">+ Додати рядок</button>
         </div>
 
-        <p class="journal-swipe-note no-print">На вузькому екрані кожен запис відображається як окрема картка. Для PDF використовується таблиця.</p>
+        <p class="journal-swipe-note no-print">На вузькому екрані кожен запис відображається як окрема картка. Для друку довгі записи розгортаються на ширину аркуша.</p>
 
         <div class="journal-table-wrap">
           <table class="journal-table" role="table" aria-label="Журнал спостережень">
@@ -135,6 +135,6 @@
 
 <script src="../../js/theme.js?v=20261014-menu3" defer></script>
 <script src="../draft.js?v=2" defer></script>
-<script src="./journal.js?v=8" defer></script>
+<script src="./journal.js?v=20261215e" defer></script>
 </body>
 </html>

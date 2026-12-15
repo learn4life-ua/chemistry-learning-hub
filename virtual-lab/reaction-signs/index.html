@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Віртуальний дослід: ознаки хімічних реакцій - виділення газу, утворення осаду, зміна кольору, виділення світла і теплоти."><meta name="color-scheme" content="light dark">
   <title>Ознаки хімічних реакцій | Віртуальна лабораторія</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=2"><link rel="stylesheet" href="./reaction-signs.css?v=3">
+  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=20261215g"><link rel="stylesheet" href="./reaction-signs.css?v=20261215g">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any"><link rel="icon" type="image/png" href="../../assets/favicon.png?v=20261014-atom" sizes="192x192">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -29,45 +29,59 @@
 <p class="signs-selected" id="selectedExperiment">Обрано: NaHCO₃ + HCl</p>
 <div class="signs-prediction"><label for="predictionSelect">Крок 2. Яку зміну очікуєте в цій моделі?</label><select id="predictionSelect"><option value="">Оберіть прогноз</option><option value="gas">Виділення газу</option><option value="precipitate">Утворення осаду</option><option value="color">Зміна забарвлення розчину або поверхні</option><option value="energy">Яскраве світіння</option></select><div class="signs-feedback" id="predictionFeedback" aria-live="polite"><strong>Прогноз ще не обрано.</strong><span>Оберіть головну ознаку, яку очікуєте побачити.</span></div></div>
 <div class="signs-actions"><button class="primary-button" id="runExperiment" type="button">Провести дослід</button><button class="secondary-button" id="resetExperiment" type="button">Скинути</button></div></section>
-<section class="signs-stage" aria-labelledby="stageTitle"><div class="signs-stage-top"><div><p class="eyebrow">Крок 3</p><h2 id="stageTitle">Спостереження</h2></div><span class="signs-status" id="experimentStatus" role="status">Готово до досліду</span></div><div class="signs-scene" id="scene" data-case="gas" data-phase="ready" aria-hidden="true">
-<svg class="signs-graphic" viewBox="0 0 360 216" aria-hidden="true" focusable="false">
+<section class="signs-stage" aria-labelledby="stageTitle"><div class="signs-stage-top"><div><p class="eyebrow">Крок 3</p><h2 id="stageTitle">Спостереження</h2></div><span class="signs-status" id="experimentStatus" role="status">Готово до досліду</span></div><label class="motion-control"><input type="checkbox" id="showMotion"> Показувати рух реагентів</label><div class="signs-scene" id="scene" data-case="gas" data-phase="ready">
+<svg class="signs-graphic" viewBox="0 -70 360 286" aria-hidden="true" focusable="false">
 <defs>
  <linearGradient id="signsGlass"><stop stop-color="#91a9cc" stop-opacity=".46"/><stop offset=".24" stop-color="#fff" stop-opacity=".17"/><stop offset=".76" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#9fb8d8" stop-opacity=".55"/></linearGradient>
  <linearGradient id="signsSteel"><stop stop-color="#718096"/><stop offset=".45" stop-color="#dce7f0"/><stop offset="1" stop-color="#68798c"/></linearGradient>
  <radialGradient id="signsGlow"><stop stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".96"/><stop offset=".54" stop-color="#eef0ff" stop-opacity=".86"/><stop offset="1" stop-color="#b9c8ff" stop-opacity="0"/></radialGradient>
- <clipPath id="signsBeaker"><path d="M110 54H250V171Q250 187 231 187H129Q110 187 110 171Z"/></clipPath>
+ <linearGradient id="beakerLight"><stop stop-color="#184671" stop-opacity=".26"/><stop offset=".09" stop-color="#fff" stop-opacity=".4"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".64" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#194068" stop-opacity=".16"/><stop offset=".95" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#163854" stop-opacity=".28"/></linearGradient><linearGradient id="copperMetal"><stop stop-color="#77351b"/><stop offset=".45" stop-color="#ea975a"/><stop offset=".72" stop-color="#b95626"/><stop offset="1" stop-color="#803316"/></linearGradient><clipPath id="signsBeaker"><path d="M110 54H250V171Q250 187 231 187H129Q110 187 110 171Z"/></clipPath>
 </defs>
 <ellipse cx="180" cy="194" rx="128" ry="9" fill="#425b7e" opacity=".16"/>
 <g class="signs-wet">
  <path d="M104 51H110V171Q110 187 129 187H231Q250 187 250 171V51H257" fill="url(#signsGlass)" stroke="#7c98ba" stroke-width="2.5"/>
  <g clip-path="url(#signsBeaker)">
-  <rect class="signs-solution" x="111" y="101" width="138" height="88"/>
-  <ellipse class="signs-solution" cx="180" cy="101" rx="69" ry="7"/>
+  <rect x="111" y="101" width="138" height="88" fill="url(#beakerLight)"/><path d="M229 70h19m-11 12h11m-19 12h19m-11 12h11m-19 12h19m-11 12h11m-19 12h19m-11 12h11" stroke="#466689" opacity=".54"/><rect class="signs-solution" x="111" y="101" width="138" height="88"/>
+  <ellipse class="signs-solution" cx="180" cy="101" rx="69" ry="7" stroke="#fff" stroke-opacity=".86"/><ellipse class="impact" cx="180" cy="101" rx="54" ry="6" opacity="0" fill="none" stroke="white" stroke-width="2"/>
   <g class="signs-case-gas" fill="none" stroke="#3a6d9e" stroke-width="1.6">
    <circle cx="143" cy="161" r="5"/><circle cx="164" cy="143" r="7"/><circle cx="183" cy="163" r="4"/><circle cx="203" cy="133" r="6"/><circle cx="222" cy="153" r="4"/><circle cx="190" cy="118" r="4"/>
   </g>
-  <g class="signs-case-precip" fill="#5fbddc">
+  <g class="signs-case-precip" fill="#279ed5">
+   <g class="flakes" stroke="#147ab5" fill="#6ccef0" stroke-width="1">
+    <path d="M163 107q-8 7 2 9t6-7q-2-5-8-2M178 117q-7 5 1 9l6-3-2-5zM192 107q-3 5 3 7t6-6z"/>
+    <circle cx="154" cy="122" r="3"/><circle cx="209" cy="119" r="3.5"/>
+   </g>
    <path d="M121 175Q135 151 153 168Q170 148 192 163Q218 151 239 175L237 187H123Z"/>
    <circle cx="144" cy="140" r="4"/><circle cx="167" cy="146" r="3"/><circle cx="198" cy="136" r="3"/><circle cx="218" cy="150" r="4"/>
   </g>
-  <g class="signs-case-color">
-   <path d="M174 63l16 1-5 109-12 2z" fill="url(#signsSteel)" stroke="#526274" stroke-width="1.5"/>
-   <path class="signs-copper" d="M175 112l6 4 5-3-2 43-3 15-7 3 1-22z" fill="#ae512a" stroke="#823718" stroke-width="1.5"/>
-  </g>
+
  </g>
  <ellipse cx="180" cy="52" rx="70" ry="8" fill="none" stroke="#7c98ba" stroke-width="2"/>
  <path d="M120 63V171M239 77H222M239 95H230M239 114H222M239 133H230M239 152H222" stroke="#9db3cb" fill="none" stroke-width="2"/>
  <path d="M124 119V166" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+   <g class="signs-case-color">
+   <path d="M174 63l16 1-5 109-12 2z" fill="url(#signsSteel)" stroke="#526274" stroke-width="1.5"/>
+   <path class="signs-copper" d="M175 112l6 4 5-3-2 43-3 15-7 3 1-22z" fill="url(#copperMetal)" stroke="#823718" stroke-width="1.5"/>
+  </g>
+ <g class="signs-pipette">
+  <rect x="168" y="-63" width="24" height="32" rx="10" fill="#7759c9"/>
+  <path d="M172 -35H188V7L183 17V27H177V17L172 7Z" fill="#e1eeff" stroke="#6884a7" stroke-width="2"/>
+  <path d="M175 -18H185V6L180 16L175 6Z" fill="#92c9ee"/>
+  <text id="pipetteName" x="202" y="-12" font-size="16" fill="currentColor" font-weight="700">HCl</text>
+ </g>
  <path class="signs-drop" d="M180 28q9 11 8 16a8 8 0 0 1-16 0q0-5 8-16Z" fill="#dbeaff" stroke="#638aba" stroke-width="2"/>
 </g>
-<g class="signs-dry">
+<g class="signs-dry"><g class="heat-cue" fill="#d37a27" stroke="#d37a27"><text x="180" y="12" text-anchor="middle" font-size="15" stroke="none">Нагрівання</text><path d="M160 120q-9-10 0-20t0-20m20 37q-9-10 0-20t0-20m20 42q-9-10 0-20t0-20" fill="none" stroke-width="3"/></g>
  <path d="M118 166Q180 155 242 166L227 180H133Z" fill="#7d8a9c" stroke="#526177" stroke-width="2"/>
  <ellipse cx="180" cy="166" rx="62" ry="8" fill="#b2bfd0" stroke="#65758b" stroke-width="2"/>
  <path class="signs-magnesium" d="M145 162q25-29 59-12l12 11-12 4q-23-18-53 2z" fill="url(#signsSteel)" stroke="#526274" stroke-width="2"/>
  <g class="signs-oxide" fill="#f8fbff" stroke="#718298"><path d="M148 164l11-9 13 1 13-6 12 4 15 9z"/><circle cx="216" cy="163" r="2"/><circle cx="145" cy="162" r="2"/></g>
  <circle class="signs-glow" cx="180" cy="144" r="72" fill="url(#signsGlow)"/>
 </g>
-</svg><div class="signs-scene-label" id="sceneLabel">Початковий стан</div></div>
+</svg><div class="signs-scene-label" id="sceneLabel">Початковий стан</div></div><button id="sceneAction" class="primary-button" type="button" disabled>Спочатку зробіть прогноз</button><button id="repeatScene" class="lab-tool" type="button" hidden>Повторити спостереження</button><button id="liftIron" class="secondary-button" type="button" hidden>Підняти пластинку й оглянути</button><div id="compareScene" role="group" aria-label="Порівняння станів" hidden>
+<button type="button" data-view="ready" aria-pressed="false">До досліду</button>
+<button type="button" data-view="observed" aria-pressed="true">Результат</button>
+</div>
 <div class="signs-observation" aria-live="polite"><strong id="observationTitle">Що спостерігаємо?</strong><span id="observationText">Запустіть дослід, щоб побачити зміни.</span></div>
 <a class="secondary-button signs-result-link" id="resultLink" href="#resultPanel" hidden>До записів і висновку ↓</a></section>
 </div>
@@ -86,7 +100,7 @@
 <p class="signs-method-note"><strong>Пам’ятайте:</strong> поява бульбашок, зміна кольору чи температури самі по собі не доводять хімічної реакції. Важливо, чи утворилися нові речовини.</p>
 <div class="signs-actions signs-journal-actions"><button type="button" class="primary-button" id="recordExperiment">Додати до лабораторного журналу</button><a class="secondary-button" href="../journal/?experiment=reaction-signs">Відкрити журнал</a></div><small class="signs-privacy">У журнал потраплять лише ваші записи. Вони зберігаються в цьому браузері й не передаються на сервер.</small><p class="signs-record-note" id="recordNote" role="status"></p>
 </section>
-<details class="signs-guide signs-extension"><summary>Порівняйте: однакова ознака, різні процеси</summary><div class="signs-guide-body">
+<details class="signs-guide"><summary>Як перевірити спостереження під час аналізу води?</summary><p>У пробі води після додавання реактиву з’явилася каламуть. Порівняйте її з вихідною пробою та контрольною пробою дистильованої води з тим самим реактивом. Що можна стверджувати, якщо обидві проби з реактивом помутніли? Які додаткові дані потрібні для визначення речовини?</p></details><details class="signs-guide signs-extension"><summary>Порівняйте: однакова ознака, різні процеси</summary><div class="signs-guide-body">
 <p>У двох посудинах з’являються бульбашки: у першій кипить чиста вода, у другій модель показує взаємодію гідрогенкарбонату з кислотою. Чи доводять бульбашки, що в обох випадках утворилася нова речовина?</p>
 <div class="signs-comparison" role="group" aria-label="Виберіть висновок"><button class="secondary-button" id="comparisonYes" type="button" aria-pressed="false">Так, в обох випадках</button><button class="secondary-button" id="comparisonNo" type="button" aria-pressed="false">Ні, бульбашок недостатньо</button></div><p id="comparisonFeedback" class="signs-record-note" role="status"></p>
 <p><strong>Де це знадобиться:</strong> якщо після змішування двох розчинів добрив з’явилася каламуть, не визначайте склад осаду за кольором. Це сигнал перевірити сумісність і склад за етикетками та звернутися до фахівця.</p><p><a class="signs-inline-link" href="../precipitation/">Дослідити умови утворення осаду</a></p>
@@ -94,5 +108,17 @@
 </div></section>
 </main>
 <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
-<script src="../../js/theme.js?v=20261014-menu3" defer></script><script src="../draft.js?v=2" defer></script><script src="./reaction-signs.js?v=4" defer></script>
+<script src="../../js/theme.js?v=20261014-menu3" defer></script><script src="../draft.js?v=2" defer></script><script>
+    (()=>{
+      const box=document.getElementById('showMotion');
+      box.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try{const v=sessionStorage.getItem('lab.motion');if(v!==null)box.checked=v==='on'}catch{}
+      const apply=()=>document.body.classList.toggle('lab-still',!box.checked);
+      apply();
+      box.addEventListener('change',()=>{
+        apply();
+        try{sessionStorage.setItem('lab.motion',box.checked?'on':'off')}catch{}
+      });
+    })();
+    </script><script src="../comparison.js?v=20261215g" defer></script><script src="./reaction-signs.js?v=20261215g" defer></script>
 </body></html>

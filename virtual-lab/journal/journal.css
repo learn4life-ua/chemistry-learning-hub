@@ -50,43 +50,10 @@
 .journal-conclusion textarea{min-height:130px}
 .journal-copy-note{min-height:20px;margin:10px 0 0;color:var(--green);font-size:.78rem;font-weight:700}
 @media(max-width:760px){.journal-hero-inner{padding:24px 0 36px}.journal-breadcrumbs{margin-bottom:16px;font-size:.7rem}.journal-workspace{padding:28px 0 58px}.journal-toolbar{align-items:flex-start;flex-direction:column}.journal-toolbar-actions{width:100%;justify-content:flex-start}.journal-toolbar-actions .primary-button,.journal-toolbar-actions .secondary-button{flex:1;justify-content:center}.journal-sheet{padding:18px}.journal-sheet-head{flex-direction:column}.journal-date-field{width:100%;min-width:0}.journal-meta-grid{grid-template-columns:minmax(0,1fr)}.journal-records-head{align-items:flex-start;flex-direction:column}.journal-records-head .secondary-button{width:100%;justify-content:center}.journal-swipe-note{display:block}}
-@media print{
-  :root{color-scheme:light}
-  body{background:#fff!important;color:#111!important}
-  .no-print,.site-header,.journal-empty-note{display:none!important}
-  .journal-hero{display:none!important}
-  .journal-workspace{padding:0!important}
-  .shell{width:100%!important;max-width:none!important;padding:0!important}
-  .journal-sheet{border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;background:#fff!important}
-  .journal-sheet-head{padding-bottom:10px;border-color:#aaa}
-  .journal-kicker{color:#555!important}
-  .journal-field input,.journal-field textarea,.journal-date-field input{border:1px solid #aaa!important;background:#fff!important;color:#111!important;box-shadow:none!important}
-  .journal-meta-grid{gap:10px;margin-top:12px}
-  .journal-records-head{margin-top:16px;margin-bottom:8px}
-  .journal-table-wrap{overflow:visible;border-color:#999;border-radius:0}
-  .journal-table{min-width:0;table-layout:fixed}
-  .journal-table th,.journal-table td{border-color:#aaa!important}
-  .journal-table th{padding:6px 6px;background:#f3f3f3!important;color:#222!important;font-size:7.5pt}
-  .journal-table th:nth-child(2){width:18%}.journal-table th:nth-child(3){width:22%}.journal-table th:nth-child(4){width:24%}.journal-table th:nth-child(5){width:27%}
-  .journal-col-number{width:30px}.journal-col-remove{display:none!important}
-  .journal-table td:last-child{display:none!important}
-  .journal-cell-input{min-height:58px;padding:6px;color:#111!important;font-size:8.5pt;resize:none;overflow:hidden}
-  .journal-conclusion{margin-top:14px}.journal-conclusion textarea{min-height:90px;resize:none;overflow:hidden}
-  @page{size:A4 landscape;margin:9mm}
-}
 .journal-toolbar{flex-direction:column;align-items:flex-start;gap:10px}
 .journal-toolbar p{max-width:100%}
 .journal-toolbar-actions{justify-content:flex-start}
 .journal-reason{border-top:1px solid var(--line);margin-top:6px}
-.printed-answer{display:none}
-@media print{
-  .site-footer,.journal-sheet textarea{display:none!important}
-  .journal-sheet input::placeholder{color:transparent!important}
-  .printed-answer{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#111;padding:6px;font:10pt/1.4 Arial,sans-serif}
-  .journal-reason + .printed-answer:not(:empty){border-top:1px solid #aaa}
-}
-@media print{html,body.journal-page,main{min-height:0!important;height:auto!important;margin:0!important;padding:0!important}}
-
 .journal-chooser[hidden],#journalEditor[hidden]{display:none!important}
 .journal-chooser h2{margin:0 0 20px;font-size:1.35rem}
 .journal-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -167,18 +134,6 @@ html[data-theme="dark"] .journal-page{--journal-danger:#ffacb5}
   .journal-sheet{padding:14px}
 }
 @media screen and (max-width:600px){.journal-choice{padding:16px}.journal-choice-grid{gap:12px}}
-@media print{
-  .journal-page,.journal-sheet,.journal-sheet h2,.journal-sheet h3,.journal-sheet label,.journal-field>span,.journal-table td:first-child{color:#111!important}
-  .journal-hero,.journal-storage-help,.journal-mobile-label{display:none!important}
-  .journal-table{width:100%;min-width:0}
-  .journal-table thead{display:table-header-group}
-  .journal-table tr{break-inside:avoid}
-  .journal-field-wrapper{display:contents}
-  .journal-sheet-head{flex-direction:row}
-  .journal-date-field{width:auto;min-width:150px}
-  .journal-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
 /* Match the established hub hero and use the shared purple design tokens. */
 .journal-hero.cashbrain-hero .journal-hero-inner{padding:0}
 .journal-hero.cashbrain-hero .hub-breadcrumbs{margin-top:16px}
@@ -191,4 +146,53 @@ html[data-theme="dark"] .journal-page{--journal-danger:#ffacb5}
 .journal-detail-page .journal-hero h1{max-width:900px!important}
 .journal-detail-page .journal-hero .section-lead{margin-bottom:0!important}
 .journal-detail-page #journalHeroDescription[hidden]{display:none!important}
-@media print{.journal-hero.cashbrain-hero,.journal-detail-page .journal-hero{display:none!important}}
+
+#journalPrint{display:none}
+@page{size:auto;margin:12mm}
+@media print{
+  html:root,html:root[data-theme],body.journal-page{
+    background:#fff!important;color:#142039!important;color-scheme:light!important;
+    display:block!important;min-height:0!important;height:auto!important;overflow:visible!important;
+    margin:0!important;padding:0!important;box-shadow:none!important
+  }
+  body.journal-detail-page>:not(#journalPrint),body.journal-detail-page::before,body.journal-detail-page::after,html::before,html::after{display:none!important}
+  #journalPrint{display:block!important;width:100%;font:10.5pt/1.32 Arial,sans-serif;overflow-wrap:anywhere;color:#142039;background:white}
+  #journalPrint *{box-sizing:border-box;letter-spacing:normal;text-transform:none;box-shadow:none;white-space:pre-wrap;max-width:100%}
+  #journalPrint .print-heading{display:block;position:static;break-inside:avoid;break-after:avoid;margin:0 0 5mm;padding:0;background:white}
+  #journalPrint .print-brand{color:#50417c;letter-spacing:1.2pt;font:bold 8.5pt Arial,sans-serif;margin:0 0 2mm}
+  #journalPrint h1{font:bold 19pt/1.15 Arial,sans-serif;margin:0 0 4mm;color:#19233e}
+  #journalPrint .print-meta{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:6mm}
+  #journalPrint .print-meta b{display:block;color:#394561;font-size:9pt}
+  #journalPrint .print-meta span{display:block;border-bottom:.8pt solid #71798b;min-height:8mm;padding-top:1.6mm}
+  #journalPrint table{border-collapse:collapse;width:calc(100% - 1mm);table-layout:fixed;margin:0;font:10pt/1.33 Arial,sans-serif}
+  #journalPrint thead{display:table-header-group}
+  #journalPrint tr{break-inside:avoid}
+  #journalPrint :is(th,td){border:.7pt solid #737e91;padding:2.2mm;vertical-align:top;color:#19233e;text-align:left}
+  #journalPrint th{font:bold 9.5pt/1.2 Arial,sans-serif;background:#eff0f8;vertical-align:middle;border-top:1.6pt solid #534783}
+  #journalPrint th:first-child,#journalPrint .number{width:9mm;text-align:center;padding-inline:1mm}
+  #journalPrint th:nth-child(2){width:23%}
+  #journalPrint th:nth-child(3){width:24%}
+  #journalPrint th:nth-child(4){width:28%}
+  #journalPrint.worksheet td{height:25mm}
+  #journalPrint .reason{border-top:.5pt solid #bac0cc;margin-top:2mm;padding-top:2mm}
+  #journalPrint h2{font:bold 11pt/1.25 Arial,sans-serif;break-after:avoid;color:#19233e;margin:0 0 2mm}
+  #journalPrint .print-entry h2{border-top:1.4pt solid #534783;padding-top:3mm;margin-top:5mm}
+  #journalPrint .print-pair{border-bottom:.6pt solid #c2c7d1;padding:2mm 0;break-inside:avoid}
+  #journalPrint .print-pair b{display:block;color:#50417c;font-size:9pt;break-after:avoid}
+  #journalPrint p{margin:1mm 0 0;line-height:1.38;font-size:10.5pt;orphans:2;widows:2}
+  #journalPrint .summary{margin-top:5mm;break-inside:avoid}
+  #journalPrint .answer{padding:2.5mm;border:.7pt solid #8993a6;min-height:10mm;orphans:2;widows:2}
+  #journalPrint .answer:empty{min-height:22mm}
+  #journalPrint .splittable{break-inside:auto}
+  #journalPrint .splittable .answer{border:0;padding:0}
+}
+@media print and (orientation:portrait){
+  #journalPrint.worksheet td{height:40mm}
+  #journalPrint.worksheet .answer:empty{min-height:32mm}
+}
+@media print and (max-width:175mm){
+  #journalPrint.worksheet td{height:21mm}
+  #journalPrint th{font-size:8pt;padding:1.2mm}
+  #journalPrint .print-meta{gap:3mm}
+  #journalPrint h1{font-size:15pt}
+}

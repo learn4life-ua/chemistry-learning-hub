@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
           flakeStyle: 'curdy', // білі сирнисті пластівці
           observation: 'Утворився білий сирнистий осад аргентум(I) хлориду AgCl.',
           molecular: 'AgNO₃ + NaCl → AgCl↓ + NaNO₃',
+          full: 'Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl↓ + Na⁺ + NO₃⁻',
           ionic: 'Ag⁺ + Cl⁻ → AgCl↓',
           explanation: 'Під час змішування йони Ag⁺ і Cl⁻ утворюють малорозчинний AgCl, який випадає у вигляді білого сирнистого осаду.',
           ions: {
@@ -46,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
           flakeStyle: 'gel', // блакитний драглистий осад
           observation: 'Утворився блакитний драглистий осад купрум(II) гідроксиду Cu(OH)₂.',
           molecular: 'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',
+          full: 'Cu²⁺ + SO₄²⁻ + 2Na⁺ + 2OH⁻ → Cu(OH)₂↓ + 2Na⁺ + SO₄²⁻',
           ionic: 'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓',
           explanation: 'Йони Cu²⁺ і OH⁻ утворюють малорозчинний Cu(OH)₂, що спостерігається як блакитний драглистий осад.',
           ions: {
@@ -74,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
           flakeStyle: 'floc', // бурий драглистий осад
           observation: 'Утворився бурий драглистий осад ферум(III) гідроксиду Fe(OH)₃.',
           molecular: 'FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl',
+          full: 'Fe³⁺ + 3Cl⁻ + 3Na⁺ + 3OH⁻ → Fe(OH)₃↓ + 3Na⁺ + 3Cl⁻',
           ionic: 'Fe³⁺ + 3OH⁻ → Fe(OH)₃↓',
           explanation: 'Йони Fe³⁺ і OH⁻ утворюють малорозчинний Fe(OH)₃, який випадає у вигляді бурого драглистого осаду.',
           ions: {
@@ -102,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
           flakeStyle: 'fine', // біла дрібнодисперсна молочна суспензія
           observation: 'Утворилася біла дрібнодисперсна молочна суспензія барій сульфату BaSO₄.',
           molecular: 'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl',
+          full: 'Ba²⁺ + 2Cl⁻ + 2Na⁺ + SO₄²⁻ → BaSO₄↓ + 2Na⁺ + 2Cl⁻',
           ionic: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓',
           explanation: 'Йони Ba²⁺ і SO₄²⁻ утворюють малорозчинний BaSO₄ у вигляді білої дрібнодисперсної молочної суспензії.',
           ions: {
@@ -129,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
           sedimentShadeRgb: [220, 226, 236],
           flakeStyle: 'none',
           observation: 'Видимих змін немає: розчин залишається прозорим, осад не утворюється.',
-          molecular: 'NaCl(aq) + KNO₃(aq): усі йони залишаються у розчині.',
+          molecular: 'NaCl(водн.) + KNO₃(водн.): усі йони залишаються у розчині.',
           ionic: 'Скорочене йонне рівняння не складають, оскільки реакція з утворенням осаду не відбувається.',
           explanation: 'Після змішування Na⁺, Cl⁻, K⁺ і NO₃⁻ залишаються у водному розчині. Малорозчинна речовина не утворюється.',
           ions: {
@@ -151,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function control(sample,reagent,initial,added) {
         const labels=[...new Set([...initial,...added].map(p=>p.label))].join(', ');
         return {...base,title:sample+' + '+reagent,pipetteLabel:'У піпетці: розчин '+reagent,
-          molecular:sample+'(aq) + '+reagent+'(aq). Осад не утворюється.',
+          molecular:sample+'(водн.) + '+reagent+'(водн.). Осад не утворюється.',
           explanation:'У розчині залишаються йони '+labels+'. За цих умов вони не утворюють малорозчинної сполуки.',
           ions:{stoichiometry:0,initial:spectators(initial),added:spectators(added)}};
       }
@@ -165,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const products={agcl:'AgCl',cuoh2:'Cu(OH)₂',feoh3:'Fe(OH)₃',baso4:'BaSO₄'};
       const sampleOf=id=>experiments[id].title.split(' + ')[0];
       let seriesIndex=-1, attempts=0;
+      const observedColor={white:'Білий осад',blue:'Блакитний осад',brown:'Бурий осад',none:'Видимого осаду немає'};
       const predictionLabels = {
         white: 'Утвориться білий осад',
         blue: 'Утвориться блакитний осад',
@@ -214,16 +219,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const recordNote = document.getElementById('recordNote');
       record.onclick = () => {
         if (resultPanel.hidden || record.disabled) return;
+        const empty = reflections.find(field => !field.value.trim());
+        if (empty) {
+          recordNote.textContent = 'Заповніть усі чотири поля. Якщо осаду немає, поясніть це у полі рівнянь.';
+          empty.focus();
+          return;
+        }
         const exp = experiments[currentExperiment];
         const topic = 'Утворення осаду. ' + exp.title + (mode === 'explore'
-          ? '\nМій прогноз: ' + predictionLabels[predictionSelect.value] : '\nНевідома пробірка');
+          ? '\nМій прогноз: ' + predictionLabels[predictionSelect.value]+' — '+labComparison.verdict(predictionSelect.value===exp.correct).toLowerCase()+'\nРезультат: '+observedColor[exp.correct] : '\nНевідома пробірка. Моя відповідь: '+answers.map(f=>f.selectedOptions[0].textContent).join(', ')+'\n'+predictionResult.textContent);
         const seen = [mode === 'mystery' ? 'Обране спостереження: ' + answers[0].selectedOptions[0].textContent : '', studentObservation.value.trim()].filter(Boolean).join('\n');
         try {
           const data = labDraft.read();
           data.rows = data.rows.filter(row => row.some(value => value.trim()));
           data.rows.push([topic,studentEquations.value.trim(),seen,studentReason.value.trim(),conclusionEl.value.trim()]);
-          labDraft.write(data);
-          record.disabled = true;
+          studyMode.stamp(data);labDraft.write(data);
+          record.disabled = true; reflections.forEach(f=>f.readOnly=true);
           recordNote.textContent = 'Дослід додано. Подальші зміни внесіть у журналі.';
         } catch {
           recordNote.textContent = 'Не вдалося зберегти запис у браузері. Скопіюйте результат вручну.';
@@ -679,6 +690,14 @@ document.addEventListener('DOMContentLoaded', () => {
         pipGrad.addColorStop(1, rgba(exp.dropRgb, 0.16));
         ctx.fillStyle = pipGrad;
         ctx.fill();
+        if((mode==='mystery'||predictionSelect.value)&&!sim.complete&&!sim.isAutoRunning&&!sim.fallingDrop&&sim.dropsAdded<3){
+          ctx.shadowColor='#b9a5ff';
+          ctx.shadowBlur=13;
+          ctx.lineWidth=3.4;
+          ctx.strokeStyle='#c6b8ff';
+          ctx.stroke();
+          ctx.shadowBlur=0;
+        }
         ctx.strokeStyle = sim.pipetteHover ? 'rgba(182, 164, 255, 0.96)' : 'rgba(235, 240, 255, 0.62)';
         ctx.lineWidth = sim.pipetteHover ? 2.2 : 1.5;
         ctx.stroke();
@@ -802,6 +821,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sim.ripple > 0.01 && sim.ripple < 1) {
           const rW = (tubeR - 6) * sim.ripple;
           const rAlpha = (1 - sim.ripple) * 0.56;
+          const u=sim.ripple;
+          ctx.save();
+          ctx.translate(cx,liquidTop);
+          const d=liquidH*.31*u;
+          ctx.strokeStyle=rgba(liquidColor,.44*(1-u));
+          ctx.lineWidth=2+u*9;
+          ctx.lineCap='round';
+          ctx.beginPath();
+          ctx.moveTo(0,1);
+          ctx.bezierCurveTo(-3,d*.6,tubeR*.37,d,-tubeR*.22*u,d);
+          ctx.stroke();
+          ctx.lineWidth=1;
+          ctx.strokeStyle=rgba([244,250,255],rAlpha);
+          ctx.beginPath();
+          ctx.ellipse(0,0,Math.max(1,rW*.58),Math.max(.6,meniscusRy*u*.45),0,0,Math.PI*2);
+          ctx.stroke();
+          ctx.restore();
           ctx.strokeStyle = `rgba(255, 255, 255, ${rAlpha})`;
           ctx.lineWidth = 1.4;
           ctx.beginPath();
@@ -1034,9 +1070,25 @@ document.addEventListener('DOMContentLoaded', () => {
           btn.classList.toggle('is-tested', testedPairs.has(btn.dataset.exp));
         });
       }
+      const dropHere=document.getElementById('dropHere');
+      dropHere.addEventListener('click',()=>addDropBtn.click());
+      function showPipetteHint(){
+        const ready=mode==='mystery'||predictionSelect.value;
+        const complete=sim.dropsAdded>=3;
+        const hint=document.getElementById('pipetteHint');
+        dropHere.hidden=!ready||complete||sim.isAutoRunning;
+        dropHere.disabled=addDropBtn.disabled;
+        dropHere.textContent='Додати краплю '+Math.min(3,sim.dropsAdded+1)+' з 3';
+        hint.textContent=!ready?'Оберіть прогноз перед додаванням реактиву.':complete?
+          (!sim.complete?'Спостерігайте за розчином.':mode==='mystery'&&ionLensBtn.disabled?'Поверніться до вибору відповіді й визначте невідомий розчин.':'Запишіть спостереження на кроці 4. Для аналізу відкрийте «Погляд на йони».'):
+          sim.isAutoRunning?'Автоматичне додавання. Стежте за змінами після кожної краплі.':
+          addDropBtn.disabled?'Крапля падає в пробірку…':'Натисніть на підсвічену піпетку або кнопку під пробіркою.'+(mode==='explore'?' Кнопка «Погляд на йони» показує частинки в розчині.':'');
+        ionLensBtn.classList.toggle('lens-ready',!!ready&&!ionLensBtn.disabled&&!ionLensOn);
+        runButton.textContent=sim.complete?'Повторити автоматично':'Провести автоматично';
+      }
       function updateDropButtonLabel() {
-        addDropBtn.textContent = `💧 Додати краплю (${sim.dropsAdded}/3)`;
-        addDropBtn.disabled = sim.isAutoRunning || sim.dropsAdded >= 3;
+        addDropBtn.textContent = `По краплі (${sim.dropsAdded}/3)`;
+        addDropBtn.disabled = sim.isAutoRunning || sim.dropsAdded >= 3; showPipetteHint();
       }
       function updatePredictionFeedbackIdle() {
         predictionFeedback.removeAttribute('data-state');
@@ -1046,10 +1098,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       function scrollToStageOnMobile() {
         if (window.innerWidth < 980) {
-          precipStage.scrollIntoView({
-            behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
-            block: 'start'
-          });
+          labScene.scrollIntoView({behavior:'instant',block:'center'});
         }
       }
       function validateBeforeDrop() {
@@ -1067,7 +1116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (runId !== activeRunId) return;
         if (sim.dropsAdded>=3) return;
         applyPortion(exp);
-        if(mode==="explore") describeIons(exp);
+        if(mode==="explore") describeIons();
         if (sim.dropsAdded===3) runButton.disabled=true;
         else if (sim.isAutoRunning) schedule(()=>triggerSingleDrop(true), reducedMotionQuery.matches?80:(ionLensOn?1030:300),runId);
         updateDropButtonLabel();
@@ -1104,6 +1153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const runId = activeRunId;
         if (!isAuto) {
           setActiveStep(2);
+          scrollToStageOnMobile();
           statusEl.textContent = 'Додаємо краплю...';
         }
         if (reducedMotionQuery.matches) {
@@ -1117,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
         sim.fallingDrop = { y: 0, r: 0.6, stage: 'grow', vy: 0 };
-        addDropBtn.disabled=true;
+        addDropBtn.disabled=true;showPipetteHint();
         ensureAnimationLoop();
       }
       function runFullExperiment() {
@@ -1159,6 +1209,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const prediction = predictionSelect.value;
         const correct = prediction === exp.correct;
+        labComparison.display([
+          ['Мій прогноз',predictionLabels[prediction],labComparison.verdict(correct),correct],
+          ['Результат досліду',observedColor[exp.correct],'Спостереження']
+        ],'Які зміни у пробірці підтверджують або спростовують ваш прогноз? Поясніть це у власних записах.');
         testedPairs.add(currentExperiment);
         if (correct) accuratePredictions.add(currentExperiment);
         updateProgressUI();
@@ -1166,26 +1220,24 @@ document.addEventListener('DOMContentLoaded', () => {
         resultExplanation.textContent = exp.explanation;
         molecularEquation.textContent = exp.molecular;
         ionicEquation.textContent = exp.ionic;
-        predictionResult.textContent = correct ? '✓ Прогноз правильний' : '✕ Прогноз не підтвердився';
+        document.getElementById('fullCard').hidden = !exp.full;
+        document.getElementById('fullEquation').textContent = exp.full || '';
+        predictionResult.textContent = correct ? 'Прогноз підтвердився' : 'Прогноз не підтвердився';
         predictionResult.dataset.state = correct ? 'correct' : 'review';
         predictionFeedback.dataset.state = correct ? 'correct' : 'review';
         predictionFeedback.innerHTML = correct
-          ? `<strong>✓ Прогноз правильний.</strong><span>Ваш вибір: ${predictionLabels[prediction]}.</span>`
-          : `<strong>✕ Прогноз не підтвердився.</strong><span>Ваш вибір: ${predictionLabels[prediction]}. Зіставте спостереження зі зразком після власного запису.</span>`;
+          ? `<strong>Прогноз підтвердився.</strong><span>Ваш вибір: ${predictionLabels[prediction]}.</span>`
+          : `<strong>Прогноз не підтвердився.</strong><span>Ваш вибір: ${predictionLabels[prediction]}. Зіставте спостереження зі зразком після власного запису.</span>`;
         resultPanel.hidden = false;
         setActiveStep(3);
       }
-      function describeIons(exp) {
+      function describeIons() {
         const panel=document.getElementById('ionSummary');
         const counts=new Map();
         for(const p of sim.ionParticles) counts.set(p.label,(counts.get(p.label)||0)+1);
         const list=Array.from(counts,([label,n])=>n+' '+label).join(', ');
-        panel.innerHTML=exp.formsPrecipitate
-          ? '<strong>Як утворюється осад?</strong> '+exp.ionic+'<br><strong>У розчині залишилися</strong> '+list+'.<br>'+
-            (sim.dropsAdded<3 ? 'Частина йонів '+exp.ions.initial[0].label+' ще є в розчині. Простежте, як зміниться їхня кількість після наступної краплі.' :
-            'Це йони-спостерігачі. Вони залишаються у воді й не входять до складу осаду. У моделі реагенти взято без надлишку.')
-          : '<strong>Осад не утворюється.</strong> Усі йони залишаються у воді, бо за цих умов вони не утворюють малорозчинної сполуки.<br><strong>У розчині</strong> '+list+'.';
-        panel.hidden=false;
+        panel.hidden = !ionLensOn || !sim.dropsAdded;
+        panel.textContent = panel.hidden ? '' : 'Йони в розчині після додавання реагенту: ' + list + '. Порівняйте їх кількість до та після змішування.';
       }
       function resetExperiment(clearPrediction = true) {
         const retry = mode==='mystery' && attempts===1 && ionLensBtn.disabled;
@@ -1203,8 +1255,8 @@ document.addEventListener('DOMContentLoaded', () => {
         studentObservation.value = '';
         studentEquations.value = '';
         studentReason.value = '';
-        resultReference.open = false;
-        record.disabled = false;
+        reflectionGuide.reset();
+        record.disabled = false; reflections.forEach(f=>f.readOnly=false);
         recordNote.textContent = '';
         runButton.disabled = false;
         predictionResult.textContent = '';
@@ -1219,10 +1271,11 @@ document.addEventListener('DOMContentLoaded', () => {
           mysterySelect.innerHTML='<option value="">Оберіть речовину</option>'+choices[seriesIndex].slice().sort((a,b)=>names[a].localeCompare(names[b],'uk')).map(x=>'<option value="'+x+'">'+names[x]+'</option>').join('');
           answers.forEach(f=>f.value='');
           lockAnswers(true);
-          mysteryHint.textContent = 'Натисніть «Провести дослід» або додайте 3 краплі вручну, а потім оберіть відповідь.';
+          mysteryHint.textContent = 'Натисніть «Провести автоматично» або додайте 3 краплі вручну, а потім оберіть відповідь.';
           mysteryFeedback.removeAttribute('data-state');
           mysteryFeedback.innerHTML = '<strong>Дослід ще не завершено.</strong><span>Після досліду заповніть усі три поля.</span>';
         }
+        showPipetteHint();renderScene();
         if (ionLensOn && !reducedMotionQuery.matches) ensureAnimationLoop();
       }
       function selectExperiment(id) {
@@ -1231,6 +1284,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const selected = button.dataset.exp === id;
           button.classList.toggle('is-selected', selected);
           button.setAttribute('aria-checked', String(selected));
+          button.tabIndex=selected?0:-1;
         });
         resetExperiment(true);
         setActiveStep(1);
@@ -1277,9 +1331,9 @@ document.addEventListener('DOMContentLoaded', () => {
         mode = nextMode;
         const isExplore = mode === 'explore';
         modeExploreBtn.classList.toggle('is-active', isExplore);
-        modeExploreBtn.setAttribute('aria-selected', String(isExplore));
+        modeExploreBtn.setAttribute('aria-pressed', String(isExplore));
         modeMysteryBtn.classList.toggle('is-active', !isExplore);
-        modeMysteryBtn.setAttribute('aria-selected', String(!isExplore));
+        modeMysteryBtn.setAttribute('aria-pressed', String(!isExplore));
         exploreControls.hidden = !isExplore;
         mysteryControls.hidden = isExplore; arrangeLab();
         stepsBar.hidden = !isExplore;
@@ -1295,6 +1349,38 @@ document.addEventListener('DOMContentLoaded', () => {
       /* ========================================================================
          9. ПОДІЇ ТА ІНІЦІАЛІЗАЦІЯ
          ======================================================================== */
+      const reflections = [studentObservation,studentEquations,studentReason,conclusionEl];
+      const canDiscard = () => record.disabled || !reflections.some(f=>f.value.trim()) ||
+        window.confirm('Записи ще не додано до журналу. Відкинути їх і продовжити?');
+      for (const control of [modeExploreBtn,modeMysteryBtn,newMysteryBtn,resetButton,runButton,...pairButtons]) {
+        control.addEventListener('click',event=>{
+          if (!canDiscard()) event.stopImmediatePropagation();
+        },true);
+      }
+      pairButtons.forEach((btn,i)=>{
+        btn.tabIndex=btn.getAttribute('aria-checked')==='true'?0:-1;
+        btn.addEventListener('keydown',event=>{
+          const delta = {ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[event.key];
+          if (!delta) return;
+          event.preventDefault();
+          const target = pairButtons[(i+delta+pairButtons.length)%pairButtons.length];
+          target.click();
+          if (target.getAttribute('aria-checked')==='true') target.focus();
+        });
+      });
+      window.addEventListener('beforeunload',event=>{
+        if(!record.disabled && reflections.some(f=>f.value.trim())) {
+          event.preventDefault();
+          event.returnValue = true;
+        }
+      });
+      let previousPrediction = predictionSelect.value;
+      predictionSelect.addEventListener('change',event=>{
+        if (!canDiscard()) {
+          predictionSelect.value=previousPrediction;
+          event.stopImmediatePropagation();
+        } else previousPrediction=predictionSelect.value;
+      },true);
       modeExploreBtn.addEventListener('click', () => setMode('explore'));
       modeMysteryBtn.addEventListener('click', () => setMode('mystery'));
       pairButtons.forEach(button => {
@@ -1308,12 +1394,13 @@ document.addEventListener('DOMContentLoaded', () => {
           setActiveStep(predictionSelect.value ? 2 : 1);
         }
       });
+      predictionSelect.addEventListener('change',()=>{showPipetteHint();renderScene()});
       runButton.addEventListener('click', runFullExperiment);
       addDropBtn.addEventListener('click', () => triggerSingleDrop(false));
       resetButton.addEventListener('click', () => resetExperiment(true));
       ionLensBtn.addEventListener('click', () => {
         if (ionLensBtn.disabled) return;
-        ionLensOn = !ionLensOn; sim.merge=null; sim.entry=null;
+        ionLensOn = !ionLensOn; describeIons();showPipetteHint(); sim.merge=null; sim.entry=null;
         ionLensBtn.classList.toggle('is-active', ionLensOn);
         ionLensBtn.setAttribute('aria-pressed', String(ionLensOn));
         // Резервуємо місце для лінзи до першого кадру.
@@ -1350,10 +1437,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         lockAnswers(true);
         runButton.disabled=false;
-        ionLensBtn.disabled=false;
+        ionLensBtn.disabled=false;showPipetteHint();
         observationEl.textContent=exp.observation;
         renderScene();
-        describeIons(exp);
+        describeIons();
         mysteryHint.textContent='Дослід завершено. Розгляньте йони в розчині або оберіть нову пробірку.';
         mysteryFeedback.dataset.state=correct?'correct':'review';
         mysteryFeedback.innerHTML='<strong>'+(correct?'Правильно з '+(attempts===1?'першої':'другої')+' спроби!':'Обидві спроби використано.')+'</strong><span>У пробірці був розчин '+key[1]+'. '+exp.observation+'</span>';
@@ -1361,8 +1448,14 @@ document.addEventListener('DOMContentLoaded', () => {
         resultExplanation.textContent = exp.explanation;
         molecularEquation.textContent = exp.molecular;
         ionicEquation.textContent = exp.ionic;
+        document.getElementById('fullCard').hidden = !exp.full;
+        document.getElementById('fullEquation').textContent = exp.full || '';
         molecularLabel.textContent = exp.formsPrecipitate ? 'Молекулярне рівняння' : 'Результат змішування';
-        predictionResult.textContent = correct ? 'Речовину визначено' : 'Пояснення відповіді';
+        labComparison.display(answers.map((field,i)=>{
+          const expected=[...field.options].find(o=>o.value===key[i]);
+          return [['Спостереження','Розчин','Продукт'][i],field.selectedOptions[0].textContent,field.value===key[i]?'Узгоджується':'За моделлю: '+(expected?.textContent||key[i]),field.value===key[i]];
+        }),'Які ознаки дозволили відрізнити цей розчин від інших запропонованих варіантів?');
+        predictionResult.textContent = correct ? 'Відповідь узгоджується з дослідом' : 'Є розбіжності з дослідом';
         predictionResult.dataset.state = correct ? 'correct' : 'review';
         resultPanel.hidden = false;
       });

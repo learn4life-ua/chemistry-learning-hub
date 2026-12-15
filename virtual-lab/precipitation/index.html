@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="uk" data-theme="light">
+<html lang="uk">
 <head>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("chemistry-hub-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Віртуальний дослід з утворення осадів: оберіть пару розчинів, спрогнозуйте результат, додавайте реактив по краплях і досліджуйте йони.">
   <meta name="color-scheme" content="light dark">
   <title>Утворення осаду | Віртуальна лабораторія</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=2"><link rel="stylesheet" href="./precipitation.css?v=10">
+  <link rel="stylesheet" href="../../css/style.css?v=4"><link rel="stylesheet" href="../../css/section-hero.css?v=1"><link rel="stylesheet" href="../lab.css?v=20261215g"><link rel="stylesheet" href="./precipitation.css?v=20261215g">
   <link rel="icon" href="../../assets/favicon.ico?v=20261014-atom" sizes="any"><link rel="icon" type="image/png" href="../../assets/favicon.png?v=20261014-atom" sizes="192x192">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20261014-atom">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
@@ -24,7 +25,7 @@
       <div class="shell">
         <details class="lab-guide">
           <summary>Перед початком досліду</summary>
-          <div class="guide-body">
+          <div class="guide-body"><p>У моделі розміри й кількість частинок, об’єми та швидкість процесів показано умовно. Порівнюйте співвідношення йонів.</p>
             <p><strong>Мета досліду</strong> - навчитися прогнозувати утворення осаду за таблицею розчинності, розпізнавати його за зовнішніми ознаками та пояснювати результат за допомогою скороченого йонного рівняння.</p>
             <div class="guide-parts">
               <div>
@@ -41,7 +42,7 @@
                 <ol>
                   <li>Оберіть пару розчинів. Визначте, які йони містяться в кожному з них. За таблицею розчинності спрогнозуйте, чи утвориться осад.</li>
                   <li>Оберіть прогноз. Увімкніть «Погляд на йони» й розгляньте склад розчину до додавання реактиву.</li>
-                  <li>Натисніть «Провести дослід» або додавайте реактив по одній краплі. Порівняйте зміни в пробірці та в йонній моделі.</li>
+                  <li>Натисніть «Провести автоматично» або додавайте реактив по одній краплі. Порівняйте зміни в пробірці та в йонній моделі.</li>
                   <li>Запишіть власні спостереження, рівняння та пояснення. Звірте їх зі зразком, сформулюйте висновок і додайте запис до журналу.</li>
                 </ol>
               </div>
@@ -60,9 +61,9 @@
         </details>
         <!-- Режими та прогрес -->
         <div class="precip-topbar">
-          <div class="mode-switcher" role="tablist" aria-label="Режим роботи">
-            <button class="mode-btn is-active" id="modeExploreBtn" type="button" role="tab" aria-selected="true">Дослідження пар</button>
-            <button class="mode-btn" id="modeMysteryBtn" type="button" role="tab" aria-selected="false">Невідома пробірка</button>
+          <div class="mode-switcher" role="group" aria-label="Режим роботи">
+            <button class="mode-btn is-active" id="modeExploreBtn" type="button" aria-pressed="true">Дослідження пар</button>
+            <button class="mode-btn" id="modeMysteryBtn" type="button" aria-pressed="false">Невідома пробірка</button>
           </div>
           <div class="progress-pill" id="progressPill" aria-live="polite">
             Перевірено 0 з 5 • Влучних прогнозів: 0
@@ -135,7 +136,7 @@
                   <strong id="mysteryTubeLabel">Пробірка №1</strong>
                   <span class="mystery-reagent-badge" id="mysteryPipetteBadge">У піпетці: розчин NaCl</span>
                 </div>
-                <p id="mysteryHint">Натисніть «Провести дослід» або додайте 3 краплі вручну, а потім оберіть відповідь.</p>
+                <p id="mysteryHint">Натисніть «Провести автоматично» або додайте 3 краплі вручну, а потім оберіть відповідь.</p>
               </div>
               <div class="mystery-box">
                 <label class="field-label" for="seen">1. Що ви спостерігали?</label>
@@ -167,8 +168,8 @@
             </div>
             <!-- Кнопки дій -->
             <div class="precip-actions">
-              <button class="primary-button" id="runExperiment" type="button">Провести дослід</button>
-              <button class="accent-button" id="addDropBtn" type="button">💧 Додати краплю (0/3)</button>
+              <button class="primary-button" id="runExperiment" type="button">Провести автоматично</button>
+              <button class="accent-button" id="addDropBtn" type="button">💧 По краплі (0/3)</button>
               <button class="secondary-button" id="resetExperiment" type="button">Скинути</button>
             </div>
           </section>
@@ -187,8 +188,10 @@
             <div class="precip-lab-scene" id="labScene" role="img" aria-label="Скляна пробірка з розчином у лабораторному штативі">
               <canvas id="labCanvas"></canvas>
             </div>
-            <div class="model-caption">
-              <span>Порада: можна натискати на піпетку зверху пробірки.</span>
+            <p class="work-prompt" id="pipetteHint" role="status"></p>
+<button type="button" class="lab-tool" id="dropHere">Додати краплю</button>
+<div class="model-caption">
+
               <span>Три краплі позначають умовні порції розчину. Кульки показують співвідношення йонів.</span>
             </div>
             <p class="precip-observation" id="observationText" aria-live="polite">
@@ -227,6 +230,7 @@
               <span class="result-label" id="molecularLabel">Молекулярне рівняння</span>
               <p class="equation" id="molecularEquation"></p>
             </div>
+            <div class="result-card result-card-full" id="fullCard"><span class="result-label">Повне йонне рівняння</span><p class="equation" id="fullEquation"></p></div>
             <div class="result-card">
               <span class="result-label" id="ionicLabel">Скорочене йонне рівняння</span>
               <p class="equation" id="ionicEquation"></p>
@@ -243,7 +247,7 @@
             <textarea class="precip-textarea" id="studentConclusion" rows="3" placeholder="Запишіть, що ви спостерігали та який висновок можна зробити за результатами досліду."></textarea>
             <small>До журналу перейдуть тема, прогноз або вибране спостереження та ваші записи: рівняння, спостереження, пояснення і висновок. За потреби доповніть їх у журналі.</small>
             <button class="primary-button" type="button" id="recordExperiment">Додати до лабораторного журналу</button>
-            <a href="../journal/?experiment=precipitation" style="color:inherit">Відкрити журнал</a>
+            <a href="../journal/?experiment=precipitation" class="secondary-button">Відкрити журнал</a>
             <p id="recordNote" role="status"></p>
           </div>
         </section>
@@ -263,14 +267,9 @@
     </section>
   </main>
   <!-- Футер -->
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Chemistry Learning Hub • Віртуальна лабораторія</span>
-      <span style="max-width:72ch;line-height:1.55">Віртуальна модель відтворює основні ознаки хімічних реакцій. Розміри та кількість частинок, відстані між ними, об’єми реактивів і швидкість перебігу процесів показано умовно.</span>
-    </div>
-  </footer>
+  <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
   <script src="../../js/theme.js?v=20261014-menu3"></script>
   <script src="../draft.js?v=2"></script>
-  <script src="./precipitation.js?v=9"></script>
+  <script src="../comparison.js?v=20261215g"></script><script src="./precipitation.js?v=20261215g"></script>
 </body>
 </html>
