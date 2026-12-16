@@ -64,7 +64,59 @@ const PICTURES=[
     "prompt": "Який хімічний процес ілюструє полум’я?",
     "hint": "Швидкий екзотермічний процес взаємодії з окисником.",
     "fact": "Горіння - екзотермічна реакція з окисником, що часто супроводжується виділенням світла і тепла."
+  },
+
+  {
+    "word": "ЛІД",
+    "image": "../four-pictures/images/water_ice.webp",
+    "alt": "Прозорі кубики з краплинами на поверхні.",
+    "extras": "ВСА",
+    "prompt": "Як називається вода у цьому стані?",
+    "clue": "Згадайте, що кладуть у напої для охолодження.",
+    "hint": "Це тверда вода.",
+    "fact": "Лід плаває у воді, оскільки його густина менша за густину рідкої води."
+  },
+  {
+    "word": "ГРАФІТ",
+    "image": "../four-pictures/images/carbon_graphite.webp",
+    "alt": "Темно-сірий стрижень із легким блиском.",
+    "extras": "ЛЕК",
+    "prompt": "Яку форму вуглецю використовують у стрижнях простих олівців?",
+    "clue": "Пригадайте, що залишає темний слід на папері.",
+    "hint": "Атоми Карбону в цій речовині утворюють шари, які легко зсуваються.",
+    "fact": "У графіті шари атомів утримуються разом відносно слабко. Під час письма дрібні частинки залишаються на папері."
+  },
+  {
+    "word": "СІЛЬ",
+    "image": "../four-pictures/images/salt_shaker.webp",
+    "alt": "Прозора посудина з білими кристалами й отворами у кришці.",
+    "extras": "АКТ",
+    "prompt": "Яка приправа в цій посудині?",
+    "clue": "Зверніть увагу на кришку.",
+    "hint": "Основний компонент цієї приправи - натрій хлорид.",
+    "fact": "Кристал натрій хлориду складається з йонів Na⁺ і Cl⁻. У водному розчині ці йони рухаються й переносять електричний заряд."
+  },
+  {
+    "word": "ІРЖА",
+    "image": "../four-pictures/images/iron_rust.webp",
+    "alt": "Металевий болт із рудим нальотом.",
+    "extras": "ЗЛО",
+    "prompt": "Як називається наліт на поверхні металу?",
+    "clue": "Потрібна назва продукту, а не процесу.",
+    "hint": "Цей рудий наліт виникає на залізі за участю води й кисню.",
+    "fact": "Іржа містить кілька сполук Феруму. Вона пориста, тому вода й кисень можуть проникати до металу під нею."
+  },
+  {
+    "word": "АЛМАЗ",
+    "image": "../four-pictures/images/carbon_diamond.webp",
+    "alt": "Прозорий огранований кристал.",
+    "extras": "КІР",
+    "prompt": "Яка природна форма вуглецю зображена на малюнку?",
+    "clue": "Цей матеріал здатний подряпати скло.",
+    "hint": "Огранований ювелірний камінь із цієї речовини називають діамантом.",
+    "fact": "В алмазі кожен атом Карбону сполучений із чотирма сусідами. Просторова будова кристала пояснює його високу твердість."
   }
+
 ];
 const normal=value=>String(value||"").toLocaleUpperCase("uk-UA").replace(/[^А-ЯІЇЄҐ]/g,"");
 const answers=PICTURES.map(()=>"");
@@ -75,6 +127,47 @@ let bank=[];
 const input=$("pictureAnswer"), feedback=$("picFeedback"), art=$("pictureArt");
 const notify=(message,mood="")=>{feedback.textContent=message;feedback.className="game-feedback"+(mood?" is-"+mood:"");};
 const clues=['Зверніть увагу на форму посудини.','Пригадайте, як час змінює поверхню металу.','Цей матеріал часто є всередині кабелів.','Придивіться до граней.','Згадайте, як досліджують pH.','Що опустилося на дно?','Зверніть увагу на виділення енергії.'];
+clues.push(...PICTURES.slice(7).map(p=>p.clue));
+const messageHome=feedback.parentElement;
+const narrow=matchMedia('(max-width: 700px)');
+function placeFact(){
+ const mobileFact=narrow.matches&&solved.has(index);
+ (mobileFact?art.parentElement:messageHome).append(feedback);
+}
+narrow.addEventListener('change',placeFact);
+const opened=PICTURES.map(()=>new Set());
+function paintTiles(img){
+ const id=index,seen=opened[id],done=solved.has(id);
+ const label=$('tileLabel'),button=$('allTiles');
+ const update=()=>{
+  const visible=done||seen.size===9;
+  label.textContent=done?'Відгадано · відкрито '+seen.size+' з 9':visible?'Усі фрагменти відкрито':'Відкрито '+seen.size+' з 9';
+  button.hidden=visible;
+  img.alt=visible?PICTURES[id].alt:'Ілюстрація до завдання '+(id+1)+'. Відкрито фрагментів: '+seen.size;
+ };
+ update();
+ if(done||seen.size===9)return;
+ const grid=document.createElement('div');
+ grid.className='tileCover';
+ grid.setAttribute('role','group');grid.setAttribute('aria-label','Оберіть фрагмент');
+ for(let k=0;k<9;k++){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=k+1;
+  b.setAttribute('aria-label','Відкрити фрагмент '+(k+1)+', рядок '+(1+Math.floor(k/3))+', стовпець '+(1+k%3));
+  b.disabled=seen.has(k);
+  b.onclick=()=>{
+   const keyboard=document.activeElement===b&&b.matches(':focus-visible');
+   seen.add(k);b.disabled=true;update();
+   if(keyboard)([...grid.children].slice(k+1).find(x=>!x.disabled)||grid.querySelector('button:enabled')||input).focus({preventScroll:true});
+  };
+  grid.append(b);
+ }
+ art.append(grid);
+ button.onclick=()=>{
+  for(const b of grid.children){seen.add(Number(b.textContent)-1);b.disabled=true}
+  update();
+ };
+}
 function shuffle(item,seed){
  const letters=[...item.word,...item.extras];
  for(let i=letters.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[letters[i],letters[j]]=[letters[j],letters[i]];}
@@ -114,8 +207,8 @@ function render(){
  art.replaceChildren();const img=document.createElement("img");
  img.src=item.image;img.alt=item.alt;img.width=1200;img.height=900;
  img.loading="eager";img.decoding="async";img.className="picture-art-image";
- img.addEventListener("error",()=>{if(art.firstChild!==img)return;const message=document.createElement("p");message.className="picture-image-fallback";message.textContent="Не вдалося завантажити зображення. Оновіть сторінку, щоб спробувати ще раз.";art.replaceChildren(message);});
- art.append(img);
+ img.addEventListener("error",()=>{if(art.firstChild!==img)return;const message=document.createElement("p");message.className="picture-image-fallback";message.textContent="Не вдалося завантажити зображення. Оновіть сторінку, щоб спробувати ще раз.";art.replaceChildren(message);$('allTiles').hidden=true;$('tileLabel').textContent='Скористайтеся текстовою підказкою.';});
+ art.append(img);paintTiles(img);
  $("picturePrompt").textContent=item.prompt;
  $("picProgress").textContent=`Завдання ${index+1} із ${PICTURES.length}`;
  $("picScore").textContent=`Розгадано: ${solved.size} із ${PICTURES.length}`;
@@ -133,11 +226,12 @@ function render(){
  }
  $("picNext").hidden=false;
  $("picNext").textContent=index===PICTURES.length-1?"До першого завдання →":"Наступне завдання →";
- renderNavigation();renderAnswer();
+ renderNavigation();renderAnswer();placeFact();
+ $('replayTiles').hidden=solved.size!==PICTURES.length;
  if(solved.has(index))notify(`Правильно: ${item.word}. ${item.fact}`,"success");
  else if(hints[index]===1)notify(clues[index]);else if(hints[index]===2)notify("Підказка: "+item.hint);
  else if(hints[index]===3)notify("Першу літеру відкрито. Продовжуйте розгадування.");
- else notify("Розгляньте зображення та відгадайте слово. Завдання можна виконувати в довільному порядку.");
+ else notify("Відкрийте будь-яку плитку. Складіть слово з літер або введіть його з клавіатури.");
 }
 input.addEventListener("input",()=>{
  if(solved.has(index))return;
@@ -164,12 +258,17 @@ $("picCheck").addEventListener("click",()=>{
  const item=PICTURES[index];
  if(answers[index]===item.word){
   solved.add(index);render();
-  if(solved.size===PICTURES.length)notify(`Усі ${PICTURES.length} завдань виконано! ${item.fact}`,"success");
+  if(narrow.matches)art.scrollIntoView({block:'start',behavior:'instant'});
+  if(solved.size===PICTURES.length)notify(`Правильно! ${item.word}. Усі ${PICTURES.length} завдань виконано! ${item.fact}`,"success");
  }else{
-  notify(`У слові ще є пропуски або помилки. Перевірте ${item.word.length} літер або скористайтеся підказкою.`,"error");
+  notify(`Перевірте літери. ${opened[index].size<9?'Відкрийте ще один фрагмент.':hints[index]<3?'Скористайтеся підказкою.':'Зверніть увагу на формулювання запитання.'}`,"error");
  }
 });
 $("picNext").addEventListener("click",()=>{index=(index+1)%PICTURES.length;render();});
+$('replayTiles').onclick=()=>{
+  solved.clear();answers.fill('');hints.fill(0);opened.forEach(s=>s.clear());index=0;render();
+  art.scrollIntoView({block:'center'});
+ };
 const task=Number(new URLSearchParams(location.search).get('task'));
 if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&task>=0&&task<PICTURES.length){
  index=task;
