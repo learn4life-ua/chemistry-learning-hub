@@ -44,3 +44,17 @@
 .nmk-page :is(section,li)[id]{scroll-margin-top:6rem}
 @media(max-width:780px){.nmk-hero-grid,.nmk-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.nmk-actions,.nmk-jumps{display:grid;grid-template-columns:1fr}.nmk-button{justify-content:flex-start}.nmk-hero h1{letter-spacing:-.04em}}
+
+.nmk-lessons a.nmk-lesson-title{display:inline;min-height:unset;color:var(--nmk-text);text-decoration-thickness:1px;text-decoration-color:var(--nmk-accent)}
+.nmk-lessons a.nmk-lesson-title:hover{text-decoration-thickness:2px}
+.nmk-materials{display:grid;gap:1.15rem;padding-block:1.5rem 3rem}
+.nmk-unit{scroll-margin-top:6rem;max-width:83ch;border:1px solid var(--nmk-border);background:var(--nmk-card);border-radius:1rem;padding:clamp(1rem,4vw,2rem);line-height:1.6}
+.nmk-unit h2{line-height:1.2;margin:.35em 0 .6em;font-size:clamp(1.5rem,4vw,2.2rem)}
+.nmk-unit h3{margin:.85em 0 .25em;font-size:1.12rem}
+.nmk-unit p{margin:.25em 0 .65em}
+.nmk-unit details{border:1px solid var(--nmk-border);border-radius:.65rem;background:var(--nmk-quiet);padding:0 .8rem}
+.nmk-unit summary{cursor:pointer;min-height:44px;padding:.57rem 0;color:var(--nmk-accent);font-weight:700}
+.nmk-unit-nav{display:flex;gap:.45rem 1.15rem;flex-wrap:wrap;border-top:1px solid var(--nmk-border);margin-top:.85rem}
+.nmk-unit-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--nmk-accent)}
+.nmk-unit li{margin-bottom:.6rem}
+.nmk-unit-link{padding-top:.8rem}
