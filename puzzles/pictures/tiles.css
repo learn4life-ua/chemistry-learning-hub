@@ -12,3 +12,15 @@
 #picturePanel .picture-step{min-width:36px}
 @media(max-width:700px){#picturePanel .picture-layout{gap:10px}#picturePanel .picture-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#picturePanel .picture-step{width:100%;min-width:0}.tileBar{font-size:.8rem}.tileBar button{padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){.tileCover button{transition:none}}
+.levelPicker{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.levelPicker legend{padding:0;margin-bottom:9px;font-size:.9rem;font-weight:700}
+.levelPicker label{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;gap:10px;cursor:pointer;padding:12px 15px;align-items:center;font-size:.94rem;font-weight:700}
+.levelPicker small{display:block;color:var(--muted);font-size:.83rem;font-weight:500}
+.levelPicker input{accent-color:var(--primary);margin:0}
+.levelPicker label:has(:checked){color:var(--primary-strong);background:var(--primary-soft);border-color:var(--primary)}
+.levelPicker label:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+#levelNote{margin:9px 0 18px;font-size:.84rem;color:var(--muted)}
+.mixRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:var(--muted);font-size:.86rem}
+#mixAgain{padding:6px 10px;font-family:inherit}
+#picFeedback p{margin:6px 0 0;color:var(--ink)}
+@media(max-width:650px){.levelPicker{gap:5px}.levelPicker label{flex-direction:column;text-align:center;gap:4px;padding:8px 2px;font-size:.81rem}.levelPicker small{font-size:.73rem;line-height:1.3;margin-top:4px}}

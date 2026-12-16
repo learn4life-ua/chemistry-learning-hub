@@ -119,10 +119,33 @@ const PICTURES=[
 
 ];
 const normal=value=>String(value||"").toLocaleUpperCase("uk-UA").replace(/[^А-ЯІЇЄҐ]/g,"");
-const answers=PICTURES.map(()=>"");
-const hints=PICTURES.map(()=>0);
-const solved=new Set();
-let index=0;
+const games=[0,2,3].map(extra=>({
+ extra, answers:PICTURES.map(()=>''), hints:PICTURES.map(()=>0), solved:new Set(),
+ opened:PICTURES.map(()=>new Set()),banks:PICTURES.map(()=>null)
+}));
+let game=games[0],{answers,hints,solved,opened}=game,index=0;
+const signs=[
+ 'Вузька шийка переходить у широку конічну частину з пласким дном.',
+ 'Рудий наліт і шорстка поверхня цвяха свідчать про руйнування металу. Запитання стосується процесу.',
+ 'Дріт має характерний червонуватий металевий блиск. Самого кольору для точного визначення металу замало.',
+ 'На аметисті видно плоскі грані, які сходяться під певними кутами.',
+ 'Смужка змінила колір після контакту з розчином. За цією ознакою оцінюють кислотність.',
+ 'У рідині видно тверді частинки. Частина з них уже зібралася на дні пробірки.',
+ 'Полум’я над пальником свідчить про реакцію палива з киснем повітря.',
+ 'Прозорі кубики з краплями на поверхні показують воду під час танення.',
+ 'Темно-сірий стрижень і згадка про олівець указують на м’яку форму вуглецю.',
+ 'Отвори в кришці сільнички допомагають упізнати приправу. Самого вигляду кристалів для визначення складу недостатньо.',
+ 'Тут запитують про рудий наліт на болті. Корозією називають процес його утворення.',
+ 'Огранований прозорий камінь і згадка про вуглець допомагають відрізнити алмаз від скла.'
+];
+function explain(){
+ notify('','success');
+ const title=document.createElement('strong'),detail=document.createElement('p'),fact=document.createElement('p');
+ title.textContent='Правильно! '+PICTURES[index].word+(solved.size===PICTURES.length?' · Рівень завершено!':'');
+ detail.textContent=signs[index];fact.textContent=PICTURES[index].fact;
+ feedback.replaceChildren(title,detail,fact);
+}
+
 let bank=[];
 const input=$("pictureAnswer"), feedback=$("picFeedback"), art=$("pictureArt");
 const notify=(message,mood="")=>{feedback.textContent=message;feedback.className="game-feedback"+(mood?" is-"+mood:"");};
@@ -135,7 +158,7 @@ function placeFact(){
  (mobileFact?art.parentElement:messageHome).append(feedback);
 }
 narrow.addEventListener('change',placeFact);
-const opened=PICTURES.map(()=>new Set());
+
 function paintTiles(img){
  const id=index,seen=opened[id],done=solved.has(id);
  const label=$('tileLabel'),button=$('allTiles');
@@ -168,10 +191,45 @@ function paintTiles(img){
   update();
  };
 }
-function shuffle(item,seed){
- const letters=[...item.word,...item.extras];
- for(let i=letters.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[letters[i],letters[j]]=[letters[j],letters[i]];}
+function shuffle(item,previous=[]){
+ const pool=[...new Set([...item.extras,...'АБВГДЕЖЗИІКЛМНОПРСТУФХЦЧШЮЯ'].filter(c=>!item.word.includes(c)))];
+ const letters=[...item.word,...pool.slice(0,game.extra)];
+ const invalid=()=>letters.join('')===previous.join('')||letters.join('').includes(item.word);
+ for(let n=0;n<20;n++){
+  for(let i=letters.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [letters[i],letters[j]]=[letters[j],letters[i]];
+  }
+  if(!invalid())return letters;
+ }
+ for(let i=0;i<letters.length;i++){
+  letters.push(letters.shift());if(!invalid())break;
+ }
  return letters;
+}
+document.querySelectorAll('[name=picLevel]').forEach((radio,i)=>radio.onchange=()=>{
+ game=games[i];({answers,hints,solved,opened}=game);render();
+});
+$('mixAgain').onclick=()=>{
+ game.banks[index]=shuffle(PICTURES[index],bank);
+ buildLetters();renderAnswer();
+};
+function buildLetters(){
+ const item=PICTURES[index];
+ bank=game.banks[index]??=shuffle(item);
+ $('mixAgain').hidden=solved.has(index);
+ $('mixInfo').textContent=solved.has(index)?'Слово складено':game.extra?'Зайвих літер у наборі - '+game.extra:'Використайте всі літери';
+const area=$("pictureLetters");area.replaceChildren();
+ for(const c of bank){
+  const button=document.createElement("button");button.type="button";button.textContent=c;button.dataset.letter=c;
+  button.setAttribute("aria-label","Додати літеру "+c);
+  button.addEventListener("click",()=>{
+   if(solved.has(index)||answers[index].length>=item.word.length)return;
+   answers[index]+=c;renderAnswer();notify("Складіть слово та натисніть «Перевірити».");
+  });
+  area.append(button);
+ }
+
 }
 function renderNavigation(){
  const node=$("pictureSteps");node.replaceChildren();
@@ -213,22 +271,12 @@ function render(){
  $("picProgress").textContent=`Завдання ${index+1} із ${PICTURES.length}`;
  $("picScore").textContent=`Розгадано: ${solved.size} із ${PICTURES.length}`;
  input.maxLength=item.word.length;
- bank=shuffle(item,index+23);
- const area=$("pictureLetters");area.replaceChildren();
- for(const c of bank){
-  const button=document.createElement("button");button.type="button";button.textContent=c;button.dataset.letter=c;
-  button.setAttribute("aria-label","Додати літеру "+c);
-  button.addEventListener("click",()=>{
-   if(solved.has(index)||answers[index].length>=item.word.length)return;
-   answers[index]+=c;renderAnswer();notify("Складіть слово та натисніть «Перевірити».");
-  });
-  area.append(button);
- }
+ buildLetters();
  $("picNext").hidden=false;
  $("picNext").textContent=index===PICTURES.length-1?"До першого завдання →":"Наступне завдання →";
  renderNavigation();renderAnswer();placeFact();
  $('replayTiles').hidden=solved.size!==PICTURES.length;
- if(solved.has(index))notify(`Правильно: ${item.word}. ${item.fact}`,"success");
+ if(solved.has(index))explain();
  else if(hints[index]===1)notify(clues[index]);else if(hints[index]===2)notify("Підказка: "+item.hint);
  else if(hints[index]===3)notify("Першу літеру відкрито. Продовжуйте розгадування.");
  else notify("Відкрийте будь-яку плитку. Складіть слово з літер або введіть його з клавіатури.");
@@ -259,14 +307,13 @@ $("picCheck").addEventListener("click",()=>{
  if(answers[index]===item.word){
   solved.add(index);render();
   if(narrow.matches)art.scrollIntoView({block:'start',behavior:'instant'});
-  if(solved.size===PICTURES.length)notify(`Правильно! ${item.word}. Усі ${PICTURES.length} завдань виконано! ${item.fact}`,"success");
  }else{
   notify(`Перевірте літери. ${opened[index].size<9?'Відкрийте ще один фрагмент.':hints[index]<3?'Скористайтеся підказкою.':'Зверніть увагу на формулювання запитання.'}`,"error");
  }
 });
 $("picNext").addEventListener("click",()=>{index=(index+1)%PICTURES.length;render();});
 $('replayTiles').onclick=()=>{
-  solved.clear();answers.fill('');hints.fill(0);opened.forEach(s=>s.clear());index=0;render();
+  game.banks.fill(null);solved.clear();answers.fill('');hints.fill(0);opened.forEach(s=>s.clear());index=0;render();
   art.scrollIntoView({block:'center'});
  };
 const task=Number(new URLSearchParams(location.search).get('task'));
