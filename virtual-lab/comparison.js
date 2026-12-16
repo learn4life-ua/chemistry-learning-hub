@@ -135,6 +135,7 @@ const studyMode=(()=>{
   return {begin,reset,stamp(data){
     const row=data.rows[data.rows.length-1];
     if(!attempt)throw new Error('No active lab attempt');
+    if(!data.meta[2])data.meta[2]=labDraft.today();
     row[0]=labels[attempt.mode]+' режим'+(attempt.mode==='check'?' · '+attempt.task:'')+'\n'+row[0];
   }};
 })();

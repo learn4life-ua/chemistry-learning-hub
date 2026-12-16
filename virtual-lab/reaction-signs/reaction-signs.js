@@ -283,3 +283,10 @@ byId('resultLink').addEventListener('click', () => result.focus({preventScroll:t
     'Перегляньте висновок: у воді бульбашки містять водяну пару. Чи змінює кипіння склад самої речовини?');
 }));
 reset();
+
+window.addEventListener('beforeunload',event=>{
+  if(!saved && fields.some(field=>field.value.trim())){
+    event.preventDefault();
+    event.returnValue=true;
+  }
+});

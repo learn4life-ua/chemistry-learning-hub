@@ -184,7 +184,7 @@ function deliver(done){
   let hits=-1;
   function frame(now){
     const ms=Math.max(0,now-start);
-    const elapsed=still?(ms<850?640:ms<1400?1020:duration):ms;
+    const elapsed=still?(ms<350?0:duration):ms;
     const n=Math.min(count,Math.max(0,Math.floor((elapsed-820)/335)+1));
     if(n!==hits){
       hits=n;

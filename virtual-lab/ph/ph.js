@@ -4,7 +4,7 @@ const samples = {
   citric:{name:'Розчин лимонної кислоти',ph:4.0,medium:'acidic',mediumLabel:'Кисле середовище',note:'Безбарвний модельний розчин лимонної кислоти з pH близько 4; значення залежить від концентрації.',liquid:'rgba(226,232,240,.18)',universal:['Оранжевий','#f59e0b'],litmus:['Червоний','#dc2626'],methyl:['Оранжевий','#fb923c'],phenol:['Безбарвний','#f8fafc']},
   coffee:{name:'Чорна кава',ph:5.0,medium:'acidic',mediumLabel:'Кисле середовище',note:'Побутовий зразок; значення pH орієнтовне і залежить від сорту та способу приготування. Власний колір кави може маскувати забарвлення індикатора.',liquid:'rgba(82,43,25,.85)',universal:['Жовтий','#eab308'],litmus:['Червоний або червонувато-фіолетовий','#c026d3'],methyl:['Жовтий','#facc15'],phenol:['Безбарвний','#f8fafc']},
   water:{name:'Чиста вода',ph:7.0,medium:'neutral',mediumLabel:'Нейтральне середовище',note:'Модельне значення для чистої води за 25 °C.',liquid:'rgba(226,232,240,.18)',universal:['Зелений','#22c55e'],litmus:['Фіолетовий','#8b5cf6'],methyl:['Жовтий','#facc15'],phenol:['Безбарвний','#f8fafc']},
-  soda:{name:'Розчин NaHCO₃',ph:8.3,medium:'basic',mediumLabel:'Лужне середовище',note:'0,1 моль/л розчин натрій гідрогенкарбонату; значення pH орієнтовне.',liquid:'rgba(226,232,240,.18)',universal:['Синьо-зелений','#06b6d4'],litmus:['Синій або синьо-фіолетовий','#4f46e5'],methyl:['Жовтий','#facc15'],phenol:['Безбарвний або дуже блідо-рожевий','#fce7f3']},
+  soda:{name:'Розчин NaHCO₃',ph:8.3,medium:'basic',mediumLabel:'Лужне середовище',note:'Розчин натрій гідрогенкарбонату (0,1 моль/л) має слаболужне середовище внаслідок гідролізу гідрогенкарбонат-іонів. Значення pH орієнтовне.',liquid:'rgba(226,232,240,.18)',universal:['Синьо-зелений','#06b6d4'],litmus:['Синій або синьо-фіолетовий','#4f46e5'],methyl:['Жовтий','#facc15'],phenol:['Безбарвний або дуже блідо-рожевий','#fce7f3']},
   naoh:{name:'Розчин NaOH',ph:11.0,medium:'basic',mediumLabel:'Лужне середовище',note:'0,001 моль/л натрій гідроксиду; модельне значення за 25 °C.',liquid:'rgba(226,232,240,.18)',universal:['Фіолетовий','#7c3aed'],litmus:['Синій','#1d4ed8'],methyl:['Жовтий','#facc15'],phenol:['Малиновий','#e11d48']}
 };
 
@@ -371,3 +371,10 @@ $('coffeeSample').onclick=()=>{if(mode==='known'&&sampleId!=='coffee'&&canLeave(
 $('knownMode').onclick=()=>setMode('known');$('unknownMode').onclick=()=>setMode('unknown');$('newUnknown').onclick=()=>{if(canLeave())newUnknown();};$('resetExperiment').onclick=()=>{if(canLeave())reset();};
 $('predictionSelect').onchange=()=>{if($('predictionSelect').value)studyMode.begin();$('predictionFeedback').textContent=$('predictionSelect').value?'Прогноз зафіксовано. Розподіліть зразок.':'Оберіть прогноз.';sync();};
 $('mediumAnswer').onchange=sync;$('fillTubes').onclick=fill;$('runExperiment').onclick=measure;reset();
+
+window.addEventListener('beforeunload',event=>{
+  if(journalFieldsChanged()){
+    event.preventDefault();
+    event.returnValue=true;
+  }
+});

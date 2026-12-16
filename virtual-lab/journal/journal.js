@@ -239,7 +239,7 @@ clearButton.addEventListener('click', () => {
   } catch { statusNote.textContent = 'Не вдалося видалити локальні дані. Очистьте дані сайту в браузері.'; }
 });
 copyButton.addEventListener('click', copyJournal);
-printButton.addEventListener('click', () => window.print());
+printButton.addEventListener('click', () => {blankCopy=false;window.print()});
 
 const statusNote = document.getElementById('draftStatus');
 const meta = [studentName,studentGroup,journalDate,conclusion];
@@ -254,6 +254,7 @@ function snapshot() {
 }
 function renderDraft(data) {
   meta.forEach((field,i) => field.value = data.meta[i]);
+  if(!journalDate.value && (data.rows.some(hasContent)||conclusion.value.trim()))journalDate.value=labDraft.today();
   tableBody.replaceChildren();
   for (const values of data.rows.filter(hasContent)) {
     createJournalRow().querySelectorAll('textarea').forEach((field,i) => field.value = values[i]);
@@ -290,7 +291,10 @@ window.addEventListener('storage',e => {
   if (e.key === labDraft.key || e.key === labDraft.profileKey || e.key === null) restoreDraft();
 });
 window.addEventListener('pageshow',e => { if (e.persisted) restoreDraft(); });
-document.querySelector('.journal-sheet').addEventListener('input',saveDraft);
+document.querySelector('.journal-sheet').addEventListener('input',event=>{
+  if(!journalDate.value && event.target.matches('textarea') && event.target.value.trim())journalDate.value=labDraft.today();
+  saveDraft();
+});
 document.getElementById('downloadDraft').onclick = () => {
   const link = document.createElement('a');
   link.download = 'Chemistry-journal-'+selectedJournal+'.json';

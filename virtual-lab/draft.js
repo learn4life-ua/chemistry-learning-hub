@@ -52,5 +52,9 @@ const labDraft = (() => {
     localStorage.setItem(key+'.migrated','1');
     localStorage.removeItem(key);
   }
-  return {id,key,profileKey,parse,read,write,clear};
+  function today(){
+    const date=new Date();
+    return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+  }
+  return {id,key,profileKey,parse,read,write,clear,today};
 })();
