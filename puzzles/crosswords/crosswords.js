@@ -4,13 +4,13 @@
   const clean = value => String(value || "").toLocaleUpperCase("uk-UA").replace(/[^А-ЯІЇЄҐ]/g, "");
 const CROSSWORDS = {
     basics: [
-      { w: "МОЛЕКУЛА", r: 0, c: 1, d: "a", q: "Частинка, що складається з двох або більше атомів, сполучених хімічними зв’язками.", e: "Молекули можуть складатися з атомів одного або різних хімічних елементів." },
+      { w: "МОЛЕКУЛА", r: 0, c: 1, d: "a", q: "Електронейтральна частинка, що складається з двох або більше атомів, сполучених хімічними зв’язками.", e: "Молекули можуть складатися з атомів одного або різних хімічних елементів." },
       { w: "ОСАД", r: 0, c: 2, d: "d", q: "Тверда речовина, яка виділяється з розчину під час деяких хімічних реакцій.", e: "Утворення осаду є однією з можливих ознак хімічної реакції." },
-      { w: "ВОДЕНЬ", r: 3, c: 0, d: "a", q: "Хімічний елемент із порядковим номером 1.", e: "Водень - елемент з атомним номером 1, символ H. Проста речовина - H₂." },
+      { w: "ВОДЕНЬ", r: 3, c: 0, d: "a", q: "Найлегший газ, молекула якого складається з двох атомів Гідрогену.", e: "Гідроген - елемент із символом H. Водень - проста речовина з формулою H₂." },
       { w: "АТОМ", r: 0, c: 8, d: "d", q: "Найменша електронейтральна частинка хімічного елемента.", e: "Атом складається з ядра та електронної оболонки." },
       { w: "ІНДИКАТОР", r: 2, c: 4, d: "d", q: "Речовина, за зміною забарвлення якої можна оцінити кислотність середовища.", e: "Кислотно-основні індикатори змінюють колір залежно від pH." },
       { w: "КОРОЗІЯ", r: 9, c: 1, d: "a", q: "Поступове руйнування матеріалу внаслідок взаємодії із середовищем.", e: "Іржавіння заліза - один із прикладів корозії." },
-      { w: "КИСЕНЬ", r: 5, c: 3, d: "a", q: "Хімічний елемент із порядковим номером 8; його проста речовина необхідна для дихання людини.", e: "Кисень позначають O, а формула найпоширенішої простої речовини - O₂." },
+      { w: "КИСЕНЬ", r: 5, c: 3, d: "a", q: "Газ із двоатомними молекулами, який підтримує горіння і потрібний для дихання людини.", e: "Оксиген - елемент із символом O. Кисень O₂ й озон O₃ - його прості речовини." },
       { w: "РЕАКЦІЯ", r: 7, c: 2, d: "a", q: "Хімічна ... - процес перетворення одних речовин на інші.", e: "Під час хімічної реакції відбувається перегрупування атомів і зміна хімічних зв’язків." }
     ],
     lab: [
@@ -32,6 +32,74 @@ const CROSSWORDS = {
   let cwKey = "basics";
   let cwWords, cwMap, cwInputs = new Map(), cwActive = 0, cwHints = 0, cwStart = new Map();
 
+const finals={
+ basics:['ВОДА','У якій речовині маса молекули приблизно у 9 разів більша за масу молекули водню, а тверда фаза плаває на поверхні рідкої?','Лід має менш щільну структуру, ніж рідка вода, тому він плаває.'],
+ lab:['ПРОБА','Як називають невелику частину матеріалу, відібрану для аналізу?','Навіть дуже точний прилад не компенсує помилки відбору, якщо проба не відображає властивості всієї партії.'],
+ elements:['МЕТАЛ','До якої групи простих речовин належать мідь, залізо та алюміній? Дайте відповідь в однині.','Рухливі електрони пояснюють високу електропровідність металів.'],
+ reactions:['ТЕПЛО','Що передається від гарячої посудини до холоднішого повітря через різницю температур?','Під час екзотермічної реакції частина енергії може перейти до довкілля у вигляді теплоти.'],
+ solutions:['ЛИМОН','Сік якого жовтого цитруса забарвлює фіолетовий лакмус у червоний колір? Назвіть плід.','Лимонна кислота має три карбоксильні групи й може віддавати протони поступово.'],
+ organic:['ЕТЕН','Який алкен із двома атомами Карбону сприяє достиганню плодів?','Етен, також відомий як етилен, є газоподібним рослинним гормоном.'],
+ food:['КЕФІР','Який кисломолочний напій традиційно виготовляють за допомогою особливих зерен із бактеріями та дріжджами?','У кефірі відбуваються молочнокисле й спиртове бродіння. Вуглекислий газ надає напою легкої шипучості.']
+};
+const level=$('cwLevel'), states=new Map();
+const key=()=>cwKey+'-'+level.value;
+let bonusCells,info;
+function prepareBonus(){
+ info=states.get(key())||{steps:{},won:false};
+ states.set(key(),info);
+ bonusCells=[];
+ const cells=[...cwMap.entries()];
+ for(const c of finals[cwKey][0]){
+  const choices=cells.filter(([k,v])=>v.char===c&&!bonusCells.includes(k));
+  if(!choices.length)throw Error(cwKey+' '+c);
+  const [k]=choices.find(([k])=>!cwStart.has(k))||choices[0];
+  bonusCells.push(k);cwInputs.get(k).parentElement.classList.add('bonus-cell');
+ }
+ bonusCells.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ if(bonusCells.map(k=>cwMap.get(k).char).join('')===finals[cwKey][0])bonusCells.reverse();
+ $('bonusAnswer').value=info.won?finals[cwKey][0]:'';
+ $('bonusAnswer').maxLength=bonusCells.length;
+ $('bonusQuestion').textContent=finals[cwKey][1];
+ $('bonusResult').textContent=info.won?finals[cwKey][2]:'';
+ $('bonusAnswer').disabled=$('bonusCheck').disabled=info.won;
+ $('cwHelp').textContent={start:'Підказка показує перемішані літери, а потім відкриває по одній літері.',middle:'Підказка спочатку вказує кількість голосних, потім відкриває одну літеру на слово.',expert:'Без підказок. Правильність перевіряйте кнопками після введення.'}[level.value];
+}
+function refreshBonus(solved){
+ const complete=solved.every(Boolean);
+ $('cwNext').textContent=complete?'До загадки ↓':'Наступне слово';
+ $('bonusForm').hidden=!complete;
+ $('bonusLetters').textContent=bonusCells.map(k=>complete?letter(k):'•').join(' ');
+ $('bonusIntro').textContent=complete?'Переставте літери й дайте відповідь.':'Розгадайте всі слова. Літери з позначених клітинок утворять фінальну загадку.';
+ $('cwHint').hidden=level.value==='expert';
+ const n=info.steps[cwActive]||0;
+ $('cwHint').disabled=(level.value==='middle'&&n>=2)||solved[cwActive];
+ $('cwHint').textContent=level.value==='middle'&&n>=2?'Підказки використано':n?'Відкрити літеру':'Підказка';
+}
+$('bonusForm').onsubmit=e=>{
+ e.preventDefault();
+ if(clean($('bonusAnswer').value)!==finals[cwKey][0]){$('bonusResult').textContent='Переставте літери й спробуйте ще раз.';return}
+ info.won=true;$('bonusAnswer').disabled=$('bonusCheck').disabled=true;
+ $('bonusResult').textContent='Правильно! '+finals[cwKey][2];
+};
+level.onchange=()=>{renderCrossword()};
+$('cwEntry').onsubmit=e=>{
+ e.preventDefault();
+ const input=$('cwWhole'),w=cwWords[cwActive],value=clean(input.value);
+ if(!input.value.trim())return checkWord();
+ if(value.length!==w.w.length)return notify(cwFeedback,'Потрібно літер - '+w.w.length+'. Зараз введено - '+value.length+'.');
+ const keys=wordKeys(w);
+ if(keys.some((k,i)=>letter(k)!==value[i]&&cwMap.get(k).wordIndices.some(j=>j!==cwActive&&isSolved(cwWords[j]))))
+ return notify(cwFeedback,'Одна з літер суперечить уже розгаданому слову на перетині. Перевірте відповідь.','error');
+ keys.forEach((k,i)=>cwInputs.get(k).value=value[i]);
+ saveCrossword();checkWord();input.value='';
+};
+$('cwNext').onclick=()=>{
+ for(let i=1;i<=cwWords.length;i++){
+ const n=(cwActive+i)%cwWords.length;
+ if(!isSolved(cwWords[n])){pickWord(n);$('cwWhole').focus();return}
+ }
+ $('bonusForm').scrollIntoView({block:'center'});
+};
   function buildModel(key) {
     const words = CROSSWORDS[key].map(w => ({ ...w }));
     const map = new Map();
@@ -63,7 +131,7 @@ const CROSSWORDS = {
   }
   function saveCrossword() {
     if (!cwWords) return;
-    saved.set(cwKey, { letters: Object.fromEntries([...cwInputs].map(([k,v]) => [k,v.value])), hints: cwHints });
+    saved.set(key(), { letters: Object.fromEntries([...cwInputs].map(([k,v]) => [k,v.value])), hints: cwHints });
 
   }
   function showClues() {
@@ -92,36 +160,49 @@ const CROSSWORDS = {
     for (const [k,input] of cwInputs) {
       const parent=input.parentElement;
       parent.classList.toggle("is-word",activeCells.has(k));
-      parent.classList.toggle("is-correct",cwMap.get(k).wordIndices.some(i=>solved[i]) && letter(k)===cwMap.get(k).char);
+      parent.classList.toggle("is-correct",level.value!=="expert"&&cwMap.get(k).wordIndices.some(i=>solved[i]) && letter(k)===cwMap.get(k).char);
     }
     document.querySelectorAll(".clue-button").forEach(btn => {
       const i=Number(btn.dataset.word);
       btn.classList.toggle("is-active",i===cwActive);
       btn.setAttribute("aria-pressed",String(i===cwActive));
-      btn.classList.toggle("is-solved",solved[i]);
+      btn.classList.toggle("is-solved",level.value!=="expert"&&solved[i]);
     });
-    $("cwSelected").textContent=`${word.number} ${word.d==="a" ? "по горизонталі" : "по вертикалі"}: ${word.q}`;
+    $("cwDirection").textContent=word.number+(word.d==="a"?" → Горизонтально":" ↓ Вертикально")+" · "+word.w.length+" "+(word.w.length>=2&&word.w.length<=4?"літери":"літер");
+    $("cwSelected").textContent=word.q;
     const count=solved.filter(Boolean).length;
     $("cwProgress").textContent=`${count} із ${cwWords.length} слів`;
     $("cwHints").textContent=`Підказок: ${cwHints}`;
+    refreshBonus(solved);
     if (count===cwWords.length) notify(cwFeedback,`Кросворд розгадано! Усі ${count} слів правильні. Використано підказок: ${cwHints}.`,"success");
   }
   function pickWord(index,shouldFocus=false) {
-    cwActive=index;
+    $('cwWhole').value='';cwActive=index;
+    const view=cwGrid.parentElement;
+    const cells=wordKeys(cwWords[index]).map(k=>cwInputs.get(k).parentElement.getBoundingClientRect());
+    const bounds=view.getBoundingClientRect(),first=cells[0],last=cells.at(-1);
+    if(first.left<bounds.left||last.right>bounds.right)
+      view.scrollLeft+=first.left-bounds.left-Math.max(3,(view.clientWidth-last.right+first.left)/2);
+    if(first.top<bounds.top||last.bottom>bounds.bottom)
+      view.scrollTop+=first.top-bounds.top-Math.max(3,(view.clientHeight-last.bottom+first.top)/2);
     repaint();
+    notify(cwFeedback,'');
     if (shouldFocus) {
       const keys=wordKeys(cwWords[cwActive]);
       const target=keys.find(k=>!letter(k)) || keys[0];
-      cwInputs.get(target)?.focus();
+      document.querySelector('.crossword-layout').scrollIntoView({block:'start',behavior:'instant'});
+      if(matchMedia('(max-width:760px)').matches)$('cwWhole').focus({preventScroll:true});
+      else cwInputs.get(target)?.focus({preventScroll:true});
     }
   }
   function clearErrors() {
     cwGrid.querySelectorAll(".is-error").forEach(el=>el.classList.remove("is-error"));
   }
   function renderCrossword() {
+    cwGrid.parentElement.scrollTo(0,0);
     const model=buildModel(cwKey);
     cwWords=model.words; cwMap=model.map; cwStart=model.numbers; cwInputs=new Map();
-    const state=saved.get(cwKey) || {letters:{},hints:0};
+    const state=saved.get(key()) || {letters:{},hints:0};
     cwHints=state.hints;
     const cells=[...cwMap.values()];
     const rows=Math.max(...cells.map(v=>v.row))+1;
@@ -152,10 +233,10 @@ const CROSSWORDS = {
       }
       cwGrid.append(wrapper);
     }
-    cwActive=0;
+    prepareBonus();$('cwWhole').value='';cwActive=0;
     showClues();
     repaint();
-    notify(cwFeedback,"Оберіть запитання і почніть розгадування.");
+    notify(cwFeedback,'');
   }
   function focusedWordPosition(key) {
     return wordKeys(cwWords[cwActive]).indexOf(key);
@@ -175,6 +256,8 @@ const CROSSWORDS = {
   cwGrid.addEventListener("input",event=>{
     const input=event.target;
     if(!input.matches("input[data-key]"))return;
+    if(!cwMap.get(input.dataset.key).wordIndices.includes(cwActive))pickWord(cwMap.get(input.dataset.key).wordIndices[0]);
+    $('cwWhole').value='';
     const normalized=clean(input.value).slice(0,1);
     input.value=normalized;
     clearErrors();
@@ -216,8 +299,9 @@ const CROSSWORDS = {
       notify(cwFeedback,"У цьому слові ще є пропуски або помилки. Перевірте клітинки й спробуйте знову.","error");
     }
     repaint();
+    if(isSolved(w))notify(cwFeedback,"Правильно! "+w.w+". "+w.e,"success");
   }
-  $("cwCheckWord").addEventListener("click",checkWord);
+
   $("cwCheckAll").addEventListener("click",()=>{
     clearErrors();
     let good=0;
@@ -234,13 +318,21 @@ const CROSSWORDS = {
     const w=cwWords[cwActive],keys=wordKeys(w);
     const i=keys.findIndex((k,j)=>letter(k)!==w.w[j]);
     if(i<0){notify(cwFeedback,"Це слово вже розгадано правильно.","success");return;}
+    const n=info.steps[cwActive]||0;
+    info.steps[cwActive]=n+1;
+    if(!n){
+      cwHints++;saveCrossword();repaint();
+      const mixed=[...w.w].sort((a,b)=>a.localeCompare(b,'uk')).join(' · ');
+      notify(cwFeedback,level.value==='start'?'Літери в абетковому порядку - '+mixed:'Кількість голосних у слові - '+[...w.w].filter(c=>'АЕЄИІЇОУЮЯ'.includes(c)).length+'.');
+      return;
+    }
     const input=cwInputs.get(keys[i]);input.value=w.w[i];
     cwHints++;clearErrors();repaint();saveCrossword();
     notify(cwFeedback,`Відкрито одну літеру у слові №${w.number}. Спробуйте продовжити самостійно.`);
-    input.focus();
+    if(!matchMedia('(max-width:760px)').matches)input.focus();
   });
   $("cwReset").addEventListener("click",()=>{
-    saved.delete(cwKey);renderCrossword();
+    saved.delete(key());states.delete(key());renderCrossword();
   });
   cwSelect.addEventListener("change",()=>{
     saveCrossword();cwKey=cwSelect.value;renderCrossword();

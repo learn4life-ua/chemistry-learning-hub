@@ -19,17 +19,17 @@
 <link rel="stylesheet" href="../../css/hero-cashbrain-v1.css">
 <link rel="stylesheet" href="../puzzles-theme-v1.css">
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
-</head>
+<link rel="stylesheet" href="./practice.css?v=2"></head>
 <body class="section-page puzzles-page" id="top"><header class="site-header"><div class="shell section-header-inner">
 <a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Хімічні кросворди</small></span></a>
 <div class="section-header-actions"><a class="section-back-link" href="../">← До головоломок</a><button id="themeToggle" class="theme-toggle" aria-label="Змінити тему" aria-pressed="false" type="button"><span class="theme-icon" aria-hidden="true">◐</span></button></div>
 </div></header>
 <main><section class="page-hero puzzle-hero sub-puzzle-hero section-hero cashbrain-hero" aria-labelledby="puzzlePageTitle"><div class="shell">
-<p class="eyebrow">Хімічні головоломки</p><h1 id="puzzlePageTitle">Хімічні кросворди</h1><p class="puzzle-tagline section-lead">Розгадуй терміни за визначеннями</p><p class="puzzle-lead cashbrain-description">Заповнюйте сітку за горизонтальними та вертикальними підказками. Працюйте з перетинами слів, перевіряйте відповіді й одержуйте пояснення</p><span class="section-status">5 кросвордів · 8-10 слів</span>
+<p class="eyebrow">Хімічні головоломки</p><h1 id="puzzlePageTitle">Хімічні кросворди</h1><p class="puzzle-tagline section-lead">Розгадуй терміни за визначеннями</p><p class="puzzle-lead cashbrain-description">Заповнюйте сітку за горизонтальними та вертикальними підказками. Працюйте з перетинами слів, перевіряйте відповіді й одержуйте пояснення</p><span class="section-status">7 кросвордів · 3 рівні складності</span>
 <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Хімічні головоломки</a></li><li><span aria-current="page">Хімічні кросворди</span></li></ol></nav>
 </div></section><section class="puzzle-content"><div class="shell"><section class="game-panel" id="crosswordPanel" aria-labelledby="crosswordTitle">
         <div class="game-top">
-          <div><p class="eyebrow">Режим 01</p><h2 id="crosswordTitle">Хімічний кросворд</h2><p>Оберіть запитання або клітинку й впишіть відповідь. Перетини заповнюються автоматично.</p></div>
+          <div><p class="eyebrow">Тематична гра</p><h2 id="crosswordTitle">Хімічний кросворд</h2><p>Розгадайте всі слова, щоб відкрити фінальну загадку.</p></div>
           <div class="game-stats"><span id="cwProgress">0 із 8 слів</span><span id="cwHints">Підказок: 0</span></div>
         </div>
         <div class="crossword-toolbar">
@@ -40,29 +40,29 @@
             <option value="elements">Хімічні елементи</option>
             <option value="reactions">Хімічні реакції</option>
             <option value="solutions">Розчини, кислоти та основи</option>
-          </select>
-          <button class="puzzle-button secondary" id="cwReset" type="button">Почати заново</button>
+          <option value="organic">Органічні речовини</option><option value="food">Хімія харчових продуктів</option></select>
+ <label for="cwLevel">Складність</label><select id="cwLevel"><option value="start">Навчальний</option><option value="middle">Самостійний</option><option value="expert">Експертний</option></select>
+ <button class="puzzle-button secondary" id="cwReset" type="button">Почати заново</button>
         </div>
-        <div class="crossword-layout">
-          <div class="crossword-board-wrap">
-            <div class="crossword-scroll"><div id="crosswordGrid" class="crossword-grid" aria-label="Поле кросворда"></div></div>
-            <p class="puzzle-note">Порада: натисніть клітинку на перетині повторно, щоб змінити напрям. На телефоні сітку можна прокручувати горизонтально. Відповіді діють до оновлення сторінки.</p>
-          </div>
-          <div class="crossword-clues">
-            <div class="selected-clue" id="cwSelected" aria-live="polite">Оберіть слово</div>
+        <p id="cwHelp"></p><div class="crossword-layout">
+<div class="crossword-board-wrap"><div class="crossword-scroll"><div id="crosswordGrid" class="crossword-grid" aria-label="Поле кросворда"></div></div>
+<p class="cwLegend"><span aria-hidden="true"></span> Літера фінальної загадки</p></div>
+<div class="cwActive"><div id="cwDirection"></div><div id="cwSelected" aria-live="polite"></div></div>
+<div class="cwControls">
+<form id="cwEntry"><label for="cwWhole">Введіть слово тут або в клітинках</label><input id="cwWhole" autocomplete="off" spellcheck="false" placeholder="Слово"><button id="cwCheckWord" class="puzzle-button primary" type="submit">Перевірити слово</button></form>
+<div class="game-actions"><button class="puzzle-button secondary" id="cwHint" type="button">Підказка</button><button class="puzzle-button secondary" id="cwNext" type="button">Наступне слово →</button></div>
+<div class="game-feedback" id="cwFeedback" role="status"></div>
+<div class="cwLinks"><a href="#allClues">Усі запитання ↓</a><button id="cwCheckAll" type="button">Перевірити кросворд</button></div><section class="bonus"><h3>Фінальна загадка</h3><p id="bonusIntro"></p><div id="bonusLetters" aria-live="polite"></div><form id="bonusForm" hidden><label id="bonusQuestion" for="bonusAnswer"></label><input id="bonusAnswer" autocomplete="off" placeholder="Ключове слово"><button class="puzzle-button primary" id="bonusCheck">Перевірити ключ</button><p role="status" id="bonusResult"></p></form></section>
+</div></div>
+
+<div class="crossword-clues" id="allClues">
+
             <div class="crossword-clue-columns">
               <div><h3>По горизонталі</h3><div id="cluesAcross" class="clue-list"></div></div>
               <div><h3>По вертикалі</h3><div id="cluesDown" class="clue-list"></div></div>
             </div>
           </div>
-        </div>
-        <div class="game-actions">
-          <button class="puzzle-button primary" id="cwCheckWord" type="button">Перевірити слово</button>
-          <button class="puzzle-button secondary" id="cwCheckAll" type="button">Перевірити кросворд</button>
-          <button class="puzzle-button secondary" id="cwHint" type="button">Відкрити літеру</button>
-        </div>
-        <div class="game-feedback" id="cwFeedback" role="status" aria-live="polite">Оберіть запитання і почніть розгадування.</div>
-      </section>
+        <p class="puzzle-note">Щоб змінити напрям, повторно натисніть клітинку на перетині. Відповіді зберігаються до оновлення сторінки.</p></section>
 <nav class="puzzle-other-games" aria-label="Інші головоломки"><h2>Спробуйте інші головоломки</h2><div><a href="../pictures/">Відгадай за малюнком<span aria-hidden="true">↗</span></a><a href="../four-pictures/">4 зображення - 1 слово<span aria-hidden="true">↗</span></a><a href="../rebuses/">Хімічні ребуси<span aria-hidden="true">↗</span></a><a href="../substance-code/index.html">Код речовини<span aria-hidden="true">↗</span></a></div></nav>
 <p class="puzzles-outro">Завдання призначені для самостійного тренування. Дані не надсилаються викладачеві.</p>
-</div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#top" aria-label="Повернутися вгору" title="Вгору">↑</a></div></footer><script src="../../js/theme.js?v=20261017-menu4" defer></script><script src="./crossword-sets.js?v=20261018-five" defer></script><script src="./crosswords.js?v=261215" defer></script></body></html>
+</div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#top" aria-label="Повернутися вгору" title="Вгору">↑</a></div></footer><script src="../../js/theme.js?v=20261017-menu4" defer></script><script src="./crossword-sets.js?v=261216" defer></script><script src="./crosswords.js?v=261216b" defer></script></body></html>

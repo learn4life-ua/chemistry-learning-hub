@@ -30,3 +30,12 @@
 [hidden].rebus-task-hint,[hidden].rebus-completion{display:none!important}
 @media(max-width:900px){.rebus-task-grid{grid-template-columns:1fr}.rebus-task-image-link img{max-height:400px}}
 @media(max-width:560px){.rebus-task-grid{gap:13px}.rebus-task-card{padding:13px;border-radius:15px;gap:11px}.rebus-task-actions .puzzle-button{flex:1 1 130px}.rebus-collection-heading{gap:13px}.rebus-task-image-link{border-radius:9px}}
+.rebus-guide{margin:0 0 18px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rebus-guide summary{cursor:pointer;color:var(--primary-strong);font-weight:700}
+.rebus-guide div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:14px;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.rebus-guide b{display:block;color:var(--ink)}
+.rebus-task-actions .puzzle-button[aria-pressed=true]{background:var(--primary);color:white}
+@media(max-width:560px){
+ .rebus-task-actions .puzzle-button{flex:1 1 40%}
+ .rebus-task-actions .puzzle-button.primary{flex-basis:100%}
+}

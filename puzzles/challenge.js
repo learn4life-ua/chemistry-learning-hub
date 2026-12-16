@@ -16,7 +16,7 @@ const links=['crosswords','pictures','four-pictures','rebuses','substance-code']
 if(location.hash==='#code')location.replace('substance-code/index.html');
 $('randomGame').onclick=()=>{
  const n=Math.floor(Math.random()*links.length);
- location.href=links[n]+'/index.html?task='+Math.floor(Math.random()*[5,12,6,6,3][n]);
+ location.href=links[n]+'/index.html?task='+Math.floor(Math.random()*[7,12,6,12,3][n]);
 };
 const d=new Date(),day=days[(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%days.length];
 let tips=0;
