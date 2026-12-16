@@ -52,3 +52,11 @@
   .four-navigation button { padding-inline: 8px; }
 }
 
+.four-mode, #fourLetters:not([hidden]) {display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:0 0 16px}
+.four-mode label {font-weight:700}
+.four-mode select,#fourLetters button {font:inherit; font-weight:650; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:11px; min-height:44px; padding:7px 12px; cursor:pointer}
+#fourRules {flex:1 1 280px; color:var(--muted); font-size:.91rem; line-height:1.5}
+#fourLetters button {min-width:42px; color:var(--primary-strong)}
+#fourLetters button:disabled {opacity:.35;cursor:default}
+#fourLetters button:hover:not(:disabled){border-color:var(--primary)}
+.four-game [hidden]{display:none!important}

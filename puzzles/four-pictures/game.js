@@ -2,23 +2,23 @@
   'use strict';
   const tasks = [
     { word: 'ВОДА', files: ['water_drop', 'water_snow', 'water_ice', 'water_lake'],
-      alts: ['Прозора крапля води на світлій поверхні', 'Свіжий білий сніг', 'Прозорі кубики льоду', 'Спокійне чисте озеро'],
+      alts: ['Прозора крапля на світлій поверхні', 'Свіжий білий сніг', 'Прозорі кубики льоду', 'Спокійне чисте озеро'],
       hint: 'Речовина з формулою H₂O.', fact: 'Крапля й озеро - рідка вода, а сніг і лід - вода у твердому стані.' },
     { word: 'ВУГЛЕЦЬ', files: ['carbon_diamond', 'carbon_graphite', 'carbon_coal', 'carbon_charcoal'],
       alts: ['Прозорий огранований алмаз', 'Темно-сірий графітовий стрижень', 'Шматки кам’яного вугілля', 'Пористі шматки деревного вугілля'],
-      hint: 'Хімічний елемент із символом C.', fact: 'Алмаз і графіт - алотропні форми вуглецю. Кам’яне та деревне вугілля містять багато вуглецю, але не є чистими речовинами.' },
+      hint: 'Назвіть просту речовину, формами якої є алмаз і графіт.', fact: 'Карбон - хімічний елемент. Алмаз і графіт - алотропні форми вуглецю. Кам’яне та деревне вугілля містять багато вуглецю, але не є чистими речовинами.' },
     { word: 'ЗАЛІЗО', files: ['iron_nail', 'iron_horseshoe', 'iron_chain', 'iron_rust'],
       alts: ['Металевий цвях', 'Металева підкова', 'Короткий металевий ланцюг', 'Металевий болт, укритий іржею'],
       hint: 'Метал із символом Fe.', fact: 'Цвяхи, підкови й ланцюги часто виготовляють зі сталі - сплаву на основі заліза. Іржа утворюється під час корозії заліза за участю води та кисню.' },
     { word: 'СКЛО', files: ['glass_window', 'glass_flask', 'glass_bottle', 'glass_beaker'],
-      alts: ['Віконна шибка з відблисками', 'Прозора скляна лабораторна колба', 'Порожня прозора скляна пляшка', 'Порожня прозора склянка'],
+      alts: ['Віконна шибка з відблисками', 'Прозора лабораторна колба', 'Порожня прозора пляшка', 'Прозора посудина для пиття'],
       hint: 'Прозорий крихкий матеріал, із якого виготовляють ці предмети.', fact: 'Віконні шибки, колби, пляшки й склянки виготовляють зі скла. Звичайне скло - неорганічний аморфний матеріал.' },
     { word: 'СІЛЬ', files: ['salt_crystals', 'salt_shaker', 'salt_sea_salt', 'salt_rock_salt'],
-      alts: ['Купка білих кристалів солі', 'Сільничка з білими кристалами', 'Великі білі кристали морської солі в мисочці', 'Світлі шматки мінералу галіту'],
+      alts: ['Купка білих кристалів', 'Посудина з отворами у кришці з білими кристалами', 'Великі білі кристали в мисочці', 'Світлі шматки мінералу галіту'],
       hint: 'У побуті так називають хлорид натрію, NaCl.', fact: 'Кухонна, морська й кам’яна сіль складаються переважно із хлориду натрію. Природний мінерал NaCl називають галітом.' },
     { word: 'РОЗЧИН', files: ['solution_sugar_water', 'solution_salt_water', 'solution_blue_lab', 'solution_effervescent'],
       alts: ['Цукор розчиняють у воді, перемішуючи ложкою', 'Безбарвна рідина в лабораторній склянці', 'Однорідна синя рідина в лабораторній склянці', 'Шипуча таблетка у воді з бульбашками газу'],
-      hint: 'Однорідна суміш розчинника й розчинених речовин.', fact: 'Цукор і сіль утворюють у воді розчини. Однорідна синя рідина - теж розчин. Шипуча таблетка розчиняється й реагує у воді з виділенням газу; після завершення процесу залишається розчин.' }
+      hint: 'Однорідна суміш розчинника й розчинених речовин.', fact: 'Цукор і сіль утворюють у воді розчини. Однорідна синя рідина - теж розчин. На фото з таблеткою шукайте рідку частину. Бульбашки газу утворюють окрему фазу.' }
   ];
   const $ = id => document.getElementById(id);
   const input = $('extraInput'), visual = $('extraVisual'), feedback = $('extraFeedback');
@@ -36,13 +36,70 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
     feedback.textContent = text;
     feedback.className = 'game-feedback' + (mood ? ' is-' + mood : '');
   }
+  const level = $('fourLevel'), letters = $('fourLetters');
+  const rules = {
+    easy: 'Складіть слово з усіх літер або введіть його з клавіатури. Зайвих літер немає.',
+    normal: 'Введіть слово самостійно. Видно кількість літер, доступні дві підказки.',
+    hard: 'Визначте спільне поняття без підказок і кількості літер.'
+  };
+  function mix(word, previous) {
+    const items = [...word];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    for (let n = 0; n < items.length && (items.join('') === word || items.join('') === previous); n++) items.push(items.shift());
+    return items.join('');
+  }
+  function updateKeys() {
+    let used = normalize(input.value);
+    for (const key of letters.querySelectorAll('[data-letter]')) {
+      key.disabled = used.includes(key.dataset.letter);
+      if (key.disabled) used = used.replace(key.dataset.letter, '');
+    }
+  }
+  function drawKeys() {
+    const state = states[index], word = tasks[index].word;
+    letters.replaceChildren();
+    letters.hidden = state.solved || level.value !== 'easy';
+    if (letters.hidden) return;
+    state.order ||= mix(word);
+    function add(label, action) {
+      const key = document.createElement('button');
+      key.type = 'button';
+      key.textContent = label;
+      key.addEventListener('click', action);
+      letters.append(key);
+      return key;
+    }
+    for (const char of state.order) {
+      add(char, () => {
+        input.value += char;
+        input.dispatchEvent(new Event('input'));
+      }).dataset.letter = char;
+    }
+    add('⌫', () => {
+      input.value = input.value.slice(0, -1);
+      input.dispatchEvent(new Event('input'));
+    }).setAttribute('aria-label', 'Стерти останню літеру');
+    add('Перемішати', () => {
+      state.order = mix(word, state.order);
+      drawKeys();
+      letters.lastElementChild.focus();
+    });
+    updateKeys();
+  }
+  level.addEventListener('change', () => {
+    states[index].answer = input.value;
+    render();
+  });
   function render(focus = false) {
     const task = tasks[index], state = states[index];
     $('extraCounter').textContent = `Завдання ${index + 1} із ${tasks.length}`;
     $('extraScore').textContent = `Розгадано ${score()} із ${tasks.length}`;
     $('fourProgress').value = score();
     $('fourProgress').textContent = `${score()} із ${tasks.length}`;
-    $('extraInput').value = state.solved ? task.word : state.answer;
+    $('extraInput').value = state.solved ? state.accepted : state.answer;
     input.disabled = state.solved;
     input.removeAttribute('aria-invalid');
     $('extraCheck').disabled = state.solved;
@@ -50,6 +107,12 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
     $('extraPrev').disabled = index === 0;
     $('extraNext').disabled = index === tasks.length - 1;
     $('fourWordLength').textContent = `${task.word.length} ${task.word.length === 4 ? 'літери' : 'літер'}`;
+    const hard = level.value === 'hard';
+    $('fourRules').textContent = rules[level.value];
+    $('fourWordLength').hidden = hard;
+    $('extraHint').hidden = hard || state.solved;
+    $('extraHint').textContent = ['Підказка 1 з 2','Підказка 2 з 2','Підказки відкрито'][Number(state.hinted)];
+    drawKeys();
     visual.replaceChildren();
     task.files.forEach((file, pictureIndex) => {
       const button = document.createElement('button');
@@ -79,8 +142,8 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
       if (i === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
-    if (state.solved) message(`Правильно: ${task.word}. ${task.fact}`, 'success');
-    else if (state.hinted) message(state.hinted===1?clues[index]:task.hint);
+    if (state.solved) message(`Правильно! ${state.accepted}. ${task.fact}`, 'success');
+    else if (!hard && state.hinted) message(state.hinted===1?clues[index]:task.hint);
     else message('Що спільного між цими чотирма зображеннями?');
     $('fourCompletion').hidden = score() !== tasks.length;
     if (focus) {
@@ -107,7 +170,9 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
       message('Спочатку введіть спільне слово.', 'error');
       input.setAttribute('aria-invalid', 'true'); input.focus(); return;
     }
-    if (normalize(input.value) === tasks[index].word) {
+    const answer = normalize(input.value);
+    if (answer === tasks[index].word || (tasks[index].word === 'ВУГЛЕЦЬ' && answer === 'КАРБОН')) {
+      states[index].accepted = answer;
       states[index].solved = true;
       render();
       if (score() === tasks.length) $('fourRestart').focus({ preventScroll: true });
@@ -117,16 +182,18 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
       input.setAttribute('aria-invalid', 'true'); input.focus();
     }
   });
-  input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
+  input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); updateKeys(); });
   $('extraHint').addEventListener('click', () => {
+    if (level.value === 'hard') return;
     const count=++states[index].hinted;
+    $('extraHint').textContent=count===1?'Підказка 2 з 2':'Підказки відкрито';
     $('extraHint').disabled=count>=2;
     message(count===1?clues[index]:tasks[index].hint);
   });
   $('extraPrev').addEventListener('click', () => { if (index > 0) goTo(index - 1); });
   $('extraNext').addEventListener('click', () => { if (index < tasks.length - 1) goTo(index + 1); });
   $('fourRestart').addEventListener('click', () => {
-    states.forEach(state => { state.answer = ''; state.solved = false; state.hinted = false; });
+    states.forEach(state => { state.answer = ''; state.solved = false; state.hinted = false; state.order = null; state.accepted = null; });
     index = 0; render(true);
   });
   $('fourCloseImage').addEventListener('click', () => $('fourImageDialog').close());
@@ -138,4 +205,3 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
   });
   render();
 })();
-
