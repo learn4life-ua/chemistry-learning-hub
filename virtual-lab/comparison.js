@@ -100,15 +100,41 @@ const studyMode=(()=>{
     document.getElementById('litmusForm')?
     ['Який індикатор дав найменше інформації про зразок? Поясніть.','Порівняйте оцінку за папером з показом приладу. Чим обмежена точність оцінки?','Чи вистачило б самого лакмусу для визначення pH? Обґрунтуйте за результатами.']:
     ['Що ви побачили безпосередньо, а про що зробили висновок?','Яку додаткову перевірку ви запропонували б для ідентифікації продукту?','Яка ознака є найпереконливішою для обраної реакції? Обґрунтуйте рівнянням.'];
-  const n=Math.floor(Math.random()*questions.length);
-  const task='Варіант '+(n+1)+'. '+questions[n];
-  function update(){
-    document.body.dataset.study=select.value;
-    root.querySelector('p').textContent=select.value==='learn'?'Працюйте за підказками. Зразок відкриється після власної спроби.':select.value==='explore'?'Оберіть, що дослідити. Самостійно сплануйте дії та поясніть, як ви перевірили прогноз.':task+' Додайте відповідь до висновку. Звірка прогнозу — у журналі.';
+  const status=root.querySelector('p');
+  const labels={learn:'Навчальний',explore:'Дослідницький',check:'Контрольний'};
+  let mode=select.value, attempt=null, task='';
+  function chooseTask(){
+    const n=Math.floor(Math.random()*questions.length);
+    task='Варіант '+(n+1)+'. '+questions[n];
   }
-  select.onchange=update;update();
-  return {stamp(data){
+  function update(){
+    const active=attempt?.mode??mode;
+    document.body.dataset.study=active;
+    select.value=active;
+    select.disabled=!!attempt;
+    const instructions=active==='learn'?'Працюйте за підказками. Зразок відкриється після власної спроби.':active==='explore'?'Оберіть, що дослідити. Самостійно сплануйте дії та поясніть, як ви перевірили прогноз.':(attempt?.task??task)+' Додайте відповідь до висновку. Це режим самоперевірки, не оцінювання.';
+    status.textContent=instructions+(attempt?' Щоб змінити режим, почніть новий дослід.':' Режим можна змінювати до початку спроби.');
+  }
+  function begin(){
+    if(!attempt){attempt={mode,task};update();}
+    return attempt;
+  }
+  function reset(){
+    if(attempt)chooseTask();
+    attempt=null;
+    update();
+  }
+  select.onchange=()=>{
+    if(!attempt && Object.hasOwn(labels,select.value)){
+      if(select.value==='check'&&mode!=='check')chooseTask();
+      mode=select.value;
+    }
+    update();
+  };
+  chooseTask();update();
+  return {begin,reset,stamp(data){
     const row=data.rows[data.rows.length-1];
-    row[0]=select.selectedOptions[0].textContent+' режим'+(select.value==='check'?' · '+task:'')+'\n'+row[0];
+    if(!attempt)throw new Error('No active lab attempt');
+    row[0]=labels[attempt.mode]+' режим'+(attempt.mode==='check'?' · '+attempt.task:'')+'\n'+row[0];
   }};
 })();

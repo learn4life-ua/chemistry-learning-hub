@@ -129,6 +129,7 @@ compareScene.addEventListener('click',event=>{
   if(phase==='observed' && event.target.dataset.view) setView(event.target.dataset.view);
 });
 function reset() {
+  studyMode.reset();
   byId('liftIron').hidden=true;scene.querySelector('.signs-case-color').classList.remove('raised');
   compareScene.hidden=true;scene.classList.remove('again');
   clearTimeout(timer);
@@ -169,6 +170,7 @@ function choose(button, focus = false) {
 }
 function start() {
   if (!['ready','partial'].includes(phase)||!prediction.value)return;
+  studyMode.begin();
   const item = signsCases[selected];
   const runRevision = ++revision;
   predictionAtRun = prediction.value;
@@ -267,7 +269,7 @@ experiments.forEach((button, index) => {
       (index + offset + experiments.length) % experiments.length], true);
   });
 });
-prediction.addEventListener('change', syncPrediction);
+prediction.addEventListener('change', () => { if(prediction.value)studyMode.begin(); syncPrediction(); });
 run.addEventListener('click',start);
 byId('resetExperiment').addEventListener('click', () => { if (allowDiscard()) reset(); });
 record.addEventListener('click',saveRecord);

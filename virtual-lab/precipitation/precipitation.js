@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
           molecular: 'AgNO₃ + NaCl → AgCl↓ + NaNO₃',
           full: 'Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl↓ + Na⁺ + NO₃⁻',
           ionic: 'Ag⁺ + Cl⁻ → AgCl↓',
-          explanation: 'Під час змішування йони Ag⁺ і Cl⁻ утворюють малорозчинний AgCl, який випадає у вигляді білого сирнистого осаду.',
+          explanation: 'Під час змішування йони Ag⁺ і Cl⁻ утворюють практично нерозчинний у воді за умов досліду AgCl, який випадає у вигляді білого сирнистого осаду.',
           ions: {
             stoichiometry: 1,
             initial: [
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
           molecular: 'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',
           full: 'Cu²⁺ + SO₄²⁻ + 2Na⁺ + 2OH⁻ → Cu(OH)₂↓ + 2Na⁺ + SO₄²⁻',
           ionic: 'Cu²⁺ + 2OH⁻ → Cu(OH)₂↓',
-          explanation: 'Йони Cu²⁺ і OH⁻ утворюють малорозчинний Cu(OH)₂, що спостерігається як блакитний драглистий осад.',
+          explanation: 'Йони Cu²⁺ і OH⁻ утворюють практично нерозчинний у воді за умов досліду Cu(OH)₂, що спостерігається як блакитний драглистий осад.',
           ions: {
             stoichiometry: 2,
             initial: [
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
           molecular: 'FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl',
           full: 'Fe³⁺ + 3Cl⁻ + 3Na⁺ + 3OH⁻ → Fe(OH)₃↓ + 3Na⁺ + 3Cl⁻',
           ionic: 'Fe³⁺ + 3OH⁻ → Fe(OH)₃↓',
-          explanation: 'Йони Fe³⁺ і OH⁻ утворюють малорозчинний Fe(OH)₃, який випадає у вигляді бурого драглистого осаду.',
+          explanation: 'Йони Fe³⁺ і OH⁻ утворюють практично нерозчинний у воді за умов досліду Fe(OH)₃, який випадає у вигляді бурого драглистого осаду.',
           ions: {
             stoichiometry: 3,
             initial: [
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
           molecular: 'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl',
           full: 'Ba²⁺ + 2Cl⁻ + 2Na⁺ + SO₄²⁻ → BaSO₄↓ + 2Na⁺ + 2Cl⁻',
           ionic: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓',
-          explanation: 'Йони Ba²⁺ і SO₄²⁻ утворюють малорозчинний BaSO₄ у вигляді білої дрібнодисперсної молочної суспензії.',
+          explanation: 'Йони Ba²⁺ і SO₄²⁻ утворюють практично нерозчинний у воді за умов досліду BaSO₄ у вигляді білої дрібнодисперсної молочної суспензії.',
           ions: {
             stoichiometry: 1,
             initial: [
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const labels=[...new Set([...initial,...added].map(p=>p.label))].join(', ');
         return {...base,title:sample+' + '+reagent,pipetteLabel:'У піпетці: розчин '+reagent,
           molecular:sample+'(водн.) + '+reagent+'(водн.). Осад не утворюється.',
-          explanation:'У розчині залишаються йони '+labels+'. За цих умов вони не утворюють малорозчинної сполуки.',
+          explanation:'У розчині залишаються йони '+labels+'. За цих умов осад не утворюється.',
           ions:{stoichiometry:0,initial:spectators(initial),added:spectators(added)}};
       }
       experiments.saltBase=control('NaCl','NaOH',base.ions.initial,experiments.cuoh2.ions.added);
@@ -1150,6 +1150,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function triggerSingleDrop(isAuto = false) {
         if (sim.dropsAdded >= 3 || sim.fallingDrop) return;
         if (!validateBeforeDrop()) return;
+        studyMode.begin();
         const runId = activeRunId;
         if (!isAuto) {
           setActiveStep(2);
@@ -1175,6 +1176,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (sim.complete) resetExperiment(false);
         if (sim.dropsAdded>=3) return;
+        studyMode.begin();
         sim.isAutoRunning = true;
         runButton.disabled = true;
         updateDropButtonLabel();
@@ -1239,7 +1241,8 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.hidden = !ionLensOn || !sim.dropsAdded;
         panel.textContent = panel.hidden ? '' : 'Йони в розчині після додавання реагенту: ' + list + '. Порівняйте їх кількість до та після змішування.';
       }
-      function resetExperiment(clearPrediction = true) {
+      function resetExperiment(clearPrediction = true, newAttempt = clearPrediction) {
+        if(newAttempt)studyMode.reset();
         const retry = mode==='mystery' && attempts===1 && ionLensBtn.disabled;
         document.getElementById('ionSummary').hidden=true;
         cancelActiveRun();
@@ -1387,6 +1390,7 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', () => selectExperiment(button.dataset.exp));
       });
       predictionSelect.addEventListener('change', () => {
+        if(predictionSelect.value)studyMode.begin();
         if (!resultPanel.hidden || sim.dropsAdded > 0 || sim.fallingDrop) {
           resetExperiment(false);
         } else {
@@ -1397,7 +1401,7 @@ document.addEventListener('DOMContentLoaded', () => {
       predictionSelect.addEventListener('change',()=>{showPipetteHint();renderScene()});
       runButton.addEventListener('click', runFullExperiment);
       addDropBtn.addEventListener('click', () => triggerSingleDrop(false));
-      resetButton.addEventListener('click', () => resetExperiment(true));
+      resetButton.addEventListener('click', () => resetExperiment(true,mode!=='mystery'));
       ionLensBtn.addEventListener('click', () => {
         if (ionLensBtn.disabled) return;
         ionLensOn = !ionLensOn; describeIons();showPipetteHint(); sim.merge=null; sim.entry=null;
@@ -1429,7 +1433,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(!correct && attempts===1){
           const hints=['Ще раз розгляньте вміст пробірки. Зверніть увагу на колір і прозорість рідини.',
             'Скористайтеся таблицею розчинності. Перевірте, як кожна з можливих речовин взаємодіє з реактивом у піпетці.',
-            'Перевірте, чи утворюється малорозчинна сполука. У її формулі заряди катіонів і аніонів мають урівноважуватися.'];
+            'Перевірте, чи утворюється осад за умов досліду. У її формулі заряди катіонів і аніонів мають урівноважуватися.'];
           mysteryFeedback.dataset.state='review';
           mysteryFeedback.innerHTML='<strong>Залишилася одна спроба</strong><span>'+hints[mistake]+'</span>';
           mysteryHint.textContent='Перегляньте відповіді й повторіть перевірку.';

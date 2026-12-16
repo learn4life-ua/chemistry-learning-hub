@@ -257,6 +257,10 @@ function test(i){
  observe(i,r);
  } requestAnimationFrame(frame);
 }
+function ambiguousFeedback(){
+ const candidates=remaining().map(i=>level[0][i]);
+ return 'Правильно. За результатами цих проб можливі '+candidates.join(' або ')+'. Даних недостатньо для однозначного висновку. Повторіть дослідження того самого розчину з іншим набором реактивів.';
+}
 function remaining(){return level[0].map((_,i)=>i).filter(i=>used.every(j=>level[2][j][i]===level[2][j][answer]))}
 $('checkAnswer').onclick=()=>{
  if(game&&phase==='guess')return hypothesis();
@@ -265,7 +269,7 @@ $('checkAnswer').onclick=()=>{
  if(Number(c.value)!==evidence)return say(uncertain?'Зіставте результати для обох можливих солей у довіднику.':'Звірте кожен реактив і результат із записами проб.');
  $('checkAnswer').disabled=$('clue').disabled=true;
  if(uncertain){
-  say('Правильно. Ці дві проби не розрізняють хлорид і нітрат. Повторіть дослідження того самого розчину з іншим набором реактивів.',true);
+  say(ambiguousFeedback(),true);
   $('again').textContent='Змінити план для цього зразка';$('again').hidden=false;
   for(const input of $('choices').querySelectorAll('input'))input.disabled=true;
   return;

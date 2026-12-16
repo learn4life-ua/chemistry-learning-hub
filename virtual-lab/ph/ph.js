@@ -227,6 +227,7 @@ function sync(){
   showProgress();
 }
 function reset(){
+  studyMode.reset();
   litmusInput.value='';estimate='';activeStrip=null;stripStage=0;
   document.querySelectorAll('.test-strip').forEach(s=>s.remove());
   labComparison.display([]);
@@ -272,6 +273,7 @@ function fill(){
 }
 function fillPortions(queue){
   if(busy||!queue.length)return;
+  studyMode.begin();
   busy=true;prediction=$('predictionSelect').value;step(1);sync();
   function pour(){
     const i=queue.shift(), b=tubeButtons[i], unit=b.parentElement;
@@ -367,5 +369,5 @@ sampleButtons.forEach(b=>b.onclick=()=>{if(mode==='known'&&sampleId!==b.dataset.
 reagentButtons.forEach(b=>b.onclick=()=>dose(b));
 $('coffeeSample').onclick=()=>{if(mode==='known'&&sampleId!=='coffee'&&canLeave()){sampleId='coffee';reset();$('choiceTitle').focus();}};
 $('knownMode').onclick=()=>setMode('known');$('unknownMode').onclick=()=>setMode('unknown');$('newUnknown').onclick=()=>{if(canLeave())newUnknown();};$('resetExperiment').onclick=()=>{if(canLeave())reset();};
-$('predictionSelect').onchange=()=>{$('predictionFeedback').textContent=$('predictionSelect').value?'Прогноз зафіксовано. Розподіліть зразок.':'Оберіть прогноз.';sync();};
+$('predictionSelect').onchange=()=>{if($('predictionSelect').value)studyMode.begin();$('predictionFeedback').textContent=$('predictionSelect').value?'Прогноз зафіксовано. Розподіліть зразок.':'Оберіть прогноз.';sync();};
 $('mediumAnswer').onchange=sync;$('fillTubes').onclick=fill;$('runExperiment').onclick=measure;reset();
