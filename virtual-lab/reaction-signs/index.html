@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
-<link rel="stylesheet" href="./brown-gas.css?v=3">
+<link rel="stylesheet" href="./brown-gas.css?v=4">
 </head>
 <body class="section-page signs-page">
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Віртуальна лабораторія</small></span></a><div class="section-header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
@@ -118,7 +118,7 @@
       <figcaption><span data-brown-phase>Порожня пробірка</span><span>Перебіг умовно прискорено</span></figcaption>
     </figure>
     <div class="brown-controls">
-      <p class="brown-safety"><strong>Віртуальна модель.</strong> Лише для спостереження, не повторюйте цей дослід.</p>
+      <p class="brown-safety"><strong>Віртуальна модель.</strong> Лише для спостереження. Бурий газ токсичний при вдиханні. Дослід не повторюйте.</p>
       <div class="brown-buttons">
         <button class="primary-button" type="button" data-brown-play>Спостерігати</button>
       </div>
@@ -131,23 +131,48 @@
         </div>
       </fieldset>
       <p data-brown-status role="status">Готові спостерігати?</p>
+      <ol class="brown-learning-steps" aria-label="Етапи спостереження">
+        <li data-brown-step="1" aria-current="step">Спостереження</li>
+        <li data-brown-step="2">Дані про реакцію</li>
+        <li data-brown-step="3">Висновок</li>
+      </ol>
       <form data-brown-question hidden>
         <fieldset>
-          <legend>Що ви бачите безпосередньо?</legend>
-          <label><input type="radio" name="brown-evidence" value="identity"> Газ точно є нітроген(IV) оксидом.</label>
-          <label><input type="radio" name="brown-evidence" value="seen"> Видно бульбашки, буре забарвлення над рідиною та блакитний відтінок розчину.</label>
-          <label><input type="radio" name="brown-evidence" value="density"> Газ важчий за повітря.</label>
+          <legend>1. Що видно на кадрах?</legend>
+          <p>За потреби поверніться до кадрів «До», «Під час» і «Після».</p>
+          <label><input type="radio" name="brown-evidence" value="identity"> За кольором можна точно назвати газ і визначити склад розчину.</label>
+          <label><input type="radio" name="brown-evidence" value="seen"> Біля металу видно бульбашки, над рідиною з’являється буре забарвлення, а розчин набуває блакитного відтінку.</label>
+          <label><input type="radio" name="brown-evidence" value="density"> За рухом бульбашок видно, що газ важчий за повітря.</label>
         </fieldset>
         <button class="secondary-button" type="submit">Перевірити спостереження</button>
         <p data-brown-feedback role="status"></p>
       </form>
-      <details data-brown-explain hidden>
-        <summary>Відкрити пояснення</summary>
-        <p>У цій моделі показано ознаки реакції міді з концентрованою нітратною кислотою. Буре забарвлення пов’язане з нітроген(IV) оксидом NO₂, блакитний відтінок розчину - з йонами Cu²⁺. Сам по собі колір не є доказом складу газу. Колір розчину в моделі умовний.</p>
-        <p class="brown-equation" aria-label="Рівняння реакції">Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O</p>
-        <p>NO₂ токсичний при вдиханні. Ця сцена показує ознаки реакції, а не порядок її проведення.</p>
-      </details>
-      <p class="brown-note">Відповіді не зберігаються та не передаються на сервер.</p>
+      <section class="brown-protocol-card" data-brown-data hidden aria-labelledby="brown-data-title">
+        <h3 id="brown-data-title" tabindex="-1">2. Звірте з даними про реакцію</h3>
+        <p><strong>Відомі реагенти:</strong> мідь і концентрована нітратна кислота.</p>
+        <p class="brown-equation"><strong>Рівняння реакції:</strong> Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O</p>
+        <p>NO₂ - нітроген(IV) оксид. Розчин купрум(II) нітрату містить йони Cu²⁺. Відтінок розчину в моделі показано умовно.</p>
+        <button class="secondary-button" type="button" data-brown-next>До висновку</button>
+      </section>
+      <form data-brown-conclusion hidden>
+        <fieldset>
+          <legend id="brown-limit-title" tabindex="-1">3. На чому ґрунтується висновок?</legend>
+          <label><input type="radio" name="brown-limit" value="color"> Бурого кольору достатньо, щоб визначити склад будь-якого газу.</label>
+          <label><input type="radio" name="brown-limit" value="bubbles"> Бульбашки доводять, що виділився саме NO₂.</label>
+          <label><input type="radio" name="brown-limit" value="equation"> У цій моделі утворення NO₂ пояснюємо за відомими реагентами й рівнянням, а не лише за кольором газу.</label>
+        </fieldset>
+        <button class="secondary-button" type="submit">Перевірити висновок</button>
+        <p data-brown-limit-feedback role="status"></p>
+      </form>
+      <section class="brown-protocol-card" data-brown-write hidden aria-labelledby="brown-write-title">
+        <h3 id="brown-write-title">Власний запис</h3>
+        <p id="brown-note-prompt">Запишіть два речення: що ви побачили і на чому ґрунтується висновок про склад газу.</p>
+        <label class="brown-note-label" for="brown-student-note">Мій запис</label>
+        <textarea id="brown-student-note" data-brown-note-input rows="4" maxlength="700" autocomplete="off" aria-describedby="brown-note-prompt"></textarea>
+        <button class="secondary-button" type="button" data-brown-copy disabled>Скопіювати мій запис</button>
+        <p data-brown-copy-feedback role="status"></p>
+      </section>
+      <p class="brown-note">Відповіді й записи не зберігаються та не передаються на сервер.</p>
       <noscript><p>Щоб переглянути анімацію та перевірити спостереження, увімкніть JavaScript.</p></noscript>
     </div>
   </div>
@@ -169,5 +194,5 @@
       });
     })();
     </script><script src="../comparison.js?v=20261216b" defer></script><script src="./reaction-signs.js?v=20261216b" defer></script>
-<script src="./brown-gas.js?v=3" defer></script>
+<script src="./brown-gas.js?v=4" defer></script>
 </body></html>

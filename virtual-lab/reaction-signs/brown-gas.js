@@ -6,7 +6,10 @@
   const canvas = get('canvas'), ctx = canvas.getContext('2d');
   const play = get('play'), phase = get('phase'), status = get('status');
   const compare = get('compare'), before = get('before'), during = get('during'), after = get('after');
-  const question = get('question'), feedback = get('feedback'), explain = get('explain');
+  const question = get('question'), feedback = get('feedback'), data = get('data'), next = get('next');
+  const conclusion = get('conclusion'), limitFeedback = get('limit-feedback'), write = get('write');
+  const note = get('note-input'), copy = get('copy'), copyFeedback = get('copy-feedback');
+  const stages = [...scene.querySelectorAll('[data-brown-step]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = document.querySelector('#showMotion');
   const W = 448, H = 390;
@@ -464,18 +467,59 @@
   function motionChanged() { if (still() && (mode === 'playing' || mode === 'paused')) finish(); }
   reduced.addEventListener('change', motionChanged);
   motion?.addEventListener('change', motionChanged);
+  function setStep(n) {
+    stages.forEach((el, i) => {
+      if (i + 1 === n) el.setAttribute('aria-current', 'step');
+      else el.removeAttribute('aria-current');
+    });
+  }
+  function lock(form) {
+    form.querySelectorAll('input, button').forEach(field => { field.disabled = true; });
+  }
   question.addEventListener('submit', event => {
     event.preventDefault();
     const picked = question.querySelector('input:checked');
     if (!picked) { feedback.textContent = 'Оберіть те, що можна описати за кадрами.'; return; }
     if (picked.value !== 'seen') {
-      feedback.textContent = 'Цього кадри самі по собі не показують. Шукайте видимі зміни.';
+      feedback.textContent = 'Цього кадри самі по собі не показують. Зверніть увагу на бульбашки й забарвлення.';
       return;
     }
-    feedback.textContent = 'Так. Ви описали видимі зміни, не роблячи припущень про склад газу.';
-    explain.hidden = false;
-    question.querySelectorAll('input, button').forEach(field => { field.disabled = true; });
-    explain.querySelector('summary').focus({preventScroll:true});
+    feedback.textContent = 'Так. Це видимі зміни. Тепер звірте їх із даними про реакцію.';
+    lock(question);
+    setStep(2);
+    data.hidden = false;
+    data.querySelector('h3').focus();
+  });
+  next.addEventListener('click', () => {
+    setStep(3);
+    conclusion.hidden = false;
+    conclusion.querySelector('legend').focus();
+  });
+  conclusion.addEventListener('submit', event => {
+    event.preventDefault();
+    const picked = conclusion.querySelector('input:checked');
+    if (!picked) { limitFeedback.textContent = 'Оберіть твердження, яке пояснює, звідки відомий склад газу.'; return; }
+    if (picked.value !== 'equation') {
+      limitFeedback.textContent = 'Бульбашки й колір можна спостерігати, але для пояснення складу звіртеся з реагентами та рівнянням.';
+      return;
+    }
+    limitFeedback.textContent = 'Так. Ви відокремили спостереження від його пояснення.';
+    lock(conclusion);
+    write.hidden = false;
+    note.focus();
+  });
+  note.addEventListener('input', () => {
+    copy.disabled = !note.value.trim();
+    copyFeedback.textContent = '';
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(note.value.trim());
+      copyFeedback.textContent = 'Ваш запис скопійовано.';
+    } catch {
+      note.focus(); note.select();
+      copyFeedback.textContent = 'Запис виділено. Скопіюйте його вручну.';
+    }
   });
   render(0);
 })();

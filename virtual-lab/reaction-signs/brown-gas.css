@@ -28,3 +28,13 @@
 .brown-note { font-size: .88rem; color: var(--muted, #4c5366); }
 .signs-hero a.brown-jump { display: block; width: fit-content; margin-top: 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .brown-grid { grid-template-columns: 1fr; } }
+
+.brown-learning-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: brown-step; }
+.brown-learning-steps li { counter-increment: brown-step; padding: 4px 8px; border: 1px solid var(--line, #cdd6e4); border-radius: 8px; font-size: .84rem; }
+.brown-learning-steps li::before { content: counter(brown-step) ". "; }
+.brown-learning-steps [aria-current="step"] { border-color: currentColor; font-weight: 750; }
+.brown-protocol-card { border: 1px solid var(--line, #cdd6e4); border-radius: 11px; padding: 12px; display: grid; gap: 8px; }
+.brown-protocol-card h3 { margin: 0; font-size: 1.03rem; }
+.brown-protocol-card button { justify-self: start; min-height: 44px; }
+.brown-controls .brown-note-label { display: block; min-height: 0; margin: 0; padding: 0; border: 0; font-weight: 700; cursor: text; }
+.brown-controls textarea { color: inherit; background: var(--surface, #fff); border: 1px solid var(--line, #cdd6e4); border-radius: 9px; padding: 8px; width: 100%; font: inherit; resize: vertical; }
