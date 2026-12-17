@@ -6,7 +6,7 @@
       hint: 'Речовина з формулою H₂O.', fact: 'Крапля й озеро - рідка вода, а сніг і лід - вода у твердому стані.' },
     { word: 'ВУГЛЕЦЬ', files: ['carbon_diamond', 'carbon_graphite', 'carbon_coal', 'carbon_charcoal'],
       alts: ['Прозорий огранований алмаз', 'Темно-сірий графітовий стрижень', 'Шматки кам’яного вугілля', 'Пористі шматки деревного вугілля'],
-      hint: 'Назвіть просту речовину, формами якої є алмаз і графіт.', fact: 'Карбон - хімічний елемент. Алмаз і графіт - алотропні форми вуглецю. Кам’яне та деревне вугілля містять багато вуглецю, але не є чистими речовинами.' },
+      hint: 'Шукайте спільну назву, пов’язану з хімічним елементом Карбоном.', fact: 'Карбон - хімічний елемент. Алмаз і графіт - алотропні форми вуглецю. Кам’яне та деревне вугілля містять багато вуглецю, але не є чистими речовинами.' },
     { word: 'ЗАЛІЗО', files: ['iron_nail', 'iron_horseshoe', 'iron_chain', 'iron_rust'],
       alts: ['Металевий цвях', 'Металева підкова', 'Короткий металевий ланцюг', 'Металевий болт, укритий іржею'],
       hint: 'Метал із символом Fe.', fact: 'Цвяхи, підкови й ланцюги часто виготовляють зі сталі - сплаву на основі заліза. Іржа утворюється під час корозії заліза за участю води та кисню.' },
@@ -37,6 +37,37 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
     feedback.className = 'game-feedback' + (mood ? ' is-' + mood : '');
   }
   const level = $('fourLevel'), letters = $('fourLetters');
+  const carbonForm = $('carbonFollowup');
+  const carbonInputs = [...carbonForm.querySelectorAll('input')];
+  function showCarbon() {
+    const state = states[index];
+    carbonForm.hidden = tasks[index].word !== 'ВУГЛЕЦЬ' || !state.solved;
+    if (carbonForm.hidden) return;
+    carbonInputs.forEach((box, i) => {
+      box.checked = (state.carbonChoices || []).includes(i);
+      box.disabled = !!state.carbonSolved;
+    });
+    $('carbonCheck').disabled = !!state.carbonSolved;
+    $('carbonFeedback').textContent = state.carbonSolved ? tasks[index].fact : '';
+    $('carbonFeedback').className = 'game-feedback' + (state.carbonSolved ? ' is-success' : '');
+  }
+  carbonForm.addEventListener('change', () => {
+    states[index].carbonChoices = carbonInputs.flatMap((box, i) => box.checked ? [i] : []);
+  });
+  carbonForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const state = states[index], chosen = state.carbonChoices || [];
+    if (carbonForm.hidden || state.carbonSolved) return;
+    if (chosen.length === 2 && chosen[0] === 0 && chosen[1] === 1) {
+      state.carbonSolved = true;
+      showCarbon();
+      $('extraNext').focus({preventScroll:true});
+    } else {
+      $('carbonFeedback').textContent = chosen.length !== 2
+        ? 'Позначте рівно два варіанти.'
+        : 'Спробуйте ще раз. Алотропні форми складаються з атомів одного елемента, а суміші містять різні компоненти.';
+    }
+  });
   const rules = {
     easy: 'Складіть слово з усіх літер або введіть його з клавіатури. Зайвих літер немає.',
     normal: 'Введіть слово самостійно. Видно кількість літер, доступні дві підказки.',
@@ -124,6 +155,13 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
       img.alt = task.alts[pictureIndex];
       img.width = 800; img.height = 800; img.decoding = 'async';
       button.append(img);
+      if (task.word === 'ВУГЛЕЦЬ' && state.solved) {
+        const badge = document.createElement('span');
+        badge.className = 'carbon-photo-number';
+        badge.textContent = String(pictureIndex + 1);
+        badge.setAttribute('aria-hidden', 'true');
+        button.append(badge);
+      }
       const zoom = document.createElement('span');
       zoom.className = 'four-zoom'; zoom.textContent = '⤢'; zoom.setAttribute('aria-hidden', 'true');
       button.append(zoom);
@@ -142,9 +180,10 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
       if (i === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
-    if (state.solved) message(`Правильно! ${state.accepted}. ${task.fact}`, 'success');
+    if (state.solved) message(`Правильно! ${state.accepted}.` + (task.word === 'ВУГЛЕЦЬ' ? ' Тепер перевірте, що саме зображено на фото.' : ' ' + task.fact), 'success');
     else if (!hard && state.hinted) message(state.hinted===1?clues[index]:task.hint);
     else message('Що спільного між цими чотирма зображеннями?');
+    showCarbon();
     $('fourCompletion').hidden = score() !== tasks.length;
     if (focus) {
       if (!state.solved) input.focus({ preventScroll: true });
@@ -175,7 +214,8 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
       states[index].accepted = answer;
       states[index].solved = true;
       render();
-      if (score() === tasks.length) $('fourRestart').focus({ preventScroll: true });
+      if (!carbonForm.hidden) carbonInputs[0].focus();
+      else if (score() === tasks.length) $('fourRestart').focus({ preventScroll: true });
       else $('extraNext').disabled ? $('fourSteps').children[states.findIndex(state => !state.solved)].focus({ preventScroll: true }) : $('extraNext').focus({ preventScroll: true });
     } else {
       message('Спробуйте ще раз. Подумайте про речовину, матеріал або тип суміші, що об’єднує зображення.', 'error');
@@ -193,7 +233,7 @@ if(new URLSearchParams(location.search).has('task')&&Number.isInteger(task)&&tas
   $('extraPrev').addEventListener('click', () => { if (index > 0) goTo(index - 1); });
   $('extraNext').addEventListener('click', () => { if (index < tasks.length - 1) goTo(index + 1); });
   $('fourRestart').addEventListener('click', () => {
-    states.forEach(state => { state.answer = ''; state.solved = false; state.hinted = false; state.order = null; state.accepted = null; });
+    states.forEach(state => { state.answer = ''; state.solved = false; state.hinted = false; state.order = null; state.accepted = null; state.carbonChoices = []; state.carbonSolved = false; });
     index = 0; render(true);
   });
   $('fourCloseImage').addEventListener('click', () => $('fourImageDialog').close());

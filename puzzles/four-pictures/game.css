@@ -60,3 +60,12 @@
 #fourLetters button:disabled {opacity:.35;cursor:default}
 #fourLetters button:hover:not(:disabled){border-color:var(--primary)}
 .four-game [hidden]{display:none!important}
+
+.carbon-followup { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.carbon-followup fieldset { margin: 0 0 8px; padding: 0; border: 0; min-inline-size: 0; }
+.carbon-followup legend { font-weight: 700; }
+.carbon-followup fieldset p { margin: 6px 0; font-size: .9rem; color: var(--muted); }
+.carbon-followup label { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+.carbon-followup input { accent-color: var(--primary); }
+.carbon-followup #carbonFeedback:empty { display: none; }
+.carbon-photo-number { position: absolute; top: 8px; left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); font-weight: 700; }
