@@ -5,7 +5,7 @@
   const get = key => scene.querySelector('[data-brown-' + key + ']');
   const canvas = get('canvas'), ctx = canvas.getContext('2d');
   const play = get('play'), phase = get('phase'), status = get('status');
-  const compare = get('compare'), before = get('before'), during = get('during'), after = get('after');
+  const compare = get('compare'), before = get('before'), pouring = get('pouring'), during = get('during'), after = get('after');
   const learning = get('learning'), nextNote = get('next-note'), indicator = get('step-indicator');
   const question = get('question'), feedback = get('feedback'), data = get('data'), next = get('next');
   const conclusion = get('conclusion'), limitFeedback = get('limit-feedback'), back = get('back');
@@ -20,7 +20,7 @@
   canvas.width = W * dpr;
   canvas.height = H * dpr;
 
-  const duration = 9000; // Умовний час показу, не кінетика реакції
+  const duration = 11200; // Умовний час показу, не кінетика реакції
   let elapsed = 0, last = 0, frame = 0, mode = 'initial', unlocked = false;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
@@ -122,10 +122,10 @@
   }
 
   function render(progress) {
-    const reaction = clamp((progress - .29) / .71);
+    const reaction = clamp((progress - .40) / .60);
     const copperIn = ease((progress - .065) / .10);
-    const fill = ease((progress - .20) / .12);
-    const stream = ease((progress - .19) / .025) * (1 - ease((progress - .299) / .033));
+    const fill = ease((progress - .194) / .21);
+    const stream = ease((progress - .18) / .018) * (1 - ease((progress - .395) / .035));
     const t = reaction * 7.2;
     const gasT = t;
     const active = ease((reaction - .05) / .16) * (1 - ease((reaction - .80) / .20));
@@ -322,20 +322,6 @@
       ctx.globalAlpha = 1;
     }
 
-    // A translucent stream enters at the rim and meets the rising surface.
-    if (stream > .01) {
-      const tip = Math.min(surface + 6, 331);
-      ctx.save();
-      ctx.globalAlpha = stream;
-      ctx.lineCap = 'round';
-      fillPath(`M306 60 C306 129 308 224 306 ${tip}`, null, 'rgba(64,112,151,.43)', 4.8);
-      fillPath(`M306 60 C306 129 308 224 306 ${tip}`, null, 'rgba(246,252,255,.91)', 2.1);
-      if (fill > .03) {
-        const w = 5 + 9 * (.5 + .5 * Math.sin(progress * 116));
-        ellipse(306, tip - 2, w, 2.2, null, 'rgba(246,252,255,.82)', 1.2);
-      }
-      ctx.restore();
-    }
     // --- 3E. Меніск і дрібна піна на поверхні ---
     const ripple = Math.sin(t * 14) * active * 1.2;
     if (fill > .03) ellipse(
@@ -410,12 +396,21 @@
     fillPath('M246 61 Q300 74 354 61', null, 'rgba(92, 114, 146, .75)', 1.5);
     fillPath('M247 65 Q300 78 353 65', null, 'rgba(255, 255, 255, .75)', 1.2);
     if (stream > .01) {
+      const tip = Math.min(surface + 4, 331);
+      const sway = 1.2 * Math.sin(progress * 92);
       ctx.save();
-      ctx.lineCap = 'round';
       ctx.globalAlpha = stream;
-      const rimStream = 'M303 25 Q305 40 306 70';
-      fillPath(rimStream, null, 'rgba(64,112,151,.43)', 4.8);
-      fillPath(rimStream, null, 'rgba(246,252,255,.91)', 2.1);
+      // Only a schematic glass lip is visible; there are no operational controls.
+      fillPath('M327 8 L355 14 344 28 315 38 306 39 312 29Z',
+        'rgba(225,238,247,.94)', '#708da7', 2.6);
+      fillPath('M317 28 L332 21 343 24 317 34 308 38Z', 'rgba(157,190,215,.82)');
+      const ribbon = `M307 38 C301 86 310 140 ${303+sway} ${tip}
+        Q308 ${tip+3} 311 ${tip} C316 135 308 84 314 36 Z`;
+      fillPath(ribbon, linear(302, 0, 315, 0, [[0, '#577995'], [.40, '#badaed'], [.67, '#e6f4fc'], [1, '#769bb6']]), 'rgba(65,95,122,.52)', 1);
+      if (fill > .03) {
+        const radius = 6 + 6 * (.5 + .5 * Math.sin(progress * 105));
+        ellipse(307, tip - 1, radius, 2.4, null, 'rgba(70,104,136,.75)', 1.5);
+      }
       ctx.restore();
     }
   }
@@ -440,7 +435,7 @@
     status.textContent = 'Тепер порівняйте кадри до контакту, під час і наприкінці реакції.';
     compare.hidden = learning.hidden = nextNote.hidden = false;
     showStep(step, false);
-    before.setAttribute('aria-pressed', 'false'); during.setAttribute('aria-pressed', 'false'); after.setAttribute('aria-pressed', 'true');
+    before.setAttribute('aria-pressed', 'false'); pouring.setAttribute('aria-pressed', 'false'); during.setAttribute('aria-pressed', 'false'); after.setAttribute('aria-pressed', 'true');
     play.textContent = 'Спостерігати знову';
   }
   function tick(now) {
@@ -454,9 +449,9 @@
   }
   const still = () => reduced.matches || (motion && !motion.checked);
   function updatePhase(p) {
-    const [title, key] = p >= .46 ? ['Видимі зміни','active']
-      : p >= .33 ? ['Початок контакту','contact']
-      : p >= .20 ? ['Рідина надходить згори','pouring']
+    const [title, key] = p >= .53 ? ['Видимі зміни','active']
+      : p >= .43 ? ['Початок контакту','contact']
+      : p >= .19 ? ['Рідина надходить згори','pouring']
       : p >= .16 ? ['Мідь до контакту','before']
       : ['Початок спостереження','initial'];
     if (phase.textContent !== title) showState(title, descriptions[key]);
@@ -478,22 +473,25 @@
       status.textContent = 'Пауза. Можна роздивитися цей кадр.';
     } else start(mode !== 'paused');
   });
-  function compareTo(p) {
+  const views = [
+    [before, .17, 'Мідь до контакту', 'before'],
+    [pouring, .30, 'Рідина надходить згори', 'pouring'],
+    [during, .69, 'Видимі зміни', 'active'],
+    [after, 1, 'Після змін', 'final']
+  ];
+  function compareTo(view) {
     if (!unlocked) return;
+    const [control, p, title, key] = view;
     stop(); mode = p === 1 ? 'final' : 'before'; elapsed = p * duration;
     render(p);
-    const key = p === 1 ? 'final' : p > .32 ? 'active' : 'before';
-    const title = {final:'Після змін', active:'Видимі зміни', before:'Мідь до контакту'}[key];
     showState(title, descriptions[key]);
-    before.setAttribute('aria-pressed', String(p <= .32));
-    during.setAttribute('aria-pressed', String(p > .32 && p < 1));
-    after.setAttribute('aria-pressed', String(p === 1));
-    status.textContent = p > .32 && p < 1 ? 'Кадр перебігу. Тут можна роздивитися бульбашки.' : title + '.';
+    for (const [button] of views) button.setAttribute('aria-pressed', String(button === control));
+    status.textContent = key === 'pouring'
+      ? 'Кадр наливання: видно один струмінь від краю посудини до поверхні рідини.'
+      : key === 'active' ? 'Кадр перебігу. Тут можна роздивитися бульбашки.' : title + '.';
     play.textContent = 'Спостерігати знову';
   }
-  before.addEventListener('click', () => compareTo(.18));
-  during.addEventListener('click', () => compareTo(.65));
-  after.addEventListener('click', () => compareTo(1));
+  for (const view of views) view[0].addEventListener('click', () => compareTo(view));
   function motionChanged() { if (still() && (mode === 'playing' || mode === 'paused')) finish(); }
   reduced.addEventListener('change', motionChanged);
   motion?.addEventListener('change', motionChanged);
