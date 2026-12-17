@@ -3,20 +3,33 @@
   const root = new URL('../', script.src);
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('css/offcanvas-menu.css?v=20261018-header', root).href;
+  stylesheet.href = new URL('css/offcanvas-menu.css?v=20261217-sections', root).href;
   document.head.append(stylesheet);
   const header = document.querySelector('.header-inner, .section-header-inner, .site-header .shell');
   if (!header || document.getElementById('hubMenu')) return;
-  const items = [
-    ['Періодична система', 'periodic-table/', '▦', '#7653ff'],
-    ['Віртуальна лабораторія', 'virtual-lab/', '⚗', '#159d90'],
-    ['Хімічні розрахунки', 'calculations/', 'Σ', '#367df0'],
-    ['Розчинність і йонні реакції', 'ionic-reactions/', '⇄', '#6eaa20'],
-    ['Тренажери', 'trainers/', '◆', '#ca4bb3'],
-    ['Корисні ресурси', 'resources/', '▤', '#ba7a22'],
-    ['Від формули до життя', 'formula-to-life/', '⚛', '#7653ff'],
-    ['Хімічні головоломки', 'puzzles/', '◇', '#7653ff']
+  const sections = [
+    ['Почніть тут', [
+      ['Головна', './', '⌂', '#7653ff'],
+      ['Карта тем і вмінь', 'topic-map/', '≡', '#7653ff']
+    ]],
+    ['Практика й досліди', [
+      ['Віртуальна лабораторія', 'virtual-lab/', '⚗', '#168d83'],
+      ['Розчинність і йонні реакції', 'ionic-reactions/', '⇄', '#637f23'],
+      ['Хімічні розрахунки', 'calculations/', 'Σ', '#3674cc'],
+      ['Від формули до життя', 'formula-to-life/', '⚛', '#7653ff']
+    ]],
+    ['Тренування та квести', [
+      ['Тренажери', 'trainers/', '◆', '#a5398e'],
+      ['Хімічні головоломки', 'puzzles/', '◇', '#168d83'],
+      ['Хімічні квести', 'https://learn4life-ua.github.io/chemistry-quest/', '◎', '#7653ff']
+    ]],
+    ['Довідка', [
+      ['Періодична система', 'periodic-table/', '▦', '#3674cc'],
+      ['Корисні ресурси', 'resources/', '▤', '#9a6422']
+    ]]
   ];
+  const pagePath = path => path.replace(/\/index\.html?$/, '/').replace(/\/+$/, '');
+  const currentPath = pagePath(location.pathname);
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'hub-menu-trigger';
@@ -40,21 +53,35 @@
   dialog.setAttribute('aria-labelledby', 'hubMenuTitle');
   dialog.innerHTML = '<div class="hub-menu-heading"><h2 id="hubMenuTitle">Меню</h2><button type="button" class="hub-menu-close" aria-label="Закрити меню" autofocus>×</button></div><nav class="hub-menu-links" aria-label="Розділи Chemistry Learning Hub"></nav>';
   const nav = dialog.querySelector('nav');
-  for (const [title, path, icon, color] of items) {
-    const link = document.createElement('a');
-    const url = new URL(path, root);
-    link.href = url.href;
-    link.className = 'hub-menu-link';
-    link.style.setProperty('--menu-accent', color);
-    const mark = document.createElement('span');
-    mark.className = 'hub-menu-icon';
-    mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = icon;
-    const label = document.createElement('span');
-    label.textContent = title;
-    link.append(mark, label);
-    if (location.pathname.startsWith(url.pathname)) link.setAttribute('aria-current', 'page');
-    nav.append(link);
+  for (const [groupIndex, [groupTitle, items]] of sections.entries()) {
+    const group = document.createElement('section');
+    group.className = 'hub-menu-group';
+    const heading = document.createElement('h3');
+    heading.className = 'hub-menu-group-title';
+    heading.id = `hubMenuGroup-${groupIndex}`;
+    heading.textContent = groupTitle;
+    group.setAttribute('aria-labelledby', heading.id);
+    group.append(heading);
+    for (const [title, path, icon, color] of items) {
+      const link = document.createElement('a');
+      const url = new URL(path, root);
+      const linkPath = pagePath(url.pathname);
+      link.href = url.href;
+      link.className = 'hub-menu-link';
+      link.style.setProperty('--menu-accent', color);
+      const mark = document.createElement('span');
+      mark.className = 'hub-menu-icon';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = icon;
+      const label = document.createElement('span');
+      label.textContent = title;
+      link.append(mark, label);
+      if (location.origin === url.origin && (currentPath === linkPath || (path !== './' && currentPath.startsWith(linkPath + '/')))) {
+        link.setAttribute('aria-current', 'page');
+      }
+      group.append(link);
+    }
+    nav.append(group);
   }
   document.body.append(dialog);
   const close = () => dialog.close();

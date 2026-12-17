@@ -28,3 +28,14 @@ html[data-theme=dark],body[data-theme=dark],body.dark,html.dark{--hub-menu-bg:#1
   .site-header .shell:has([class$="header-actions"]) .brand{flex:1 1 100%}
   .site-header [class$="header-actions"]{margin-inline-start:auto}
 }
+
+/* Grouped navigation with a persistent close control on small screens. */
+.hub-menu-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.hub-menu-heading{flex:none;margin-bottom:.7rem}
+.hub-menu-links{display:grid;gap:.9rem;overflow-y:auto;overscroll-behavior:contain;padding:.3rem .27rem .5rem;scroll-padding-block:.5rem;align-content:start}
+.hub-menu-group{display:grid;gap:.3rem;min-width:0}
+.hub-menu-group+.hub-menu-group{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding-top:.65rem}
+.hub-menu-group-title{margin:0 0 .15rem;padding-inline:.28rem;font-size:.76rem;letter-spacing:.035em;font-weight:750;color:color-mix(in srgb,currentColor 82%,var(--hub-menu-bg,#fff))}
+.hub-menu-link{min-height:46px;padding:.42rem .55rem;gap:.65rem;font-size:.95rem;line-height:1.32;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.hub-menu-icon{flex-basis:1.9rem;height:1.9rem;font-size:1.07rem}
+html[data-theme=dark] .hub-menu-icon{color:color-mix(in srgb,var(--menu-accent) 58%,#fff)}
