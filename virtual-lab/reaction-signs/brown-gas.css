@@ -1,0 +1,30 @@
+.brown-scene { margin: 24px 0; padding: clamp(14px, 3vw, 28px); border-radius: 20px; border: 1px solid var(--line, #cdd6e4); background: var(--surface, #fff); scroll-margin-top: 110px; }
+.brown-scene [hidden] { display: none !important; }
+.brown-header { max-width: 64ch; margin-bottom: 16px; }
+.brown-header h2 { margin: 4px 0 8px; }
+.brown-header p { margin: 0; }
+.brown-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: clamp(14px, 3vw, 28px); }
+.brown-stage { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid #46546c; color: #eef4ff; background: #101624; }
+.brown-stage canvas { display: block; width: 100%; height: auto; }
+.brown-stage figcaption { display: flex; gap: 4px 14px; justify-content: space-between; flex-wrap: wrap; padding: 8px 12px; background: #192338; font-size: .84rem; }
+.brown-stage figcaption span:first-child { font-weight: 700; }
+.brown-controls { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.brown-controls p, .brown-controls fieldset { margin: 0; }
+.brown-controls fieldset { min-inline-size: 0; padding: 0; border: 0; }
+.brown-controls legend { font-weight: 750; margin-bottom: 6px; }
+.brown-safety { padding: 9px 11px; border-inline-start: 3px solid #b27843; background: var(--surface-muted, #f6f5fc); border-radius: 6px; }
+.brown-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.brown-buttons button, .brown-controls form > button { min-height: 44px; }
+.brown-controls button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.brown-controls label { display: flex; gap: 9px; min-height: 44px; align-items: center; margin-block: 4px; padding: 6px 9px; border: 1px solid var(--line, #cdd6e4); border-radius: 9px; cursor: pointer; }
+.brown-controls label:has(input:checked) { border-color: var(--primary, #6d42c2); }
+.brown-controls input { flex: none; accent-color: var(--primary, #6d42c2); }
+.brown-controls form > button { margin-top: 8px; }
+.brown-controls [role="status"]:not(:empty) { margin-block: 5px; }
+.brown-controls details { border: 1px solid var(--line, #cdd6e4); border-radius: 11px; padding: 10px 12px; }
+.brown-controls details summary { cursor: pointer; min-height: 36px; font-weight: 750; }
+.brown-controls details p + p { margin-top: 8px; }
+.brown-equation { font-weight: 750; overflow-wrap: anywhere; }
+.brown-note { font-size: .88rem; color: var(--muted, #4c5366); }
+.signs-hero a.brown-jump { display: block; width: fit-content; margin-top: 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .brown-grid { grid-template-columns: 1fr; } }

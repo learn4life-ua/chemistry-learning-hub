@@ -10,11 +10,12 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
+<link rel="stylesheet" href="./brown-gas.css?v=1">
 </head>
 <body class="section-page signs-page">
 <header class="site-header"><div class="shell section-header-inner"><a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну"><span class="brand-mark" aria-hidden="true">⚛</span><span class="brand-copy"><strong>Chemistry Learning Hub</strong><small>Віртуальна лабораторія</small></span></a><div class="section-header-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Змінити тему" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button></div></div></header>
 <main>
-<section class="signs-hero" aria-labelledby="experimentTitle"><div class="shell signs-hero-inner"><p class="eyebrow">Дослід 04 • Спостереження</p><h1 id="experimentTitle">Ознаки хімічних реакцій</h1><p>Оберіть дослід, спрогнозуйте головну видиму ознаку, проведіть віртуальне спостереження та поясніть, що саме свідчить про перебіг хімічної реакції.</p><span class="signs-virtual-label">Віртуальна симуляція</span><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Віртуальна лабораторія</a></li><li><span aria-current="page">Ознаки хімічних реакцій</span></li></ol></nav>
+<section class="signs-hero" aria-labelledby="experimentTitle"><div class="shell signs-hero-inner"><p class="eyebrow">Дослід 04 • Спостереження</p><h1 id="experimentTitle">Ознаки хімічних реакцій</h1><p>Оберіть дослід, спрогнозуйте головну видиму ознаку, проведіть віртуальне спостереження та поясніть, що саме свідчить про перебіг хімічної реакції.</p><span class="signs-virtual-label">Віртуальна симуляція</span><a class="brown-jump" href="#brown-gas">До спостереження «Бурий газ» ↓</a><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Віртуальна лабораторія</a></li><li><span aria-current="page">Ознаки хімічних реакцій</span></li></ol></nav>
 </div></section>
 <section class="signs-workspace"><div class="shell">
 <details class="signs-guide"><summary>Перед початком досліду</summary><div class="signs-guide-body">
@@ -105,6 +106,53 @@
 <div class="signs-comparison" role="group" aria-label="Виберіть висновок"><button class="secondary-button" id="comparisonYes" type="button" aria-pressed="false">Так, в обох випадках</button><button class="secondary-button" id="comparisonNo" type="button" aria-pressed="false">Ні, бульбашок недостатньо</button></div><p id="comparisonFeedback" class="signs-record-note" role="status"></p>
 <p><strong>Де це знадобиться:</strong> якщо після змішування двох розчинів добрив з’явилася каламуть, не визначайте склад осаду за кольором. Це сигнал перевірити сумісність і склад за етикетками та звернутися до фахівця.</p><p><a class="signs-inline-link" href="../precipitation/">Дослідити умови утворення осаду</a></p>
 </div></details>
+<section class="brown-scene" id="brown-gas" aria-labelledby="brown-title">
+  <header class="brown-header">
+    <p class="eyebrow">Додаткове спостереження</p>
+    <h2 id="brown-title">Звідки береться бурий газ?</h2>
+    <p>Порівняйте, що видно біля металу, у рідині й над її поверхнею. Потім відокремте спостереження від пояснення.</p>
+  </header>
+  <div class="brown-grid">
+    <figure class="brown-stage">
+      <canvas data-brown-canvas width="448" height="390" role="img" aria-label="Схематична пробірка: у прозорій рідині видно шматочок міді."></canvas>
+      <figcaption><span data-brown-phase>До реакції</span><span>Перебіг умовно прискорено</span></figcaption>
+    </figure>
+    <div class="brown-controls">
+      <p class="brown-safety"><strong>Віртуальна модель.</strong> Лише для спостереження, не повторюйте цей дослід.</p>
+      <div class="brown-buttons">
+        <button class="primary-button" type="button" data-brown-play>Спостерігати</button>
+      </div>
+      <fieldset data-brown-compare hidden>
+        <legend>Порівняйте стани</legend>
+        <div class="brown-buttons">
+          <button class="secondary-button" type="button" data-brown-before aria-pressed="false">До</button>
+          <button class="secondary-button" type="button" data-brown-during aria-pressed="false">Під час</button>
+          <button class="secondary-button" type="button" data-brown-after aria-pressed="true">Після</button>
+        </div>
+      </fieldset>
+      <p data-brown-status role="status">Готові спостерігати?</p>
+      <form data-brown-question hidden>
+        <fieldset>
+          <legend>Що ви бачите безпосередньо?</legend>
+          <label><input type="radio" name="brown-evidence" value="identity"> Газ точно є нітроген(IV) оксидом.</label>
+          <label><input type="radio" name="brown-evidence" value="seen"> Видно бульбашки, буре забарвлення над рідиною та блакитний відтінок розчину.</label>
+          <label><input type="radio" name="brown-evidence" value="density"> Газ важчий за повітря.</label>
+        </fieldset>
+        <button class="secondary-button" type="submit">Перевірити спостереження</button>
+        <p data-brown-feedback role="status"></p>
+      </form>
+      <details data-brown-explain hidden>
+        <summary>Відкрити пояснення</summary>
+        <p>У цій моделі відтворено реакцію міді з концентрованою нітратною кислотою. Буре забарвлення пов’язане з нітроген(IV) оксидом NO₂, блакитний відтінок розчину - з йонами Cu²⁺. Сам по собі колір не є доказом складу газу.</p>
+        <p class="brown-equation" aria-label="Рівняння реакції">Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O</p>
+        <p>NO₂ токсичний при вдиханні. Ця сцена показує ознаки реакції, а не порядок її проведення.</p>
+      </details>
+      <p class="brown-note">Відповіді не зберігаються та не передаються на сервер.</p>
+      <noscript><p>Щоб переглянути анімацію та перевірити спостереження, увімкніть JavaScript.</p></noscript>
+    </div>
+  </div>
+</section>
+
 </div></section>
 </main>
 <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
@@ -121,4 +169,5 @@
       });
     })();
     </script><script src="../comparison.js?v=20261216b" defer></script><script src="./reaction-signs.js?v=20261216b" defer></script>
+<script src="./brown-gas.js?v=1" defer></script>
 </body></html>
