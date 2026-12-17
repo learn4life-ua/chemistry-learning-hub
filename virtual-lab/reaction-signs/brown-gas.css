@@ -18,7 +18,6 @@
 .brown-controls [role="status"]:not(:empty) { margin-block: 5px; }
 .brown-equation { font-weight: 750; overflow-wrap: anywhere; }
 .brown-note { font-size: .88rem; color: var(--muted, #4c5366); }
-.signs-hero a.brown-jump { display: block; width: fit-content; margin-top: 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .brown-grid { grid-template-columns: 1fr; } }
 
 /* The specimen and its controls share one row; the active question stays below both. */
@@ -42,3 +41,12 @@
 .brown-learning :is(h3, legend):focus { outline-offset: 4px; }
 @media (max-width: 760px) { .brown-grid { grid-template-columns: 1fr; } }
 .brown-controls button { min-height: 44px; }
+/* Keep the observation discoverable without making it a fifth journal exercise. */
+.brown-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 13px; margin: 12px 0; min-height: 44px; border: 1px solid var(--line, #cdd6e4); border-radius: 12px; background: var(--surface-muted, #f6f5fc); color: var(--ink, #252038); text-decoration: none; scroll-margin-top: 110px; }
+.brown-entry small, .brown-entry strong { display: block; }
+.brown-entry small { color: var(--muted, #4c5366); font-size: .82rem; }
+.brown-entry strong { font-weight: 750; }
+.brown-entry-arrow { font-size: 1.2rem; color: var(--primary-strong, #5c359a); }
+.brown-entry:hover { border-color: var(--primary, #6740a4); }
+.brown-entry:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.brown-return { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 6px; color: var(--primary-strong, #5c359a); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
