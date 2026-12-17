@@ -4,10 +4,10 @@
 .brown-header h2 { margin: 4px 0 8px; }
 .brown-header p { margin: 0; }
 .brown-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: clamp(14px, 3vw, 28px); }
-.brown-stage { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid #46546c; color: #eef4ff; background: #101624; }
-.brown-stage canvas { display: block; width: 100%; height: auto; }
-.brown-stage figcaption { display: flex; gap: 4px 14px; justify-content: space-between; flex-wrap: wrap; padding: 8px 12px; background: #192338; font-size: .84rem; }
-.brown-stage figcaption span:first-child { font-weight: 700; }
+.brown-stage { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid #d5dce8; color: #2a3142; background: #eef3f9; box-shadow: 0 6px 20px rgba(37, 32, 56, .06); }
+.brown-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 448 / 390; }
+.brown-stage figcaption { display: flex; gap: 4px 14px; justify-content: space-between; flex-wrap: wrap; padding: 8px 12px; background: #f5f7fb; font-size: .84rem; color: #475066; border-top: 1px solid #dde4ef; }
+.brown-stage figcaption span:first-child { font-weight: 700; color: #252038; }
 .brown-controls { display: grid; gap: 12px; align-content: start; min-width: 0; }
 .brown-controls p, .brown-controls fieldset { margin: 0; }
 .brown-controls fieldset { min-inline-size: 0; padding: 0; border: 0; }

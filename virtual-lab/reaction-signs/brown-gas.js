@@ -9,99 +9,354 @@
   const question = get('question'), feedback = get('feedback'), explain = get('explain');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = document.querySelector('#showMotion');
-  const duration = 6400; // Presentation time only, not reaction kinetics.
+  const W = 448, H = 390;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+
+  const duration = 7200; // Умовний час показу, не кінетика реакції
   let elapsed = 0, last = 0, frame = 0, mode = 'initial', unlocked = false;
+
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
   const ease = n => { const x = clamp(n); return x * x * (3 - 2 * x); };
-  const rand = i => { const v = Math.sin((i + 31) * 129.49) * 48657.74; return v - Math.floor(v); };
+  const rand = i => { const v = Math.sin((i + 31.7) * 129.49) * 48657.74; return v - Math.floor(v); };
+
   function linear(x, y, x2, y2, stops) {
     const g = ctx.createLinearGradient(x, y, x2, y2);
     stops.forEach(([i, color]) => g.addColorStop(i, color));
     return g;
   }
-  function radial(x, y, radius, stops) {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  function radial(x, y, r0, r1, stops) {
+    const g = ctx.createRadialGradient(x, y, r0, x, y, r1);
     stops.forEach(([i, color]) => g.addColorStop(i, color));
     return g;
   }
-  function path(d, fill, stroke, width = 1) {
+  function fillPath(d, fill, stroke, width = 1) {
     const p = new Path2D(d);
     if (fill) { ctx.fillStyle = fill; ctx.fill(p); }
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(p); }
   }
-  function ellipse(x, y, rx, ry, color) {
-    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 2 * Math.PI);
-    ctx.fillStyle = color; ctx.fill();
+  function ellipse(x, y, rx, ry, fill, stroke, width = 1) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
   }
-  const glass = 'M248 61 L248 287 Q248 332 270 343 Q300 361 330 343 Q352 332 352 287 L352 61';
-  const inside = 'M255 65 L255 287 Q255 324 275 335 Q300 348 325 335 Q345 324 345 287 L345 65 Z';
-  const liquid = 'M255 230 Q300 246 345 230 L345 287 Q345 324 325 335 Q300 348 275 335 Q255 324 255 287 Z';
-  const vapour = 'M255 65 Q300 59 345 65 L345 230 Q300 246 255 230 Z';
-  function render(progress) {
-    const t = progress * duration / 1000;
-    const gas = ease((progress - .16) / .74), blue = ease((progress - .13) / .85);
-    const active = ease((progress - .07) / .18) * (1 - ease((progress - .78) / .22));
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.lineCap = "butt";
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.translate((canvas.width - 600) / 2, 0);
-    ctx.fillStyle = radial(302, 159, 329, [[0, '#35405b'], [.49, '#222b42'], [1, '#0e1322']]);
-    ctx.fillRect(0, 0, 600, 390);
-    ctx.fillStyle = linear(0, 337, 0, 390, [[0, 'rgba(29,39,59,.05)'], [1, '#0b111d']]);
-    ctx.fillRect(0, 337, 600, 53);
-    ellipse(306, 354, 124, 12, radial(304, 355, 110, [[0, '#070a14'], [1, 'rgba(10,13,25,0)']]));
-    path(glass, linear(244, 0, 356, 0, [[0, '#455571'], [.13, '#283c53'], [.45, '#141c2b'], [.82, '#203049'], [1, '#63758c']]), '#a1b1c9', 2.2);
+
+  // Геометрія пробірки в системі координат 600x390 (центрована по x=300)
+  const glassOuter = 'M246 62 L246 286 Q246 335 270 347 Q300 364 330 347 Q354 335 354 286 L354 62';
+  const glassInner = 'M253 64 L253 285 Q253 324 274 336 Q300 350 326 336 Q347 324 347 285 L347 64 Z';
+  const liquidPath = 'M253 228 Q300 242 347 228 L347 285 Q347 324 326 336 Q300 350 274 336 Q253 324 253 285 Z';
+  const vapourPath = 'M253 64 Q300 58 347 64 L347 228 Q300 242 253 228 Z';
+
+  function drawCopper(shrink, active, t) {
     ctx.save();
-    ctx.clip(new Path2D(inside));
-    ctx.save();
-    ctx.clip(new Path2D(vapour));
-    ctx.globalAlpha = gas;
-    path(vapour, linear(0, 62, 0, 238, [[0, '#4e281e'], [.39, '#713721'], [.75, '#a85329'], [1, '#77442b']]));
-    for (let i = 0; i < 15; i++) {
-      const x = 257 + rand(i * 7) * 90 + Math.sin(t * .9 + i) * active * 7;
-      const y = 71 + rand(i * 13) * 158 + Math.cos(t * .7 + i) * active * 5;
-      const r = 15 + rand(i * 3) * 35;
-      ellipse(x, y, r, r, radial(x, y, r, [[0, i % 3 ? 'rgba(231,137,63,.22)' : 'rgba(39,18,17,.32)'], [1, 'rgba(93,42,20,0)']]));
-    }
-    ctx.restore();
-    path(liquid, linear(0, 230, 0, 345, [[0, '#476079'], [.55, '#344d69'], [1, '#1d3249']]));
-    ctx.save();
-    ctx.globalAlpha = blue;
-    path(liquid, linear(251, 223, 346, 342, [[0, '#397c9c'], [.46, '#2d6e9e'], [.74, '#184370'], [1, '#112d4b']]));
-    ctx.restore();
-    ellipse(300, 230, 45, 10, linear(0, 220, 0, 244, [[0, 'rgba(230,250,255,.13)'], [1, 'rgba(174,215,251,.37)']]));
-    path('M255 231 Q300 248 345 231', null, 'rgba(218,238,249,.7)', 1.2);
-    const shrink = 1 - blue * .23;
-    ctx.save();
-    ctx.translate(299, 333); ctx.scale(shrink, shrink); ctx.translate(-299, -333);
-    path('M270 322 L280 306 292 308 303 297 320 306 327 322 313 335 286 340 Z', linear(274, 300, 324, 341, [[0, '#f5bf86'], [.32, '#b56843'], [.62, '#88412d'], [1, '#462624']]), '#693222', 1);
-    path('M270 322L291 317 292 308 303 297 312 311 320 306 327 322 304 327 286 340Z', 'rgba(221,124,79,.45)');
-    path('M274 321L291 317 304 327 313 335M292 308L312 311 304 327M281 307L291 309', null, 'rgba(246,172,118,.65)', 1.1);
-    ctx.restore();
-    if (active > .01) {
-      for (let i = 0; i < 20; i++) {
-        const speed = .38 + rand(i + 109) * .48;
-        const p = (t * speed + rand(i + 11)) % 1;
-        const x = 277 + rand(i + 41) * 46 + Math.sin(p * 7 + i) * 4;
-        const y = 316 - p * 81;
-        const r = 1.2 + rand(i + 88) * 1.6 + p;
-        ctx.globalAlpha = active * ease((1 - p) * 4);
-        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(17,29,42,.25)'; ctx.fill();
-        ctx.strokeStyle = 'rgba(222,251,255,.72)'; ctx.lineWidth = .8; ctx.stroke();
-        ellipse(x-r*.36, y-r*.42, .55, .55, '#f5fcff');
+    const jitterX = Math.sin(t * 21) * active * 0.45;
+    const jitterY = Math.cos(t * 17) * active * 0.25;
+    ctx.translate(300 + jitterX, 336 + jitterY);
+    ctx.scale(shrink, shrink);
+    ctx.translate(-300, -336);
+
+    // Тінь під шматочком міді на дні пробірки
+    ellipse(300, 340, 29, 6, 'rgba(38, 48, 66, .35)');
+
+    // Основна форма міді
+    const body = 'M269 326 L278 309 L290 311 L302 299 L318 307 L329 323 L315 337 L286 341 Z';
+    fillPath(
+      body,
+      linear(272, 300, 326, 342, [
+        [0, '#f6c38d'],
+        [.22, '#d47c48'],
+        [.55, '#9d4829'],
+        [.84, '#6d2d1a'],
+        [1, '#471c11']
+      ]),
+      '#612817',
+      1.1
+    );
+
+    // Грані та металевий блиск
+    fillPath(
+      'M278 309 L290 311 L302 299 L310 314 L291 318 L272 325 Z',
+      linear(278, 300, 310, 325, [[0, 'rgba(255,232,204,.75)'], [1, 'rgba(220,126,74,.16)']])
+    );
+    fillPath(
+      'M302 299 L318 307 L329 323 L310 314 Z',
+      linear(302, 299, 328, 324, [[0, 'rgba(248,185,134,.48)'], [1, 'rgba(110,45,25,.30)']])
+    );
+    fillPath(
+      'M272 325 L291 318 L305 328 L286 341 Z',
+      'rgba(78, 28, 16, .28)'
+    );
+    fillPath(
+      'M278 309 L290 311 L302 299 M290 311 L291 318 L310 314 L318 307',
+      null,
+      'rgba(255, 228, 196, .62)',
+      0.9
+    );
+
+    // Дрібні бульбашки на самій поверхні металу
+    if (active > 0.02) {
+      for (let i = 0; i < 16; i++) {
+        const pulse = (t * (1.2 + rand(i + 5) * 1.4) + rand(i + 23)) % 1;
+        const bx = 275 + rand(i * 11) * 48;
+        const by = 306 + rand(i * 17) * 26;
+        const br = (0.7 + rand(i * 3) * 1.5) * Math.sin(pulse * Math.PI);
+        if (br > 0.25) {
+          ctx.globalAlpha = active * 0.85;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, .88)';
+          ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
     }
     ctx.restore();
-    path(glass, linear(246, 0, 354, 0, [[0, 'rgba(220,233,253,.35)'], [.1, 'rgba(214,235,255,.12)'], [.32, 'rgba(200,222,250,0)'], [.76, 'rgba(203,227,249,0)'], [.92, 'rgba(217,234,252,.11)'], [1, 'rgba(222,237,255,.28)']]));
+  }
+
+  function render(progress) {
+    const t = progress * duration / 1000;
+    const gasT = t;
+    const active = ease((progress - .05) / .16) * (1 - ease((progress - .80) / .20));
+    const blue = ease((progress - .10) / .82);
+    const gas = ease((progress - .12) / .78);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "butt";
+    ctx.clearRect(0, 0, W, H);
+    ctx.translate((W - 600) / 2, 0);
+
+    // 1. Світлий лабораторний фон
+    ctx.fillStyle = radial(300, 155, 20, 350, [
+      [0, '#ffffff'],
+      [.55, '#eef3f9'],
+      [1, '#dbe4f0']
+    ]);
+    ctx.fillRect(0, 0, 600, 390);
+
+    // Світла поверхня лабораторного столу
+    ctx.fillStyle = linear(0, 328, 0, 390, [
+      [0, 'rgba(214, 224, 238, .35)'],
+      [.18, '#e6edf6'],
+      [1, '#d3dde9']
+    ]);
+    ctx.fillRect(0, 328, 600, 62);
+    fillPath('M0 335 L600 335', null, 'rgba(120, 142, 172, .22)', 1);
+
+    // М'яка тінь під пробіркою + блакитний каустичний відблиск на столі
+    ellipse(302, 358, 102, 13, radial(302, 358, 4, 102, [
+      [0, 'rgba(54, 70, 96, .34)'],
+      [.58, 'rgba(68, 86, 114, .14)'],
+      [1, 'rgba(68, 86, 114, 0)']
+    ]));
+    if (blue > 0.05) {
+      ellipse(300, 357, 48, 7, radial(300, 357, 2, 48, [
+        [0, `rgba(28, 156, 224, ${0.24 * blue})`],
+        [1, 'rgba(28, 156, 224, 0)']
+      ]));
+    }
+
+    // 2. Задня стінка скляної пробірки
+    fillPath(
+      glassOuter,
+      linear(246, 0, 354, 0, [
+        [0, 'rgba(130, 156, 190, .38)'],
+        [.12, 'rgba(180, 202, 228, .22)'],
+        [.5, 'rgba(255, 255, 255, .36)'],
+        [.88, 'rgba(180, 202, 228, .22)'],
+        [1, 'rgba(120, 148, 184, .42)']
+      ]),
+      'rgba(104, 128, 160, .62)',
+      1.6
+    );
+
+    // 3. Внутрішній простір пробірки
+    ctx.save();
+    ctx.clip(new Path2D(glassInner));
+
+    // --- 3A. Бурий газ NO₂ (на світлому тлі має насичений рудо-бурий колір) ---
+    ctx.save();
+    ctx.clip(new Path2D(vapourPath));
+    if (gas > 0.005) {
+      const gasTop = 232 - gas * 176;
+      ctx.globalAlpha = clamp(gas * 1.15);
+      fillPath(
+        vapourPath,
+        linear(0, Math.max(58, gasTop - 30), 0, 236, [
+          [0, 'rgba(148, 56, 20, 0)'],
+          [.22, `rgba(166, 66, 24, ${0.42 * gas})`],
+          [.58, `rgba(176, 68, 22, ${0.78 * gas})`],
+          [.86, `rgba(144, 50, 16, ${0.90 * gas})`],
+          [1, `rgba(112, 38, 12, ${0.88 * gas})`]
+        ])
+      );
+
+      // Клуби бурого газу (плавно рухаються під час перебігу реакції)
+      for (let i = 0; i < 24; i++) {
+        const layer = rand(i * 19);
+        const speed = 0.12 + layer * 0.15;
+        const cycle = (gasT * speed + rand(i * 7)) % 1;
+        const y = 234 - cycle * (234 - Math.max(66, gasTop));
+        const sway = Math.sin(gasT * (0.85 + layer * 0.7) + i * 1.7) * (7 + active * 6);
+        const x = 262 + rand(i * 13) * 76 + sway;
+        const r = 18 + rand(i * 5) * 28 + cycle * 11;
+        const fade = ease(cycle * 4) * (1 - ease((cycle - 0.72) / 0.28));
+        ctx.globalAlpha = gas * fade * (0.34 + layer * 0.24);
+        const warm = i % 3 !== 0;
+        ellipse(
+          x, y, r * 1.15, r * 0.9,
+          radial(x - r * 0.15, y - r * 0.1, 2, r * 1.15, [
+            [0, warm ? 'rgba(196, 82, 26, .66)' : 'rgba(116, 38, 12, .72)'],
+            [.55, warm ? 'rgba(154, 56, 18, .34)' : 'rgba(92, 30, 10, .38)'],
+            [1, 'rgba(120, 42, 14, 0)']
+          ])
+        );
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    // --- 3B. Рідина (прозора кислота -> дифузія блакитного розчину Cu²⁺) ---
+    fillPath(
+      liquidPath,
+      linear(253, 228, 347, 348, [
+        [0, 'rgba(170, 206, 236, .34)'],
+        [.45, 'rgba(198, 224, 245, .26)'],
+        [.85, 'rgba(148, 184, 218, .36)'],
+        [1, 'rgba(116, 154, 192, .44)']
+      ])
+    );
+
+    if (blue > 0.005) {
+      ctx.save();
+      ctx.clip(new Path2D(liquidPath));
+
+      ctx.globalAlpha = ease((blue - 0.12) / 0.88);
+      fillPath(
+        liquidPath,
+        linear(253, 226, 347, 348, [
+          [0, 'rgba(44, 174, 228, .76)'],
+          [.38, 'rgba(22, 138, 206, .84)'],
+          [.75, 'rgba(14, 96, 168, .90)'],
+          [1, 'rgba(10, 68, 132, .94)']
+        ])
+      );
+
+      // Блакитні конвекційні потоки від міді
+      for (let i = 0; i < 10; i++) {
+        const c = (t * (0.28 + rand(i + 71) * 0.22) + rand(i + 19)) % 1;
+        const px = 276 + rand(i * 23) * 48 + Math.sin(t * 1.4 + i) * 6;
+        const py = 328 - c * (98 * clamp(blue * 1.4));
+        const pr = 16 + c * 22;
+        ctx.globalAlpha = clamp(blue * 1.3) * (1 - c * 0.55) * 0.50;
+        ellipse(
+          px, py, pr, pr * 1.25,
+          radial(px, py, 2, pr * 1.25, [
+            [0, 'rgba(32, 174, 236, .85)'],
+            [.55, 'rgba(16, 118, 192, .42)'],
+            [1, 'rgba(14, 88, 156, 0)']
+          ])
+        );
+      }
+
+      // Світлий бірюзовий просвіт у центрі розчину
+      ctx.globalAlpha = blue * 0.34;
+      ellipse(288, 290, 26, 44, radial(288, 290, 2, 44, [
+        [0, 'rgba(145, 232, 255, .82)'],
+        [1, 'rgba(40, 155, 220, 0)']
+      ]));
+      ctx.restore();
+    }
+
+    // --- 3C. Шматочок міді ---
+    const shrink = 1 - blue * 0.24;
+    drawCopper(shrink, active, t);
+
+    // --- 3D. Бульбашки в рідині ---
+    if (active > 0.01) {
+      for (let i = 0; i < 34; i++) {
+        const speed = 0.42 + rand(i + 109) * 0.62;
+        const p = (t * speed + rand(i + 11)) % 1;
+        const spread = 14 + p * 26;
+        const x = 300 + (rand(i + 41) - 0.5) * 2 * spread + Math.sin(p * 9 + i) * 3.5;
+        const y = 320 - p * 88;
+        const r = (i < 16 ? 0.9 + rand(i + 88) * 1.1 : 1.6 + rand(i + 88) * 1.8) * (0.75 + p * 0.45);
+        const alpha = active * ease(p * 8) * ease((1 - p) * 5);
+
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, .42)';
+        ctx.fill();
+        ctx.strokeStyle = blue > 0.3 ? 'rgba(218, 245, 255, .85)' : 'rgba(84, 124, 162, .58)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        ellipse(x - r * 0.34, y - r * 0.36, Math.max(0.35, r * 0.28), Math.max(0.35, r * 0.28), '#ffffff');
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // --- 3E. Меніск і дрібна піна на поверхні ---
+    const ripple = Math.sin(t * 14) * active * 1.2;
+    ellipse(
+      300, 228 + ripple * 0.4, 47, 9.5,
+      linear(0, 219, 0, 239, [
+        [0, blue > 0.2 ? 'rgba(130, 220, 250, .42)' : 'rgba(255, 255, 255, .45)'],
+        [.6, blue > 0.2 ? 'rgba(54, 168, 222, .48)' : 'rgba(176, 206, 232, .38)'],
+        [1, 'rgba(255, 255, 255, .72)']
+      ])
+    );
+    fillPath(
+      `M253 228 Q300 ${242 + ripple} 347 228`,
+      null,
+      blue > 0.2 ? 'rgba(235, 250, 255, .88)' : 'rgba(116, 148, 182, .55)',
+      1.35
+    );
+
+    if (active > 0.05) {
+      for (let i = 0; i < 18; i++) {
+        const fx = 262 + rand(i * 31) * 76 + Math.sin(t * 3 + i) * 2;
+        const fy = 229 + Math.sin(((fx - 253) / 94) * Math.PI) * 6.5 + (rand(i * 17) - 0.5) * 3;
+        const fr = 1.1 + rand(i * 9) * 1.8;
+        const blink = 0.45 + 0.55 * Math.sin(t * 9 + i * 2.1);
+        ctx.globalAlpha = active * blink * 0.82;
+        ellipse(fx, fy, fr * 1.2, fr * 0.75, 'rgba(255, 255, 255, .88)');
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.restore(); // Кінець кліпінгу внутрішньої частини
+
+    // 5. Передні відблиски та товсте скло дна
+    fillPath(
+      glassOuter,
+      linear(246, 0, 354, 0, [
+        [0, 'rgba(255, 255, 255, .58)'],
+        [.09, 'rgba(255, 255, 255, .20)'],
+        [.22, 'rgba(255, 255, 255, 0)'],
+        [.78, 'rgba(255, 255, 255, 0)'],
+        [.92, 'rgba(255, 255, 255, .22)'],
+        [1, 'rgba(255, 255, 255, .52)']
+      ])
+    );
+
+    // Рефракція товстого скляного дна
+    fillPath('M263 331 Q300 355 337 331', null, 'rgba(110, 138, 174, .26)', 4.2);
+    fillPath('M270 342 Q300 359 330 342', null, 'rgba(255, 255, 255, .72)', 1.5);
+
+    // Студійні відблиски на склі
     ctx.lineCap = 'round';
-    path('M256 76 V267 Q256 310 266 325', null, 'rgba(233,246,255,.5)', 2.1);
-    path('M346 79 V287 Q346 317 338 328', null, 'rgba(230,241,255,.25)', 2.3);
-    ellipse(300, 61, 52, 9, linear(0, 55, 0, 68, [[0, '#586a8a'], [1, '#233047']]));
-    ellipse(300, 61, 45, 4.6, '#172134');
-    path('M249 60 Q300 73 351 60', null, '#afc1d9', 1.3);
-    path('M248 64Q300 77 352 64', null, 'rgba(210,227,247,.5)', 1);
+    fillPath('M255 76 V274 Q255 312 267 328', null, 'rgba(255, 255, 255, .86)', 2.6);
+    fillPath('M262 82 V264', null, 'rgba(255, 255, 255, .32)', 4.5);
+    fillPath('M345 78 V284 Q345 316 336 329', null, 'rgba(255, 255, 255, .52)', 2.0);
+
+    // 6. Верхній загорнутий край (горловина) пробірки
+    ellipse(300, 62, 55, 9.5, linear(0, 53, 0, 71, [[0, '#c2d0e2'], [.5, '#8fa3be'], [1, '#687e9c']]));
+    ellipse(300, 62, 47, 5.2, '#dde6f2');
+    fillPath('M246 61 Q300 74 354 61', null, 'rgba(92, 114, 146, .75)', 1.5);
+    fillPath('M247 65 Q300 78 353 65', null, 'rgba(255, 255, 255, .75)', 1.2);
   }
 
   const descriptions = {
