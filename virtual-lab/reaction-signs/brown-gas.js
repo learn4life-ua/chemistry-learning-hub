@@ -14,7 +14,7 @@
   canvas.width = W * dpr;
   canvas.height = H * dpr;
 
-  const duration = 7200; // Умовний час показу, не кінетика реакції
+  const duration = 9000; // Умовний час показу, не кінетика реакції
   let elapsed = 0, last = 0, frame = 0, mode = 'initial', unlocked = false;
 
   const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
@@ -116,11 +116,14 @@
   }
 
   function render(progress) {
-    const t = progress * duration / 1000;
+    const reaction = clamp((progress - .29) / .71);
+    const copperIn = ease((progress - .065) / .10);
+    const fill = ease((progress - .20) / .12);
+    const t = reaction * 7.2;
     const gasT = t;
-    const active = ease((progress - .05) / .16) * (1 - ease((progress - .80) / .20));
-    const blue = ease((progress - .10) / .82);
-    const gas = ease((progress - .12) / .78);
+    const active = ease((reaction - .05) / .16) * (1 - ease((reaction - .80) / .20));
+    const blue = ease((reaction - .10) / .82);
+    const gas = ease((reaction - .12) / .78);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = "butt";
@@ -218,7 +221,13 @@
     ctx.restore();
 
     // --- 3B. Рідина (прозора кислота -> дифузія блакитного розчину Cu²⁺) ---
-    fillPath(
+    const surface = 337 - 109 * fill;
+    if (fill > .03) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, surface, 600, 390 - surface);
+      ctx.clip();
+      fillPath(
       liquidPath,
       linear(253, 228, 347, 348, [
         [0, 'rgba(170, 206, 236, .34)'],
@@ -227,6 +236,9 @@
         [1, 'rgba(116, 154, 192, .44)']
       ])
     );
+
+      ctx.restore();
+    }
 
     if (blue > 0.005) {
       ctx.save();
@@ -271,7 +283,12 @@
 
     // --- 3C. Шматочок міді ---
     const shrink = 1 - blue * 0.24;
-    drawCopper(shrink, active, t);
+    if (copperIn > 0) {
+      ctx.save();
+      ctx.translate(0, -290 * (1 - copperIn));
+      drawCopper(shrink, active, t);
+      ctx.restore();
+    }
 
     // --- 3D. Бульбашки в рідині ---
     if (active > 0.01) {
@@ -300,16 +317,16 @@
 
     // --- 3E. Меніск і дрібна піна на поверхні ---
     const ripple = Math.sin(t * 14) * active * 1.2;
-    ellipse(
-      300, 228 + ripple * 0.4, 47, 9.5,
+    if (fill > .03) ellipse(
+      300, surface + ripple * 0.4, 47 * (.45 + .55 * fill), 9.5,
       linear(0, 219, 0, 239, [
         [0, blue > 0.2 ? 'rgba(130, 220, 250, .42)' : 'rgba(255, 255, 255, .45)'],
         [.6, blue > 0.2 ? 'rgba(54, 168, 222, .48)' : 'rgba(176, 206, 232, .38)'],
         [1, 'rgba(255, 255, 255, .72)']
       ])
     );
-    fillPath(
-      `M253 228 Q300 ${242 + ripple} 347 228`,
+    if (fill > .03) fillPath(
+      `M253 ${surface} Q300 ${surface + 14 + ripple} 347 ${surface}`,
       null,
       blue > 0.2 ? 'rgba(235, 250, 255, .88)' : 'rgba(116, 148, 182, .55)',
       1.35
@@ -329,6 +346,19 @@
 
     ctx.restore(); // Кінець кліпінгу внутрішньої частини
 
+    // A small transparent wisp at the rim, not a room-filling cloud.
+    const wisp = ease((reaction - .63) / .37);
+    if (wisp > 0) {
+      const trail = [[305, 57, 33, 14, .36], [316, 47, 34, 17, .27], [332, 38, 33, 15, .18], [349, 35, 31, 13, .10]];
+      for (const [x, y, rx, ry, opacity] of trail) {
+        const dx = Math.sin(t * 2 + x / 20) * 3;
+        ellipse(x + dx, y, rx, ry, radial(x + dx, y, 2, rx, [
+          [0, `rgba(165,75,34,${opacity * wisp})`],
+          [.5, `rgba(177,92,48,${opacity * wisp * .52})`],
+          [1, 'rgba(177,92,48,0)']
+        ]));
+      }
+    }
     // 5. Передні відблиски та товсте скло дна
     fillPath(
       glassOuter,
@@ -354,15 +384,18 @@
 
     // 6. Верхній загорнутий край (горловина) пробірки
     ellipse(300, 62, 55, 9.5, linear(0, 53, 0, 71, [[0, '#c2d0e2'], [.5, '#8fa3be'], [1, '#687e9c']]));
-    ellipse(300, 62, 47, 5.2, '#dde6f2');
+    ellipse(300, 62, 47, 5.2, linear(0, 56, 0, 68, [[0, '#a2b0c3'], [1, '#eaf1f8']]));
+    if (gas > .005) ellipse(300, 62, 45, 4.2, `rgba(144,68,33,${gas * .43})`);
     fillPath('M246 61 Q300 74 354 61', null, 'rgba(92, 114, 146, .75)', 1.5);
     fillPath('M247 65 Q300 78 353 65', null, 'rgba(255, 255, 255, .75)', 1.2);
   }
 
   const descriptions = {
-    initial: 'До: у прозорій рідині видно шматочок міді. Над рідиною бурого забарвлення немає.',
+    initial: 'На початку видно порожню пробірку.',
+    before: 'До контакту: у пробірці видно мідь, рідини ще немає.',
+    contact: 'Мідь у контакті з безбарвною рідиною.',
     active: 'Перебіг: над металом піднімаються бульбашки. Над рідиною з’являється буре забарвлення, рідина набуває блакитного відтінку.',
-    final: 'Після: над блакитним розчином видно буре забарвлення. Шматочок міді став меншим.'
+    final: 'Кінцевий кадр: над блакитним розчином видно бурий газ, слабкий бурий серпанок розсіюється біля краю пробірки. Шматочок міді став меншим.'
   };
   function showState(text, description) {
     phase.textContent = text;
@@ -373,7 +406,7 @@
     stop();
     mode = 'final'; elapsed = duration; unlocked = true;
     render(1); showState('Після змін', descriptions.final);
-    status.textContent = 'Тепер порівняйте початковий і кінцевий стани.';
+    status.textContent = 'Тепер порівняйте кадри до контакту, під час і наприкінці реакції.';
     compare.hidden = question.hidden = false;
     before.setAttribute('aria-pressed', 'false'); during.setAttribute('aria-pressed', 'false'); after.setAttribute('aria-pressed', 'true');
     play.textContent = 'Спостерігати знову';
@@ -384,10 +417,17 @@
     if (elapsed >= duration) { finish(); return; }
     const p = elapsed / duration;
     render(p);
-    if (p > .32 && phase.textContent !== 'Видимі зміни') showState('Видимі зміни', descriptions.active);
+    updatePhase(p);
     frame = requestAnimationFrame(tick);
   }
   const still = () => reduced.matches || (motion && !motion.checked);
+  function updatePhase(p) {
+    const [title, key] = p >= .46 ? ['Видимі зміни','active']
+      : p >= .30 ? ['Початок контакту','contact']
+      : p >= .16 ? ['Мідь до контакту','before']
+      : ['Початок спостереження','initial'];
+    if (phase.textContent !== title) showState(title, descriptions[key]);
+  }
   function start(reset) {
     stop();
     if (reset) elapsed = 0;
@@ -395,7 +435,7 @@
     mode = 'playing';
     compare.hidden = true;
     play.textContent = 'Пауза';
-    showState(elapsed > duration * .32 ? 'Видимі зміни' : 'Початок спостереження', elapsed > duration * .32 ? descriptions.active : descriptions.initial);
+    updatePhase(elapsed / duration);
     status.textContent = 'Придивіться до металу, рідини й простору над нею.';
     frame = requestAnimationFrame(tick);
   }
@@ -409,17 +449,17 @@
     if (!unlocked) return;
     stop(); mode = p === 1 ? 'final' : 'before'; elapsed = p * duration;
     render(p);
-    const key = p === 1 ? 'final' : p > 0 ? 'active' : 'initial';
-    const title = {final:'Після змін', active:'Видимі зміни', initial:'До реакції'}[key];
+    const key = p === 1 ? 'final' : p > .32 ? 'active' : 'before';
+    const title = {final:'Після змін', active:'Видимі зміни', before:'Мідь до контакту'}[key];
     showState(title, descriptions[key]);
-    before.setAttribute('aria-pressed', String(p === 0));
-    during.setAttribute('aria-pressed', String(p > 0 && p < 1));
+    before.setAttribute('aria-pressed', String(p <= .32));
+    during.setAttribute('aria-pressed', String(p > .32 && p < 1));
     after.setAttribute('aria-pressed', String(p === 1));
-    status.textContent = p > 0 && p < 1 ? 'Кадр перебігу. Тут можна роздивитися бульбашки.' : title + '.';
+    status.textContent = p > .32 && p < 1 ? 'Кадр перебігу. Тут можна роздивитися бульбашки.' : title + '.';
     play.textContent = 'Спостерігати знову';
   }
-  before.addEventListener('click', () => compareTo(0));
-  during.addEventListener('click', () => compareTo(.57));
+  before.addEventListener('click', () => compareTo(.18));
+  during.addEventListener('click', () => compareTo(.65));
   after.addEventListener('click', () => compareTo(1));
   function motionChanged() { if (still() && (mode === 'playing' || mode === 'paused')) finish(); }
   reduced.addEventListener('change', motionChanged);

@@ -12,7 +12,7 @@
 .brown-controls p, .brown-controls fieldset { margin: 0; }
 .brown-controls fieldset { min-inline-size: 0; padding: 0; border: 0; }
 .brown-controls legend { font-weight: 750; margin-bottom: 6px; }
-.brown-safety { padding: 9px 11px; border-inline-start: 3px solid #b27843; background: var(--surface-muted, #f6f5fc); border-radius: 6px; }
+.brown-safety { padding: 9px 11px; background: var(--surface-muted, #f6f5fc); border-radius: 9px; }
 .brown-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .brown-buttons button, .brown-controls form > button { min-height: 44px; }
 .brown-controls button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
