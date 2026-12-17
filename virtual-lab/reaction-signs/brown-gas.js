@@ -167,6 +167,10 @@
       ]));
     }
 
+    // A subdued side clamp anchors the tube against the lab background.
+    const steel = linear(0, 124, 0, 141, [[0, '#a7afb9'], [.36, '#dae0e6'], [.63, '#adb6c0'], [1, '#858f9b']]);
+    fillPath('M359 127 L443 127 Q449 127 449 132 Q449 138 443 138 L359 138 Z', steel, '#8e9aa8', 1);
+    fillPath('M242 128 Q300 109 358 128 L362 137 Q300 122 238 137 Z', 'rgba(122,135,151,.37)');
     // 2. Задня стінка скляної пробірки
     fillPath(
       glassOuter,
@@ -395,21 +399,38 @@
     if (gas > .005) ellipse(300, 62, 45, 4.2, `rgba(144,68,33,${gas * .43})`);
     fillPath('M246 61 Q300 74 354 61', null, 'rgba(92, 114, 146, .75)', 1.5);
     fillPath('M247 65 Q300 78 353 65', null, 'rgba(255, 255, 255, .75)', 1.2);
-    if (stream > .01) {
-      const tip = Math.min(surface + 4, 331);
-      const sway = 1.2 * Math.sin(progress * 92);
+    // Small padded jaws stay outside the glass, away from the liquid.
+    fillPath('M237 126 Q241 124 247 128 L247 141 Q242 144 237 141 Z', '#697684', '#576674', .8);
+    fillPath('M353 128 Q360 124 364 127 L364 141 Q359 145 353 141 Z', '#697684', '#576674', .8);
+    if (stream > .016) {
+      const tip = Math.min(surface + 3, 331);
+      const lean = Math.sin(progress * 94) * 1.45;
+      const lip = 'M341 -19 L422 -19 L424 -6 Q422 2 405 9 L336 26 Q321 30 314 36 Q308 39 302 35 L298 30 Q312 23 321 12 Z';
       ctx.save();
       ctx.globalAlpha = stream;
-      // Only a schematic glass lip is visible; there are no operational controls.
-      fillPath('M327 8 L355 14 344 28 315 38 306 39 312 29Z',
-        'rgba(225,238,247,.94)', '#708da7', 2.6);
-      fillPath('M317 28 L332 21 343 24 317 34 308 38Z', 'rgba(157,190,215,.82)');
-      const ribbon = `M307 38 C301 86 310 140 ${303+sway} ${tip}
-        Q308 ${tip+3} 311 ${tip} C316 135 308 84 314 36 Z`;
-      fillPath(ribbon, linear(302, 0, 315, 0, [[0, '#577995'], [.40, '#badaed'], [.67, '#e6f4fc'], [1, '#769bb6']]), 'rgba(65,95,122,.52)', 1);
-      if (fill > .03) {
-        const radius = 6 + 6 * (.5 + .5 * Math.sin(progress * 105));
-        ellipse(307, tip - 1, radius, 2.4, null, 'rgba(70,104,136,.75)', 1.5);
+      fillPath(lip, linear(321, -10, 348, 42, [[0,'rgba(248,252,255,.73)'],[.38,'rgba(217,230,241,.85)'],[.7,'rgba(250,253,255,.89)'],[1,'rgba(170,191,210,.58)']]), 'rgba(96,119,140,.77)', 1.6);
+      fillPath('M328 9 Q364 11 404 -1 Q385 12 335 22 Q317 26 307 34 L302 34 Q312 27 328 9 Z',
+        'rgba(128,166,195,.33)');
+      fillPath('M305 34 Q313 30 322 27 L405 6', null, 'rgba(252,254,255,.89)', 1.9);
+      const rippleX = 303 + lean;
+      const flow = `M305 34 Q300 52 303 91 C305 130 301 177 ${rippleX-2.2} ${tip}
+        Q${rippleX} ${tip+2} ${rippleX+2.1} ${tip}
+        C306 177 308 130 308 91 Q306 52 312 34 Z`;
+      const moving = ease((progress - .185) / .035);
+      if (stream > .52) {
+        fillPath(flow, linear(301, 0, 312, 0, [[0,'rgba(77,113,143,.59)'],[.33,'rgba(179,209,230,.76)'],[.58,'rgba(240,250,253,.86)'],[1,'rgba(93,131,162,.52)']]));
+        if (fill > .045) {
+          const radius = 5 + 9 * (.5 + .5 * Math.sin(progress * 112));
+          ellipse(rippleX, tip - 1, radius, 2.1, null, 'rgba(86,121,149,.58)', 1.15);
+        }
+      } else {
+        // Fade the start and the tail as separated droplets, not as a rigid rod.
+        for (let i = 0; i < 3; i++) {
+          const position = (progress * 49 + i / 3) % 1;
+          const y = 37 + (tip - 37) * position * position;
+          ellipse(305 + lean * position, y, 1.8 + moving * .55, 3 + position * 1.2,
+            'rgba(167,200,222,.70)', 'rgba(77,111,141,.55)', .8);
+        }
       }
       ctx.restore();
     }
