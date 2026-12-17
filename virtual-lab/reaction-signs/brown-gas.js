@@ -125,6 +125,7 @@
     const reaction = clamp((progress - .29) / .71);
     const copperIn = ease((progress - .065) / .10);
     const fill = ease((progress - .20) / .12);
+    const stream = ease((progress - .19) / .025) * (1 - ease((progress - .299) / .033));
     const t = reaction * 7.2;
     const gasT = t;
     const active = ease((reaction - .05) / .16) * (1 - ease((reaction - .80) / .20));
@@ -321,6 +322,20 @@
       ctx.globalAlpha = 1;
     }
 
+    // A translucent stream enters at the rim and meets the rising surface.
+    if (stream > .01) {
+      const tip = Math.min(surface + 6, 331);
+      ctx.save();
+      ctx.globalAlpha = stream;
+      ctx.lineCap = 'round';
+      fillPath(`M306 60 C306 129 308 224 306 ${tip}`, null, 'rgba(64,112,151,.43)', 4.8);
+      fillPath(`M306 60 C306 129 308 224 306 ${tip}`, null, 'rgba(246,252,255,.91)', 2.1);
+      if (fill > .03) {
+        const w = 5 + 9 * (.5 + .5 * Math.sin(progress * 116));
+        ellipse(306, tip - 2, w, 2.2, null, 'rgba(246,252,255,.82)', 1.2);
+      }
+      ctx.restore();
+    }
     // --- 3E. Меніск і дрібна піна на поверхні ---
     const ripple = Math.sin(t * 14) * active * 1.2;
     if (fill > .03) ellipse(
@@ -394,11 +409,21 @@
     if (gas > .005) ellipse(300, 62, 45, 4.2, `rgba(144,68,33,${gas * .43})`);
     fillPath('M246 61 Q300 74 354 61', null, 'rgba(92, 114, 146, .75)', 1.5);
     fillPath('M247 65 Q300 78 353 65', null, 'rgba(255, 255, 255, .75)', 1.2);
+    if (stream > .01) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = stream;
+      const rimStream = 'M303 25 Q305 40 306 70';
+      fillPath(rimStream, null, 'rgba(64,112,151,.43)', 4.8);
+      fillPath(rimStream, null, 'rgba(246,252,255,.91)', 2.1);
+      ctx.restore();
+    }
   }
 
   const descriptions = {
     initial: 'На початку видно порожню пробірку.',
     before: 'До контакту: у пробірці видно мідь, рідини ще немає.',
+    pouring: 'Безбарвна рідина надходить згори й поступово піднімається в пробірці.',
     contact: 'Мідь у контакті з безбарвною рідиною.',
     active: 'Перебіг: над металом піднімаються бульбашки. Над рідиною з’являється буре забарвлення, рідина набуває блакитного відтінку.',
     final: 'Кінцевий кадр: над блакитним розчином видно бурий газ, слабкий бурий серпанок розсіюється біля краю пробірки. Шматочок міді став меншим.'
@@ -430,7 +455,8 @@
   const still = () => reduced.matches || (motion && !motion.checked);
   function updatePhase(p) {
     const [title, key] = p >= .46 ? ['Видимі зміни','active']
-      : p >= .30 ? ['Початок контакту','contact']
+      : p >= .33 ? ['Початок контакту','contact']
+      : p >= .20 ? ['Рідина надходить згори','pouring']
       : p >= .16 ? ['Мідь до контакту','before']
       : ['Початок спостереження','initial'];
     if (phase.textContent !== title) showState(title, descriptions[key]);
