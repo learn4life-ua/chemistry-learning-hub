@@ -14,27 +14,31 @@
 .brown-controls legend { font-weight: 750; margin-bottom: 6px; }
 .brown-safety { padding: 9px 11px; background: var(--surface-muted, #f6f5fc); border-radius: 9px; }
 .brown-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.brown-buttons button, .brown-controls form > button { min-height: 44px; }
 .brown-controls button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
-.brown-controls label { display: flex; gap: 9px; min-height: 44px; align-items: center; margin-block: 4px; padding: 6px 9px; border: 1px solid var(--line, #cdd6e4); border-radius: 9px; cursor: pointer; }
-.brown-controls label:has(input:checked) { border-color: var(--primary, #6d42c2); }
-.brown-controls input { flex: none; accent-color: var(--primary, #6d42c2); }
-.brown-controls form > button { margin-top: 8px; }
 .brown-controls [role="status"]:not(:empty) { margin-block: 5px; }
-.brown-controls details { border: 1px solid var(--line, #cdd6e4); border-radius: 11px; padding: 10px 12px; }
-.brown-controls details summary { cursor: pointer; min-height: 36px; font-weight: 750; }
-.brown-controls details p + p { margin-top: 8px; }
 .brown-equation { font-weight: 750; overflow-wrap: anywhere; }
 .brown-note { font-size: .88rem; color: var(--muted, #4c5366); }
 .signs-hero a.brown-jump { display: block; width: fit-content; margin-top: 10px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) { .brown-grid { grid-template-columns: 1fr; } }
 
-.brown-learning-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: brown-step; }
-.brown-learning-steps li { counter-increment: brown-step; padding: 4px 8px; border: 1px solid var(--line, #cdd6e4); border-radius: 8px; font-size: .84rem; }
-.brown-learning-steps li::before { content: counter(brown-step) ". "; }
-.brown-learning-steps [aria-current="step"] { border-color: currentColor; font-weight: 750; }
-.brown-protocol-card { border: 1px solid var(--line, #cdd6e4); border-radius: 11px; padding: 12px; display: grid; gap: 8px; }
-.brown-protocol-card h3 { margin: 0; font-size: 1.03rem; }
-.brown-protocol-card button { justify-self: start; min-height: 44px; }
-.brown-controls .brown-note-label { display: block; min-height: 0; margin: 0; padding: 0; border: 0; font-weight: 700; cursor: text; }
-.brown-controls textarea { color: inherit; background: var(--surface, #fff); border: 1px solid var(--line, #cdd6e4); border-radius: 9px; padding: 8px; width: 100%; font: inherit; resize: vertical; }
+/* The specimen and its controls share one row; the active question stays below both. */
+.brown-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); align-items: center; }
+.brown-grid, .brown-learning { max-width: 850px; margin-inline: auto; }
+.brown-header { max-width: 850px; margin-inline: auto; }
+.brown-controls { align-content: center; }
+.brown-next-note { color: var(--muted, #4c5366); font-size: .9rem; }
+.brown-learning { margin-top: clamp(14px, 3vw, 24px); padding: clamp(14px, 2.4vw, 22px); border: 1px solid var(--line, #cdd6e4); border-radius: 14px; background: var(--surface-muted, #f6f5fc); }
+.brown-learning p, .brown-learning h3 { margin: 0 0 10px; }
+.brown-step-indicator { font-size: .9rem; font-weight: 750; color: var(--primary-strong, #5c359a); }
+.brown-learning fieldset { min-inline-size: 0; padding: 0; border: 0; margin: 0 0 10px; }
+.brown-learning legend { margin-bottom: 5px; font-weight: 750; font-size: 1.08rem; }
+.brown-learning label { display: flex; align-items: center; gap: 9px; padding: 8px 12px; margin: 5px 0; min-height: 44px; border: 1px solid var(--line, #cdd6e4); border-radius: 9px; background: var(--surface, #fff); cursor: pointer; }
+.brown-learning label:has(input:checked) { border-color: var(--primary, #6740a4); }
+.brown-learning input { flex: none; accent-color: var(--primary, #6740a4); }
+.brown-learning button { min-height: 44px; }
+.brown-learning [role="status"]:empty { display: none; }
+.brown-learning [role="status"]:not(:empty) { margin-top: 8px; }
+.brown-learning .brown-note { display: block; margin-top: 10px; }
+.brown-learning :is(h3, legend):focus { outline-offset: 4px; }
+@media (max-width: 760px) { .brown-grid { grid-template-columns: 1fr; } }
+.brown-controls button { min-height: 44px; }

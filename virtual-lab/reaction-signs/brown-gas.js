@@ -6,10 +6,13 @@
   const canvas = get('canvas'), ctx = canvas.getContext('2d');
   const play = get('play'), phase = get('phase'), status = get('status');
   const compare = get('compare'), before = get('before'), during = get('during'), after = get('after');
+  const learning = get('learning'), nextNote = get('next-note'), indicator = get('step-indicator');
   const question = get('question'), feedback = get('feedback'), data = get('data'), next = get('next');
-  const conclusion = get('conclusion'), limitFeedback = get('limit-feedback'), write = get('write');
-  const note = get('note-input'), copy = get('copy'), copyFeedback = get('copy-feedback');
-  const stages = [...scene.querySelectorAll('[data-brown-step]')];
+  const conclusion = get('conclusion'), limitFeedback = get('limit-feedback'), back = get('back');
+  const done = get('done'), restart = get('restart');
+  const panels = [question, data, conclusion, done];
+  const labels = ['Крок 1 із 3 · Спостереження', 'Крок 2 із 3 · Дані про реакцію', 'Крок 3 із 3 · Самоперевірка'];
+  let step = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = document.querySelector('#showMotion');
   const W = 448, H = 390;
@@ -410,7 +413,8 @@
     mode = 'final'; elapsed = duration; unlocked = true;
     render(1); showState('Після змін', descriptions.final);
     status.textContent = 'Тепер порівняйте кадри до контакту, під час і наприкінці реакції.';
-    compare.hidden = question.hidden = false;
+    compare.hidden = learning.hidden = nextNote.hidden = false;
+    showStep(step, false);
     before.setAttribute('aria-pressed', 'false'); during.setAttribute('aria-pressed', 'false'); after.setAttribute('aria-pressed', 'true');
     play.textContent = 'Спостерігати знову';
   }
@@ -467,14 +471,13 @@
   function motionChanged() { if (still() && (mode === 'playing' || mode === 'paused')) finish(); }
   reduced.addEventListener('change', motionChanged);
   motion?.addEventListener('change', motionChanged);
-  function setStep(n) {
-    stages.forEach((el, i) => {
-      if (i + 1 === n) el.setAttribute('aria-current', 'step');
-      else el.removeAttribute('aria-current');
-    });
-  }
-  function lock(form) {
-    form.querySelectorAll('input, button').forEach(field => { field.disabled = true; });
+  function showStep(n, focus = true) {
+    step = n;
+    nextNote.hidden = n !== 0;
+    panels.forEach((panel, index) => { panel.hidden = n !== index; });
+    indicator.hidden = n === 3;
+    indicator.textContent = labels[n] || '';
+    if (focus) panels[n].querySelector('h3, legend')?.focus();
   }
   question.addEventListener('submit', event => {
     event.preventDefault();
@@ -484,17 +487,11 @@
       feedback.textContent = 'Цього кадри самі по собі не показують. Зверніть увагу на бульбашки й забарвлення.';
       return;
     }
-    feedback.textContent = 'Так. Це видимі зміни. Тепер звірте їх із даними про реакцію.';
-    lock(question);
-    setStep(2);
-    data.hidden = false;
-    data.querySelector('h3').focus();
+    feedback.textContent = '';
+    showStep(1);
   });
-  next.addEventListener('click', () => {
-    setStep(3);
-    conclusion.hidden = false;
-    conclusion.querySelector('legend').focus();
-  });
+  next.addEventListener('click', () => showStep(2));
+  back.addEventListener('click', () => showStep(1));
   conclusion.addEventListener('submit', event => {
     event.preventDefault();
     const picked = conclusion.querySelector('input:checked');
@@ -503,23 +500,14 @@
       limitFeedback.textContent = 'Бульбашки й колір можна спостерігати, але для пояснення складу звіртеся з реагентами та рівнянням.';
       return;
     }
-    limitFeedback.textContent = 'Так. Ви відокремили спостереження від його пояснення.';
-    lock(conclusion);
-    write.hidden = false;
-    note.focus();
+    limitFeedback.textContent = '';
+    showStep(3);
   });
-  note.addEventListener('input', () => {
-    copy.disabled = !note.value.trim();
-    copyFeedback.textContent = '';
-  });
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(note.value.trim());
-      copyFeedback.textContent = 'Ваш запис скопійовано.';
-    } catch {
-      note.focus(); note.select();
-      copyFeedback.textContent = 'Запис виділено. Скопіюйте його вручну.';
-    }
+  restart.addEventListener('click', () => {
+    question.reset();
+    conclusion.reset();
+    feedback.textContent = limitFeedback.textContent = '';
+    showStep(0);
   });
   render(0);
 })();
