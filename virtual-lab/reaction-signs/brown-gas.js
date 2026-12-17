@@ -121,6 +121,19 @@
     ctx.restore();
   }
 
+  function label(lines, x, y, targetX, targetY) {
+    ctx.save();
+    ctx.font = '650 20px system-ui, sans-serif';
+    ctx.textBaseline = 'middle';
+    const width = Math.max(...lines.map(line => ctx.measureText(line).width));
+    const yStart = y + (lines.length - 1) * 11;
+    const lineStart = x + width + 9;
+    fillPath(`M${lineStart} ${yStart} L${targetX - 13} ${targetY} H${targetX}`, null, '#6a7f9a', 1.5);
+    ellipse(targetX, targetY, 3.25, 3.25, '#f5faff', '#637c9b', 1.3);
+    ctx.fillStyle = '#2e455f';
+    lines.forEach((line, i) => ctx.fillText(line, x, y + i * 22));
+    ctx.restore();
+  }
   function render(progress) {
     const reaction = clamp((progress - .40) / .60);
     const copperIn = ease((progress - .065) / .10);
@@ -167,10 +180,19 @@
       ]));
     }
 
-    // A subdued side clamp anchors the tube against the lab background.
-    const steel = linear(0, 124, 0, 141, [[0, '#a7afb9'], [.36, '#dae0e6'], [.63, '#adb6c0'], [1, '#858f9b']]);
-    fillPath('M359 127 L443 127 Q449 127 449 132 Q449 138 443 138 L359 138 Z', steel, '#8e9aa8', 1);
-    fillPath('M242 128 Q300 109 358 128 L362 137 Q300 122 238 137 Z', 'rgba(122,135,151,.37)');
+    // Upright, foot and clamp, all linked in one silhouette.
+    const foot = linear(0, 354, 0, 373, [[0, '#8a98ad'], [.31, '#697c96'], [1, '#445873']]);
+    ellipse(394, 369, 122, 14, radial(397, 367, 5, 126, [[0, 'rgba(51,68,93,.22)'], [1, 'rgba(51,68,93,0)']]));
+    fillPath('M298 355 H488 Q498 355 498 363 Q498 372 488 372 H298 Q287 372 287 364 Q287 356 298 355 Z', foot, '#53657e', 1);
+    fillPath('M296 358 H487', null, 'rgba(224,235,249,.62)', 1.3);
+    const upright = linear(431, 0, 445, 0, [[0, '#536781'], [.42, '#a6b6c9'], [.62, '#91a2b9'], [1, '#60758e']]);
+    fillPath('M433 55 Q438 52 443 55 V355 Q438 360 433 355 Z', upright, '#5d728c', .8);
+    fillPath('M428 349 Q439 345 449 350 L451 359 Q439 363 426 359 Z', '#556b86', '#4a5d75', .9);
+    const steel = linear(0, 124, 0, 141, [[0, '#a7afb9'], [.36, '#d6dde6'], [.63, '#a5b2c1'], [1, '#7a8898']]);
+    fillPath('M359 127 L438 127 V138 H359 Z', steel, '#8493a5', 1);
+    fillPath('M433 120 H444 Q450 120 450 126 V138 Q450 144 444 144 H433 Q427 144 427 138 V126 Q427 120 433 120 Z', '#627791', '#51647c', .8);
+    ellipse(439, 132, 4, 4, '#93a4b9', '#4b617e', .7);
+    fillPath('M242 128 Q300 109 358 128 L362 137 Q300 122 238 137 Z', 'rgba(122,135,151,.36)');
     // 2. Задня стінка скляної пробірки
     fillPath(
       glassOuter,
@@ -434,10 +456,23 @@
       }
       ctx.restore();
     }
+    // Labels name the visible parts, not the gas identity used in self-check.
+    if (copperIn < .38) {
+      label(['Пробірка'], 103, 105, 250, 117);
+    } else if (stream > .45) {
+      label(['Струмінь'], 103, 184, 303, 210);
+      label(['Мідь'], 103, 307, 283, 319);
+    } else if (gas > .14) {
+      label(['Газ над', 'рідиною'], 103, 157, 267, 186);
+      label(['Розчин'], 103, 267, 269, 274);
+    } else {
+      if (fill > .40) label(['Безбарвна', 'рідина'], 103, 235, 265, 263);
+      label(['Мідь'], 103, 307, 283, 319);
+    }
   }
 
   const descriptions = {
-    initial: 'На початку видно порожню пробірку.',
+    initial: 'На початку видно порожню пробірку, закріплену у штативі.',
     before: 'До контакту: у пробірці видно мідь, рідини ще немає.',
     pouring: 'Безбарвна рідина надходить згори й поступово піднімається в пробірці.',
     contact: 'Мідь у контакті з безбарвною рідиною.',
