@@ -119,9 +119,12 @@ const PICTURES=[
 
 ];
 const normal=value=>String(value||"").toLocaleUpperCase("uk-UA").replace(/[^А-ЯІЇЄҐ]/g,"");
+const TILE_COUNT=9;
+const solvedLabel=count=>count===0?'Відгадано без відкриття плиток':
+ 'Відгадано за '+count+(count===1?' плитку':count<=4?' плитки':' плиток');
 const games=[0,2,3].map(extra=>({
  extra, answers:PICTURES.map(()=>''), hints:PICTURES.map(()=>0), solved:new Set(),
- opened:PICTURES.map(()=>new Set()),banks:PICTURES.map(()=>null)
+ opened:PICTURES.map(()=>new Set()),solvedAt:PICTURES.map(()=>null),banks:PICTURES.map(()=>null)
 }));
 let game=games[0],{answers,hints,solved,opened}=game,index=0;
 const signs=[
@@ -162,18 +165,19 @@ narrow.addEventListener('change',placeFact);
 function paintTiles(img){
  const id=index,seen=opened[id],done=solved.has(id);
  const label=$('tileLabel'),button=$('allTiles');
+ button.onclick=null;
  const update=()=>{
-  const visible=done||seen.size===9;
-  label.textContent=done?'Відгадано · відкрито '+seen.size+' з 9':visible?'Усі фрагменти відкрито':'Відкрито '+seen.size+' з 9';
+  const visible=done||seen.size===TILE_COUNT;
+  label.textContent=done?solvedLabel(game.solvedAt[id]):'Відкрито плиток: '+seen.size+' із '+TILE_COUNT;
   button.hidden=visible;
   img.alt=visible?PICTURES[id].alt:'Ілюстрація до завдання '+(id+1)+'. Відкрито фрагментів: '+seen.size;
  };
  update();
- if(done||seen.size===9)return;
+ if(done||seen.size===TILE_COUNT)return;
  const grid=document.createElement('div');
  grid.className='tileCover';
  grid.setAttribute('role','group');grid.setAttribute('aria-label','Оберіть фрагмент');
- for(let k=0;k<9;k++){
+ for(let k=0;k<TILE_COUNT;k++){
   const b=document.createElement('button');
   b.type='button';b.textContent=k+1;
   b.setAttribute('aria-label','Відкрити фрагмент '+(k+1)+', рядок '+(1+Math.floor(k/3))+', стовпець '+(1+k%3));
@@ -265,7 +269,7 @@ function render(){
  art.replaceChildren();const img=document.createElement("img");
  img.src=item.image;img.alt=item.alt;img.width=1200;img.height=900;
  img.loading="eager";img.decoding="async";img.className="picture-art-image";
- img.addEventListener("error",()=>{if(art.firstChild!==img)return;const message=document.createElement("p");message.className="picture-image-fallback";message.textContent="Не вдалося завантажити зображення. Оновіть сторінку, щоб спробувати ще раз.";art.replaceChildren(message);$('allTiles').hidden=true;$('tileLabel').textContent='Скористайтеся текстовою підказкою.';});
+ img.addEventListener("error",()=>{if(art.firstChild!==img)return;const message=document.createElement("p");message.className="picture-image-fallback";message.textContent="Не вдалося завантажити зображення. Оновіть сторінку, щоб спробувати ще раз.";art.replaceChildren(message);$('allTiles').hidden=true;if(!solved.has(index))$('tileLabel').textContent='Скористайтеся текстовою підказкою.';});
  art.append(img);paintTiles(img);
  $("picturePrompt").textContent=item.prompt;
  $("picProgress").textContent=`Завдання ${index+1} із ${PICTURES.length}`;
@@ -305,15 +309,16 @@ $("picCheck").addEventListener("click",()=>{
  if(solved.has(index))return;
  const item=PICTURES[index];
  if(answers[index]===item.word){
+  game.solvedAt[index]=opened[index].size;
   solved.add(index);render();
   if(narrow.matches)art.scrollIntoView({block:'start',behavior:'instant'});
  }else{
-  notify(`Перевірте літери. ${opened[index].size<9?'Відкрийте ще один фрагмент.':hints[index]<3?'Скористайтеся підказкою.':'Зверніть увагу на формулювання запитання.'}`,"error");
+  notify(`Перевірте літери. ${opened[index].size<TILE_COUNT?'Відкрийте ще один фрагмент.':hints[index]<3?'Скористайтеся підказкою.':'Зверніть увагу на формулювання запитання.'}`,"error");
  }
 });
 $("picNext").addEventListener("click",()=>{index=(index+1)%PICTURES.length;render();});
 $('replayTiles').onclick=()=>{
-  game.banks.fill(null);solved.clear();answers.fill('');hints.fill(0);opened.forEach(s=>s.clear());index=0;render();
+  game.banks.fill(null);solved.clear();answers.fill('');hints.fill(0);game.solvedAt.fill(null);opened.forEach(s=>s.clear());index=0;render();
   art.scrollIntoView({block:'center'});
  };
 const task=Number(new URLSearchParams(location.search).get('task'));
