@@ -549,3 +549,24 @@ html[data-theme="dark"] .module-card-v2.module-puzzles { --module-accent:#61d1d1
 .about-hub-content p { width:100%; max-width:none; line-height:1.65; }
 @media(min-width:1051px) { .about-hub-content p { width:85%; } }
 @media(max-width:700px) { #directions { padding-bottom:18px; } .about-hub { padding:0 0 20px; } .about-hub-content { padding:12px 14px 14px; } }
+
+
+/* One entrance to the separate quest catalog. */
+.module-card-v2.module-quests {
+  display:grid;
+  grid-column:1 / -1;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:16px;
+  min-height:0;
+  scroll-margin-top:100px;
+}
+.module-quests-copy { min-width:0; }
+.module-quests-copy h3 { margin:0 0 4px; }
+.module-card-v2.module-quests p { margin:0; max-width:64ch; }
+.module-card-v2.module-quests .card-link { margin:0; position:relative; z-index:1; }
+@media (max-width:580px) {
+  .module-card-v2.module-quests { grid-template-columns:auto minmax(0,1fr); align-items:start; gap:10px 12px; }
+  .module-card-v2.module-quests .card-link { grid-column:2; justify-self:start; }
+  .module-card-v2.module-quests .module-icon { width:44px; height:44px; }
+}
