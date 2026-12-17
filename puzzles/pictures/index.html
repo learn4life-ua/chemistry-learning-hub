@@ -38,8 +38,8 @@
 <label><input type="radio" name="picLevel" value="2"><span>Середній<small>2 зайві літери</small></span></label>
 <label><input type="radio" name="picLevel" value="3"><span>Складний<small>3 зайві літери</small></span></label>
 </fieldset>
-<p id="levelNote">На кожному рівні ті самі 12 малюнків. Відкриті плитки й відповіді зберігаються окремо для кожного рівня до оновлення сторінки.</p>
-<div class="picture-steps-wrap"><span class="picture-steps-label">Оберіть завдання</span><nav id="pictureSteps" class="picture-steps" aria-label="Перехід між завданнями"></nav></div>
+<p id="levelNote">На кожному рівні ті самі 12 малюнків. Відкриті плитки й відповіді зберігаються окремо для кожного рівня до оновлення сторінки. Перемішування завдань не скидає їх.</p>
+<div class="picture-steps-wrap"><span class="picture-steps-label">Оберіть завдання</span><nav id="pictureSteps" class="picture-steps" aria-label="Перехід між завданнями"></nav><button id="shuffleTasks" class="puzzle-button secondary" type="button">Перемішати завдання</button></div>
         <div class="picture-layout">
           <div class="mosaic"><div class="picture-art-frame" id="pictureArt"></div><div class="tileBar"><span role="status" id="tileLabel"></span><button id="allTiles" class="puzzle-button secondary" type="button">Відкрити все</button></div></div>
           <div class="picture-workspace">
@@ -47,7 +47,7 @@
             <div id="pictureSlots" class="picture-slots" aria-hidden="true"></div>
             <label class="answer-label" for="pictureAnswer">Ваша відповідь</label>
             <input id="pictureAnswer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Введіть слово">
-            <div class="mixRow"><span id="mixInfo"></span><button type="button" id="mixAgain" class="puzzle-button secondary">Перемішати</button></div>
+            <div class="mixRow"><span id="mixInfo"></span><button type="button" id="mixAgain" class="puzzle-button secondary">Перемішати літери</button></div>
 <div id="pictureLetters" class="letter-bank" aria-label="Оберіть літери"></div>
             <div class="game-actions">
               <button class="puzzle-button primary" id="picCheck" type="button">Перевірити</button>
@@ -62,4 +62,4 @@
 <details class="picture-credits"><summary>Про зображення</summary><p>Навчальні зображення згенеровано за допомогою ШІ за авторськими промтами в єдиному фотореалістичному стилі. Зображення ілюструють хімічні поняття та не є фотографіями реальних дослідів.</p></details>
 <nav class="puzzle-other-games" aria-label="Інші головоломки"><h2>Спробуйте інші головоломки</h2><div><a href="../crosswords/">Хімічні кросворди<span aria-hidden="true">↗</span></a><a href="../four-pictures/">4 зображення - 1 слово<span aria-hidden="true">↗</span></a><a href="../rebuses/">Хімічні ребуси<span aria-hidden="true">↗</span></a><a href="../substance-code/index.html">Код речовини<span aria-hidden="true">↗</span></a></div></nav>
 <p class="puzzles-outro">Завдання призначені для самостійного тренування. Дані не надсилаються викладачеві.</p>
-</div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#top" aria-label="Повернутися вгору" title="Вгору">↑</a></div></footer><script src="../../js/theme.js?v=20261017-menu4" defer></script><script src="./pictures.js?v=261217-tiles" defer></script></body></html>
+</div></section></main><footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#top" aria-label="Повернутися вгору" title="Вгору">↑</a></div></footer><script src="../../js/theme.js?v=20261017-menu4" defer></script><script src="./pictures.js?v=261217-shuffle" defer></script></body></html>

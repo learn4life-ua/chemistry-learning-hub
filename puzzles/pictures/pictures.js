@@ -126,7 +126,31 @@ const games=[0,2,3].map(extra=>({
  extra, answers:PICTURES.map(()=>''), hints:PICTURES.map(()=>0), solved:new Set(),
  opened:PICTURES.map(()=>new Set()),solvedAt:PICTURES.map(()=>null),banks:PICTURES.map(()=>null)
 }));
-let game=games[0],{answers,hints,solved,opened}=game,index=0;
+const firstTaskKey='hub-picture-first-task';
+function previousFirst(){
+ try{const value=sessionStorage.getItem(firstTaskKey);return value===null?null:Number(value)}catch{return null}
+}
+function shuffleTasks(avoidFirst){
+ const order=PICTURES.map((_,id)=>id);
+ for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ if(order.length>1&&order[0]===avoidFirst){
+  const i=1+Math.floor(Math.random()*(order.length-1));
+  [order[0],order[i]]=[order[i],order[0]];
+ }
+ try{sessionStorage.setItem(firstTaskKey,String(order[0]))}catch{}
+ return order;
+}
+let order=shuffleTasks(previousFirst());
+let game=games[0],{answers,hints,solved,opened}=game,index=order[0];
+const taskPosition=()=>order.indexOf(index);
+function reshuffle(){
+ order=shuffleTasks(index);
+ index=order[0];
+ render();
+}
 const signs=[
  'Вузька шийка переходить у широку конічну частину з пласким дном.',
  'Рудий наліт і шорстка поверхня цвяха свідчать про руйнування металу. Запитання стосується процесу.',
@@ -170,7 +194,7 @@ function paintTiles(img){
   const visible=done||seen.size===TILE_COUNT;
   label.textContent=done?solvedLabel(game.solvedAt[id]):'Відкрито плиток: '+seen.size+' із '+TILE_COUNT;
   button.hidden=visible;
-  img.alt=visible?PICTURES[id].alt:'Ілюстрація до завдання '+(id+1)+'. Відкрито фрагментів: '+seen.size;
+  img.alt=visible?PICTURES[id].alt:'Ілюстрація до завдання '+(order.indexOf(id)+1)+'. Відкрито фрагментів: '+seen.size;
  };
  update();
  if(done||seen.size===TILE_COUNT)return;
@@ -237,9 +261,9 @@ const area=$("pictureLetters");area.replaceChildren();
 }
 function renderNavigation(){
  const node=$("pictureSteps");node.replaceChildren();
- PICTURES.forEach((item,i)=>{
+ order.forEach((i,position)=>{
   const button=document.createElement("button");button.type="button";button.className="picture-step";
-  button.textContent=String(i+1);button.setAttribute("aria-label",`Перейти до завдання ${i+1}${solved.has(i)?", виконано":""}`);
+  button.textContent=String(position+1);button.setAttribute("aria-label",`Перейти до завдання ${position+1}${solved.has(i)?", виконано":""}`);
   button.classList.toggle("is-current",i===index);button.classList.toggle("is-complete",solved.has(i));
   if(i===index)button.setAttribute("aria-current","step");
   button.addEventListener("click",()=>{index=i;render();});
@@ -272,12 +296,12 @@ function render(){
  img.addEventListener("error",()=>{if(art.firstChild!==img)return;const message=document.createElement("p");message.className="picture-image-fallback";message.textContent="Не вдалося завантажити зображення. Оновіть сторінку, щоб спробувати ще раз.";art.replaceChildren(message);$('allTiles').hidden=true;if(!solved.has(index))$('tileLabel').textContent='Скористайтеся текстовою підказкою.';});
  art.append(img);paintTiles(img);
  $("picturePrompt").textContent=item.prompt;
- $("picProgress").textContent=`Завдання ${index+1} із ${PICTURES.length}`;
+ $("picProgress").textContent=`Завдання ${taskPosition()+1} із ${PICTURES.length}`;
  $("picScore").textContent=`Розгадано: ${solved.size} із ${PICTURES.length}`;
  input.maxLength=item.word.length;
  buildLetters();
  $("picNext").hidden=false;
- $("picNext").textContent=index===PICTURES.length-1?"До першого завдання →":"Наступне завдання →";
+ $("picNext").textContent=taskPosition()===order.length-1?"До першого завдання →":"Наступне завдання →";
  renderNavigation();renderAnswer();placeFact();
  $('replayTiles').hidden=solved.size!==PICTURES.length;
  if(solved.has(index))explain();
@@ -316,9 +340,10 @@ $("picCheck").addEventListener("click",()=>{
   notify(`Перевірте літери. ${opened[index].size<TILE_COUNT?'Відкрийте ще один фрагмент.':hints[index]<3?'Скористайтеся підказкою.':'Зверніть увагу на формулювання запитання.'}`,"error");
  }
 });
-$("picNext").addEventListener("click",()=>{index=(index+1)%PICTURES.length;render();});
+$("picNext").addEventListener("click",()=>{index=order[(taskPosition()+1)%order.length];render();});
+$('shuffleTasks').onclick=reshuffle;
 $('replayTiles').onclick=()=>{
-  game.banks.fill(null);solved.clear();answers.fill('');hints.fill(0);game.solvedAt.fill(null);opened.forEach(s=>s.clear());index=0;render();
+  game.banks.fill(null);solved.clear();answers.fill('');hints.fill(0);game.solvedAt.fill(null);opened.forEach(s=>s.clear());reshuffle();
   art.scrollIntoView({block:'center'});
  };
 const task=Number(new URLSearchParams(location.search).get('task'));
