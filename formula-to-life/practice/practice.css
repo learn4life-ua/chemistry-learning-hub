@@ -1,0 +1,193 @@
+/* Local styles for Practical Cases; shared header/footer/theme remain unchanged. */
+.practice-page .practice-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:center}
+.practice-hero-photo{overflow:hidden;border-radius:20px;line-height:0;box-shadow:var(--shadow-soft);background:var(--surface);border:1px solid var(--line)}
+.practice-hero-photo img{width:100%;height:clamp(180px,22vw,300px);object-fit:cover;display:block}
+.practice-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;margin-top:20px;border-radius:12px;background:var(--primary);color:white;font-weight:700;text-decoration:none;font-size:.9rem}
+.practice-primary:hover{background:var(--primary-strong);color:white}
+.practice-toolbar{margin-top:25px;scroll-margin-top:90px;padding:18px 20px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
+.practice-filters{display:flex;flex-wrap:wrap;gap:9px}
+.practice-filters button,.practice-check,#practice-reset{min-height:44px;padding:10px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer}
+.practice-filters button[aria-pressed="true"],.practice-check{background:var(--primary);color:#fff;border-color:var(--primary)}
+.practice-check:hover{background:var(--primary-strong)}
+.practice-progress{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:.82rem}
+#practice-reset[hidden],.practice-feedback[hidden],.practice-page .life-card[hidden]{display:none!important}
+.practice-page .life-practice-cases{gap:22px;margin-top:22px}
+.practice-page .life-practice{padding:24px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}
+.practice-page .life-card::before{height:3px;background:var(--life-accent)}
+.practice-page .life-card:hover{transform:none}
+.practice-page .life-card-meta{margin-bottom:12px}
+.practice-page .life-card h3{font-size:clamp(1.18rem,1.6vw,1.45rem);line-height:1.3}
+.practice-page .life-concepts{color:var(--ink);background:var(--surface-muted);border-radius:8px;padding:8px 10px;line-height:1.5;font-size:.8rem}
+.practice-page .life-situation,.practice-page .life-question,.practice-page .life-detail-body{font-size:.93rem}
+.practice-page .life-question{margin:14px 0}
+.practice-quiz{margin:16px 0 14px;padding:16px 0 0;border-top:1px solid var(--line)}
+.practice-quiz fieldset{border:0;padding:0;margin:0;min-width:0}
+.practice-quiz legend{font-weight:750;color:var(--ink);font-size:.98rem;margin-bottom:8px}
+.practice-task{font-size:.9rem;line-height:1.5;margin:0 0 10px}
+.practice-option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin:7px 0;font-size:.88rem;cursor:pointer;line-height:1.45;overflow-wrap:anywhere}
+.practice-option:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.practice-option input{margin:3px 0 0;flex-shrink:0;accent-color:var(--primary);width:18px;height:18px}
+.practice-check{margin-top:8px}
+.practice-feedback{margin-top:12px;border-radius:10px;padding:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.86rem;line-height:1.55}
+.practice-feedback[data-state="correct"]{border-left:4px solid var(--green)}
+.practice-feedback[data-state="retry"]{border-left:4px solid var(--amber)}
+.practice-model{background:var(--surface-muted);border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0;color:var(--ink)}
+.practice-model h4{margin:0 0 12px;font-size:.95rem}
+.practice-model label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:650;margin-top:12px}
+.practice-model input[type=range]{width:100%;min-height:44px;accent-color:var(--primary);margin:0;cursor:pointer}
+.practice-model output{color:var(--primary-strong);font-weight:750}
+.practice-model-result{font-size:.88rem;line-height:1.5;margin:8px 0}
+.practice-model small{font-size:.75rem;color:var(--muted);display:block;line-height:1.5}
+.practice-ph-scale{height:18px;position:relative;margin:18px 8px 5px;border-radius:20px;background:linear-gradient(90deg,#dc2626,#f59e0b 28%,#65a30d 50%,#0ea5e9 72%,#6d28d9)}
+.practice-ph-scale span{position:absolute;top:-5px;left:42%;height:28px;width:4px;border-radius:3px;background:var(--primary-strong);box-shadow:0 0 0 2px white;transform:translateX(-50%);transition:left .2s}
+.practice-scale-labels{display:flex;justify-content:space-between;gap:6px;font-size:.72rem;color:var(--muted)}
+.practice-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.75rem}
+.practice-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:5px}
+.practice-bar i{display:block;height:100%;border-radius:10px;transition:width .3s;background:var(--green)}
+.practice-bar .oxygen-bar{background:var(--blue)}
+.practice-quest{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin-top:26px}
+.practice-quest h2{font-size:1.25rem;margin:0 0 8px}
+.practice-quest p{margin:0;color:var(--muted);font-size:.9rem}
+.practice-quest .practice-primary{flex-shrink:0;margin:0}
+@media(max-width:700px){.practice-page .practice-hero-grid{grid-template-columns:1fr;gap:18px}.practice-hero-photo img{height:190px}.practice-page .life-practice{padding:18px}.practice-toolbar{padding:14px}.practice-quest{align-items:stretch;flex-direction:column}.practice-bars{grid-template-columns:1fr}.practice-filters button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.practice-model *{transition:none!important}}
+
+/* Photorealistic educational illustrations; all UI colors come from the hub theme. */
+.practice-hero-photo{position:relative;line-height:normal}
+.practice-hero-photo img{height:clamp(200px,25vw,335px)}
+.practice-hero-caption{position:absolute;right:10px;bottom:10px;color:#fff;background:#151a2dc4;padding:5px 9px;border-radius:7px;font-size:.7rem}
+.practice-figure{margin:12px 0 14px;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.practice-figure img{width:100%;height:auto;aspect-ratio:508/337;object-fit:cover;display:block}
+.practice-figure figcaption{font-size:.75rem;line-height:1.45;color:var(--muted);padding:8px 10px}
+.practice-pond-images{position:relative;aspect-ratio:508/337}
+.practice-pond-images img{position:absolute;inset:0;height:100%}
+.practice-pond-images img[hidden]{display:none!important}
+.practice-comparison{display:grid;gap:10px;font-size:.78rem;margin:12px 0}
+.practice-comparison .reference-foam{width:90%;background:var(--blue)}
+.practice-comparison .variable{background:var(--primary)}
+.practice-comparison .practice-residue{background:var(--amber)}
+.practice-model input[type=range]{flex:1 0 100%;min-width:0}
+.practice-model .practice-bars{margin-top:8px}
+.practice-page .life-practice{--life-accent:var(--green)}
+.practice-page .life-practice[data-topics~="water"]{--life-accent:var(--blue)}
+.practice-page .life-practice[data-topics~="soil"]{--life-accent:var(--green)}
+.practice-page .life-practice[data-topics~="air"]{--life-accent:var(--primary)}
+.practice-page .life-practice[data-topics~="war"]{--life-accent:var(--amber)}
+.practice-page .life-direction{color:var(--life-accent)}
+.practice-primary,.practice-filters button[aria-pressed="true"],.practice-check{background:var(--primary);border-color:var(--primary);color:#fff}
+.practice-primary:hover,.practice-check:hover{background:var(--primary-strong);color:#fff}
+html[data-theme="dark"] .practice-primary,html[data-theme="dark"] .practice-check,html[data-theme="dark"] .practice-filters button[aria-pressed="true"]{color:var(--bg)}
+.practice-page button:focus-visible,.practice-page a:focus-visible,.practice-page input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:700px){.practice-hero-photo img{height:auto;aspect-ratio:16/9}.practice-model{padding:12px}.practice-bars{grid-template-columns:1fr}}
+
+/* Keep the wide eutrophication model's picture and controls in one view. */
+@media(min-width:900px){
+.practice-pond-model{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start}
+.practice-pond-model h4{grid-column:1/-1}
+.practice-pond-model .practice-pond{grid-column:1;grid-row:2/6;margin:0}
+.practice-pond-model>label,.practice-pond-model>.practice-bars,.practice-pond-model>.practice-model-result,.practice-pond-model>small{grid-column:2}
+.practice-pond-model>label{margin-top:0}
+.practice-pond-model>.practice-model-result{align-self:start}
+}
+
+/* Open models and compact, keyboard-accessible case accordions. */
+.practice-page .life-practice-cases{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.practice-case-group[hidden]{display:none!important}
+.practice-group-heading{margin:0 0 15px}
+.practice-group-heading h2{font-size:clamp(1.3rem,2vw,1.65rem);margin:0 0 5px;letter-spacing:-.02em}
+.practice-group-heading p{margin:0;color:var(--muted);font-size:.9rem}
+.practice-accordion-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.practice-page .life-card.practice-accordion-card{padding:0;border-radius:16px;min-width:0}
+.practice-case-accordion>summary{display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;gap:18px;padding:19px 24px;cursor:pointer;list-style:none}
+.practice-case-accordion>summary::-webkit-details-marker{display:none}
+.practice-case-accordion>summary::marker{content:""}
+.practice-case-accordion>summary:hover{background:var(--surface-muted)}
+.practice-case-accordion>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-4px;border-radius:14px}
+.practice-accordion-copy{min-width:0;display:grid;gap:6px}
+.practice-page .practice-accordion-copy .life-card-meta{margin:0;justify-content:flex-start;gap:12px}
+.practice-accordion-title{font-size:clamp(1.04rem,1.5vw,1.25rem);font-weight:720;line-height:1.35;color:var(--ink)}
+.practice-accordion-intro{font-size:.88rem;color:var(--muted);line-height:1.5}
+.practice-accordion-toggle{position:relative;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--primary-soft);color:var(--primary-strong)}
+.practice-accordion-toggle::before,.practice-accordion-toggle::after{content:"";position:absolute;width:13px;height:2px;border-radius:2px;background:currentColor}
+.practice-accordion-toggle::after{transform:rotate(90deg)}
+.practice-case-accordion[open]>summary .practice-accordion-toggle::after{transform:rotate(0deg)}
+.practice-case-accordion[open]>summary{border-bottom:1px solid var(--line)}
+.practice-accordion-body{padding:20px 24px;max-width:100%}
+.practice-accordion-body>.practice-figure{max-width:640px;margin:0 0 16px}
+.practice-accordion-body>.life-concepts{margin-top:0}
+@media(max-width:700px){.practice-page .life-practice-cases{gap:26px}.practice-case-accordion>summary{padding:16px;gap:10px;grid-template-columns:minmax(0,1fr) 32px}.practice-accordion-toggle{width:32px;height:32px}.practice-accordion-body{padding:16px}}
+
+/* Consistent, gap-free study cards: one model per row with its task beside it. */
+.practice-page .practice-model-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.practice-page .practice-model-card{grid-column:auto}
+.practice-study-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.practice-study-layout .practice-model{margin:0;min-width:0}
+.practice-study-task{min-width:0}
+.practice-study-task>.practice-quiz{margin:0 0 12px;padding:0;border-top:0}
+.practice-study-task>.life-question:first-child{margin:0 0 14px}
+.practice-study-task>.life-question:last-child{margin-bottom:0}
+.practice-model-controls{min-width:0;display:flow-root}
+.practice-model-controls>label:first-child{margin-top:0}
+.practice-model-controls>.practice-model-result{overflow-wrap:anywhere}
+.practice-study-layout .practice-pond-model{display:block}
+.practice-study-layout .practice-pond-model .practice-pond{margin:12px 0 14px}
+.practice-accordion-body.practice-accordion-illustrated{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.practice-accordion-illustrated>.practice-figure{max-width:none;margin:0}
+.practice-accordion-task{min-width:0}
+.practice-accordion-task>.life-concepts{margin-top:0}
+.practice-page .life-card-meta{font-size:.78rem}
+@media(min-width:760px){
+.practice-study-layout .practice-model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+.practice-study-layout .practice-model>h4{grid-column:1/-1;margin:0}
+.practice-study-layout .practice-model>.practice-figure,.practice-study-layout .practice-pond-model .practice-pond{grid-column:1;grid-row:2;margin:0}
+.practice-study-layout .practice-model-controls{grid-column:2;grid-row:2}
+.practice-accordion-body.practice-accordion-illustrated{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px}
+}
+@media(min-width:1120px){
+.practice-study-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px}
+.practice-study-task{padding:12px 0 0}
+.practice-study-layout .practice-model{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+}
+@media(max-width:759px){.practice-study-layout .practice-model{display:block}.practice-study-layout .practice-pond-model .practice-pond{margin:12px 0 14px}}
+
+/* Explanations span the whole illustrated accordion below its two columns. */
+.practice-accordion-explanation{grid-column:1/-1;min-width:0}
+.practice-accordion-explanation>.life-question:last-child{margin-bottom:0}
+.practice-accordion-illustrated>.practice-accordion-task>.practice-quiz{margin-bottom:0}
+
+.practice-page .life-practice{--life-accent:var(--primary)}
+.practice-page .life-practice[data-topics~="home"]{--life-accent:var(--blue)}
+.practice-page .life-practice[data-topics~="nature"]{--life-accent:var(--green)}
+.practice-page .life-practice[data-topics~="materials"]{--life-accent:var(--primary)}
+.practice-page .life-practice[data-topics~="research"]{--life-accent:var(--amber)}
+.practice-photo{position:relative;overflow:hidden;aspect-ratio:508/337;background:var(--surface-muted);min-width:0}
+.practice-photo::before{content:"";position:absolute;left:0;right:0;top:50%;aspect-ratio:1;transform:translateY(-50%);background-image:url('images/practice-cases.png');background-size:400% 400%;background-position:inherit;background-repeat:no-repeat}
+.practice-hero-photo>.practice-photo{height:clamp(200px,25vw,335px);aspect-ratio:auto}
+.practice-tile-0{background-position:0% 0%}
+.practice-tile-1{background-position:33.333333333333336% 0%}
+.practice-tile-2{background-position:66.66666666666667% 0%}
+.practice-tile-3{background-position:100% 0%}
+.practice-tile-4{background-position:0% 33.333333333333336%}
+.practice-tile-5{background-position:33.333333333333336% 33.333333333333336%}
+.practice-tile-6{background-position:66.66666666666667% 33.333333333333336%}
+.practice-tile-7{background-position:100% 33.333333333333336%}
+.practice-tile-8{background-position:0% 66.66666666666667%}
+.practice-tile-9{background-position:33.333333333333336% 66.66666666666667%}
+.practice-tile-10{background-position:66.66666666666667% 66.66666666666667%}
+.practice-tile-11{background-position:100% 66.66666666666667%}
+.practice-tile-12{background-position:0% 100%}
+.practice-page .life-decision{margin:0}
+.practice-page .life-decision legend{font-size:1rem;line-height:1.5}
+.practice-page .life-choice{min-height:44px;display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin:7px 0;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.practice-page .life-choice:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.practice-page .life-choice input{margin:4px 0 0;width:18px;height:18px}
+.practice-page .life-decision-actions button{min-height:44px;cursor:pointer}
+.practice-page .life-decision-actions .life-decision-submit{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme="dark"] .practice-page .life-decision-actions .life-decision-submit{color:var(--bg)}
+.practice-page .life-feedback{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-left-width:4px;border-radius:10px;background:var(--surface-muted);font-size:.88rem;line-height:1.5}
+.practice-page .life-feedback[data-result="correct"]{border-left-color:var(--green)}
+.practice-page .life-feedback[data-result="review"]{border-left-color:var(--amber)}
+.practice-page .practice-case-status{color:var(--green);font-weight:700}
+.practice-page [hidden]{display:none!important}
+.practice-accordion-explanation>.life-details{margin:0}
+@media(max-width:700px){.practice-hero-photo>.practice-photo{height:auto;aspect-ratio:16/9}}
