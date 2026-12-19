@@ -1,0 +1,38 @@
+
+/* Shared interactive learning models for ionic reactions */
+.ir-model{margin:28px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--border,#dce3ec);border-radius:20px;background:var(--surface,#fff);min-width:0}
+.ir-model h2{margin:0 0 8px;font-size:clamp(1.25rem,2.3vw,1.65rem)}
+.ir-model p{line-height:1.6;margin:8px 0}
+.ir-model .ir-muted{color:var(--muted,#65748b);font-size:.9rem}
+.ir-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0;align-items:end}
+.ir-controls label{display:grid;gap:6px;font-weight:650}
+.ir-model select,.ir-model button{font:inherit;min-height:44px;border:1px solid var(--border,#c8d3df);border-radius:10px;padding:10px 12px;background:var(--surface,#fff);color:inherit;max-width:100%}
+.ir-model select{width:100%}
+.ir-model button{cursor:pointer;font-weight:650}
+.ir-model button.ir-primary{background:#0d6d75;color:#fff;border-color:#0d6d75}
+.ir-model button:focus-visible,.ir-model select:focus-visible,.ir-model input:focus-visible{outline:3px solid #4e9cdb;outline-offset:3px}
+.ir-model button:disabled{opacity:.55;cursor:not-allowed}
+.ir-result{border:1px solid var(--border,#c8d3df);background:rgba(45,144,156,.07);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.ir-result strong{display:block;font-size:1.1rem}
+.ir-equation{font-weight:700;font-size:clamp(1rem,2.4vw,1.25rem);line-height:1.65;overflow-wrap:anywhere}
+.ir-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.ir-vessel{min-width:0;border:1px solid var(--border,#c7d5e1);border-radius:12px;padding:12px;min-height:135px;background:rgba(100,172,210,.11)}
+.ir-vessel h3{font-size:.93rem;margin:0 0 12px}
+.ir-particles{display:flex;gap:8px;flex-wrap:wrap;align-content:start;align-items:center}
+.ir-particle{display:inline-flex;justify-content:center;align-items:center;min-width:42px;min-height:42px;padding:6px 9px;border:1px solid;border-radius:50%;font-weight:700;font-size:.93rem}
+.ir-cation{background:#dbeafe;color:#14437c;border-color:#6999d1}
+.ir-anion{background:#d9f5e8;color:#185a41;border-color:#6cba97}
+.ir-neutral{background:#e5e7eb;color:#303b4b;border-color:#9ca3af;border-radius:10px}
+.ir-phase{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;border-top:1px dashed var(--border,#abbacb);padding-top:10px}
+.ir-phase span:first-child{font-size:.85rem;font-weight:650;flex-basis:100%}
+.ir-phase--gas .ir-particle{border-radius:50%;background:#e1f5fa;border-color:#72b5cf}
+.ir-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ir-choice label{display:flex;gap:8px;align-items:center;min-height:44px;border:1px solid var(--border,#c7d5e1);border-radius:10px;padding:8px 12px;cursor:pointer}
+.ir-choice input{accent-color:#0d6d75;width:18px;height:18px}
+.ir-good{border-color:#27856a}.ir-retry{border-color:#c98b31}
+.ir-model [hidden]{display:none!important}
+.sol-data .ir-axis{box-shadow:inset 0 0 0 2px #70a9b2}
+.sol-data .ir-selected{outline:3px solid #0b7c88;outline-offset:-3px;background:rgba(25,150,160,.15)}
+.ir-next{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 4px}
+.ir-next a{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid var(--border,#c8d3df);border-radius:10px;min-height:44px;font-weight:650}
+@media(max-width:550px){.ir-visual{grid-template-columns:1fr}.ir-model{padding:16px}.ir-particle{min-height:38px;min-width:38px}}
