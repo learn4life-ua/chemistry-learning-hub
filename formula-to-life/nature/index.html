@@ -18,8 +18,9 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
+  <link rel="stylesheet" href="nature.css?v=1">
 </head>
-<body class="life-page">
+<body class="life-page nature-page">
   <header class="site-header">
     <div class="shell life-header-inner">
       <a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну">
@@ -35,13 +36,13 @@
 
   <main>
     <section class="page-hero life-hero life-topic-hero">
-      <div class="shell">
+      <div class="shell"><div class="nature-hero-grid"><div>
 
 
         <p class="eyebrow life-eyebrow">Від формули до життя</p>
         <h1>Природа та довкілля</h1>
         <p class="life-lead">Вода, повітря, ґрунт і живі системи постійно обмінюються речовинами. Досліджуй реальні ситуації, знаходь хімічне пояснення та перевіряй висновки за надійними джерелами.</p>
-      <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Від формули до життя</a></li><li><span aria-current="page">Природа та довкілля</span></li></ol></nav>
+      <a class="nature-primary" href="#nature-cases">Обрати кейс</a></div><div class="nature-hero-photo"><img src="../../puzzles/four-pictures/images/water_lake.webp" alt="Природна водойма" width="720" height="420"></div></div><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Від формули до життя</a></li><li><span aria-current="page">Природа та довкілля</span></li></ol></nav>
 </div>
     </section>
 
@@ -52,14 +53,14 @@
           <p>Кожен кейс починається зі знайомої ситуації: спостерігай → міркуй → відкривай пояснення → роби висновок.</p>
         </div>
 
-        <div class="life-grid life-nature-cases">
-          <article class="life-card life-nature" aria-labelledby="waterHardnessTitle">
+        <div class="nature-toolbar" id="nature-cases"><nav class="nature-filters" aria-label="Фільтр кейсів"><button type="button" data-filter="all" aria-pressed="true">Усі кейси</button><button type="button" data-filter="water" aria-pressed="false">Вода</button><button type="button" data-filter="soil" aria-pressed="false">Ґрунт</button><button type="button" data-filter="air" aria-pressed="false">Повітря</button><button type="button" data-filter="ecosystems" aria-pressed="false">Екосистеми</button><button type="button" data-filter="war" aria-pressed="false">Довкілля під час війни</button></nav><div class="nature-progress"><span id="nature-count" aria-live="polite">11 кейсів</span><span id="nature-completed" aria-live="polite">Виконано 0 із 11</span><button type="button" id="nature-reset" hidden>Скинути відповіді</button></div></div><div class="life-grid life-nature-cases">
+          <article class="life-card life-nature" aria-labelledby="waterHardnessTitle" data-topics="water">
             <div class="life-card-meta"><span class="life-direction">Вода</span><span>Розбір ситуації</span></div>
             <h3 id="waterHardnessTitle">Чому вода буває жорсткою?</h3>
             <p class="life-situation">Те саме мило в одній воді легко піниться, а в іншій піни менше й з’являється мильний наліт.</p>
             <p class="life-concepts">Ca²⁺ • Mg²⁺ • Розчинені йони</p>
             <p class="life-question"><strong>Поміркуй:</strong> чи можна за прозорістю води визначити її жорсткість?</p>
-            <details class="life-details">
+            <div class="nature-model" data-model="hardness"><h4>Модель піноутворення</h4><div class="nature-beakers" aria-hidden="true"><div><div class="nature-glass"><div class="nature-liquid"></div><div class="nature-foam"></div></div><small>Контроль</small></div><div><div class="nature-glass"><div class="nature-liquid"></div><div class="nature-foam variable"></div><div class="nature-residue"></div></div><small>Дослідна проба</small></div></div><label>Вміст йонів Ca²⁺ та Mg²⁺ <output>Помірний</output><input type="range" min="0" max="3" value="1" step="1" aria-label="Умовний вміст йонів кальцію та магнію"></label><p class="nature-model-result" aria-live="polite"></p><small>Якісна модель за однакових інших умов, не вимірювання жорсткості.</small></div><form class="nature-quiz" data-correct="0" data-case="waterHardnessTitle"><fieldset><legend>Порівняй зразки</legend><p class="nature-task">За однакової кількості мила проба Б утворила менше піни та наліт. Який висновок обґрунтований?</p><label class="nature-option"><input type="radio" name="answer-waterHardnessTitle" value="0" required><span>Проба Б, ймовірно, жорсткіша</span></label><label class="nature-option"><input type="radio" name="answer-waterHardnessTitle" value="1" required><span>Проба Б обов’язково забруднена токсичними речовинами</span></label><label class="nature-option"><input type="radio" name="answer-waterHardnessTitle" value="2" required><span>Прозорість обох проб доводить однаковий склад</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Менше піни та мильний наліт можуть вказувати на більший вміст Ca²⁺ і Mg²⁺. Для числового визначення жорсткості потрібен аналіз.</template></fieldset></form><details class="life-details">
               <summary>Хімічне пояснення</summary>
               <div class="life-detail-body">
                 <p>Жорсткість води пов’язана насамперед із вмістом розчинених йонів кальцію Ca²⁺ і магнію Mg²⁺. Вони потрапляють у воду під час контакту з ґрунтами та гірськими породами.</p>
@@ -70,12 +71,12 @@
             </details>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="waterAnalysisTitle">
+          <article class="life-card life-nature" aria-labelledby="waterAnalysisTitle" data-topics="water">
             <div class="life-card-meta"><span class="life-direction">Вода</span><span class="life-local-badge">ПДАУ</span></div>
             <h3 id="waterAnalysisTitle">Що насправді можна дізнатися з аналізу води?</h3>
             <p class="life-situation">Дві проби води можуть виглядати однаково. Але чи однаковий у них хімічний склад?</p>
             <p class="life-concepts">NO₃⁻ • NO₂⁻ • NH₄⁺ • PO₄³⁻ • SO₄²⁻</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="1" data-case="waterAnalysisTitle"><fieldset><legend>Обери метод</legend><p class="nature-task">Дві прозорі проби мають різне призначення для аграрного виробництва. Як перевірити, чи відрізняється вміст нітратів?</p><label class="nature-option"><input type="radio" name="answer-waterAnalysisTitle" value="0" required><span>Порівняти прозорість</span></label><label class="nature-option"><input type="radio" name="answer-waterAnalysisTitle" value="1" required><span>Застосувати відповідний фотометричний метод</span></label><label class="nature-option"><input type="radio" name="answer-waterAnalysisTitle" value="2" required><span>Виміряти лише температуру</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Фотометрія за відповідною методикою дає змогу визначити концентрацію нітратів. Прозорість цього не показує.</template></fieldset></form><details class="life-details">
               <summary>Що визначають у лабораторії</summary>
               <div class="life-detail-body">
                 <p>У навчально-науковій лабораторії ПДАУ фотометри використовують для визначення у воді йонів амонію, нітратів, нітритів, сульфатів, фосфатів, калію, цинку, мангану, різних форм заліза, показників жорсткості та інших компонентів.</p>
@@ -87,12 +88,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> чому одна прозора вода може бути придатною для певної технології, а інша - створювати проблеми?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="soilPhTitle">
+          <article class="life-card life-nature" aria-labelledby="soilPhTitle" data-topics="soil">
             <div class="life-card-meta"><span class="life-direction">Ґрунт</span><span>Хімічна рівновага</span></div>
             <h3 id="soilPhTitle">Чому pH ґрунту має значення?</h3>
             <p class="life-situation">Поживний елемент може бути в ґрунті, але це ще не означає, що рослина однаково легко його засвоїть.</p>
             <p class="life-concepts">pH • Доступність елементів • Карбонати</p>
-            <details class="life-details">
+            <div class="nature-model" data-model="ph"><h4>Кислотність ґрунтового середовища</h4><div class="nature-ph-scale" aria-hidden="true"><span></span></div><div class="nature-scale-labels"><span>0 · кисле</span><span>7 · нейтральне</span><span>14 · лужне</span></div><label>Змінюй pH <output>6</output><input type="range" min="0" max="14" value="6" step="0.5" aria-label="pH ґрунтового середовища"></label><p class="nature-model-result" aria-live="polite"></p><small>Шкала pH; не є рекомендацією щодо вапнування або вирощування культур.</small></div><form class="nature-quiz" data-correct="2" data-case="soilPhTitle"><fieldset><legend>Інтерпретуй показник</legend><p class="nature-task">Дві ділянки мають однаковий pH. Чи достатньо цього для визначення однакової дози вапна?</p><label class="nature-option"><input type="radio" name="answer-soilPhTitle" value="0" required><span>Так, кислотність визначає все</span></label><label class="nature-option"><input type="radio" name="answer-soilPhTitle" value="1" required><span>Так, якщо ділянки однакової площі</span></label><label class="nature-option"><input type="radio" name="answer-soilPhTitle" value="2" required><span>Ні, потрібно врахувати інші властивості ґрунту</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Потреба у вапнуванні залежить також від властивостей ґрунту та умов зволоження.</template></fieldset></form><details class="life-details">
               <summary>Хімічне пояснення</summary>
               <div class="life-detail-body">
                 <p>Кислотність ґрунту впливає на доступність поживних елементів для рослин. Для зниження кислотності застосовують вапнування: карбонат кальцію в складі вапнякових матеріалів нейтралізує кислоту.</p>
@@ -104,12 +105,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> чому не можна оцінювати родючість ґрунту лише за одним показником?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="runoffTitle">
+          <article class="life-card life-nature" aria-labelledby="runoffTitle" data-topics="soil water ecosystems">
             <div class="life-card-meta"><span class="life-direction">Ґрунт → вода</span><span>Реальний процес</span></div>
             <h3 id="runoffTitle">Куди потрапляють поживні речовини після дощу?</h3>
             <p class="life-situation">На поле внесли добрива. Потім пройшов сильний дощ. Чи все внесене залишиться там, де його внесли?</p>
             <p class="life-concepts">N • P • Стік • Дренаж</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="0" data-case="runoffTitle"><fieldset><legend>Простеж шлях речовини</legend><p class="nature-task">Яким шляхом поживні речовини можуть потрапити з поля до водойми після дощу?</p><label class="nature-option"><input type="radio" name="answer-runoffTitle" value="0" required><span>Поверхневим стоком або дренажем</span></label><label class="nature-option"><input type="radio" name="answer-runoffTitle" value="1" required><span>Лише шляхом випаровування</span></label><label class="nature-option"><input type="radio" name="answer-runoffTitle" value="2" required><span>Не можуть, бо добрива залучені лише до живлення рослин</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Розчинені речовини можуть переноситися стоком і дренажними водами, а частина - разом із частинками ґрунту.</template></fieldset></form><details class="life-details">
               <summary>Що може відбутися</summary>
               <div class="life-detail-body">
                 <p>Поживні речовини, які не були використані рослинами або утримані ґрунтом, можуть втрачатися з поля. Вони можуть залишати поле з поверхневим стоком, дренажними водами або разом із частинками ґрунту.</p>
@@ -120,14 +121,14 @@
             <p class="life-question"><strong>Поміркуй:</strong> як погода може впливати на ефективність і екологічні наслідки внесення добрив?</p>
           </article>
 
-          <article class="life-card life-nature life-card-wide" aria-labelledby="eutrophicationTitle">
+          <article class="life-card life-nature life-card-wide" aria-labelledby="eutrophicationTitle" data-topics="ecosystems water">
             <div class="life-card-meta"><span class="life-direction">Екосистема</span><span>Причина → наслідок</span></div>
             <h3 id="eutrophicationTitle">Як корисна поживна речовина стає забруднювачем?</h3>
             <p class="life-situation">Нітроген і Фосфор є необхідними біогенними елементами, але надмірне надходження їхніх сполук у водойму може порушувати стан екосистеми.</p>
             <div class="life-process-chain" aria-label="Ланцюжок евтрофікації">
               <span>надлишок сполук N і P</span><b aria-hidden="true">→</b><span>інтенсивний розвиток водоростей</span><b aria-hidden="true">→</b><span>більше органічної речовини</span><b aria-hidden="true">→</b><span>її розкладання</span><b aria-hidden="true">→</b><span>споживання O₂</span>
             </div>
-            <details class="life-details">
+            <div class="nature-model nature-pond-model" data-model="pond"><h4>Модель евтрофікації</h4><div class="nature-pond" aria-hidden="true"><div class="nature-pond-sky"></div><div class="nature-pond-water"><div class="nature-algae"></div><div class="nature-fish"><i></i><i></i><i></i></div></div></div><label>Надходження сполук N і P <output>Помірне</output><input type="range" min="0" max="3" value="1" step="1" aria-label="Умовне надходження поживних речовин"></label><div class="nature-bars"><div><span>Розвиток водоростей</span><div class="nature-bar"><i class="algae-bar"></i></div></div><div><span>Кисень після розкладання органіки</span><div class="nature-bar"><i class="oxygen-bar"></i></div></div></div><p class="nature-model-result" aria-live="polite"></p><small>Умовна якісна модель, а не прогноз для реальної водойми.</small></div><form class="nature-quiz" data-correct="1" data-case="eutrophicationTitle"><fieldset><legend>Поясни наслідок</legend><p class="nature-task">Який процес може зменшувати вміст розчиненого кисню після надмірного розвитку водоростей?</p><label class="nature-option"><input type="radio" name="answer-eutrophicationTitle" value="0" required><span>Випаровування солей</span></label><label class="nature-option"><input type="radio" name="answer-eutrophicationTitle" value="1" required><span>Розкладання накопиченої органіки</span></label><label class="nature-option"><input type="radio" name="answer-eutrophicationTitle" value="2" required><span>Розчинення кисню з атмосфери</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Під час розкладання органічної речовини мікроорганізми споживають кисень. Саме тому надлишок поживних речовин може погіршити стан екосистеми.</template></fieldset></form><details class="life-details">
               <summary>Хімічне й екологічне пояснення</summary>
               <div class="life-detail-body">
                 <p>Великі надходження сполук Нітрогену та Фосфору до водних об’єктів можуть сприяти евтрофікації. Під час розкладання накопиченої органічної речовини витрачається розчинений кисень, що погіршує умови для водних організмів.</p>
@@ -137,12 +138,12 @@
             </details>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="warSoilTitle">
+          <article class="life-card life-nature" aria-labelledby="warSoilTitle" data-topics="soil war">
             <div class="life-card-meta"><span class="life-direction">Україна під час війни</span><span class="life-local-badge">НАН України • 2026</span></div>
             <h3 id="warSoilTitle">Що відбувається з ґрунтом після ракетного удару?</h3>
             <p class="life-situation">Вирва після вибуху - це не лише механічне руйнування ґрунту. У 2026 році українські науковці оприлюднили результати комплексного дослідження ґрунтів, що зазнали впливу балістичних ракет.</p>
             <p class="life-concepts">Pb • Zn • Cu • Cr • Ni • Mn • pH</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="2" data-case="warSoilTitle"><fieldset><legend>Оціни докази</legend><p class="nature-task">Поверхню пошкодженого поля відновили. Що необхідно для оцінювання його хімічного стану?</p><label class="nature-option"><input type="radio" name="answer-warSoilTitle" value="0" required><span>Лише фотографія поверхні</span></label><label class="nature-option"><input type="radio" name="answer-warSoilTitle" value="1" required><span>Лише вимірювання площі поля</span></label><label class="nature-option"><input type="radio" name="answer-warSoilTitle" value="2" required><span>Фаховий відбір і лабораторний аналіз зразків</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Відновлення поверхні не означає відновлення хімічного складу. На потенційно небезпечних територіях дослідження проводять лише уповноважені фахівці після допуску.</template></fieldset></form><details class="life-details">
               <summary>Що встановили дослідники</summary>
               <div class="life-detail-body">
                 <p>Науковці Інституту ботаніки ім. М. Г. Холодного НАН України разом із колегами з Університету Марії Кюрі-Склодовської дослідили сільськогосподарські ґрунти на Дніпропетровщині поза зоною активних бойових дій.</p>
@@ -154,12 +155,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> чому для оцінювання наслідків вибуху недостатньо лише засипати вирву й відновити поверхню поля?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="oilSpillTitle">
+          <article class="life-card life-nature" aria-labelledby="oilSpillTitle" data-topics="water war">
             <div class="life-card-meta"><span class="life-direction">Вода під час війни</span><span class="life-local-badge">НАН України • 2026</span></div>
             <h3 id="oilSpillTitle">Як очищують водойму після нафтового забруднення?</h3>
             <p class="life-situation">Після масованого обстрілу в липні 2026 року нафтопродукти потрапили до річки Сирець, а звідти - в озеро Кирилівське у Києві. Ліквідація такого забруднення потребує не одного, а кількох способів очищення.</p>
             <p class="life-concepts">Нафтопродукти • Сорбція • Бонові загородження • Скімери</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="0" data-case="oilSpillTitle"><fieldset><legend>Обери послідовність</legend><p class="nature-task">Який підхід відповідає комплексному очищенню забрудненої водойми?</p><label class="nature-option"><input type="radio" name="answer-oilSpillTitle" value="0" required><span>Локалізувати, зібрати нафтову суміш, обробити залишки та контролювати стан екосистеми</span></label><label class="nature-option"><input type="radio" name="answer-oilSpillTitle" value="1" required><span>Лише зняти видиму плівку</span></label><label class="nature-option"><input type="radio" name="answer-oilSpillTitle" value="2" required><span>Лише перемішати поверхневу воду</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Локалізація, вилучення забруднювачів і подальший моніторинг доповнюють одне одного. Роботи виконують спеціалізовані служби.</template></fieldset></form><details class="life-details">
               <summary>Як очищували водойму</summary>
               <div class="life-detail-body">
                 <p>Для локалізації забруднення встановили бонові загородження, а на поверхні озера працювали плавучі скімери, які збирали нафтову суміш. Станом на 9 липня 2026 року дев’ять скімерів зібрали 65 тонн нафтової суміші.</p>
@@ -171,12 +172,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> чому для ліквідації нафтового забруднення недостатньо просто зібрати видиму плівку з поверхні води?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="warAirTitle">
+          <article class="life-card life-nature" aria-labelledby="warAirTitle" data-topics="air war">
             <div class="life-card-meta"><span class="life-direction">Повітря під час війни</span><span class="life-local-badge">НАН України • 2026</span></div>
             <h3 id="warAirTitle">Як війна змінила якість атмосферного повітря в Україні?</h3>
             <p class="life-situation">Ракетні удари, пожежі, руйнування інфраструктури та зміни в роботі промисловості впливають на атмосферу по-різному. Як відокремити короткочасні епізоди від довготривалих змін?</p>
             <p class="life-concepts">Аерозолі • Продукти горіння • Супутникові дані • Наземні спостереження</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="1" data-case="warAirTitle"><fieldset><legend>Зістав дані</legend><p class="nature-task">Які дані допоможуть розрізнити короткий епізод забруднення та довготривалі зміни?</p><label class="nature-option"><input type="radio" name="answer-warAirTitle" value="0" required><span>Одне фото неба</span></label><label class="nature-option"><input type="radio" name="answer-warAirTitle" value="1" required><span>Тривалий ряд наземних і супутникових спостережень з урахуванням погоди</span></label><label class="nature-option"><input type="radio" name="answer-warAirTitle" value="2" required><span>Один вимір у випадковій точці</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Тривалі спостереження, просторові дані й метеорологічні умови допомагають інтерпретувати зміни.</template></fieldset></form><details class="life-details">
               <summary>Що досліджували науковці</summary>
               <div class="life-detail-body">
                 <p>Український гідрометеорологічний інститут Державної служби України з надзвичайних ситуацій (ДСНС) та Національної академії наук України (НАН України) підготував оцінку впливу повномасштабної війни на якість атмосферного повітря за період від 24 лютого 2022 року до 24 лютого 2026 року.</p>
@@ -188,12 +189,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> чому для оцінювання впливу війни на повітря недостатньо одного датчика або одного дня спостережень?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="radioAerosolTitle">
+          <article class="life-card life-nature" aria-labelledby="radioAerosolTitle" data-topics="air war">
             <div class="life-card-meta"><span class="life-direction">Атмосферне перенесення</span><span class="life-local-badge">НАН України • 2026</span></div>
             <h3 id="radioAerosolTitle">Як пожежа може підняти радіонукліди в атмосферу?</h3>
             <p class="life-situation">У червні 2026 року після падіння уламків російських БпЛА в Чорнобильській зоні відчуження виникла природна пожежа на радіоактивно забрудненій території.</p>
             <p class="life-concepts">¹³⁷Cs • Аерозолі • Вітер • Супутниковий моніторинг</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="2" data-case="radioAerosolTitle"><fieldset><legend>Проаналізуй перенесення</legend><p class="nature-task">Чому напрям перенесення аерозолів може змінюватися з дня на день?</p><label class="nature-option"><input type="radio" name="answer-radioAerosolTitle" value="0" required><span>Тому що завжди змінюється хімічний елемент</span></label><label class="nature-option"><input type="radio" name="answer-radioAerosolTitle" value="1" required><span>Тому що всі частинки зникають одразу</span></label><label class="nature-option"><input type="radio" name="answer-radioAerosolTitle" value="2" required><span>Тому що змінюються метеорологічні умови, зокрема вітер</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Напрям вітру та інші атмосферні умови впливають на перенесення. Це не прогноз радіаційної обстановки.</template></fieldset></form><details class="life-details">
               <summary>Як це досліджували</summary>
               <div class="life-detail-body">
                 <p>Науковці Інституту проблем безпеки АЕС НАН України оцінювали емісію цезію-137 з території пожеж за супутниковими даними про інтенсивність горіння та даними про щільність радіоактивних випадінь після аварії на Чорнобильській атомній електростанції (ЧАЕС).</p>
@@ -205,12 +206,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> чому під час оцінювання такого забруднення потрібно одночасно знати склад частинок, інтенсивність пожежі й напрям вітру?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="airMonitoringTitle">
+          <article class="life-card life-nature" aria-labelledby="airMonitoringTitle" data-topics="air">
             <div class="life-card-meta"><span class="life-direction">Повітря</span><span class="life-local-badge">Україна</span></div>
             <h3 id="airMonitoringTitle">Як науковці досліджують забруднення атмосфери?</h3>
             <p class="life-situation">Більшість домішок у повітрі неможливо побачити неозброєним оком. Як тоді відстежують їх поширення?</p>
             <p class="life-concepts">Газові домішки • Аерозолі • Супутникові дані</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="0" data-case="airMonitoringTitle"><fieldset><legend>Порівняй методи</legend><p class="nature-task">Яка комбінація методів дає найбільш повну картину просторового розподілу домішок?</p><label class="nature-option"><input type="radio" name="answer-airMonitoringTitle" value="0" required><span>Наземні вимірювання разом із супутниковими спостереженнями</span></label><label class="nature-option"><input type="radio" name="answer-airMonitoringTitle" value="1" required><span>Тільки спостереження кольору неба</span></label><label class="nature-option"><input type="radio" name="answer-airMonitoringTitle" value="2" required><span>Один наземний прилад без інших даних</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Наземні вимірювання деталізують локальні умови, а супутникові спостереження охоплюють великі території.</template></fieldset></form><details class="life-details">
               <summary>Сучасний моніторинг</summary>
               <div class="life-detail-body">
                 <p>Український гідрометеорологічний інститут досліджує просторово-часовий розподіл хімічних складових атмосфери та розробляв систему оперативного моніторингу забруднення атмосферного повітря над містами України за супутниковими даними.</p>
@@ -221,12 +222,12 @@
             <p class="life-question"><strong>Поміркуй:</strong> яку інформацію може дати наземний прилад, а яку - супутникове спостереження?</p>
           </article>
 
-          <article class="life-card life-nature" aria-labelledby="bioindicationTitle">
+          <article class="life-card life-nature" aria-labelledby="bioindicationTitle" data-topics="air ecosystems">
             <div class="life-card-meta"><span class="life-direction">Повітря</span><span class="life-local-badge">Полтава</span></div>
             <h3 id="bioindicationTitle">Чи можуть живі організми бути індикаторами стану повітря?</h3>
             <p class="life-situation">Стан середовища можна оцінювати не лише приладами. Інколи інформацію накопичують самі живі організми.</p>
             <p class="life-concepts">Біоіндикація • Лишайники • Рослини</p>
-            <details class="life-details">
+            <form class="nature-quiz" data-correct="1" data-case="bioindicationTitle"><fieldset><legend>Перевір гіпотезу</legend><p class="nature-task">Чи достатньо спостереження за лишайниками, щоб встановити точну концентрацію конкретної домішки?</p><label class="nature-option"><input type="radio" name="answer-bioindicationTitle" value="0" required><span>Так, за зовнішнім виглядом можна визначити всі концентрації</span></label><label class="nature-option"><input type="radio" name="answer-bioindicationTitle" value="1" required><span>Ні, потрібні також інструментальні вимірювання</span></label><label class="nature-option"><input type="radio" name="answer-bioindicationTitle" value="2" required><span>Так, але лише в міському парку</span></label><button type="submit" class="nature-check">Перевірити</button><div class="nature-feedback" aria-live="polite" hidden></div><template class="nature-explanation">Біоіндикація відображає реакцію організмів на середовище. Інструментальні методи доповнюють її кількісними даними.</template></fieldset></form><details class="life-details">
               <summary>Полтавський приклад</summary>
               <div class="life-detail-body">
                 <p>У статті 2025 року дослідниці Харківського національного медичного університету порівняли спостереження за лишайниками з інструментальними вимірюваннями якості повітря в міських районах Полтавської та Харківської областей за 2020–2023 роки.</p>
@@ -258,7 +259,7 @@
           <p>Частину таких досліджень проводять і в Полтаві: у Полтавському державному аграрному університеті аналізують склад води для аграрного виробництва, а науковці Полтавського національного педагогічного університету імені В. Г. Короленка використовували біоіндикаційні методи для дослідження атмосферного повітря міського парку. Сучасні дослідження установ Національної академії наук України (НАН України) показують, як хімія довкілля допомагає оцінювати наслідки війни для ґрунтів, води й повітря.</p>
         </aside>
 
-        <nav class="life-topic-nav" aria-label="Інші напрями розділу">
+        <aside class="nature-quest"><div><h2>Застосуй знання: Екодетектив</h2><p>Самостійно досліди модельні проби води, зістав хімічні докази й обґрунтуй висновок.</p></div><a class="nature-primary" href="https://learn4life-ua.github.io/chemistry-quest/#eco">До хімічного квесту</a></aside><nav class="life-topic-nav" aria-label="Інші напрями розділу">
           <a href="../nature/" aria-current="page">Природа та довкілля</a>
           <a href="../materials/">Матеріали і технології</a>
           <a href="../everyday/">Людина і побут</a>
@@ -270,5 +271,6 @@
 
   <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
   <script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script src="nature.js?v=1" defer></script>
 </body>
 </html>
