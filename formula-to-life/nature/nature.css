@@ -2,18 +2,18 @@
 .nature-page .nature-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:center}
 .nature-hero-photo{overflow:hidden;border-radius:20px;line-height:0;box-shadow:var(--shadow-soft);background:var(--surface);border:1px solid var(--line)}
 .nature-hero-photo img{width:100%;height:clamp(180px,22vw,300px);object-fit:cover;display:block}
-.nature-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;margin-top:20px;border-radius:12px;background:#075080;color:white;font-weight:700;text-decoration:none;font-size:.9rem}
-.nature-primary:hover{background:#0b2447;color:white}
+.nature-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;margin-top:20px;border-radius:12px;background:var(--primary);color:white;font-weight:700;text-decoration:none;font-size:.9rem}
+.nature-primary:hover{background:var(--primary-strong);color:white}
 .nature-toolbar{margin-top:25px;scroll-margin-top:90px;padding:18px 20px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
 .nature-filters{display:flex;flex-wrap:wrap;gap:9px}
 .nature-filters button,.nature-check,#nature-reset{min-height:44px;padding:10px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer}
-.nature-filters button[aria-pressed="true"],.nature-check{background:#075080;color:#fff;border-color:#075080}
-.nature-check:hover{background:#0b2447}
+.nature-filters button[aria-pressed="true"],.nature-check{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nature-check:hover{background:var(--primary-strong)}
 .nature-progress{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:.82rem}
 #nature-reset[hidden],.nature-feedback[hidden],.nature-page .life-card[hidden]{display:none!important}
 .nature-page .life-nature-cases{gap:22px;margin-top:22px}
 .nature-page .life-nature{padding:24px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}
-.nature-page .life-card::before{height:3px;background:linear-gradient(90deg,#078b30,#1a91ae)}
+.nature-page .life-card::before{height:3px;background:var(--life-accent)}
 .nature-page .life-card:hover{transform:none}
 .nature-page .life-card-meta{margin-bottom:12px}
 .nature-page .life-card h3{font-size:clamp(1.18rem,1.6vw,1.45rem);line-height:1.3}
@@ -26,42 +26,56 @@
 .nature-task{font-size:.9rem;line-height:1.5;margin:0 0 10px}
 .nature-option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin:7px 0;font-size:.88rem;cursor:pointer;line-height:1.45;overflow-wrap:anywhere}
 .nature-option:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
-.nature-option input{margin:3px 0 0;flex-shrink:0;accent-color:#075080;width:18px;height:18px}
+.nature-option input{margin:3px 0 0;flex-shrink:0;accent-color:var(--primary);width:18px;height:18px}
 .nature-check{margin-top:8px}
 .nature-feedback{margin-top:12px;border-radius:10px;padding:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.86rem;line-height:1.55}
-.nature-feedback[data-state="correct"]{border-left:4px solid #078b30}
-.nature-feedback[data-state="retry"]{border-left:4px solid #d97706}
+.nature-feedback[data-state="correct"]{border-left:4px solid var(--green)}
+.nature-feedback[data-state="retry"]{border-left:4px solid var(--amber)}
 .nature-model{background:var(--surface-muted);border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0;color:var(--ink)}
 .nature-model h4{margin:0 0 12px;font-size:.95rem}
 .nature-model label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:650;margin-top:12px}
-.nature-model input[type=range]{width:100%;min-height:44px;accent-color:#075080;margin:0;cursor:pointer}
+.nature-model input[type=range]{width:100%;min-height:44px;accent-color:var(--primary);margin:0;cursor:pointer}
 .nature-model output{color:var(--primary-strong);font-weight:750}
 .nature-model-result{font-size:.88rem;line-height:1.5;margin:8px 0}
 .nature-model small{font-size:.75rem;color:var(--muted);display:block;line-height:1.5}
-.nature-beakers{display:flex;justify-content:center;gap:30px;padding:12px 12px 5px;background:linear-gradient(180deg,#edf7fb,#dcecf1);border-radius:12px}
-.nature-beakers>div{display:grid;justify-items:center;gap:8px}
-.nature-beakers small{color:#253d4b}
-.nature-glass{width:76px;height:94px;position:relative;border:2px solid #7c9faa;border-top:0;border-radius:0 0 14px 14px;overflow:hidden;background:linear-gradient(90deg,#ffffff90,#ffffff10,#ffffff70)}
-.nature-liquid{position:absolute;inset:42% 0 0;background:linear-gradient(#c5ecf5,#8fcfe0b8)}
-.nature-foam{position:absolute;left:0;right:0;bottom:58%;height:33%;background:radial-gradient(circle at 30% 35%,white 0 22%,#b8d9e4 25% 28%,transparent 30%) 0 0/13px 13px;transition:height .3s}
-.nature-residue{position:absolute;bottom:0;left:0;right:0;height:5px;background:#dedcc8;transition:height .3s}
 .nature-ph-scale{height:18px;position:relative;margin:18px 8px 5px;border-radius:20px;background:linear-gradient(90deg,#dc2626,#f59e0b 28%,#65a30d 50%,#0ea5e9 72%,#6d28d9)}
-.nature-ph-scale span{position:absolute;top:-5px;left:42%;height:28px;width:4px;border-radius:3px;background:#0b2447;box-shadow:0 0 0 2px white;transform:translateX(-50%);transition:left .2s}
+.nature-ph-scale span{position:absolute;top:-5px;left:42%;height:28px;width:4px;border-radius:3px;background:var(--primary-strong);box-shadow:0 0 0 2px white;transform:translateX(-50%);transition:left .2s}
 .nature-scale-labels{display:flex;justify-content:space-between;gap:6px;font-size:.72rem;color:var(--muted)}
-.nature-pond{border-radius:12px;overflow:hidden;height:128px;background:#c4e6ed;position:relative}
-.nature-pond-sky{height:36px;background:linear-gradient(165deg,#b4d7f0 45%,#79a16a 46%,#54845b)}
-.nature-pond-water{height:92px;position:relative;background:linear-gradient(#58a8c4,#246f93);transition:background .4s;overflow:hidden}
-.nature-algae{position:absolute;inset:0 0 auto;height:40%;opacity:.38;background:radial-gradient(ellipse at center,#648c24 0 39%,transparent 44%) 0 0/25px 13px;transition:opacity .4s,height .4s}
-.nature-fish{position:absolute;inset:45% 5% auto;display:flex;justify-content:space-around}
-.nature-fish i{width:23px;height:10px;border-radius:55%;background:#d4bb7d;position:relative;transition:opacity .4s}
-.nature-fish i:before{content:"";position:absolute;right:96%;top:0;border-right:8px solid #d4bb7d;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .nature-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.75rem}
 .nature-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:5px}
-.nature-bar i{display:block;height:100%;border-radius:10px;transition:width .3s;background:#719b43}
-.nature-bar .oxygen-bar{background:#2886bc}
+.nature-bar i{display:block;height:100%;border-radius:10px;transition:width .3s;background:var(--green)}
+.nature-bar .oxygen-bar{background:var(--blue)}
 .nature-quest{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin-top:26px}
 .nature-quest h2{font-size:1.25rem;margin:0 0 8px}
 .nature-quest p{margin:0;color:var(--muted);font-size:.9rem}
 .nature-quest .nature-primary{flex-shrink:0;margin:0}
 @media(max-width:700px){.nature-page .nature-hero-grid{grid-template-columns:1fr;gap:18px}.nature-hero-photo img{height:190px}.nature-page .life-nature{padding:18px}.nature-toolbar{padding:14px}.nature-quest{align-items:stretch;flex-direction:column}.nature-bars{grid-template-columns:1fr}.nature-filters button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.nature-model *{transition:none!important}}
+
+/* Photorealistic educational illustrations; all UI colors come from the hub theme. */
+.nature-hero-photo{position:relative;line-height:normal}
+.nature-hero-photo img{height:clamp(200px,25vw,335px)}
+.nature-hero-caption{position:absolute;right:10px;bottom:10px;color:#fff;background:#151a2dc4;padding:5px 9px;border-radius:7px;font-size:.7rem}
+.nature-figure{margin:12px 0 14px;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.nature-figure img{width:100%;height:auto;aspect-ratio:508/337;object-fit:cover;display:block}
+.nature-figure figcaption{font-size:.75rem;line-height:1.45;color:var(--muted);padding:8px 10px}
+.nature-pond-images{position:relative;aspect-ratio:508/337}
+.nature-pond-images img{position:absolute;inset:0;height:100%}
+.nature-pond-images img[hidden]{display:none!important}
+.nature-comparison{display:grid;gap:10px;font-size:.78rem;margin:12px 0}
+.nature-comparison .reference-foam{width:90%;background:var(--blue)}
+.nature-comparison .variable{background:var(--primary)}
+.nature-comparison .nature-residue{background:var(--amber)}
+.nature-model input[type=range]{flex:1 0 100%;min-width:0}
+.nature-model .nature-bars{margin-top:8px}
+.nature-page .life-nature{--life-accent:var(--green)}
+.nature-page .life-nature[data-topics~="water"]{--life-accent:var(--blue)}
+.nature-page .life-nature[data-topics~="soil"]{--life-accent:var(--green)}
+.nature-page .life-nature[data-topics~="air"]{--life-accent:var(--primary)}
+.nature-page .life-nature[data-topics~="war"]{--life-accent:var(--amber)}
+.nature-page .life-direction{color:var(--life-accent)}
+.nature-primary,.nature-filters button[aria-pressed="true"],.nature-check{background:var(--primary);border-color:var(--primary);color:#fff}
+.nature-primary:hover,.nature-check:hover{background:var(--primary-strong);color:#fff}
+html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,html[data-theme="dark"] .nature-filters button[aria-pressed="true"]{color:var(--bg)}
+.nature-page button:focus-visible,.nature-page a:focus-visible,.nature-page input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:700px){.nature-hero-photo img{height:auto;aspect-ratio:16/9}.nature-model{padding:12px}.nature-bars{grid-template-columns:1fr}}

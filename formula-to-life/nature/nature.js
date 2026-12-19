@@ -31,8 +31,8 @@ document.querySelectorAll('[data-model]').forEach(model=>{
   const n=Number(range.value);
   if(model.dataset.model==='hardness'){
    out.textContent=levels[n];
-   model.querySelector('.variable').style.height=[33,24,14,6][n]+'%';
-   model.querySelector('.nature-residue').style.height=[0,5,10,16][n]+'px';
+   model.querySelector('.variable').style.width=[90,66,39,16][n]+'%';
+   model.querySelector('.nature-residue').style.width=[0,25,58,88][n]+'%';
    result.textContent=['Дві проби демонструють подібне піноутворення.','У дослідній пробі піни трохи менше.','Піни значно менше, з’являється більше мильного осаду.','Умовно висока жорсткість: мало піни та помітний мильний осад.'][n];
   } else if(model.dataset.model==='ph'){
    out.textContent=String(n).replace('.',',');
@@ -40,10 +40,7 @@ document.querySelectorAll('[data-model]').forEach(model=>{
    result.textContent=n<7?'Кисле середовище. pH впливає на доступність поживних елементів, але не визначає родючість самостійно.':n===7?'Нейтральне середовище за стандартною умовою шкали pH.':'Лужне середовище. Доступність елементів залежить від властивостей ґрунту й виду рослини.';
   } else {
    out.textContent=['Низьке','Помірне','Підвищене','Надмірне'][n];
-   const water=model.querySelector('.nature-pond-water');
-   water.style.background=['linear-gradient(#70c5df,#246f93)','linear-gradient(#58a8c4,#246f93)','linear-gradient(#88ac56,#497b58)','linear-gradient(#92a849,#536a38)'][n];
-   const algae=model.querySelector('.nature-algae');algae.style.opacity=[.15,.38,.7,.93][n];algae.style.height=[10,24,42,65][n]+'%';
-   model.querySelectorAll('.nature-fish i').forEach((fish,i)=>fish.style.opacity=i<[3,3,2,1][n]?1:.12);
+   model.querySelectorAll('[data-pond-level]').forEach(img=>{img.hidden=Number(img.dataset.pondLevel)!==n;});
    model.querySelector('.algae-bar').style.width=[18,40,72,96][n]+'%';
    model.querySelector('.oxygen-bar').style.width=[95,78,42,15][n]+'%';
    result.textContent=['Відносно невеликий розвиток водоростей.','Помірне надходження поживних речовин.','Накопичення органіки може збільшити споживання кисню при її розкладанні.','Умовний сценарій дефіциту кисню після розкладання великої кількості органічної речовини.'][n];
