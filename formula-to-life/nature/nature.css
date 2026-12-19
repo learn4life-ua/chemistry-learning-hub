@@ -79,3 +79,13 @@
 html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,html[data-theme="dark"] .nature-filters button[aria-pressed="true"]{color:var(--bg)}
 .nature-page button:focus-visible,.nature-page a:focus-visible,.nature-page input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:700px){.nature-hero-photo img{height:auto;aspect-ratio:16/9}.nature-model{padding:12px}.nature-bars{grid-template-columns:1fr}}
+
+/* Keep the wide eutrophication model's picture and controls in one view. */
+@media(min-width:900px){
+.nature-pond-model{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start}
+.nature-pond-model h4{grid-column:1/-1}
+.nature-pond-model .nature-pond{grid-column:1;grid-row:2/6;margin:0}
+.nature-pond-model>label,.nature-pond-model>.nature-bars,.nature-pond-model>.nature-model-result,.nature-pond-model>small{grid-column:2}
+.nature-pond-model>label{margin-top:0}
+.nature-pond-model>.nature-model-result{align-self:start}
+}
