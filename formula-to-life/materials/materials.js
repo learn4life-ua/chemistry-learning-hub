@@ -34,7 +34,7 @@ const n=select.selectedIndex;out.textContent=select.value;
 const img=model.querySelector('.materials-state-photo');
 if(idx===0)setPhoto(img,n,['Екран смартфона та захисне скло','Мідні провідні доріжки плати','Полімерна ізоляція навколо мідного провідника','Мікросхема і напівпровідниковий кристал'][n]);
 else if(idx===1)setPhoto(img,4+n,['Подряпане покриття без помітної іржі','Іржа вздовж подряпини у вологому середовищі з киснем','Вологе подряпане покриття без помітної іржі за обмеженого кисню','Неушкоджене покриття з краплями води'][n]);
-else {const indicator=model.querySelector('.materials-aging');indicator.dataset.aging=String(n);indicator.querySelector('[data-aging-label]').textContent=['Повільніше старіння','Ризик прискореного старіння','Накопичене старіння'][n];}
+else {const indicator=model.querySelector('.materials-battery-visual');indicator.dataset.aging=String(n);indicator.querySelector('[data-aging-condition]').textContent=select.options[n].textContent;indicator.querySelector('[data-aging-label]').textContent=['Повільніше старіння','Ризик прискореного старіння','Накопичене старіння'][n];}
 }
 select.addEventListener('change',render);render();
 });

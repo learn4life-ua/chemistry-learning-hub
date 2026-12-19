@@ -157,3 +157,13 @@ html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,ht
 
 /* Interactive state illustrations, each atlas tile retains native proportions. */
 .nature-state-photo{aspect-ratio:1;width:100%;min-width:0;background-image:url('../assets/interactive-materials-nature.png');background-size:400% 300%;background-repeat:no-repeat;background-color:var(--surface-muted)}
+
+/* The pH illustration itself is the interactive reading, not a static equipment photograph. */
+.nature-ph-visual{--ph-ink:#b84f13;--ph-wash:#fff1df;min-height:205px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 14px;background:var(--surface-muted)}
+.nature-ph-visual[data-ph-kind="neutral"]{--ph-ink:#267338;--ph-wash:#e2f4e5}
+.nature-ph-visual[data-ph-kind="alkaline"]{--ph-ink:#4c42a7;--ph-wash:#eeebff}
+.nature-ph-display{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:10px;border:2px solid var(--ph-ink);background:var(--ph-wash);color:var(--ph-ink);border-radius:12px;font-size:1.15rem;font-weight:700}
+.nature-ph-display strong{font-size:clamp(36px,5vw,60px);line-height:1.1;font-variant-numeric:tabular-nums}
+.nature-ph-kind{font-size:.9rem;font-weight:750;text-align:center}
+.nature-ph-visual .nature-ph-scale{margin:12px 4px 0}
+.nature-ph-visual .nature-scale-labels{gap:4px}

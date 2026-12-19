@@ -39,6 +39,10 @@ document.querySelectorAll('[data-model]').forEach(model=>{
    result.textContent=['Дві проби демонструють подібне піноутворення.','У дослідній пробі піни трохи менше.','Піни значно менше, з’являється більше мильного осаду.','Умовно висока жорсткість: мало піни та помітний мильний осад.'][n];
   } else if(model.dataset.model==='ph'){
    out.textContent=String(n).replace('.',',');
+   const panel=model.querySelector('.nature-ph-visual');
+   panel.dataset.phKind=n<7?'acid':n===7?'neutral':'alkaline';
+   panel.querySelector('[data-ph-value]').textContent=out.textContent;
+   panel.querySelector('[data-ph-label]').textContent=n<7?'Кисле середовище':n===7?'Нейтральне середовище':'Лужне середовище';
    model.querySelector('.nature-ph-scale span').style.left=(n/14*100)+'%';
    result.textContent=n<7?'Кисле середовище. pH впливає на доступність поживних елементів, але не визначає родючість самостійно.':n===7?'Нейтральне середовище за стандартною умовою шкали pH.':'Лужне середовище. Доступність елементів залежить від властивостей ґрунту й виду рослини.';
   } else {
