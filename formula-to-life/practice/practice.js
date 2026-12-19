@@ -117,7 +117,7 @@ document.querySelectorAll('.life-decision').forEach(form=>{
  LifeStudy.shuffle(form);
  const clear=()=>{feedback.hidden=true;feedback.textContent='';feedback.removeAttribute('data-result');};
  form.addEventListener('change',()=>{clear();completed.delete(scenario);updateProgress()});
- form.addEventListener('reset',()=>{clear();completed.delete(scenario);queueMicrotask(updateProgress)});
+ form.addEventListener('reset',()=>{clear();completed.delete(scenario);LifeStudy.save('practice',completed);queueMicrotask(updateProgress)});
  form.addEventListener('submit',event=>{
   event.preventDefault();const selected=form.querySelector('input:checked');if(!selected){form.reportValidity();return;}
   const item=cases[scenario];if(!item)return;
