@@ -1,0 +1,190 @@
+/* Local styles for Everyday Chemistry; shared header/footer/theme remain unchanged. */
+.everyday-page .everyday-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:center}
+.everyday-hero-photo{overflow:hidden;border-radius:20px;line-height:0;box-shadow:var(--shadow-soft);background:var(--surface);border:1px solid var(--line)}
+.everyday-hero-photo img{width:100%;height:clamp(180px,22vw,300px);object-fit:cover;display:block}
+.everyday-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;margin-top:20px;border-radius:12px;background:var(--primary);color:white;font-weight:700;text-decoration:none;font-size:.9rem}
+.everyday-primary:hover{background:var(--primary-strong);color:white}
+.everyday-toolbar{margin-top:25px;scroll-margin-top:90px;padding:18px 20px;border:1px solid var(--line);background:var(--surface);border-radius:18px}
+.everyday-filters{display:flex;flex-wrap:wrap;gap:9px}
+.everyday-filters button,.everyday-check,#everyday-reset{min-height:44px;padding:10px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-size:.86rem;font-weight:650;cursor:pointer}
+.everyday-filters button[aria-pressed="true"],.everyday-check{background:var(--primary);color:#fff;border-color:var(--primary)}
+.everyday-check:hover{background:var(--primary-strong)}
+.everyday-progress{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:.82rem}
+#everyday-reset[hidden],.everyday-feedback[hidden],.everyday-page .life-card[hidden]{display:none!important}
+.everyday-page .life-everyday-cases{gap:22px;margin-top:22px}
+.everyday-page .life-everyday{padding:24px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow-soft)}
+.everyday-page .life-card::before{height:3px;background:var(--life-accent)}
+.everyday-page .life-card:hover{transform:none}
+.everyday-page .life-card-meta{margin-bottom:12px}
+.everyday-page .life-card h3{font-size:clamp(1.18rem,1.6vw,1.45rem);line-height:1.3}
+.everyday-page .life-concepts{color:var(--ink);background:var(--surface-muted);border-radius:8px;padding:8px 10px;line-height:1.5;font-size:.8rem}
+.everyday-page .life-situation,.everyday-page .life-question,.everyday-page .life-detail-body{font-size:.93rem}
+.everyday-page .life-question{margin:14px 0}
+.everyday-quiz{margin:16px 0 14px;padding:16px 0 0;border-top:1px solid var(--line)}
+.everyday-quiz fieldset{border:0;padding:0;margin:0;min-width:0}
+.everyday-quiz legend{font-weight:750;color:var(--ink);font-size:.98rem;margin-bottom:8px}
+.everyday-task{font-size:.9rem;line-height:1.5;margin:0 0 10px}
+.everyday-option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin:7px 0;font-size:.88rem;cursor:pointer;line-height:1.45;overflow-wrap:anywhere}
+.everyday-option:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.everyday-option input{margin:3px 0 0;flex-shrink:0;accent-color:var(--primary);width:18px;height:18px}
+.everyday-check{margin-top:8px}
+.everyday-feedback{margin-top:12px;border-radius:10px;padding:12px;background:var(--surface-muted);border:1px solid var(--line);font-size:.86rem;line-height:1.55}
+.everyday-feedback[data-state="correct"]{border-left:4px solid var(--green)}
+.everyday-feedback[data-state="retry"]{border-left:4px solid var(--amber)}
+.everyday-model{background:var(--surface-muted);border:1px solid var(--line);border-radius:14px;padding:15px;margin:16px 0;color:var(--ink)}
+.everyday-model h4{margin:0 0 12px;font-size:.95rem}
+.everyday-model label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:650;margin-top:12px}
+.everyday-model input[type=range]{width:100%;min-height:44px;accent-color:var(--primary);margin:0;cursor:pointer}
+.everyday-model output{color:var(--primary-strong);font-weight:750}
+.everyday-model-result{font-size:.88rem;line-height:1.5;margin:8px 0}
+.everyday-model small{font-size:.75rem;color:var(--muted);display:block;line-height:1.5}
+.everyday-ph-scale{height:18px;position:relative;margin:18px 8px 5px;border-radius:20px;background:linear-gradient(90deg,#dc2626,#f59e0b 28%,#65a30d 50%,#0ea5e9 72%,#6d28d9)}
+.everyday-ph-scale span{position:absolute;top:-5px;left:42%;height:28px;width:4px;border-radius:3px;background:var(--primary-strong);box-shadow:0 0 0 2px white;transform:translateX(-50%);transition:left .2s}
+.everyday-scale-labels{display:flex;justify-content:space-between;gap:6px;font-size:.72rem;color:var(--muted)}
+.everyday-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.75rem}
+.everyday-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:5px}
+.everyday-bar i{display:block;height:100%;border-radius:10px;transition:width .3s;background:var(--green)}
+.everyday-bar .oxygen-bar{background:var(--blue)}
+.everyday-quest{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin-top:26px}
+.everyday-quest h2{font-size:1.25rem;margin:0 0 8px}
+.everyday-quest p{margin:0;color:var(--muted);font-size:.9rem}
+.everyday-quest .everyday-primary{flex-shrink:0;margin:0}
+@media(max-width:700px){.everyday-page .everyday-hero-grid{grid-template-columns:1fr;gap:18px}.everyday-hero-photo img{height:190px}.everyday-page .life-everyday{padding:18px}.everyday-toolbar{padding:14px}.everyday-quest{align-items:stretch;flex-direction:column}.everyday-bars{grid-template-columns:1fr}.everyday-filters button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.everyday-model *{transition:none!important}}
+
+/* Photorealistic educational illustrations; all UI colors come from the hub theme. */
+.everyday-hero-photo{position:relative;line-height:normal}
+.everyday-hero-photo img{height:clamp(200px,25vw,335px)}
+.everyday-hero-caption{position:absolute;right:10px;bottom:10px;color:#fff;background:#151a2dc4;padding:5px 9px;border-radius:7px;font-size:.7rem}
+.everyday-figure{margin:12px 0 14px;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.everyday-figure img{width:100%;height:auto;aspect-ratio:508/337;object-fit:cover;display:block}
+.everyday-figure figcaption{font-size:.75rem;line-height:1.45;color:var(--muted);padding:8px 10px}
+.everyday-pond-images{position:relative;aspect-ratio:508/337}
+.everyday-pond-images img{position:absolute;inset:0;height:100%}
+.everyday-pond-images img[hidden]{display:none!important}
+.everyday-comparison{display:grid;gap:10px;font-size:.78rem;margin:12px 0}
+.everyday-comparison .reference-foam{width:90%;background:var(--blue)}
+.everyday-comparison .variable{background:var(--primary)}
+.everyday-comparison .everyday-residue{background:var(--amber)}
+.everyday-model input[type=range]{flex:1 0 100%;min-width:0}
+.everyday-model .everyday-bars{margin-top:8px}
+.everyday-page .life-everyday{--life-accent:var(--green)}
+.everyday-page .life-everyday[data-topics~="water"]{--life-accent:var(--blue)}
+.everyday-page .life-everyday[data-topics~="soil"]{--life-accent:var(--green)}
+.everyday-page .life-everyday[data-topics~="air"]{--life-accent:var(--primary)}
+.everyday-page .life-everyday[data-topics~="war"]{--life-accent:var(--amber)}
+.everyday-page .life-direction{color:var(--life-accent)}
+.everyday-primary,.everyday-filters button[aria-pressed="true"],.everyday-check{background:var(--primary);border-color:var(--primary);color:#fff}
+.everyday-primary:hover,.everyday-check:hover{background:var(--primary-strong);color:#fff}
+html[data-theme="dark"] .everyday-primary,html[data-theme="dark"] .everyday-check,html[data-theme="dark"] .everyday-filters button[aria-pressed="true"]{color:var(--bg)}
+.everyday-page button:focus-visible,.everyday-page a:focus-visible,.everyday-page input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:700px){.everyday-hero-photo img{height:auto;aspect-ratio:16/9}.everyday-model{padding:12px}.everyday-bars{grid-template-columns:1fr}}
+
+/* Keep the wide eutrophication model's picture and controls in one view. */
+@media(min-width:900px){
+.everyday-pond-model{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start}
+.everyday-pond-model h4{grid-column:1/-1}
+.everyday-pond-model .everyday-pond{grid-column:1;grid-row:2/6;margin:0}
+.everyday-pond-model>label,.everyday-pond-model>.everyday-bars,.everyday-pond-model>.everyday-model-result,.everyday-pond-model>small{grid-column:2}
+.everyday-pond-model>label{margin-top:0}
+.everyday-pond-model>.everyday-model-result{align-self:start}
+}
+
+/* Open models and compact, keyboard-accessible case accordions. */
+.everyday-page .life-everyday-cases{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.everyday-case-group[hidden]{display:none!important}
+.everyday-group-heading{margin:0 0 15px}
+.everyday-group-heading h2{font-size:clamp(1.3rem,2vw,1.65rem);margin:0 0 5px;letter-spacing:-.02em}
+.everyday-group-heading p{margin:0;color:var(--muted);font-size:.9rem}
+.everyday-accordion-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.everyday-page .life-card.everyday-accordion-card{padding:0;border-radius:16px;min-width:0}
+.everyday-case-accordion>summary{display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;gap:18px;padding:19px 24px;cursor:pointer;list-style:none}
+.everyday-case-accordion>summary::-webkit-details-marker{display:none}
+.everyday-case-accordion>summary::marker{content:""}
+.everyday-case-accordion>summary:hover{background:var(--surface-muted)}
+.everyday-case-accordion>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-4px;border-radius:14px}
+.everyday-accordion-copy{min-width:0;display:grid;gap:6px}
+.everyday-page .everyday-accordion-copy .life-card-meta{margin:0;justify-content:flex-start;gap:12px}
+.everyday-accordion-title{font-size:clamp(1.04rem,1.5vw,1.25rem);font-weight:720;line-height:1.35;color:var(--ink)}
+.everyday-accordion-intro{font-size:.88rem;color:var(--muted);line-height:1.5}
+.everyday-accordion-toggle{position:relative;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--primary-soft);color:var(--primary-strong)}
+.everyday-accordion-toggle::before,.everyday-accordion-toggle::after{content:"";position:absolute;width:13px;height:2px;border-radius:2px;background:currentColor}
+.everyday-accordion-toggle::after{transform:rotate(90deg)}
+.everyday-case-accordion[open]>summary .everyday-accordion-toggle::after{transform:rotate(0deg)}
+.everyday-case-accordion[open]>summary{border-bottom:1px solid var(--line)}
+.everyday-accordion-body{padding:20px 24px;max-width:100%}
+.everyday-accordion-body>.everyday-figure{max-width:640px;margin:0 0 16px}
+.everyday-accordion-body>.life-concepts{margin-top:0}
+@media(max-width:700px){.everyday-page .life-everyday-cases{gap:26px}.everyday-case-accordion>summary{padding:16px;gap:10px;grid-template-columns:minmax(0,1fr) 32px}.everyday-accordion-toggle{width:32px;height:32px}.everyday-accordion-body{padding:16px}}
+
+/* Consistent, gap-free study cards: one model per row with its task beside it. */
+.everyday-page .everyday-model-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.everyday-page .everyday-model-card{grid-column:auto}
+.everyday-study-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.everyday-study-layout .everyday-model{margin:0;min-width:0}
+.everyday-study-task{min-width:0}
+.everyday-study-task>.everyday-quiz{margin:0 0 12px;padding:0;border-top:0}
+.everyday-study-task>.life-question:first-child{margin:0 0 14px}
+.everyday-study-task>.life-question:last-child{margin-bottom:0}
+.everyday-model-controls{min-width:0;display:flow-root}
+.everyday-model-controls>label:first-child{margin-top:0}
+.everyday-model-controls>.everyday-model-result{overflow-wrap:anywhere}
+.everyday-study-layout .everyday-pond-model{display:block}
+.everyday-study-layout .everyday-pond-model .everyday-pond{margin:12px 0 14px}
+.everyday-accordion-body.everyday-accordion-illustrated{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.everyday-accordion-illustrated>.everyday-figure{max-width:none;margin:0}
+.everyday-accordion-task{min-width:0}
+.everyday-accordion-task>.life-concepts{margin-top:0}
+.everyday-page .life-card-meta{font-size:.78rem}
+@media(min-width:760px){
+.everyday-study-layout .everyday-model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+.everyday-study-layout .everyday-model>h4{grid-column:1/-1;margin:0}
+.everyday-study-layout .everyday-model>.everyday-figure,.everyday-study-layout .everyday-pond-model .everyday-pond{grid-column:1;grid-row:2;margin:0}
+.everyday-study-layout .everyday-model-controls{grid-column:2;grid-row:2}
+.everyday-accordion-body.everyday-accordion-illustrated{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px}
+}
+@media(min-width:1120px){
+.everyday-study-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px}
+.everyday-study-task{padding:12px 0 0}
+.everyday-study-layout .everyday-model{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+}
+@media(max-width:759px){.everyday-study-layout .everyday-model{display:block}.everyday-study-layout .everyday-pond-model .everyday-pond{margin:12px 0 14px}}
+
+/* Explanations span the whole illustrated accordion below its two columns. */
+.everyday-accordion-explanation{grid-column:1/-1;min-width:0}
+.everyday-accordion-explanation>.life-question:last-child{margin-bottom:0}
+.everyday-accordion-illustrated>.everyday-accordion-task>.everyday-quiz{margin-bottom:0}
+
+.everyday-page .life-everyday{--life-accent:var(--primary)}
+.everyday-page .life-everyday[data-topics~="home"]{--life-accent:var(--blue)}
+.everyday-page .life-everyday[data-topics~="food"]{--life-accent:var(--green)}
+.everyday-page .life-everyday[data-topics~="care"]{--life-accent:var(--primary)}
+.everyday-page .life-everyday[data-topics~="safety"]{--life-accent:var(--amber)}
+.everyday-photo{background-image:url('images/everyday-cases.png');background-size:400% 300%;background-repeat:no-repeat;aspect-ratio:508/337;min-width:0}
+.everyday-hero-photo.everyday-photo{height:clamp(200px,25vw,335px);aspect-ratio:auto}
+.tile-0{background-position:0% 0%}
+.tile-1{background-position:33.333333333333336% 0%}
+.tile-2{background-position:66.66666666666667% 0%}
+.tile-3{background-position:100% 0%}
+.tile-4{background-position:0% 50%}
+.tile-5{background-position:33.333333333333336% 50%}
+.tile-6{background-position:66.66666666666667% 50%}
+.tile-7{background-position:100% 50%}
+.tile-8{background-position:0% 100%}
+.tile-9{background-position:33.333333333333336% 100%}
+.tile-10{background-position:66.66666666666667% 100%}
+.everyday-model select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;max-width:100%}
+.everyday-model label:has(select){display:grid;gap:8px}
+.everyday-model-result{min-height:3em}
+.everyday-apple-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;font-size:.76rem;text-align:center}
+.everyday-apple-pair>div{display:grid;justify-items:center;gap:6px}
+.everyday-apple-sample{width:min(100%,76px);aspect-ratio:1;border-radius:50%;border:3px solid #be7b43;background:#f7e9b5;box-shadow:inset 0 0 0 3px #eee0aa;transition:background-color .3s}
+.everyday-page [hidden]{display:none!important}
+.everyday-source-note{margin:20px 0 0;color:var(--muted);font-size:.84rem}
+@media(max-width:700px){.everyday-hero-photo.everyday-photo{height:auto;aspect-ratio:16/9}}
+
+/* Keep the generated contact sheet tiles at their native proportions, crop rather than stretch. */
+.everyday-photo{position:relative;overflow:hidden;background-image:none}
+.everyday-photo::before{content:"";position:absolute;left:0;right:0;top:50%;aspect-ratio:384/341;transform:translateY(-50%);background-image:url('images/everyday-cases.png');background-size:400% 300%;background-position:inherit;background-repeat:no-repeat}
+.everyday-photo{background-color:var(--surface-muted)}
+.everyday-hero-photo{min-width:0}

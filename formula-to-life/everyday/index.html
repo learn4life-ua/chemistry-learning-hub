@@ -18,8 +18,9 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
+<link rel="stylesheet" href="everyday.css?v=1">
 </head>
-<body class="life-page">
+<body class="life-page everyday-page">
   <header class="site-header">
     <div class="shell life-header-inner">
       <a class="brand" href="../../" aria-label="Chemistry Learning Hub - на головну">
@@ -35,13 +36,11 @@
 
   <main>
     <section class="page-hero life-hero life-topic-hero">
-      <div class="shell">
-
-
+      <div class="shell"><div class="everyday-hero-grid"><div>
         <p class="eyebrow life-eyebrow">Від формули до життя</p>
         <h1>Людина і побут</h1>
         <p class="life-lead">Чому жир не змивається просто водою? Звідки береться накип? Як працює антиперспірант і чому яблуко темніє? Тут знайомі побутові явища пояснює хімія.</p>
-      <nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Від формули до життя</a></li><li><span aria-current="page">Людина і побут</span></li></ol></nav>
+      <a class="everyday-primary" href="#everyday-cases">Обрати кейс</a></div><div class="everyday-hero-photo everyday-photo tile-0" role="img" aria-label="Кухонна поверхня з побутовими матеріалами"></div></div><nav class="hub-breadcrumbs" aria-label="Навігаційні крихти"><ol><li><a href="../../">Головна</a></li><li><a href="../">Від формули до життя</a></li><li><span aria-current="page">Людина і побут</span></li></ol></nav>
 </div>
     </section>
 
@@ -52,13 +51,7 @@
           <p>Спостерігай знайому ситуацію → знаходь хімічне пояснення → перевіряй висновок за надійним джерелом.</p>
         </div>
 
-        <div class="life-grid life-nature-cases">
-          <article class="life-card life-everyday" aria-labelledby="oilTitle">
-            <div class="life-card-meta"><span class="life-direction">Миття</span><span>Знайома ситуація</span></div>
-            <h3 id="oilTitle">Чому мийний засіб допомагає змити жир?</h3>
-            <p class="life-situation">Вода майже не змиває олію з тарілки, але після додавання мийного засобу очищення стає значно легшим.</p>
-            <p class="life-concepts">Поверхнево-активні речовини (ПАР) • Міцели • Емульсії</p>
-            <details class="life-details">
+<div class="everyday-toolbar" id="everyday-cases"><nav class="everyday-filters" aria-label="Фільтр кейсів"><button type="button" data-filter="all" aria-pressed="true">Усі кейси</button><button type="button" data-filter="home" aria-pressed="false">Побут</button><button type="button" data-filter="food" aria-pressed="false">Харчування</button><button type="button" data-filter="care" aria-pressed="false">Догляд</button><button type="button" data-filter="health" aria-pressed="false">Здоров’я</button><button type="button" data-filter="safety" aria-pressed="false">Безпека</button></nav><div class="everyday-progress"><span id="everyday-count" aria-live="polite">10 кейсів</span><span id="everyday-completed" aria-live="polite">Виконано 0 із 10</span><button type="button" id="everyday-reset" hidden>Скинути відповіді</button></div></div><div class="life-everyday-cases"><section class="everyday-case-group" aria-labelledby="everyday-models-title"><div class="everyday-group-heading"><h2 id="everyday-models-title">Інтерактивні дослідження</h2><p>Змінюй умови та порівнюй результати моделей.</p></div><div class="life-grid everyday-model-grid"><article class="life-card life-everyday everyday-model-card" aria-labelledby="oilTitle" data-topics="home"><div class="life-card-meta"><span class="life-direction">Миття</span><span>Знайома ситуація</span></div><h3 id="oilTitle">Чому мийний засіб допомагає змити жир?</h3><p class="life-situation">Вода майже не змиває олію з тарілки, але після додавання мийного засобу очищення стає значно легшим.</p><p class="life-concepts">Поверхнево-активні речовини (ПАР) • Міцели • Емульсії</p><div class="everyday-study-layout"><div class="everyday-model" data-everyday-model="0"><h4>Модель емульгування</h4><div class="everyday-figure everyday-photo tile-1" role="img" aria-label="Олія та вода: розділені фази й емульсія"></div><div class="everyday-model-controls"><label>Умови змішування<select aria-label="Умови змішування"><option value="0">Вода + олія, без струшування</option><option value="1">Вода + олія, після струшування</option><option value="2">Вода + олія + ПАР, після змішування</option></select></label><div class="everyday-comparison"><div><span>Стійкість розподілу олії</span><div class="everyday-bar"><i></i></div></div></div><p class="everyday-model-result" aria-live="polite"></p><small>Якісна навчальна модель, не результат вимірювання.</small></div></div><div class="everyday-study-task"><form class="everyday-quiz" data-correct="0" data-case="oilTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Що відбувається з жиром під дією мийного засобу?</p><label class="everyday-option"><input type="radio" name="answer-oilTitle" value="0" required><span>Він розподіляється у воді на дрібні краплі</span></label><label class="everyday-option"><input type="radio" name="answer-oilTitle" value="1" required><span>Він повністю перетворюється на воду</span></label><label class="everyday-option"><input type="radio" name="answer-oilTitle" value="2" required><span>Він стає металом</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">ПАР сприяють утворенню й стабілізації дрібних крапель жиру у водному середовищі.</template></fieldset></form></div></div><details class="life-details">
               <summary>Хімічне пояснення</summary>
               <div class="life-detail-body">
                 <p>Молекули поверхнево-активних речовин мають частину, що добре взаємодіє з водою, і частину, що взаємодіє з неполярними речовинами, зокрема жирами. У воді такі молекули можуть самоорганізовуватися в агрегати, зокрема міцели.</p>
@@ -66,189 +59,82 @@
                 <p><strong>Висновок:</strong> жир не «перетворюється» на воду - мийний засіб допомагає перенести його у водну фазу у вигляді дрібно розподілених частинок.</p>
                 <a class="life-source" href="https://pubs.acs.org/doi/10.1021/acs.jpcb.1c00893" target="_blank" rel="noopener noreferrer">Джерело: American Chemical Society, surfactants and micelles ↗</a>
               </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому просте струшування води з олією не дає такого самого стійкого ефекту?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="scaleTitle">
-            <div class="life-card-meta"><span class="life-direction">Вода</span><span>Чайник і бойлер</span></div>
-            <h3 id="scaleTitle">Звідки береться накип у чайнику?</h3>
-            <p class="life-situation">Навіть прозора вода після багаторазового нагрівання може залишати світлий твердий наліт на нагрівальній поверхні.</p>
-            <p class="life-concepts">Ca²⁺ • Mg²⁺ • CaCO₃ • Жорсткість води</p>
-            <details class="life-details">
-              <summary>Що відбувається</summary>
-              <div class="life-detail-body">
-                <p>Жорсткість води пов’язана насамперед із розчиненими сполуками кальцію та магнію. Під час нагрівання жорсткої води може утворюватися твердий карбонат кальцію CaCO₃, який осідає на поверхнях.</p>
-                <p>Такий наліт називають накипом. Він може зменшувати ефективність нагрівання та накопичуватися в обладнанні й трубах.</p>
-                <a class="life-source" href="https://www.usgs.gov/water-science-school/science/hardness-water" target="_blank" rel="noopener noreferrer">Джерело: U.S. Geological Survey, Hardness of Water ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому прозорість води не дає змоги передбачити, скільки накипу вона утворить?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="vinegarScaleTitle">
-            <div class="life-card-meta"><span class="life-direction">Кислоти в побуті</span><span>Реакція з карбонатами</span></div>
-            <h3 id="vinegarScaleTitle">Чому кислота допомагає прибрати накип?</h3>
-            <p class="life-situation">Мінеральний наліт у чайнику або кавоварці важко відмити просто водою, але слабкі кислоти можуть допомагати його розчиняти.</p>
-            <p class="life-concepts">Кислота • Карбонати • Розчинення</p>
-            <details class="life-details">
-              <summary>Хімічне пояснення</summary>
-              <div class="life-detail-body">
-                <p>Карбонатний накип реагує з кислотами. Під час реакції тверді карбонатні відкладення переходять у форми, які легше видаляються водою; для карбонатів при дії кислоти також утворюється CO₂.</p>
-                <p>Геологічна служба США (USGS) наводить оцет як приклад кислого засобу, що допомагає розчиняти мінеральні відкладення у побутовому обладнанні.</p>
-                <p><strong>Важливо:</strong> спосіб очищення має відповідати інструкції до конкретного приладу й матеріалу поверхні.</p>
-                <a class="life-source" href="https://www.usgs.gov/water-science-school/science/hardness-water" target="_blank" rel="noopener noreferrer">Джерело: U.S. Geological Survey, Hardness of Water ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому засіб, який добре працює проти мінерального нальоту, не обов’язково підходить для будь-якої поверхні?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="bleachTitle">
-            <div class="life-card-meta"><span class="life-direction">Безпека</span><span class="life-local-badge">Не змішувати</span></div>
-            <h3 id="bleachTitle">Чому побутові засоби не можна змішувати «для сильнішого ефекту»?</h3>
-            <p class="life-situation">Іноді здається логічним поєднати два очищувальні засоби. Але суміш може бути небезпечнішою за кожен продукт окремо.</p>
-            <p class="life-concepts">NaOCl • Реакційна здатність • Токсичні пари</p>
-            <details class="life-details">
-              <summary>Що потрібно знати</summary>
-              <div class="life-detail-body">
-                <p>Побутовий хлорний відбілювач зазвичай містить гіпохлорит натрію. Центри з контролю та профілактики захворювань США (CDC) попереджають: відбілювач не можна змішувати з аміаком або іншими очищувальними засобами, оскільки це може утворювати небезпечні для вдихання пари.</p>
-                <p>Так само важливо читати етикетку, дотримуватися інструкції виробника та забезпечувати вентиляцію під час використання таких засобів.</p>
-                <a class="life-source" href="https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html" target="_blank" rel="noopener noreferrer">Джерело: Центри з контролю та профілактики захворювань США (CDC) · очищення та дезінфекція відбілювачем ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому в побутовій хімії правило «більше реагентів = краще» не працює?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="antiperspirantTitle">
-            <div class="life-card-meta"><span class="life-direction">Догляд</span><span>Дезодорант ≠ антиперспірант</span></div>
-            <h3 id="antiperspirantTitle">Чим антиперспірант відрізняється від дезодоранту?</h3>
-            <p class="life-situation">Два схожі засоби можуть мати різне призначення: один працює переважно із запахом, інший - зі зменшенням потовиділення.</p>
-            <p class="life-concepts">Солі Al • Потові протоки • Запах</p>
-            <details class="life-details">
-              <summary>Як це працює</summary>
-              <div class="life-detail-body">
-                <p>За даними Американської академії дерматології, дезодоранти спрямовані на контроль запаху, а антиперспіранти зменшують потовиділення. У багатьох антиперспірантах активними компонентами є солі алюмінію.</p>
-                <p>Вони тимчасово зменшують вихід поту через потові протоки. Саме тому напис на етикетці й склад важливіші за зовнішню схожість двох продуктів.</p>
-                <a class="life-source" href="https://www.aad.org/public/diseases/a-z/hyperhidrosis-self-care" target="_blank" rel="noopener noreferrer">Джерело: American Academy of Dermatology ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому засіб, який маскує запах, не обов’язково зменшує кількість поту?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="preservativesTitle">
-            <div class="life-card-meta"><span class="life-direction">Косметика</span><span>Функція інгредієнта</span></div>
-            <h3 id="preservativesTitle">Навіщо косметиці консерванти?</h3>
-            <p class="life-situation">Крем або шампунь може містити воду, органічні речовини й зберігатися після відкриття тижнями або місяцями. Як запобігають росту мікроорганізмів?</p>
-            <p class="life-concepts">Консерванти • Бактерії • Пліснява • Стабільність</p>
-            <details class="life-details">
-              <summary>Навіщо вони потрібні</summary>
-              <div class="life-detail-body">
-                <p>Консерванти використовують у деяких косметичних продуктах, щоб обмежувати розвиток бактерій і плісняви та захищати сам продукт і користувача.</p>
-                <p>Наприклад, парабени - одна з груп речовин, які застосовують як консерванти. Оцінювати інгредієнт потрібно за його функцією, кількістю та даними про безпечність, а не лише за складністю назви.</p>
-                <a class="life-source" href="https://www.fda.gov/cosmetics/productsingredients/ingredients/ucm128042.htm" target="_blank" rel="noopener noreferrer">Джерело: Управління з контролю за продуктами й ліками США (FDA) · парабени в косметиці ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому косметичний засіб без належного захисту від мікроорганізмів теж може бути проблемою?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="appleTitle">
-            <div class="life-card-meta"><span class="life-direction">Їжа</span><span>Окиснення</span></div>
-            <h3 id="appleTitle">Чому розрізане яблуко темніє?</h3>
-            <p class="life-situation">Щойно розрізане яблуко світле, але через деякий час поверхня стає коричнюватою.</p>
-            <p class="life-concepts">O₂ • Ферменти • Окиснення</p>
-            <details class="life-details">
-              <summary>Що запускає зміну кольору</summary>
-              <div class="life-detail-body">
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому просте струшування води з олією не дає такого самого стійкого ефекту?</p></article>
+<article class="life-card life-everyday everyday-model-card" aria-labelledby="appleTitle" data-topics="food"><div class="life-card-meta"><span class="life-direction">Їжа</span><span>Окиснення</span></div><h3 id="appleTitle">Чому яблуко темніє і як уповільнити цей процес?</h3><p class="life-situation">Розрізане яблуко з часом темніє. Скибка, змочена лимонним соком, часто змінює колір повільніше.</p><p class="life-concepts">O₂ • Ферменти • Окиснення • pH</p><div class="everyday-study-layout"><div class="everyday-model" data-everyday-model="1"><h4>Модель ферментативного потемніння</h4><div class="everyday-figure everyday-photo tile-2" role="img" aria-label="Скибки яблука з різним ступенем потемніння та лимон"></div><div class="everyday-model-controls"><label>Час після розрізання <output>Умовно: початок</output><input type="range" min="0" max="3" value="0" step="1" aria-label="Умовний час після розрізання"></label><div class="everyday-apple-pair"><div><span class="everyday-apple-sample" data-sample="untreated"></span><span>Без обробки</span></div><div><span class="everyday-apple-sample" data-sample="lemon"></span><span>З лимонним соком</span></div></div><p class="everyday-model-result" aria-live="polite"></p><small>Якісна навчальна модель, не результат вимірювання.</small></div></div><div class="everyday-study-task"><form class="everyday-quiz" data-correct="1" data-case="appleTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Чому скибка з лимонним соком може темніти повільніше?</p><label class="everyday-option"><input type="radio" name="answer-appleTitle" value="0" required><span>Сік повністю усуває кисень</span></label><label class="everyday-option"><input type="radio" name="answer-appleTitle" value="1" required><span>Кислотність впливає на ферментативне окиснення</span></label><label class="everyday-option"><input type="radio" name="answer-appleTitle" value="2" required><span>Лимонний сік перетворює яблуко на іншу речовину</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Кисле середовище може уповільнювати ферментативне потемніння; також свою роль можуть відігравати антиоксиданти.</template></fieldset></form></div></div><details class="life-details"><summary>Хімічне пояснення</summary><div class="life-detail-body">
                 <p>Після пошкодження тканини внутрішні компоненти яблука контактують із киснем повітря. За участю ферментів запускаються реакції окиснення, внаслідок яких утворюються темні забарвлені продукти.</p>
                 <p><strong>Висновок:</strong> потемніння - це не просто «висихання», а наслідок хімічних перетворень після контакту з киснем.</p>
                 <a class="life-source" href="https://www.acs.org/education/whatischemistry/adventures-in-chemistry/science-abc/apples-with-appeal.html" target="_blank" rel="noopener noreferrer">Джерело: American Chemical Society, A is for Apple ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому ці реакції починаються значно швидше після розрізання плоду?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="lemonTitle">
-            <div class="life-card-meta"><span class="life-direction">Їжа</span><span>Кислотність</span></div>
-            <h3 id="lemonTitle">Чому лимонний сік уповільнює потемніння яблука?</h3>
-            <p class="life-situation">Якщо змочити частину яблучної скибки лимонним соком, вона часто темніє повільніше за необроблену частину.</p>
-            <p class="life-concepts">pH • Кислоти • Ферментативне потемніння</p>
-            <details class="life-details">
-              <summary>Хімічне пояснення</summary>
-              <div class="life-detail-body">
+              
                 <p>Американське хімічне товариство (ACS) пояснює, що кислота в лимонному соку заважає перебігу реакцій, які спричиняють потемніння розрізаного яблука. Зміна кислотності середовища впливає на активність ферментативних процесів.</p>
                 <p>Тому один і той самий шматочок фрукта може змінювати колір з різною швидкістю залежно від умов на його поверхні.</p>
                 <a class="life-source" href="https://www.acs.org/education/celebrating-chemistry-editions/2021-ncw/slowing-apple-browning.html" target="_blank" rel="noopener noreferrer">Джерело: American Chemical Society, Slowing Apple Browning ↗</a>
-              </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> які ще умови, крім кислотності, можуть впливати на швидкість потемніння?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="bakingTitle">
-            <div class="life-card-meta"><span class="life-direction">Кулінарія</span><span>Газ усередині тіста</span></div>
-            <h3 id="bakingTitle">Чому сода або розпушувач піднімають тісто?</h3>
-            <p class="life-situation">Під час випікання тісто збільшується в об’ємі й набуває пористої структури.</p>
-            <p class="life-concepts">NaHCO₃ • Кислота • CO₂</p>
-            <details class="life-details">
+              </div></details><p class="life-question"><strong>Поміркуй:</strong> чому ці реакції починаються значно швидше після розрізання плоду?</p><p class="life-question"><strong>Поміркуй:</strong> які ще умови, крім кислотності, можуть впливати на швидкість потемніння?</p></article>
+<article class="life-card life-everyday everyday-model-card" aria-labelledby="bakingTitle" data-topics="food"><div class="life-card-meta"><span class="life-direction">Кулінарія</span><span>Газ усередині тіста</span></div><h3 id="bakingTitle">Чому сода або розпушувач піднімають тісто?</h3><p class="life-situation">Під час випікання тісто збільшується в об’ємі й набуває пористої структури.</p><p class="life-concepts">NaHCO₃ • Кислота • CO₂</p><div class="everyday-study-layout"><div class="everyday-model" data-everyday-model="2"><h4>Модель утворення газу</h4><div class="everyday-figure everyday-photo tile-3" role="img" aria-label="Тісто з бульбашками газу"></div><div class="everyday-model-controls"><label>Компоненти тіста<select aria-label="Компоненти тіста"><option value="0">Сода + вода (без кислого компонента, до нагрівання)</option><option value="1">Сода + кислий компонент</option><option value="2">Розпушувач + волога</option></select></label><div class="everyday-comparison"><div><span>Умовне виділення CO₂</span><div class="everyday-bar"><i></i></div></div></div><p class="everyday-model-result" aria-live="polite"></p><small>Якісна навчальна модель, не результат вимірювання.</small></div></div><div class="everyday-study-task"><form class="everyday-quiz" data-correct="2" data-case="bakingTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Який газ допомагає сформувати пористу структуру тіста при використанні соди з кислотою?</p><label class="everyday-option"><input type="radio" name="answer-bakingTitle" value="0" required><span>Кисень</span></label><label class="everyday-option"><input type="radio" name="answer-bakingTitle" value="1" required><span>Азот</span></label><label class="everyday-option"><input type="radio" name="answer-bakingTitle" value="2" required><span>Вуглекислий газ</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Під час взаємодії гідрогенкарбонату натрію з кислотою виділяється CO₂.</template></fieldset></form></div></div><details class="life-details">
               <summary>Де беруться бульбашки</summary>
               <div class="life-detail-body">
                 <p>Гідрогенкарбонат натрію може утворювати CO₂ під час реакції з кислотою. Розпушувач зазвичай містить гідрогенкарбонат натрію разом із кислотними компонентами, тому джерело газу вже закладене в суміш.</p>
                 <p>Бульбашки CO₂ розширюють пори в тісті, а під час випікання структура закріплюється.</p>
                 <a class="life-source" href="https://www.acs.org/education/resources/k-8/inquiryinaction/fifth-grade/chapter-3/baking-soda-vs-baking-powder.html" target="_blank" rel="noopener noreferrer">Джерело: American Chemical Society, Baking Soda vs. Baking Powder ↗</a>
               </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому сода й розпушувач - не повністю взаємозамінні інгредієнти?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="sunscreenTitle">
-            <div class="life-card-meta"><span class="life-direction">Сонцезахист</span><span class="life-local-badge">США • 2026</span></div>
-            <h3 id="sunscreenTitle">Як сонцезахисний засіб працює з ультрафіолетом?</h3>
-            <p class="life-situation">На етикетці сонцезахисного засобу можна побачити різні активні інгредієнти, але всі вони мають спільне завдання - зменшити вплив шкідливого ультрафіолетового випромінювання на шкіру.</p>
-            <p class="life-concepts">Ультрафіолетове випромінювання (УФ) • Активні інгредієнти • ZnO • TiO₂</p>
-            <details class="life-details">
-              <summary>Що є активним компонентом</summary>
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому сода й розпушувач - не повністю взаємозамінні інгредієнти?</p></article></div></section>
+<section class="everyday-case-group" aria-labelledby="everyday-life-title"><div class="everyday-group-heading"><h2 id="everyday-life-title">Хімія повсякденного життя</h2><p>Досліджуй хімічні властивості знайомих речей.</p></div><div class="everyday-accordion-list"><article class="life-card life-everyday everyday-accordion-card" aria-labelledby="scaleTitle" data-topics="home"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Вода</span><span>Чайник і бойлер</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="scaleTitle">Звідки береться накип і чому кислота його розчиняє?</span><span class="everyday-accordion-intro">Після нагрівання прозорої води на чайнику може залишатися мінеральний наліт. Вода його змиває погано, а деякі кислоти допомагають розчиняти.</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-4" role="img" aria-label="Мінеральні відкладення в чайнику"></div><div class="everyday-accordion-task"><p class="life-concepts">Ca²⁺ • Mg²⁺ • CaCO₃ • Кислоти • CO₂</p><form class="everyday-quiz" data-correct="0" data-case="scaleTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Яка сполука є типовим компонентом карбонатного накипу?</p><label class="everyday-option"><input type="radio" name="answer-scaleTitle" value="0" required><span>CaCO₃</span></label><label class="everyday-option"><input type="radio" name="answer-scaleTitle" value="1" required><span>NaCl</span></label><label class="everyday-option"><input type="radio" name="answer-scaleTitle" value="2" required><span>O₂</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Під час нагрівання води з тимчасовою жорсткістю може осаджуватися карбонат кальцію.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details"><summary>Хімічне пояснення</summary><div class="life-detail-body">
+                <p>Жорсткість води пов’язана насамперед із розчиненими сполуками кальцію та магнію. Під час нагрівання жорсткої води може утворюватися твердий карбонат кальцію CaCO₃, який осідає на поверхнях.</p>
+                <p>Такий наліт називають накипом. Він може зменшувати ефективність нагрівання та накопичуватися в обладнанні й трубах.</p>
+                <a class="life-source" href="https://www.usgs.gov/water-science-school/science/hardness-water" target="_blank" rel="noopener noreferrer">Джерело: U.S. Geological Survey, Hardness of Water ↗</a>
+              
+                <p>Карбонатний накип реагує з кислотами. Під час реакції тверді карбонатні відкладення переходять у форми, які легше видаляються водою; для карбонатів при дії кислоти також утворюється CO₂.</p>
+                <p>Геологічна служба США (USGS) наводить оцет як приклад кислого засобу, що допомагає розчиняти мінеральні відкладення у побутовому обладнанні.</p>
+                <p><strong>Важливо:</strong> спосіб очищення має відповідати інструкції до конкретного приладу й матеріалу поверхні.</p>
+                
+              </div></details><p class="life-question"><strong>Поміркуй:</strong> чому прозорість води не дає змоги передбачити, скільки накипу вона утворить?</p><p class="life-question"><strong>Поміркуй:</strong> чому засіб, який добре працює проти мінерального нальоту, не обов’язково підходить для будь-якої поверхні?</p></div></div></details></article>
+<article class="life-card life-everyday everyday-accordion-card" aria-labelledby="antiperspirantTitle" data-topics="care"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Догляд</span><span>Дезодорант ≠ антиперспірант</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="antiperspirantTitle">Чим антиперспірант відрізняється від дезодоранту?</span><span class="everyday-accordion-intro">Два схожі засоби можуть мати різне призначення: один працює переважно із запахом, інший - зі зменшенням потовиділення.</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-5" role="img" aria-label="Засоби для контролю запаху та потовиділення"></div><div class="everyday-accordion-task"><p class="life-concepts">Солі Al • Потові протоки • Запах</p><form class="everyday-quiz" data-correct="1" data-case="antiperspirantTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Чим відрізняється основне призначення антиперспіранту?</p><label class="everyday-option"><input type="radio" name="answer-antiperspirantTitle" value="0" required><span>Він лише надає аромат</span></label><label class="everyday-option"><input type="radio" name="answer-antiperspirantTitle" value="1" required><span>Він зменшує потовиділення</span></label><label class="everyday-option"><input type="radio" name="answer-antiperspirantTitle" value="2" required><span>Він змінює колір шкіри</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Дезодорант переважно спрямований на контроль запаху, а антиперспірант - на зменшення потовиділення.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details">
+              <summary>Як це працює</summary>
               <div class="life-detail-body">
-                <p>Управління з контролю за продуктами й ліками США (FDA) відносить до активних інгредієнтів сонцезахисних засобів речовини, які забезпечують захист від ультрафіолетового випромінювання. Серед них є, зокрема, оксид цинку ZnO та діоксид титану TiO₂, а також органічні УФ-фільтри.</p>
-                <p>У 2026 році FDA також додало bemotrizinol до переліку дозволених активних інгредієнтів у відповідній монографії США, що показує: склад сонцезахисних засобів продовжує бути предметом сучасної наукової й регуляторної оцінки.</p>
-                <a class="life-source" href="https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fdas-regulatory-actions-over-counter-sunscreen" target="_blank" rel="noopener noreferrer">Джерело: Управління з контролю за продуктами й ліками США (FDA) · регулювання сонцезахисних засобів, 2026 ↗</a>
+                <p>За даними Американської академії дерматології, дезодоранти спрямовані на контроль запаху, а антиперспіранти зменшують потовиділення. У багатьох антиперспірантах активними компонентами є солі алюмінію.</p>
+                <p>Вони тимчасово зменшують вихід поту через потові протоки. Саме тому напис на етикетці й склад важливіші за зовнішню схожість двох продуктів.</p>
+                <a class="life-source" href="https://www.aad.org/public/diseases/a-z/hyperhidrosis-self-care" target="_blank" rel="noopener noreferrer">Джерело: American Academy of Dermatology ↗</a>
               </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому для оцінювання сонцезахисного засобу важливо дивитися на активні інгредієнти й маркування, а не лише на текст реклами?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="medicineTitle">
-            <div class="life-card-meta"><span class="life-direction">Ліки</span><span>Форма має значення</span></div>
-            <h3 id="medicineTitle">Чому таблетку з модифікованим вивільненням не можна оцінювати як звичайну?</h3>
-            <p class="life-situation">Дві таблетки можуть містити ту саму діючу речовину, але мати різну оболонку або конструкцію та різний режим вивільнення.</p>
-            <p class="life-concepts">Лікарська форма • Покриття • Вивільнення</p>
-            <details class="life-details">
-              <summary>Що змінює форма</summary>
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому засіб, який маскує запах, не обов’язково зменшує кількість поту?</p></div></div></details></article>
+<article class="life-card life-everyday everyday-accordion-card" aria-labelledby="preservativesTitle" data-topics="care"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Косметика</span><span>Функція інгредієнта</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="preservativesTitle">Навіщо косметиці консерванти?</span><span class="everyday-accordion-intro">Крем або шампунь може містити воду, органічні речовини й зберігатися після відкриття тижнями або місяцями. Як запобігають росту мікроорганізмів?</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-6" role="img" aria-label="Косметичний крем і лабораторні зразки"></div><div class="everyday-accordion-task"><p class="life-concepts">Консерванти • Бактерії • Пліснява • Стабільність</p><form class="everyday-quiz" data-correct="2" data-case="preservativesTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Навіщо до деяких косметичних засобів додають консерванти?</p><label class="everyday-option"><input type="radio" name="answer-preservativesTitle" value="0" required><span>Щоб збільшити ріст бактерій</span></label><label class="everyday-option"><input type="radio" name="answer-preservativesTitle" value="1" required><span>Щоб надати будь-якому крему пінистості</span></label><label class="everyday-option"><input type="radio" name="answer-preservativesTitle" value="2" required><span>Щоб обмежити розвиток мікроорганізмів</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Консерванти допомагають захищати продукт від мікробного псування.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details">
+              <summary>Навіщо вони потрібні</summary>
               <div class="life-detail-body">
-                <p>Управління з контролю за продуктами й ліками США (FDA) розрізняє багато лікарських форм, зокрема звичайні та форми з відстроченим або подовженим вивільненням. Для деяких препаратів подрібнення, розжовування або поділ таблетки може порушити передбачений режим вивільнення.</p>
-                <p><strong>Практичний висновок:</strong> поводження з конкретним препаратом визначає його офіційна інструкція. Не можна переносити правила однієї таблетки на іншу лише через схожий вигляд.</p>
-                <a class="life-source" href="https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms" target="_blank" rel="noopener noreferrer">Джерело: Управління з контролю за продуктами й ліками США (FDA) · лікарські форми ↗</a>
+                <p>Консерванти використовують у деяких косметичних продуктах, щоб обмежувати розвиток бактерій і плісняви та захищати сам продукт і користувача.</p>
+                <p>Наприклад, парабени - одна з груп речовин, які застосовують як консерванти. Оцінювати інгредієнт потрібно за його функцією, кількістю та даними про безпечність, а не лише за складністю назви.</p>
+                <a class="life-source" href="https://www.fda.gov/cosmetics/productsingredients/ingredients/ucm128042.htm" target="_blank" rel="noopener noreferrer">Джерело: Управління з контролю за продуктами й ліками США (FDA) · парабени в косметиці ↗</a>
               </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому хімічний склад діючої речовини - лише частина інформації про готовий лікарський засіб?</p>
-          </article>
-
-          <article class="life-card life-everyday" aria-labelledby="perfumeTitle">
-            <div class="life-card-meta"><span class="life-direction">Запахи</span><span>Леткість</span></div>
-            <h3 id="perfumeTitle">Чому аромат парфумів змінюється з часом?</h3>
-            <p class="life-situation">Запах одразу після нанесення може відрізнятися від того, який залишається через годину.</p>
-            <p class="life-concepts">Леткість • Випаровування • Суміш речовин</p>
-            <details class="life-details">
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому косметичний засіб без належного захисту від мікроорганізмів теж може бути проблемою?</p></div></div></details></article>
+<article class="life-card life-everyday everyday-accordion-card" aria-labelledby="perfumeTitle" data-topics="care"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Запахи</span><span>Леткість</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="perfumeTitle">Чому аромат парфумів змінюється з часом?</span><span class="everyday-accordion-intro">Запах одразу після нанесення може відрізнятися від того, який залишається через годину.</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-7" role="img" aria-label="Парфумерна композиція"></div><div class="everyday-accordion-task"><p class="life-concepts">Леткість • Випаровування • Суміш речовин</p><form class="everyday-quiz" data-correct="0" data-case="perfumeTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Чому запах парфумів з часом змінюється?</p><label class="everyday-option"><input type="radio" name="answer-perfumeTitle" value="0" required><span>Компоненти мають різну леткість і швидкість випаровування</span></label><label class="everyday-option"><input type="radio" name="answer-perfumeTitle" value="1" required><span>Усі компоненти випаровуються одночасно</span></label><label class="everyday-option"><input type="radio" name="answer-perfumeTitle" value="2" required><span>Запах залежить тільки від кольору флакона</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Різна леткість компонентів суміші впливає на те, які аромати відчуваються раніше або пізніше.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details">
               <summary>Чому аромат «розкривається»</summary>
               <div class="life-detail-body">
                 <p>Парфумерні композиції містять багато летких речовин із різною швидкістю випаровування. Більш леткі компоненти відчуваються раніше й швидше зникають, а менш леткі можуть залишатися довше.</p>
                 <p>Саме тому в парфумерії говорять про верхні, середні та базові ноти: це не окремі «шари» у флаконі, а різна динаміка випаровування й сприйняття компонентів суміші.</p>
                 <a class="life-source" href="https://www.ncbi.nlm.nih.gov/books/NBK92802/" target="_blank" rel="noopener noreferrer">Джерело: Електронна бібліотека Національного центру біотехнологічної інформації США (NCBI) · парфуми ↗</a>
               </div>
-            </details>
-            <p class="life-question"><strong>Поміркуй:</strong> чому найпомітніший запах у перші хвилини не обов’язково буде домінувати пізніше?</p>
-          </article>
-        </div>
-
-        <aside class="life-next">
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому найпомітніший запах у перші хвилини не обов’язково буде домінувати пізніше?</p></div></div></details></article></div></section>
+<section class="everyday-case-group" aria-labelledby="everyday-safety-title"><div class="everyday-group-heading"><h2 id="everyday-safety-title">Хімія, здоров’я та безпека</h2><p>Аналізуй призначення засобів та інформацію на етикетці.</p></div><div class="everyday-accordion-list"><article class="life-card life-everyday everyday-accordion-card" aria-labelledby="bleachTitle" data-topics="home safety"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Безпека</span><span class="life-local-badge">Не змішувати</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="bleachTitle">Чому побутові засоби не можна змішувати «для сильнішого ефекту»?</span><span class="everyday-accordion-intro">Іноді здається логічним поєднати два очищувальні засоби. Але суміш може бути небезпечнішою за кожен продукт окремо.</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-8" role="img" aria-label="Окремо розміщені закриті побутові засоби"></div><div class="everyday-accordion-task"><p class="life-concepts">NaOCl • Реакційна здатність • Токсичні пари</p><form class="everyday-quiz" data-correct="1" data-case="bleachTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Як безпечно поводитися з різними побутовими засобами?</p><label class="everyday-option"><input type="radio" name="answer-bleachTitle" value="0" required><span>Змішувати, якщо запах здається слабким</span></label><label class="everyday-option"><input type="radio" name="answer-bleachTitle" value="1" required><span>Користуватися окремо згідно з етикеткою та інструкцією</span></label><label class="everyday-option"><input type="radio" name="answer-bleachTitle" value="2" required><span>Поєднувати всі засоби для сильнішої дії</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Не змішуй побутові засоби. Дотримуйся інструкції виробника; суміші можуть утворювати небезпечні пари.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details">
+              <summary>Що потрібно знати</summary>
+              <div class="life-detail-body">
+                <p>Побутовий хлорний відбілювач зазвичай містить гіпохлорит натрію. Центри з контролю та профілактики захворювань США (CDC) попереджають: відбілювач не можна змішувати з аміаком або іншими очищувальними засобами, оскільки це може утворювати небезпечні для вдихання пари.</p>
+                <p>Так само важливо читати етикетку, дотримуватися інструкції виробника та забезпечувати вентиляцію під час використання таких засобів.</p>
+                <a class="life-source" href="https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html" target="_blank" rel="noopener noreferrer">Джерело: Центри з контролю та профілактики захворювань США (CDC) · очищення та дезінфекція відбілювачем ↗</a>
+              </div>
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому в побутовій хімії правило «більше реагентів = краще» не працює?</p></div></div></details></article>
+<article class="life-card life-everyday everyday-accordion-card" aria-labelledby="sunscreenTitle" data-topics="care health"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Сонцезахист</span><span class="life-local-badge">США • 2026</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="sunscreenTitle">Як сонцезахисний засіб працює з ультрафіолетом?</span><span class="everyday-accordion-intro">На етикетці сонцезахисного засобу можна побачити різні активні інгредієнти, але всі вони мають спільне завдання - зменшити вплив шкідливого ультрафіолетового випромінювання на шкіру.</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-9" role="img" aria-label="Сонцезахисний засіб"></div><div class="everyday-accordion-task"><p class="life-concepts">Ультрафіолетове випромінювання (УФ) • Активні інгредієнти • ZnO • TiO₂</p><form class="everyday-quiz" data-correct="2" data-case="sunscreenTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Що є спільним призначенням активних УФ-фільтрів?</p><label class="everyday-option"><input type="radio" name="answer-sunscreenTitle" value="0" required><span>Надавати крему аромат</span></label><label class="everyday-option"><input type="radio" name="answer-sunscreenTitle" value="1" required><span>Збільшувати вплив ультрафіолету</span></label><label class="everyday-option"><input type="radio" name="answer-sunscreenTitle" value="2" required><span>Зменшувати вплив ультрафіолетового випромінювання на шкіру</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">УФ-фільтри зменшують вплив ультрафіолетового випромінювання.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details">
+              <summary>Що є активним компонентом</summary>
+              <div class="life-detail-body">
+                <p>Управління з контролю за продуктами й ліками США (FDA) відносить до активних інгредієнтів сонцезахисних засобів речовини, які забезпечують захист від ультрафіолетового випромінювання. Серед них є, зокрема, оксид цинку ZnO та діоксид титану TiO₂, а також органічні УФ-фільтри.</p>
+                <p>У 2026 році FDA також додало bemotrizinol до переліку дозволених активних інгредієнтів у відповідній монографії США, що показує: склад сонцезахисних засобів продовжує бути предметом сучасної наукової й регуляторної оцінки.</p>
+                <a class="life-source" href="https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fdas-regulatory-actions-over-counter-sunscreen" target="_blank" rel="noopener noreferrer">Джерело: Управління з контролю за продуктами й ліками США (FDA) · регулювання сонцезахисних засобів, 2026 ↗</a>
+              </div>
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому для оцінювання сонцезахисного засобу важливо дивитися на активні інгредієнти й маркування, а не лише на текст реклами?</p></div></div></details></article>
+<article class="life-card life-everyday everyday-accordion-card" aria-labelledby="medicineTitle" data-topics="health safety"><details class="everyday-case-accordion"><summary><span class="everyday-accordion-copy"><span class="life-card-meta"><span class="life-direction">Ліки</span><span>Форма має значення</span></span><span class="everyday-accordion-title" role="heading" aria-level="3" id="medicineTitle">Чому таблетку з модифікованим вивільненням не можна оцінювати як звичайну?</span><span class="everyday-accordion-intro">Дві таблетки можуть містити ту саму діючу речовину, але мати різну оболонку або конструкцію та різний режим вивільнення.</span></span><span class="everyday-accordion-toggle" aria-hidden="true"></span></summary><div class="everyday-accordion-body everyday-accordion-illustrated"><div class="everyday-figure everyday-photo tile-10" role="img" aria-label="Таблетки в блістері"></div><div class="everyday-accordion-task"><p class="life-concepts">Лікарська форма • Покриття • Вивільнення</p><form class="everyday-quiz" data-correct="0" data-case="medicineTitle"><fieldset><legend>Перевір себе</legend><p class="everyday-task">Що потрібно перевірити перед зміною способу приймання таблетки?</p><label class="everyday-option"><input type="radio" name="answer-medicineTitle" value="0" required><span>Офіційну інструкцію до конкретного препарату</span></label><label class="everyday-option"><input type="radio" name="answer-medicineTitle" value="1" required><span>Тільки колір оболонки</span></label><label class="everyday-option"><input type="radio" name="answer-medicineTitle" value="2" required><span>Тільки розмір таблетки</span></label><button type="submit" class="everyday-check">Перевірити</button><div class="everyday-feedback" aria-live="polite" hidden></div><template class="everyday-explanation">Лікарська форма впливає на вивільнення діючої речовини; поводження з препаратом визначає його інструкція.</template></fieldset></form></div><div class="everyday-accordion-explanation"><details class="life-details">
+              <summary>Що змінює форма</summary>
+              <div class="life-detail-body">
+                <p>Управління з контролю за продуктами й ліками США (FDA) розрізняє багато лікарських форм, зокрема звичайні та форми з відстроченим або подовженим вивільненням. Для деяких препаратів подрібнення, розжовування або поділ таблетки може порушити передбачений режим вивільнення.</p>
+                <p><strong>Практичний висновок:</strong> поводження з конкретним препаратом визначає його офіційна інструкція. Не можна переносити правила однієї таблетки на іншу лише через схожий вигляд.</p>
+                <a class="life-source" href="https://www.fda.gov/industry/structured-product-labeling-resources/dosage-forms" target="_blank" rel="noopener noreferrer">Джерело: Управління з контролю за продуктами й ліками США (FDA) · лікарські форми ↗</a>
+              </div>
+            </details><p class="life-question"><strong>Поміркуй:</strong> чому хімічний склад діючої речовини - лише частина інформації про готовий лікарський засіб?</p></div></div></details></article></div></section></div>        <aside class="life-next">
           <h2>Етикетка - теж джерело хімічної інформації</h2>
           <p>У побуті важливо відрізняти склад, функцію інгредієнта, спосіб застосування та попередження з безпеки. Складна назва речовини сама по собі не означає ні користь, ні небезпеку - висновок залежить від властивостей речовини, її кількості, форми та умов використання.</p>
         </aside>
@@ -259,11 +145,13 @@
           <a href="../everyday/" aria-current="page">Людина і побут</a>
           <a href="../practice/">Практичні кейси</a>
         </nav>
+<p class="life-hero-note">Візуальні матеріали створено за допомогою штучного інтелекту спеціально для Chemistry Learning Hub. Ілюстрації є навчальними, а не документальними фотографіями.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
   <script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script src="everyday.js?v=1" defer></script>
 </body>
 </html>
