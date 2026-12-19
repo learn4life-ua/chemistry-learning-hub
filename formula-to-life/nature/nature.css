@@ -116,3 +116,36 @@ html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,ht
 .nature-accordion-body>.nature-figure{max-width:640px;margin:0 0 16px}
 .nature-accordion-body>.life-concepts{margin-top:0}
 @media(max-width:700px){.nature-page .life-nature-cases{gap:26px}.nature-case-accordion>summary{padding:16px;gap:10px;grid-template-columns:minmax(0,1fr) 32px}.nature-accordion-toggle{width:32px;height:32px}.nature-accordion-body{padding:16px}}
+
+/* Consistent, gap-free study cards: one model per row with its task beside it. */
+.nature-page .nature-model-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.nature-page .nature-model-card{grid-column:auto}
+.nature-study-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.nature-study-layout .nature-model{margin:0;min-width:0}
+.nature-study-task{min-width:0}
+.nature-study-task>.nature-quiz{margin:0 0 12px;padding:0;border-top:0}
+.nature-study-task>.life-question:first-child{margin:0 0 14px}
+.nature-study-task>.life-question:last-child{margin-bottom:0}
+.nature-model-controls{min-width:0;display:flow-root}
+.nature-model-controls>label:first-child{margin-top:0}
+.nature-model-controls>.nature-model-result{overflow-wrap:anywhere}
+.nature-study-layout .nature-pond-model{display:block}
+.nature-study-layout .nature-pond-model .nature-pond{margin:12px 0 14px}
+.nature-accordion-body.nature-accordion-illustrated{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.nature-accordion-illustrated>.nature-figure{max-width:none;margin:0}
+.nature-accordion-task{min-width:0}
+.nature-accordion-task>.life-concepts{margin-top:0}
+.nature-page .life-card-meta{font-size:.78rem}
+@media(min-width:760px){
+.nature-study-layout .nature-model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+.nature-study-layout .nature-model>h4{grid-column:1/-1;margin:0}
+.nature-study-layout .nature-model>.nature-figure,.nature-study-layout .nature-pond-model .nature-pond{grid-column:1;grid-row:2;margin:0}
+.nature-study-layout .nature-model-controls{grid-column:2;grid-row:2}
+.nature-accordion-body.nature-accordion-illustrated{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px}
+}
+@media(min-width:1120px){
+.nature-study-layout{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px}
+.nature-study-task{padding:12px 0 0}
+.nature-study-layout .nature-model{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+}
+@media(max-width:759px){.nature-study-layout .nature-model{display:block}.nature-study-layout .nature-pond-model .nature-pond{margin:12px 0 14px}}
