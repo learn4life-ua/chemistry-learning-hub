@@ -149,3 +149,8 @@ html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,ht
 .nature-study-layout .nature-model{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 }
 @media(max-width:759px){.nature-study-layout .nature-model{display:block}.nature-study-layout .nature-pond-model .nature-pond{margin:12px 0 14px}}
+
+/* Explanations span the whole illustrated accordion below its two columns. */
+.nature-accordion-explanation{grid-column:1/-1;min-width:0}
+.nature-accordion-explanation>.life-question:last-child{margin-bottom:0}
+.nature-accordion-illustrated>.nature-accordion-task>.nature-quiz{margin-bottom:0}
