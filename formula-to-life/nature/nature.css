@@ -89,3 +89,30 @@ html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,ht
 .nature-pond-model>label{margin-top:0}
 .nature-pond-model>.nature-model-result{align-self:start}
 }
+
+/* Open models and compact, keyboard-accessible case accordions. */
+.nature-page .life-nature-cases{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.nature-case-group[hidden]{display:none!important}
+.nature-group-heading{margin:0 0 15px}
+.nature-group-heading h2{font-size:clamp(1.3rem,2vw,1.65rem);margin:0 0 5px;letter-spacing:-.02em}
+.nature-group-heading p{margin:0;color:var(--muted);font-size:.9rem}
+.nature-accordion-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.nature-page .life-card.nature-accordion-card{padding:0;border-radius:16px;min-width:0}
+.nature-case-accordion>summary{display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;gap:18px;padding:19px 24px;cursor:pointer;list-style:none}
+.nature-case-accordion>summary::-webkit-details-marker{display:none}
+.nature-case-accordion>summary::marker{content:""}
+.nature-case-accordion>summary:hover{background:var(--surface-muted)}
+.nature-case-accordion>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-4px;border-radius:14px}
+.nature-accordion-copy{min-width:0;display:grid;gap:6px}
+.nature-page .nature-accordion-copy .life-card-meta{margin:0;justify-content:flex-start;gap:12px}
+.nature-accordion-title{font-size:clamp(1.04rem,1.5vw,1.25rem);font-weight:720;line-height:1.35;color:var(--ink)}
+.nature-accordion-intro{font-size:.88rem;color:var(--muted);line-height:1.5}
+.nature-accordion-toggle{position:relative;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--primary-soft);color:var(--primary-strong)}
+.nature-accordion-toggle::before,.nature-accordion-toggle::after{content:"";position:absolute;width:13px;height:2px;border-radius:2px;background:currentColor}
+.nature-accordion-toggle::after{transform:rotate(90deg)}
+.nature-case-accordion[open]>summary .nature-accordion-toggle::after{transform:rotate(0deg)}
+.nature-case-accordion[open]>summary{border-bottom:1px solid var(--line)}
+.nature-accordion-body{padding:20px 24px;max-width:100%}
+.nature-accordion-body>.nature-figure{max-width:640px;margin:0 0 16px}
+.nature-accordion-body>.life-concepts{margin-top:0}
+@media(max-width:700px){.nature-page .life-nature-cases{gap:26px}.nature-case-accordion>summary{padding:16px;gap:10px;grid-template-columns:minmax(0,1fr) 32px}.nature-accordion-toggle{width:32px;height:32px}.nature-accordion-body{padding:16px}}

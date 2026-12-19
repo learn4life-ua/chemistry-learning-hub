@@ -1,13 +1,14 @@
 (() => {
 'use strict';
-const cards=[...document.querySelectorAll('.life-nature-cases > article')];
+const cards=[...document.querySelectorAll('.life-nature-cases article.life-card')];
+const groups=[...document.querySelectorAll('.nature-case-group')];
 const filters=[...document.querySelectorAll('[data-filter]')];
 const completed=new Set();
 const count=document.getElementById('nature-count');
 const progress=document.getElementById('nature-completed');
 const reset=document.getElementById('nature-reset');
 function updateProgress(){progress.textContent='Виконано '+completed.size+' із '+cards.length;reset.hidden=completed.size===0&&!document.querySelector('.nature-quiz input:checked');}
-filters.forEach(btn=>btn.addEventListener('click',()=>{const tag=btn.dataset.filter;filters.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));let visible=0;cards.forEach(card=>{const show=tag==='all'||card.dataset.topics.split(' ').includes(tag);card.hidden=!show;if(show)visible++;});count.textContent='Показано '+visible+' із '+cards.length+' кейсів';}));
+filters.forEach(btn=>btn.addEventListener('click',()=>{const tag=btn.dataset.filter;filters.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));let visible=0;cards.forEach(card=>{const show=tag==='all'||card.dataset.topics.split(' ').includes(tag);card.hidden=!show;if(show)visible++;});groups.forEach(group=>{group.hidden=!group.querySelector('article.life-card:not([hidden])');});count.textContent='Показано '+visible+' із '+cards.length+' кейсів';}));
 document.querySelectorAll('.nature-quiz').forEach(form=>{
  const output=form.querySelector('.nature-feedback');
  form.addEventListener('change',()=>{output.hidden=true;updateProgress();});
