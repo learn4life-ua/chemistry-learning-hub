@@ -188,3 +188,5 @@ html[data-theme="dark"] .everyday-primary,html[data-theme="dark"] .everyday-chec
 .everyday-photo::before{content:"";position:absolute;left:0;right:0;top:50%;aspect-ratio:384/341;transform:translateY(-50%);background-image:url('images/everyday-cases.png');background-size:400% 300%;background-position:inherit;background-repeat:no-repeat}
 .everyday-photo{background-color:var(--surface-muted)}
 .everyday-hero-photo{min-width:0}
+
+@media(min-width:701px){.everyday-hero-photo.everyday-photo{height:calc(clamp(200px,25vw,335px) + 2px)}}
