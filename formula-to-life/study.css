@@ -1,0 +1,22 @@
+
+/* Shared study aids, using the hub's established color tokens. */
+.life-study-storage{margin:0 0 14px;color:var(--muted);font-size:.78rem;line-height:1.5}
+.life-study-note{box-sizing:border-box;width:100%;min-width:0;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-muted);color:var(--ink)}
+.life-study-note label{display:grid;gap:4px;font-weight:750;font-size:.91rem;line-height:1.45}
+.life-study-note label span{font-weight:500;font-size:.85rem;color:var(--ink)}
+.life-study-note textarea{display:block;box-sizing:border-box;resize:vertical;width:100%;min-width:0;min-height:66px;margin:9px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:.88rem;padding:9px 10px;line-height:1.45}
+.life-study-note textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.life-study-note textarea::placeholder{color:var(--muted)}
+.life-study-link{margin:12px 0 0;font-size:.89rem;line-height:1.5}
+.life-study-link a{display:inline-block;color:var(--primary-strong);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.life-study-equation{box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--surface-muted);padding:12px;margin:12px 0;min-width:0}
+.life-study-equation h4{font-size:.88rem;margin:0 0 8px;color:var(--ink)}
+.life-study-equation .life-study-formula{font-size:1rem;line-height:1.75;font-weight:750;margin:0 0 8px;color:var(--primary-strong);overflow-wrap:anywhere}
+.life-study-equation p{margin:0 0 8px}
+.life-study-complete{font-size:.72rem;font-weight:750;color:var(--primary-strong)}
+.life-study-complete[hidden]{display:none!important}
+.life-study-overview{font-size:.82rem;color:var(--muted);font-weight:650}
+.life-card [id]{scroll-margin-top:100px}
+@media(max-width:600px){.life-study-note{padding:11px}.life-study-note textarea{font-size:16px}.life-study-equation .life-study-formula{font-size:.91rem}}
+
+.life-study-workbench{display:flex;flex-direction:column;gap:12px;min-width:0}.life-study-workbench>.life-study-note{margin:0}

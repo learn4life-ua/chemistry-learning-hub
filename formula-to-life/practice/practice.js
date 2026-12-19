@@ -99,8 +99,9 @@
   };
 
 
-const cards=[...document.querySelectorAll('.life-practice-cases article.life-card')],groups=[...document.querySelectorAll('.practice-case-group')],filters=[...document.querySelectorAll('[data-filter]')],completed=new Set(),count=document.getElementById('practice-count'),progress=document.getElementById('practice-completed'),reset=document.getElementById('practice-reset');
+const cards=[...document.querySelectorAll('.life-practice-cases article.life-card')],groups=[...document.querySelectorAll('.practice-case-group')],filters=[...document.querySelectorAll('[data-filter]')],completed=LifeStudy.restore('practice',cards.map(c=>c.dataset.case)),count=document.getElementById('practice-count'),progress=document.getElementById('practice-completed'),reset=document.getElementById('practice-reset');
 function updateProgress(){
+ LifeStudy.save('practice',completed);
  progress.textContent='Виконано '+completed.size+' із '+cards.length;
  reset.hidden=completed.size===0&&!document.querySelector('.life-decision input:checked');
  cards.forEach(card=>{card.querySelector('.practice-case-status').hidden=!completed.has(card.dataset.case)});
@@ -113,8 +114,9 @@ filters.forEach(btn=>btn.addEventListener('click',()=>{
 }));
 document.querySelectorAll('.life-decision').forEach(form=>{
  const feedback=form.querySelector('.life-feedback'),scenario=form.dataset.scenario;
+ LifeStudy.shuffle(form);
  const clear=()=>{feedback.hidden=true;feedback.textContent='';feedback.removeAttribute('data-result');};
- form.addEventListener('change',()=>{clear();updateProgress()});
+ form.addEventListener('change',()=>{clear();completed.delete(scenario);updateProgress()});
  form.addEventListener('reset',()=>{clear();completed.delete(scenario);queueMicrotask(updateProgress)});
  form.addEventListener('submit',event=>{
   event.preventDefault();const selected=form.querySelector('input:checked');if(!selected){form.reportValidity();return;}

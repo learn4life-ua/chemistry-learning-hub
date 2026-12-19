@@ -3,23 +3,24 @@
 const cards=[...document.querySelectorAll('.life-everyday-cases article.life-card')];
 const groups=[...document.querySelectorAll('.everyday-case-group')];
 const filters=[...document.querySelectorAll('[data-filter]')];
-const completed=new Set();
+const completed=LifeStudy.restore('everyday',cards.map(c=>c.querySelector('form').dataset.case));
 const count=document.getElementById('everyday-count');
 const progress=document.getElementById('everyday-completed');
 const reset=document.getElementById('everyday-reset');
-function updateProgress(){progress.textContent='Виконано '+completed.size+' із '+cards.length;reset.hidden=completed.size===0&&!document.querySelector('.everyday-quiz input:checked');}
+function updateProgress(){LifeStudy.save('everyday',completed);LifeStudy.mark(cards,completed);progress.textContent='Виконано '+completed.size+' із '+cards.length;reset.hidden=completed.size===0&&!document.querySelector('.everyday-quiz input:checked');}
 filters.forEach(btn=>btn.addEventListener('click',()=>{const tag=btn.dataset.filter;filters.forEach(item=>item.setAttribute('aria-pressed',String(item===btn)));let visible=0;cards.forEach(card=>{const show=tag==='all'||card.dataset.topics.split(' ').includes(tag);card.hidden=!show;if(show)visible++;});groups.forEach(group=>{group.hidden=!group.querySelector('article.life-card:not([hidden])');});count.textContent='Показано '+visible+' із '+cards.length+' кейсів';}));
 document.querySelectorAll('.everyday-quiz').forEach(form=>{
  const output=form.querySelector('.everyday-feedback');
- form.addEventListener('change',()=>{output.hidden=true;updateProgress();});
+ LifeStudy.shuffle(form);
+ form.addEventListener('change',()=>{output.hidden=true;completed.delete(form.dataset.case);updateProgress();});
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const chosen=form.querySelector('input:checked');
   if(!chosen)return;
   const correct=chosen.value===form.dataset.correct;
-  if(correct)completed.add(form.dataset.case);
+  if(correct)completed.add(form.dataset.case);else completed.delete(form.dataset.case);
   output.dataset.state=correct?'correct':'retry';
-  output.textContent=correct?'Правильно. '+form.querySelector('template').content.textContent:'Поки що ні. Перечитай ситуацію та спробуй інший варіант.';
+  output.textContent=correct?'Правильно. '+form.querySelector('template').content.textContent:'Ще не зовсім. '+(chosen.dataset.hint||'Перечитай хімічне пояснення.')+' Спробуй ще раз.';
   output.hidden=false;
   updateProgress();
  });
