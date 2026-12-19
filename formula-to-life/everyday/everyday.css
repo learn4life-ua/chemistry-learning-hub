@@ -190,3 +190,6 @@ html[data-theme="dark"] .everyday-primary,html[data-theme="dark"] .everyday-chec
 .everyday-hero-photo{min-width:0}
 
 @media(min-width:701px){.everyday-hero-photo.everyday-photo{height:calc(clamp(200px,25vw,335px) + 2px)}}
+
+/* Interactive state illustrations, each atlas tile retains native proportions. */
+.everyday-state-photo{aspect-ratio:1;width:100%;min-width:0;background-image:url('../assets/interactive-everyday.png');background-size:400% 300%;background-repeat:no-repeat;background-color:var(--surface-muted)}

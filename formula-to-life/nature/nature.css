@@ -154,3 +154,6 @@ html[data-theme="dark"] .nature-primary,html[data-theme="dark"] .nature-check,ht
 .nature-accordion-explanation{grid-column:1/-1;min-width:0}
 .nature-accordion-explanation>.life-question:last-child{margin-bottom:0}
 .nature-accordion-illustrated>.nature-accordion-task>.nature-quiz{margin-bottom:0}
+
+/* Interactive state illustrations, each atlas tile retains native proportions. */
+.nature-state-photo{aspect-ratio:1;width:100%;min-width:0;background-image:url('../assets/interactive-materials-nature.png');background-size:400% 300%;background-repeat:no-repeat;background-color:var(--surface-muted)}

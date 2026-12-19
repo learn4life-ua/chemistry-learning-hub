@@ -216,3 +216,15 @@ html[data-theme="dark"] .materials-primary,html[data-theme="dark"] .materials-ch
 .materials-tile-8{background-position:0% 100%}
 .materials-tile-9{background-position:33.333333333333336% 100%}
 .materials-tile-10{background-position:66.66666666666667% 100%}
+
+/* Interactive state illustrations, each atlas tile retains native proportions. */
+.materials-state-photo{aspect-ratio:1;width:100%;min-width:0;background-image:url('../assets/interactive-materials-nature.png');background-size:400% 300%;background-repeat:no-repeat;background-color:var(--surface-muted)}
+
+.materials-aging{display:flex;align-items:center;gap:12px;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:.85rem;font-weight:700;background:var(--surface);color:var(--ink)}
+.materials-aging-icon{position:relative;display:block;box-sizing:border-box;flex:0 0 44px;height:24px;border:2px solid currentColor;border-radius:5px;color:#16834a}
+.materials-aging-icon::after{content:"";position:absolute;right:-5px;top:6px;width:3px;height:8px;background:currentColor;border-radius:0 2px 2px 0}
+.materials-aging-icon::before{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:17px;line-height:1}
+.materials-aging[data-aging="1"] .materials-aging-icon{color:#c27913}
+.materials-aging[data-aging="1"] .materials-aging-icon::before{content:"!"}
+.materials-aging[data-aging="2"] .materials-aging-icon{color:#ad6418}
+.materials-aging[data-aging="2"] .materials-aging-icon::before{content:"↻"}

@@ -26,9 +26,16 @@ document.querySelectorAll('.materials-quiz').forEach(form=>{
 });
 reset.addEventListener('click',()=>{completed.clear();document.querySelectorAll('.materials-quiz').forEach(form=>{form.reset();form.querySelector('.materials-feedback').hidden=true;});updateProgress();});
 
-document.querySelectorAll('[data-material-model]').forEach(model=>{
+function setPhoto(node,tile,label){node.dataset.tile=String(tile);node.style.backgroundPosition=(tile%4*100/3)+'% '+Math.floor(tile/4)*50+'%';node.setAttribute('aria-label',label);}
+document.querySelectorAll('[data-material-model]').forEach((model,idx)=>{
 const select=model.querySelector('select'),out=model.querySelector('output');
-function render(){out.textContent=select.value;}
+function render(){
+const n=select.selectedIndex;out.textContent=select.value;
+const img=model.querySelector('.materials-state-photo');
+if(idx===0)setPhoto(img,n,['Екран смартфона та захисне скло','Мідні провідні доріжки плати','Полімерна ізоляція навколо мідного провідника','Мікросхема і напівпровідниковий кристал'][n]);
+else if(idx===1)setPhoto(img,4+n,['Подряпане покриття без помітної іржі','Іржа вздовж подряпини у вологому середовищі з киснем','Вологе подряпане покриття без помітної іржі за обмеженого кисню','Неушкоджене покриття з краплями води'][n]);
+else {const indicator=model.querySelector('.materials-aging');indicator.dataset.aging=String(n);indicator.querySelector('[data-aging-label]').textContent=['Повільніше старіння','Ризик прискореного старіння','Накопичене старіння'][n];}
+}
 select.addEventListener('change',render);render();
 });
 updateProgress();

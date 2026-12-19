@@ -25,6 +25,7 @@ document.querySelectorAll('.nature-quiz').forEach(form=>{
  });
 });
 reset.addEventListener('click',()=>{completed.clear();document.querySelectorAll('.nature-quiz').forEach(form=>{form.reset();form.querySelector('.nature-feedback').hidden=true;});updateProgress();});
+function setPhoto(node,tile,label){node.dataset.tile=String(tile);node.style.backgroundPosition=(tile%4*100/3)+'% '+Math.floor(tile/4)*50+'%';node.setAttribute('aria-label',label);}
 const levels=['Низький','Помірний','Підвищений','Високий'];
 document.querySelectorAll('[data-model]').forEach(model=>{
  const range=model.querySelector('input[type=range]'),out=model.querySelector('output'),result=model.querySelector('.nature-model-result');
@@ -32,6 +33,7 @@ document.querySelectorAll('[data-model]').forEach(model=>{
   const n=Number(range.value);
   if(model.dataset.model==='hardness'){
    out.textContent=levels[n];
+   setPhoto(model.querySelector('.nature-state-photo'),8+n,['Контрольна проба зліва, піна в обох пробах приблизно однакова','Контрольна проба зліва; у дослідній справа трохи менше піни','Контрольна проба зліва; у дослідній справа значно менше піни та мильний осад','Контрольна проба зліва; у дослідній справа майже немає піни, помітний осад'][n]);
    model.querySelector('.variable').style.width=[90,66,39,16][n]+'%';
    model.querySelector('.nature-residue').style.width=[0,25,58,88][n]+'%';
    result.textContent=['Дві проби демонструють подібне піноутворення.','У дослідній пробі піни трохи менше.','Піни значно менше, з’являється більше мильного осаду.','Умовно висока жорсткість: мало піни та помітний мильний осад.'][n];
