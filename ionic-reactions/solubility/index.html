@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=20261014-atom">
 <link rel="stylesheet" href="../../css/breadcrumbs.css?v=20261014-3">
 <link rel="stylesheet" href="../../css/footer.css?v=20261015-arrow4">
+<link rel="stylesheet" href="../interactive.css?v=20261220">
 </head>
 <body class="section-page sol-page">
 <header class="site-header"><div class="shell section-header-inner">
@@ -44,6 +45,7 @@
     <h2 id="solMatrixTitle">Таблиця розчинності у воді</h2>
     <p>У рядках знайдіть аніон, у стовпцях — катіон. На перетині прочитайте формулу та позначення. Це навчальна добірка поширених солей і гідроксидів за кімнатної температури, а не повний перелік.</p>
   </div>
+<section class="ir-model" data-ir-solubility aria-labelledby="irSolTitle"><h2 id="irSolTitle">Знайдіть сполуку за йонами</h2><p>Оберіть катіон і аніон. У таблиці нижче виділиться відповідний рядок, стовпець і клітинка.</p><div class="ir-controls"><label>Катіон<select data-cation></select></label><label>Аніон<select data-anion></select></label><button type="button" class="ir-primary">Показати в таблиці</button></div><div class="ir-result" aria-live="polite"><strong data-found></strong><p data-detail></p></div><noscript>Таблицею нижче можна користуватися без JavaScript.</noscript></section>
   <ul class="sol-legend" aria-label="Умовні позначення">
     <li><span class="sol-state sol-state--soluble" aria-hidden="true">Р</span> розчинна</li>
     <li><span class="sol-state sol-state--slight" aria-hidden="true">М</span> малорозчинна</li>
@@ -126,11 +128,13 @@
 
 <section class="sol-examples" aria-labelledby="examplesTitle"><div class="sol-section-head"><p class="eyebrow">Приклади</p><h2 id="examplesTitle">Як читати результат</h2></div><div class="sol-example-grid"><article><span>NaNO₃</span><strong>Розчинна</strong><p>У водному розчині натрій нітрат існує переважно у вигляді йонів Na⁺ і NO₃⁻.</p></article><article><span>AgCl</span><strong>Нерозчинна</strong><p>Під час змішування розчинів, що містять Ag⁺ і Cl⁻, може утворитися осад AgCl.</p></article><article><span>BaSO₄</span><strong>Нерозчинна</strong><p>Йони Ba²⁺ і SO₄²⁻ можуть утворювати малорозчинну тверду фазу BaSO₄.</p></article><article><span>CaCO₃</span><strong>Практично нерозчинна у воді</strong><p>У цій таблиці CaCO₃ позначено «Н». В інших довідниках формулювання може відрізнятися: орієнтуйтеся на легенду конкретної таблиці.</p></article></div></section>
 
-<section class="sol-precip" aria-labelledby="precipTitle"><div class="sol-section-head"><p class="eyebrow">Зв’язок із реакціями</p><h2 id="precipTitle">Коли очікувати утворення осаду</h2><p><a href="../../modules/22-ion-identification/">Як за ознакою й реагентом розпізнати йон</a></p><p>Якщо під час обміну між йонами утворюється речовина з дуже малою розчинністю у воді, вона може переходити в тверду фазу - осад.</p></div><div class="sol-reaction"><span>Приклад</span><strong>AgNO₃ + NaCl → AgCl↓ + NaNO₃</strong><p>AgCl - нерозчинний продукт, тому реакцію можна спостерігати за появою білого осаду.</p></div><p class="sol-matrix-quick"><a href="../../virtual-lab/precipitation/">Перевірити прогноз у віртуальній лабораторії →</a></p><div class="sol-note"><strong>Методично важливо:</strong> таблиця розчинності - спрощена навчальна модель. Реальна розчинність залежить від температури, концентрації, складу розчину та інших умов. Позначення «розчинна / малорозчинна / нерозчинна» не означають абсолютної межі.</div></section>
+<section class="sol-precip" aria-labelledby="precipTitle"><div class="sol-section-head"><p class="eyebrow">Зв’язок із реакціями</p><h2 id="precipTitle">Коли очікувати утворення осаду</h2><p><a href="../../modules/22-ion-identification/">Як за ознакою й реагентом розпізнати йон</a></p><p>Якщо під час обміну між йонами утворюється речовина з дуже малою розчинністю у воді, вона може переходити в тверду фазу - осад.</p></div><div class="sol-reaction"><span>Приклад</span><strong>AgNO₃ + NaCl → AgCl↓ + NaNO₃</strong><p>AgCl - нерозчинний продукт, тому реакцію можна спостерігати за появою білого осаду.</p></div><p class="sol-matrix-quick"><a href="../../virtual-lab/precipitation/">Перевірити прогноз у віртуальній лабораторії →</a></p><div class="sol-note"><strong>Методично важливо:</strong> таблиця розчинності - спрощена навчальна модель. Розчинність залежить від температури й складу розчину, а утворення осаду - також від концентрацій йонів. Позначення «розчинна / малорозчинна / нерозчинна» не означають абсолютної межі.</div></section>
 
 <section class="sol-dont" aria-labelledby="dontTitle"><div class="sol-section-head"><p class="eyebrow">Не плутайте</p><h2 id="dontTitle">Розчинність і швидкість розчинення - різні поняття</h2></div><div class="sol-dont-grid"><article><strong>Розчинність</strong><p>Характеризує, скільки речовини може перейти в розчин за певних умов.</p></article><article><strong>Швидкість розчинення</strong><p>Показує, як швидко відбувається процес розчинення.</p></article><article><strong>Осад</strong><p>Тверда фаза, що утворюється в розчині, коли виникає малорозчинна сполука.</p></article></div></section>
+<nav class="ir-next" aria-label="Продовжити навчання"><a href="../ions/">← Катіони й аніони</a><a href="../exchange/">Далі: йонний обмін →</a></nav>
 </div></section>
 </main>
 <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
 <script src="../../js/theme.js?v=20261014-menu3" defer></script>
+<script src="../interactive.js?v=20261220" defer></script>
 </body></html>
