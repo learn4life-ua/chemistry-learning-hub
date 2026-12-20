@@ -26,7 +26,7 @@
 .feedback-status:empty{display:none}
 .feedback-content{padding:34px 0 44px}
 .feedback-section-title{font-size:clamp(1.6rem,2.6vw,2.15rem);letter-spacing:-.04em;margin:0 0 20px}
-.feedback-topic-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.feedback-topic-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .feedback-topic{padding:22px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-soft)}
 .feedback-topic h3{font-size:1.07rem;line-height:1.3;margin:15px 0 9px}
 .feedback-topic p,.feedback-message p{font-size:.94rem;color:var(--muted);margin:0}
@@ -35,8 +35,8 @@
 .feedback-message h2{font-size:1.35rem;letter-spacing:-.025em;margin:0 0 12px}
 .feedback-message p+p{margin-top:8px}
 .feedback-message .feedback-privacy{font-size:.82rem}
-.feedback-closing{margin:18px 0 0;color:var(--muted);font-size:.93rem}
+.feedback-closing{margin:18px 0 0;padding:20px 22px;border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:0 var(--radius-md) var(--radius-md) 0;color:var(--ink)}.feedback-closing h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 8px;color:var(--primary-strong)}.feedback-closing p{font-size:.94rem;margin:0;color:var(--ink)}
 .feedback-page :focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-@media(max-width:1050px){.feedback-topic-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.feedback-topic-list{grid-template-columns:1fr}}
 @media(max-width:700px){.feedback-header-inner{min-height:64px;gap:8px}.feedback-header-inner .brand{gap:8px}.feedback-header-inner .brand-copy{min-width:0;overflow-wrap:anywhere}.feedback-header-inner .brand-mark{width:38px;height:38px}.feedback-header-actions{gap:5px}.feedback-contact{padding:18px}.feedback-content{padding:24px 0 30px}.feedback-topic{padding:18px}}
 @media(max-width:520px){.feedback-topic-list{grid-template-columns:1fr;gap:12px}.feedback-actions button{flex-basis:100%}.feedback-message{padding:18px}}
