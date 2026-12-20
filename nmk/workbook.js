@@ -36,8 +36,21 @@ document.getElementById('clearAll').addEventListener('click',()=>{
   if(writable)signal('Усі записи цього зошита очищено.');
 });
 function copyForPrint(){for(const f of fields) f.nextElementSibling.textContent=f.value;}
-addEventListener('beforeprint',copyForPrint);
+const works=[...document.querySelectorAll('details.work')];
+function openLinkedWork(){
+  const target=works.find(w=>'#'+w.id===location.hash);
+  if(target){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
+}
+addEventListener('hashchange',openLinkedWork);
+openLinkedWork();
+let printState=null;
+addEventListener('beforeprint',()=>{
+  if(!printState)printState=works.map(w=>w.open);
+  for(const w of works)w.open=true;
+  copyForPrint();
+});
 function endPrint(){
+  if(printState){works.forEach((w,i)=>w.open=printState[i]);printState=null;}
   document.body.classList.remove('print-work');
   for(const p of document.querySelectorAll('.print-selected'))p.classList.remove('print-selected');
 }
