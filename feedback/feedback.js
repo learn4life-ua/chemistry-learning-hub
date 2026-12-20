@@ -17,7 +17,7 @@
   });
   write.addEventListener('click', () => {
     const subject = 'Відгук щодо Chemistry Learning Hub';
-    const body = 'Розділ або посилання на сторінку:\n\nПропозиція / зауваження:\n\n';
+    const body = 'Розділ або посилання на сторінку:\n\nІдея / відгук / побажання:\n\n';
     location.href = 'mailto:' + address() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
   copy.addEventListener('click', async () => {
