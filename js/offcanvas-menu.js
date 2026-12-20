@@ -6,6 +6,14 @@
   stylesheet.href = new URL('css/offcanvas-menu.css?v=20261217-sections', root).href;
   document.head.append(stylesheet);
   const header = document.querySelector('.header-inner, .section-header-inner, .site-header .shell');
+  const footerIdentity = document.querySelector('.hub-footer-identity');
+  const feedbackUrl = new URL('feedback/', root);
+  if (footerIdentity && ![...footerIdentity.querySelectorAll('a')].some(a => a.href.replace(/index\.html$/, '') === feedbackUrl.href)) {
+    const link = document.createElement('a');
+    link.href = feedbackUrl.href;
+    link.textContent = 'Зворотний зв’язок';
+    footerIdentity.append(link);
+  }
   if (!header || document.getElementById('hubMenu')) return;
   const sections = [
     ['Почніть тут', [
@@ -25,7 +33,8 @@
     ]],
     ['Довідка', [
       ['Періодична система', 'periodic-table/', '▦', '#3674cc'],
-      ['Корисні ресурси', 'resources/', '▤', '#9a6422']
+      ['Корисні ресурси', 'resources/', '▤', '#9a6422'],
+      ['Зворотний зв’язок', 'feedback/', '✉', '#7653ff']
     ]]
   ];
   const pagePath = path => path.replace(/\/index\.html?$/, '/').replace(/\/+$/, '');
