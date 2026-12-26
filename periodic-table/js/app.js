@@ -1,5 +1,5 @@
-import { applyFilters, clearSelection } from './table.js?v=20261226a';
-import { initExplore } from './explore.js?v=20261226a';
+import { applyFilters, clearSelection } from './table.js?v=20261226c';
+import { initExplore } from './explore.js?v=20261226c';
 import { initTrainer } from './trainer.js?v=20261226a';
 
 const modeButtons = [...document.querySelectorAll('.mode-button')];

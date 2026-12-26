@@ -1,3 +1,4 @@
+import { bindSeries } from './series.js?v=20261226c';
 import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=20261226a';
 
 import { phaseAt20 } from '../data/study-cards.js?v=20261226a';
@@ -84,12 +85,12 @@ export function initExplore() {
   function drawTable() {
     table.innerHTML = Array.from({length:18}, (_, i) => `<span class="explore-axis" style="grid-column:${i + 2};grid-row:1">${i + 1}</span>`).join('')
       + Array.from({length:7}, (_, i) => `<span class="explore-axis" style="grid-column:1;grid-row:${i + 2}">${i + 1}</span>`).join('')
-      + '<span class="explore-series" style="grid-column:1 / span 4;grid-row:10">Лантаноїди</span><span class="explore-series" style="grid-column:1 / span 4;grid-row:11">Актиноїди</span>'
+      + '<span class="explore-series" style="grid-column:1 / span 3;grid-row:10">Лантаноїди</span><span class="explore-series" style="grid-column:1 / span 3;grid-row:11">Актиноїди</span>'
       + series.map(({ first, last, period, name }) => `<button type="button" class="explore-series-link" data-explore-series="${first}" style="grid-column:4;grid-row:${period + 1}" aria-label="${name}, елементи від ${first} до ${last}. Перейти до ряду нижче"><span>${first}–${last}</span><span aria-hidden="true">↓</span></button>`).join('')
       + elements.map(e => {
         const f = e.category === 'lanthanide' || e.category === 'actinide';
         const row = f ? (e.period === 6 ? 10 : 11) : e.period + 1;
-        const col = f ? 5 + e.number - (e.period === 6 ? 57 : 89) : e.group + 1;
+        const col = f ? 4 + e.number - (e.period === 6 ? 57 : 89) : e.group + 1;
         return `<button type="button" class="explore-element cat-${e.category}" data-explore-element="${e.number}" style="grid-column:${col};grid-row:${row}" aria-label="${e.name}, ${e.symbol}, номер ${e.number}"><small>${e.number}</small><strong>${e.symbol}</strong></button>`;
       }).join('');
   }
@@ -139,6 +140,7 @@ export function initExplore() {
       button.classList.toggle('is-inspected', active);
       button.setAttribute('aria-label', `${e.name}, ${e.symbol}, номер ${e.number}${match ? ', виділено' : ''}${active ? ', картку відкрито' : ''}`);
     });
+    syncSeries();
     const explanation = describe();
     if (insight.innerHTML !== explanation) insight.innerHTML = explanation;
     task.textContent = tasks[mode];
@@ -212,11 +214,6 @@ export function initExplore() {
       controls.querySelector('[data-explore-reset]').focus();
       return;
     }
-    const seriesLink = event.target.closest('[data-explore-series]');
-    if (seriesLink) {
-      table.querySelector(`[data-explore-element="${seriesLink.dataset.exploreSeries}"]`)?.focus();
-      return;
-    }
     const target = event.target.closest('[data-compare-target]');
     if (target && mode === 'compare') {
       compareNext = target.dataset.compareTarget;
@@ -263,5 +260,7 @@ export function initExplore() {
     if (key === 'axis') { renderControls(); controls.querySelector('[data-explore-control="axis"]').focus(); }
     update();
   });
-  drawTable(); renderControls(); update();
+  drawTable();
+  const syncSeries = bindSeries(table);
+  renderControls(); update();
 }

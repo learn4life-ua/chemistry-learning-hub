@@ -1,3 +1,4 @@
+import { bindSeries } from './series.js?v=20261226c';
 import { elements, categoryLabels, detailsByNumber, fullConfiguration } from './learning-data.js?v=20261226a';
 import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=20261226a';
 
@@ -29,8 +30,8 @@ function mainPosition(element) {
 }
 
 function fBlockPosition(element) {
-  if (element.category === 'lanthanide') return { column: 5 + (element.number - 57), row: 10 };
-  if (element.category === 'actinide') return { column: 5 + (element.number - 89), row: 11 };
+  if (element.category === 'lanthanide') return { column: 4 + (element.number - 57), row: 10 };
+  if (element.category === 'actinide') return { column: 4 + (element.number - 89), row: 11 };
   return null;
 }
 
@@ -67,17 +68,10 @@ function createSeriesPlaceholder(text, period, category) {
   button.type = 'button';
   button.className = 'series-jump';
   button.dataset.seriesCategory = category;
-  const name = categoryLabels[category];
+
   button.style.gridColumn = '4';
   button.style.gridRow = String(period + 1);
   button.innerHTML = `<span>${text}</span><span aria-hidden="true">↓</span>`;
-  button.setAttribute('aria-label', `${name}, елементи ${text}. Перейти до ряду нижче`);
-  button.title = `${name} (${text}). Перейти до ряду нижче`;
-  button.addEventListener('click', () => {
-    const target = table.querySelector(`.element[data-category="${category}"]:not(.is-dimmed)`);
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  });
   table.append(button);
 }
 
@@ -391,7 +385,7 @@ export function clearSelection() {
 
 export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '', family = '', phase = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('uk');
-  const matchingCategories = new Set();
+
   const buttons = [...table.querySelectorAll('.element[data-number]')];
 
   buttons.forEach(button => {
@@ -415,19 +409,17 @@ export function applyFilters({ query = '', type = 'all', group = '', period = ''
     const phaseMatch = !phase || (phaseAt20(Number(button.dataset.number)) || 'unknown') === phase;
     const match = phaseMatch && (!family || category === family) && queryMatch && typeMatch && groupMatch && periodMatch && blockMatch;
 
-    if (match) matchingCategories.add(category);
+
     button.classList.toggle('is-match', match && (family || phase || q || type !== 'all' || group || period || block));
     button.classList.toggle('is-dimmed', !match);
   });
   const total = buttons.filter(b=>!b.classList.contains('is-dimmed')).length;
   document.querySelector('#matchCount').textContent = total ? 'Знайдено ' + total + ' зі 118' : 'Збігів немає. Скиньте фільтри.';
   legend.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.family===family)));
-  // Navigation is useful only when the destination row contains a match.
-  table.querySelectorAll('[data-series-category]').forEach(button => {
-    button.classList.toggle('is-hidden', !matchingCategories.has(button.dataset.seriesCategory));
-  });
+  syncSeries();
 }
 
 renderLegend();
 renderTable();
+const syncSeries = bindSeries(table);
 renderEmptyState();
