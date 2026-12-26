@@ -1,5 +1,5 @@
 import { bindSeries } from './series.js?v=20261226c';
-import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=20261226d';
+import { elements, byNumber, detailsByNumber, categoryLabels, trends, electronegativity, oxidationInCompounds, configurationNote } from './learning-data.js?v=20261226e';
 
 import { phaseAt20 } from '../data/study-cards.js?v=20261226a';
 const answers = {
@@ -118,13 +118,13 @@ export function initExplore() {
   function elementSummary(e) {
     const d = detailsByNumber.get(e.number) || {};
     const predicted = d.configurationPredicted ? ' (прогноз)' : '';
-    return `<h2>${e.name} <span class="learning-symbol cat-${e.category}">${e.symbol}</span></h2>${predicted ? '<p class="learning-note">Хімічні властивості експериментально мало вивчені. Дані про електронну будову наведені за прогнозом.</p>' : ''}<dl class="learning-details"><div><dt>Атомний номер</dt><dd>${e.number}</dd></div><div><dt>${e.mass.startsWith('[')?'Масове число ізотопу':'Відносна атомна маса'}</dt><dd>${e.mass}</dd></div><div><dt>Заряд ядра</dt><dd>+${e.number}e</dd></div><div><dt>Протони / електрони атома</dt><dd>${e.number} / ${e.number}</dd></div><div><dt>Зовнішній рівень${predicted}</dt><dd>${d.shells.at(-1)} e⁻</dd></div><div><dt>Проста речовина (20 °C, 101,325 кПа)</dt><dd>${phaseAt20(e.number)||'Недостатньо даних'}</dd></div><div><dt>Група / період</dt><dd>${e.block === 'f' ? 'винесений ряд' : e.group} / ${e.period}</dd></div><div><dt>Категорія</dt><dd>${categoryLabels[e.category]}</dd></div><div><dt>Блок</dt><dd>${e.block}${e.block === 'f' ? ' (умовно для ряду)' : ''}</dd></div><div><dt>Електронна конфігурація${predicted}</dt><dd>${d.cfg || 'Недостатньо даних'}</dd></div><div><dt>Електрони за рівнями${predicted}</dt><dd>${d.shells?.join(' · ') || 'Недостатньо даних'}</dd></div><div><dt>Ступені окиснення (приклади)</dt><dd>${d.ox || 'Недостатньо даних'}</dd></div><div><dt>Електронегативність, шкала Полінга</dt><dd>${Number.isFinite(d.en) ? String(d.en).replace('.', ',') : 'Немає даних у таблиці'}</dd></div></dl>`;
+    return `<h2>${e.name} <span class="learning-symbol cat-${e.category}">${e.symbol}</span></h2>${predicted ? '<p class="learning-note">' + configurationNote(d) + '</p>' : ''}<dl class="learning-details"><div><dt>Атомний номер</dt><dd>${e.number}</dd></div><div><dt>${e.mass.startsWith('[')?'Масове число ізотопу':'Відносна атомна маса'}</dt><dd>${e.mass}</dd></div><div><dt>Заряд ядра</dt><dd>+${e.number}e</dd></div><div><dt>Протони / електрони атома</dt><dd>${e.number} / ${e.number}</dd></div><div><dt>Зовнішній рівень${predicted}</dt><dd>${d.shells.at(-1)} e⁻</dd></div><div><dt>Проста речовина (20 °C, 101,325 кПа)</dt><dd>${phaseAt20(e.number)||'Недостатньо даних'}</dd></div><div><dt>Група / період</dt><dd>${e.block === 'f' ? 'винесений ряд' : e.group} / ${e.period}</dd></div><div><dt>Категорія</dt><dd>${categoryLabels[e.category]}</dd></div><div><dt>Блок</dt><dd>${e.block}${e.block === 'f' ? ' (умовно для ряду)' : ''}</dd></div><div><dt>Електронна конфігурація${predicted}</dt><dd>${d.cfg || 'Недостатньо даних'}</dd></div><div><dt>Електрони за рівнями${predicted}</dt><dd>${d.shells?.join(' · ') || 'Недостатньо даних'}</dd></div><div><dt>Ступінь окиснення у простій речовині (правило)</dt><dd>0</dd></div><div><dt>Ступені окиснення у сполуках (приклади)</dt><dd>${oxidationInCompounds(d)}</dd></div><div><dt>Електронегативність, шкала Полінга</dt><dd>${electronegativity(d)}</dd></div></dl>`;
   }
   function renderComparison() {
     comparison.innerHTML = mode === 'compare' ? `<div class="comparison-grid">${[state.first, state.second].map(n => `<article class="learning-card">${elementSummary(byNumber.get(Number(n)))}</article>`).join('')}</div>` : '';
     const [a,b] = comparison.querySelectorAll('dl');
     if (a && b) [...a.children].forEach((row,i)=>{
-      if (row.textContent === b.children[i].textContent && !/даних|уточнюються/.test(row.textContent)) {
+      if (row.textContent === b.children[i].textContent && !/даних|уточнюються|Немає типових|\(правило\)/.test(row.textContent)) {
         row.classList.add('same-value');
         b.children[i].classList.add('same-value');
       }

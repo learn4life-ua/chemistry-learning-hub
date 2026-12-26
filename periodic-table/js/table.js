@@ -1,5 +1,5 @@
 import { bindSeries } from './series.js?v=20261226c';
-import { elements, categoryLabels, detailsByNumber, fullConfiguration } from './learning-data.js?v=20261226d';
+import { elements, categoryLabels, detailsByNumber, fullConfiguration, particleCount, electronegativity, oxidationInCompounds, configurationNote } from './learning-data.js?v=20261226e';
 import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=20261226a';
 
 const table = document.querySelector('#periodicTable');
@@ -251,7 +251,6 @@ function selectElement(element, button) {
     alt: detail.alt || element.name,
     config: detail.cfg || null,
     shells: detail.shells || [],
-    oxidation: detail.ox || null,
     fact: detail.desc || null
   };
   table.querySelectorAll('.element.is-selected').forEach(node => node.classList.remove('is-selected'));
@@ -261,7 +260,7 @@ function selectElement(element, button) {
     ? `<span class="detail-alt">Проста речовина: ${enriched.alt.toLowerCase()}</span>`
     : '';
   const config = enriched.config || 'Дані уточнюються';
-  const oxidation = enriched.oxidation || 'Недостатньо даних';
+  const oxidation = oxidationInCompounds(detail);
   const predicted = detail.configurationPredicted;
   const massLabel = element.mass.startsWith('[') ? 'Масове число' : 'Відносна атомна маса';
   const fact = enriched.fact || 'Додаткові відомості про цей елемент уточнюються.';
@@ -280,7 +279,7 @@ function selectElement(element, button) {
       </div>
     </div>
 
-    ${predicted ? `<p class="learning-note">Конфігурація та розподіл за рівнями є розрахунковими.</p>` : ''}
+    ${predicted ? `<p class="learning-note">${configurationNote(detail)}</p>` : ''}
     <div class="detail-compact-list">
       <ul class="detail-summary-list" role="list">
         <li class="detail-row">
@@ -309,8 +308,16 @@ function selectElement(element, button) {
         <div class="shell-line">${renderShells(enriched.shells)}</div>
       </div>
 
+      <div class="detail-stack">
+        <span class="detail-stack-label">Електронегативність за Полінгом</span>
+        <strong class="oxidation-value">${electronegativity(detail)}</strong>
+      </div>
       <div class="detail-stack oxidation-stack">
-        <span class="detail-stack-label">Ступені окиснення (приклади):</span>
+        <span class="detail-stack-label">Ступінь окиснення у простій речовині (правило)</span>
+        <strong class="oxidation-value">0</strong>
+      </div>
+      <div class="detail-stack oxidation-stack">
+        <span class="detail-stack-label">Ступені окиснення у сполуках (приклади)</span>
         <strong class="oxidation-value">${oxidation}</strong>
       </div>
     </div>
@@ -323,7 +330,7 @@ function selectElement(element, button) {
     </div>
 
     <div class="atom-model-wrap atom-model-compact">
-      <canvas id="atomCanvas" width="250" height="250" aria-label="Динамічна модель електронних оболонок елемента ${element.name}, ${element.number} електронів"></canvas>
+      <canvas id="atomCanvas" width="250" height="250" aria-label="Динамічна модель електронних оболонок елемента ${element.name}, ${particleCount(element.number)}"></canvas>
       <div class="atom-model-meta">
         <span>Динамічна модель електронних оболонок</span>
         <button id="atomToggle" class="atom-toggle" type="button">Пауза</button>

@@ -1,7 +1,32 @@
 import { elements as source, categoryLabels } from '../data/elements.js?v=20261226a';
-import { elementDetails } from '../data/details.js?v=20261226d';
+import { elementDetails } from '../data/details.js?v=20261226e';
 
 export { categoryLabels };
+
+const plural = new Intl.PluralRules('uk');
+export function particleCount(n, stem = 'електрон') {
+  const ending = {one:'', few:'и', many:'ів'}[plural.select(n)];
+  return n + ' ' + stem + ending;
+}
+
+export function electronegativity(d) {
+  if (!Number.isFinite(d.en)) return 'Немає даних у таблиці';
+  return d.en.toFixed(2).replace('.', ',') + (d.enEstimated ? ' (оцінка)' : '');
+}
+
+export function oxidationInCompounds(d) {
+  if (!d.ox) return d.n === 2 || d.n === 10 || d.n === 18
+    ? 'Немає типових прикладів' : 'Недостатньо даних';
+  return d.ox + (d.oxPredicted ? ' (прогноз)' : '');
+}
+
+export function configurationNote(d) {
+  if (!d.configurationPredicted) return '';
+  if (!d.alternativeCfg) return 'Конфігурація та розподіл за рівнями є розрахунковими.';
+  const [main, other] = d.n === 110 ? ['PubChem', 'RSC'] : ['RSC', 'PubChem'];
+  return 'Прогнози різняться. У картці й моделі використано варіант ' + main +
+    '. Інший варіант (' + other + ') ' + d.alternativeCfg + '.';
+}
 export const detailsByNumber = new Map(elementDetails.map(item => [item.n, item]));
 export const elements = source;
 export function fullConfiguration(cfg) {
@@ -89,14 +114,14 @@ export function questionBank(limit = 20) {
     if (e.number >= 103) continue;
     const d = detailsByNumber.get(e.number);
     add('identity', 'cfg-'+e.number, 'Який елемент має конфігурацію нейтрального атома '+d.cfg+'?', e.symbol,
-      shuffle(others).map(o=>o.symbol), label+' має '+e.number+' електронів.', 'Урахуйте електрони атома в квадратних дужках.');
+      shuffle(others).map(o=>o.symbol), 'У нейтральному атомі '+e.symbol+' є '+particleCount(e.number)+'.', 'Урахуйте електрони атома в квадратних дужках.');
     add('atom','charge-'+e.number, 'Який заряд ядра атома '+e.symbol+' в одиницях елементарного заряду?', '+'+e.number,
-      nearby(e.number).map(n=>'+'+n), 'У ядрі '+e.number+' протонів. Заряд ядра +'+e.number+'e.', 'Заряд ядра визначають протони.');
+      nearby(e.number).map(n=>'+'+n), 'У ядрі '+particleCount(e.number,'протон')+'. Заряд ядра +'+e.number+'e.', 'Заряд ядра визначають протони.');
     const shells = detailsByNumber.get(e.number)?.shells;
     if (shells?.length && shells.reduce((a, b) => a + b, 0) === e.number) {
       add('atom', `shells-${e.number}`, `Який розподіл електронів за рівнями має нейтральний атом ${label}?`, shells.join(' · '),
         shuffle(others).map(o => detailsByNumber.get(o.number)?.shells?.join(' · ')).filter(Boolean),
-        `${label}: ${shells.join(' · ')}. Разом ${e.number} електронів.`, `Сума електронів за рівнями має дорівнювати ${e.number}.`);
+        `${label}: ${shells.join(' · ')}. Разом ${particleCount(e.number)}.`, `Сума електронів за рівнями має дорівнювати ${e.number}.`);
     }
   }
   for (const [z,ion,k] of [[3,'Li⁺',1],[8,'O²⁻',-2],[9,'F⁻',-1],[11,'Na⁺',1],[12,'Mg²⁺',2],[13,'Al³⁺',3],[16,'S²⁻',-2],[17,'Cl⁻',-1],[19,'K⁺',1],[20,'Ca²⁺',2],[26,'Fe³⁺',3],[29,'Cu²⁺',2]]) {
@@ -125,7 +150,7 @@ export function questionBank(limit = 20) {
       const answer = ex > ey ? x : y;
       add('trends', `en-${a}-${b}`, `Який елемент має більшу електронегативність: ${x.symbol} чи ${y.symbol}?`, answer.symbol,
         [answer === x ? y.symbol : x.symbol, 'Однакову', 'Для обох не визначено'],
-        `За шкалою Полінга: ${x.symbol} - ${String(ex).replace('.', ',')}, ${y.symbol} - ${String(ey).replace('.', ',')}. Більше значення має ${answer.name}.`, 'Електронегативність загалом зростає вправо та вгору; благородні гази тут не порівнюємо.');
+        `За шкалою Полінга: ${x.symbol} - ${electronegativity(detailsByNumber.get(a))}, ${y.symbol} - ${electronegativity(detailsByNumber.get(b))}. Більше значення має ${answer.name}.`, 'Електронегативність загалом зростає вправо та вгору; благородні гази тут не порівнюємо.');
     }
     // Radius examples are confined to the same main group or period.
     if (x.group !== y.group && x.period !== y.period) continue;
