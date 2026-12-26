@@ -255,6 +255,7 @@ function selectElement(element, button) {
   };
   table.querySelectorAll('.element.is-selected').forEach(node => node.classList.remove('is-selected'));
   button.classList.add('is-selected');
+  panel.classList.toggle('outside-filter',button.classList.contains('is-dimmed'));
 
   const altLine = enriched.alt && enriched.alt !== enriched.name
     ? `<span class="detail-alt">Проста речовина: ${enriched.alt.toLowerCase()}</span>`
@@ -345,7 +346,13 @@ function selectElement(element, button) {
     expand.setAttribute('aria-expanded',String(wide));
     expand.textContent = wide ? 'Згорнути картку' : 'Розгорнути картку';
   };
-  if (matchMedia('(max-width: 1100px)').matches) panel.scrollIntoView({block:'start'});
+  if (matchMedia('(max-width: 999px)').matches) panel.scrollIntoView({block:'start'});
+  const back=document.createElement('button');
+  back.className='back-map';
+  back.type='button';
+  back.textContent='↑ До таблиці';
+  back.onclick=()=>{button.focus({preventScroll:true});button.scrollIntoView({block:'center',inline:'nearest'});};
+  panel.prepend(back);
   startAtomModel(enriched);
 }
 
@@ -358,7 +365,7 @@ function selectElementByNumber(number) {
 }
 
 function renderEmptyState() {
-  panel.classList.remove('expanded');
+  panel.classList.remove('expanded','outside-filter');
   stopAtomAnimation?.();
   panel.innerHTML = `
     <div class="empty-state empty-state-start">
@@ -390,40 +397,62 @@ export function clearSelection() {
   renderEmptyState();
 }
 
-export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '', family = '', phase = '' } = {}) {
-  const q = query.trim().toLocaleLowerCase('uk');
-
-  const buttons = [...table.querySelectorAll('.element[data-number]')];
-
-  buttons.forEach(button => {
-    const category = button.dataset.category;
-    const queryMatch = !q
-      || button.dataset.name.includes(q)
-      || button.dataset.alt.includes(q)
-      || button.dataset.symbol === q
-      || button.dataset.number === q;
-
-    const typeMatch = type === 'all'
-      || (type === 'metals' && metalCategories.has(category))
-      || (type === 'nonmetals' && nonmetalCategories.has(category))
-      || (type === 'metalloids' && category === 'metalloid');
-
-    // The detached f-series use a placeholder group in the source data.
-    // Match the main-table columns, consistently with Explore mode.
-    const groupMatch = !group || (button.dataset.block !== 'f' && button.dataset.group === group);
-    const periodMatch = !period || button.dataset.period === period;
-    const blockMatch = !block || button.dataset.block === block;
-    const phaseMatch = !phase || (phaseAt20(Number(button.dataset.number)) || 'unknown') === phase;
-    const match = phaseMatch && (!family || category === family) && queryMatch && typeMatch && groupMatch && periodMatch && blockMatch;
-
-
-    button.classList.toggle('is-match', match && (family || phase || q || type !== 'all' || group || period || block));
-    button.classList.toggle('is-dimmed', !match);
+export function applyFilters({ query='',type='all',group='',period='',block='',family='',phase='' }={}){
+  const q=query.trim().toLocaleLowerCase('uk');
+  const criteria={
+    query:d=>d.name.includes(q)||d.alt.includes(q)||d.symbol===q||d.number===q,
+    type:d=>type==='metals'?metalCategories.has(d.category):type==='nonmetals'?nonmetalCategories.has(d.category):d.category==='metalloid',
+    group:d=>d.block!=='f'&&d.group===group,
+    period:d=>d.period===period,
+    block:d=>d.block===block,
+    family:d=>d.category===family,
+    phase:d=>(phaseAt20(Number(d.number))||'unknown')===phase
+  };
+  const labels={query:q&&`Пошук «${query.trim()}»`,type:({metals:'Метали',nonmetals:'Неметали',metalloids:'Металоїди'})[type],
+    group:group&&`Група ${group}`,period:period&&`Період ${period}`,block:block&&`${block}-блок`,
+    family:categoryLabels[family],phase:phase==='unknown'?'Бракує даних':phase};
+  const keys=Object.keys(labels).filter(k=>labels[k]);
+  const buttons=[...table.querySelectorAll('.element[data-number]')];
+  const matches=buttons.filter(button=>{
+    const match=keys.every(k=>criteria[k](button.dataset));
+    button.classList.toggle('is-match',match&&keys.length>0);
+    button.classList.toggle('is-dimmed',!match);
+    return match;
   });
-  const total = buttons.filter(b=>!b.classList.contains('is-dimmed')).length;
-  document.querySelector('#matchCount').textContent = total ? 'Знайдено ' + total + ' зі 118' : 'Збігів немає. Скиньте фільтри.';
+  for(const label of table.querySelectorAll('.group-label'))label.classList.toggle('axis-active',label.textContent===group);
+  for(const label of table.querySelectorAll('.period-label'))label.classList.toggle('axis-active',label.textContent===period);
+  const chips=document.querySelector('#filterChips');
+  chips.replaceChildren();
+  for(const key of keys){
+    const chip=document.createElement('button');
+    chip.type='button';
+    chip.dataset.remove=key;
+    chip.textContent=labels[key]+' ×';
+    chip.setAttribute('aria-label','Зняти фільтр «'+labels[key]+'»');
+    chips.append(chip);
+  }
+  const count=matches.length;
+  document.querySelector('#matchCount').textContent=`Знайдено ${count} зі ${buttons.length}`;
+  let message='';
+  if(!count){
+    const removable=keys.filter(skip=>buttons.some(b=>keys.every(k=>k===skip||criteria[k](b.dataset))));
+    message='Збігів немає. ';
+    if(group&&(block==='f'||['actinide','lanthanide'].includes(family)))message+='У цій таблиці винесеним рядам не присвоєно номер групи. Зніміть фільтр групи.';
+    else if(group&&keys.includes('type')&&!buttons.some(b=>criteria.group(b.dataset)&&criteria.type(b.dataset)))message+=`У групі ${group} немає елементів типу «${labels.type}» за цією легендою. Змініть групу або тип.`;
+    else if(removable.length)message+=`Щоб побачити елементи, зніміть одну з умов (${removable.map(k=>labels[k]).join(' або ')}).`;
+    else message+='Жоден елемент не відповідає всім умовам. Зніміть кілька фільтрів або скиньте все.';
+  }else if(keys.length){
+    message=count<=10?'Збіги за всіма умовами · '+matches.map(b=>bySymbol(b)).join(', '):'Підсвічено елементи, що відповідають усім умовам.';
+    if(group==='6'&&type==='metals'&&count===4)message+=' · Усі чотири елементи групи 6 є металами d-блоку.';
+  }
+  const info=document.querySelector('#filterInfo');
+  info.textContent=message;
+  info.classList.toggle('no-results',!count);
   legend.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.family===family)));
+  panel.classList.toggle('outside-filter',!!table.querySelector('.is-selected.is-dimmed'));
   syncSeries();
+  return keys.length?matches[0]:null;
+  function bySymbol(b){return detailsByNumber.get(Number(b.dataset.number)).s;}
 }
 
 renderLegend();

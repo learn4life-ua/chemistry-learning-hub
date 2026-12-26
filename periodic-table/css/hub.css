@@ -118,7 +118,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 #tableTools label {display:flex;gap:7px;align-items:center}
 .app-shell:fullscreen {background:var(--bg);width:100%;height:100%;overflow:auto;padding:16px}
 .app-shell:fullscreen .element-panel {top:10px;max-height:calc(100vh - 20px)}
-.table-layout-main>.periodic-scroll {container-type:inline-size}
+.table-map>.periodic-scroll {container-type:inline-size}
 #periodicTable {--w:clamp(39px,calc((100cqw - 85px)/18),64px);--h:70px;grid-template-columns:28px repeat(18,var(--w));grid-template-rows:22px repeat(7,var(--h)) 11px repeat(2,var(--h));gap:3px;min-width:0;width:max-content}
 [data-zoom="large"] #periodicTable {--w:76px;--h:87px}
 [data-zoom="xl"] #periodicTable {--w:102px;--h:106px}
@@ -197,3 +197,69 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 #exploreTable .explore-series {font-size:.65rem;text-align:right;padding-right:5px}
 .series-notice:not(:empty) {margin:8px 0;color:var(--ink);font-size:.85rem;line-height:1.5}
 @media(max-width:760px){:is(#periodicTable,#exploreTable) .row-mark{scroll-margin-block:10px}}
+
+/* The series notice belongs to the map column, never to the panel column. */
+.table-layout-main {align-items:start}
+.table-map {min-width:0;max-width:100%}
+.table-map .periodic-scroll {width:100%;overflow:auto;scrollbar-gutter:auto;padding:5px 4px;overscroll-behavior-inline:contain}
+.table-map #periodicTable {max-width:none}
+.app-shell #elementPanel {min-width:0;scroll-margin-top:var(--bar-top,155px)}
+.app-shell #elementPanel:not(.expanded) {top:var(--bar-top,155px);max-height:calc(100dvh - var(--bar-top,155px) - 12px);overflow:auto}
+.app-shell:fullscreen {max-width:none;max-height:none;box-sizing:border-box;margin:0;overflow:auto;padding:10px 14px}
+.app-shell:fullscreen .control-bar {margin-bottom:8px}
+.app-shell:fullscreen .table-map {min-width:0}
+.app-shell:fullscreen #elementPanel:not(.expanded) {top:8px;max-height:calc(100dvh - 24px)}
+.app-shell:fullscreen:not([data-zoom="large"]):not([data-zoom="xl"]) #periodicTable {--w:clamp(34px,calc((100cqw - 85px)/18),90px)}
+.app-shell:fullscreen #periodicTable .element-symbol {font-size:clamp(16px,min(39cqw,calc(var(--h)*.36)),32px)}
+.app-shell:fullscreen #periodicTable .element-name {font-size:clamp(8px,min(18cqw,calc(var(--h)*.145)),13px)}
+.app-shell:fullscreen #periodicTable :is(.element-number,.element-mass) {font-size:clamp(8px,min(19cqw,calc(var(--h)*.16)),14px)}
+.compact-map #periodicTable :is(.element-name,.element-mass) {display:none}
+.compact-map #periodicTable .element {grid-template-rows:auto 1fr}
+.compact-map #periodicTable .series-jump {font-size:.6rem;padding:0}
+.compact-map #tableStatus:before {content:"Стислий вигляд · назва та маса в картці";color:var(--muted)}
+#tableTools {scroll-margin-top:var(--bar-top,155px)}
+#tableStatus,#filterChips,#mapPan:not([hidden]) {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tableStatus {font-size:.83rem;color:var(--ink);gap:7px 12px;margin-bottom:8px;line-height:1.45}
+#filterChips:empty,#filterInfo:empty,#mapPan[hidden],#fitTable[hidden],#fullTable[hidden] {display:none}
+#filterInfo {overflow-wrap:anywhere}
+#filterInfo.no-results {font-weight:650}
+#filterChips {min-width:0}
+#filterChips button,#mapPan button,.back-map {
+ font:inherit;color:var(--primary);background:var(--primary-soft);border:1px solid var(--line);
+ border-radius:9px;padding:6px 10px;cursor:pointer;font-weight:650;overflow-wrap:anywhere;max-width:100%;
+}
+#filterHelp {margin-left:auto;min-width:0}
+#filterHelp[open] {width:100%;background:var(--surface);padding:10px 14px;border-radius:10px}
+#filterHelp summary {cursor:pointer;color:var(--primary);font-weight:650}
+#filterHelp p {margin:.55em 0}
+#mapPan:not([hidden]) {position:sticky;top:var(--bar-top,8px);z-index:8;background:var(--surface);padding:5px;border-radius:10px;font-size:.8rem;flex-wrap:nowrap}
+#panRange {flex:1;min-width:32px;width:0;accent-color:var(--primary);cursor:pointer}
+#mapPan button:disabled {opacity:.42;cursor:default}
+#periodicTable .axis-active {background:var(--primary);color:white;border-radius:6px}
+#periodicTable .element.is-match {outline:2px solid var(--primary);outline-offset:-2px}
+#periodicTable .element.is-selected:not(.is-dimmed) {box-shadow:inset 0 0 0 3px #15213f}
+#elementPanel.outside-filter:before {content:"Цей елемент поза поточною добіркою";display:block;font-size:.83rem;padding:9px;background:var(--primary-soft);border-radius:8px;margin-bottom:10px;color:var(--ink)}
+#clearSelection {white-space:nowrap;cursor:pointer;color:var(--primary);font-weight:650}
+.back-map {display:none}
+@media(min-width:1000px) and (max-width:1100px){
+  .app-shell .table-layout-main {grid-template-columns:minmax(0,1fr) 254px;gap:9px}
+  .app-shell #elementPanel:not(.expanded) {position:sticky}
+  .app-shell #elementPanel [data-expand] {display:block}
+  .table-map #periodicTable {grid-template-columns:23px repeat(18,var(--w));gap:2px}
+  .app-shell:not([data-zoom="large"]):not([data-zoom="xl"]) #periodicTable {--w:clamp(34px,calc((100cqw - 62px)/18),64px)}
+  #periodicTable .series-jump {font-size:.56rem}
+}
+@media(max-width:999px){
+  .app-shell #elementPanel:not(.expanded),.app-shell:fullscreen #elementPanel:not(.expanded) {position:static;max-height:none;overflow:visible}
+  .back-map {display:block;margin-bottom:8px;font-size:.85rem}
+  .app-shell .table-layout-main {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .app-shell .control-bar {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .control-bar .control-search {grid-column:1/-1}
+ .control-bar .filter-row {display:contents}
+ .control-bar :is(.filter-select,.filter-select select,.filter-button,#clearSelection) {min-width:0;width:100%;justify-content:center}
+ #tableTools label {flex-wrap:wrap;max-width:100%}
+ #filterHelp {margin-left:0}
+ .app-shell:fullscreen {padding:8px}
+}

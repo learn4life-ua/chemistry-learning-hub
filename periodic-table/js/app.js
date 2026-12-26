@@ -1,4 +1,4 @@
-import { applyFilters, clearSelection } from './table.js?v=20261226e';
+import { applyFilters, clearSelection } from './table.js?v=20261226k';
 import { initExplore } from './explore.js?v=20261226e';
 import { initTrainer } from './trainer.js?v=20261226j';
 
@@ -28,7 +28,7 @@ const state = {
 
 function syncTypeButtons() {
   typeButtons.forEach(button => {
-    const active = button.dataset.value === state.type;
+    const active = !state.family && button.dataset.value === state.type;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -43,7 +43,11 @@ function resetControls() {
 }
 
 function refreshFilters() {
-  applyFilters(state);
+  const target=applyFilters(state);
+  layout();
+  if(target)centerCell(target);
+  else if(!map.querySelector('.is-dimmed'))viewport.scrollLeft=0;
+  updatePan();
 }
 
 function openView(view) {
@@ -102,6 +106,8 @@ clearButton?.addEventListener('click', () => {
   state.block = '';
   resetControls();
   clearSelection();
+  document.querySelector('#filterHelp').open=false;
+  setZoom('fit');
   refreshFilters();
 });
 
@@ -117,7 +123,79 @@ document.querySelector('#legend').onclick = event => {
   document.querySelector('#tableTools').scrollIntoView({block:'start'});
 };
 const shell = document.querySelector('[data-view-panel="table"]');
-document.querySelector('#zoomTable').onchange = e => { shell.dataset.zoom = e.target.value; };
+const zoom=document.querySelector('#zoomTable');
+const map=document.querySelector('#periodicTable');
+const viewport=map.parentElement;
+const nav=document.querySelector('#mapPan');
+const slider=document.querySelector('#panRange');
+const left=document.querySelector('#panLeft');
+const right=document.querySelector('#panRight');
+const fit=document.querySelector('#fitTable');
+function updatePan(){
+  const max=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+  nav.hidden=max<2&&zoom.value==='fit';
+  slider.max=String(max);
+  slider.value=String(viewport.scrollLeft);
+  slider.disabled=max<2;
+  left.disabled=viewport.scrollLeft<1;
+  right.disabled=viewport.scrollLeft>=max-1;
+  fit.hidden=zoom.value==='fit';
+}
+function centerCell(target){
+  if(!target||!viewport.clientWidth)return;
+  const cell=target.getBoundingClientRect(),area=viewport.getBoundingClientRect();
+  viewport.scrollLeft+=cell.left-area.left+(cell.width-viewport.clientWidth)/2;
+}
+function layout(){
+  if(!shell.clientWidth)return;
+  const header=document.querySelector('.site-header');
+  const sticky=!document.fullscreenElement&&getComputedStyle(header).position==='sticky';
+  shell.style.setProperty('--bar-top',(sticky?Math.ceil(header.getBoundingClientRect().height)+8:8)+'px');
+  updatePan();
+  if(document.fullscreenElement===shell&&zoom.value==='fit'){
+    const space=shell.clientHeight-(viewport.getBoundingClientRect().top-shell.getBoundingClientRect().top+shell.scrollTop)-92;
+    const h=Math.max(34,Math.min(96,Math.floor(space/9)));
+    map.style.setProperty('--h',h+'px');
+    shell.classList.toggle('compact-map',h<59);
+  }else{
+    map.style.removeProperty('--h');
+    shell.classList.remove('compact-map');
+  }
+  updatePan();
+}
+function setZoom(value){
+  zoom.value=value;
+  shell.dataset.zoom=value;
+  layout();
+  viewport.scrollLeft=0;
+  if(value!=='fit')centerCell(map.querySelector('.is-selected:not(.is-dimmed)')||map.querySelector('.is-match'));
+  updatePan();
+}
+zoom.onchange=()=>setZoom(zoom.value);
+fit.onclick=()=>setZoom('fit');
+left.onclick=()=>viewport.scrollBy({left:-viewport.clientWidth*.75});
+right.onclick=()=>viewport.scrollBy({left:viewport.clientWidth*.75});
+slider.oninput=()=>{viewport.scrollLeft=Number(slider.value);};
+viewport.addEventListener('scroll',updatePan,{passive:true});
+const resize=new ResizeObserver(layout);
+for(const node of [shell,viewport,document.querySelector('.site-header'),document.querySelector('#tableStatus'),document.querySelector('#tableTools')])resize.observe(node);
+window.addEventListener('resize',layout);
+document.addEventListener('fullscreenchange',()=>{
+  shell.scrollTop=0;
+  requestAnimationFrame(()=>{layout();centerCell(map.querySelector('.is-match'));});
+});
+document.querySelector('#filterChips').onclick=event=>{
+  const key=event.target.closest('[data-remove]')?.dataset.remove;
+  if(!key)return;
+  state[key]=key==='type'?'all':'';
+  searchInput.value=state.query;
+  groupFilter.value=state.group;
+  periodFilter.value=state.period;
+  blockFilter.value=state.block;
+  phaseSelector.value=state.phase;
+  syncTypeButtons();
+  refreshFilters();
+};
 const screenButton = document.querySelector('#fullTable');
 if (!shell.requestFullscreen) screenButton.hidden = true;
 screenButton.onclick = async () => {
