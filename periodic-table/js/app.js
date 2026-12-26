@@ -1,6 +1,6 @@
-import { applyFilters, clearSelection } from './table.js?v=20261207-series-filters';
-import { initExplore } from './explore.js?v=20261207-explore';
-import { initTrainer } from './trainer.js?v=20261206';
+import { applyFilters, clearSelection } from './table.js?v=20261226a';
+import { initExplore } from './explore.js?v=20261226a';
+import { initTrainer } from './trainer.js?v=20261226a';
 
 const modeButtons = [...document.querySelectorAll('.mode-button')];
 const viewPanels = [...document.querySelectorAll('[data-view-panel]')];
@@ -23,7 +23,7 @@ const state = {
   type: 'all',
   group: '',
   period: '',
-  block: ''
+  block: '', family: '', phase: ''
 };
 
 function syncTypeButtons() {
@@ -47,6 +47,7 @@ function refreshFilters() {
 }
 
 function openView(view) {
+  if (document.fullscreenElement && view !== 'table') document.exitFullscreen();
   if (!viewPanels.some(panel => panel.dataset.viewPanel === view)) return;
   modeButtons.forEach(item => item.classList.toggle('is-active', item.dataset.view === view));
   modeButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === view)));
@@ -69,6 +70,7 @@ searchInput?.addEventListener('input', event => {
 
 typeButtons.forEach(button => {
   button.addEventListener('click', () => {
+    state.family = '';
     state.type = button.dataset.value;
     syncTypeButtons();
     refreshFilters();
@@ -91,6 +93,8 @@ blockFilter?.addEventListener('change', event => {
 });
 
 clearButton?.addEventListener('click', () => {
+  state.family = state.phase = '';
+  phaseSelector.value = '';
   state.query = '';
   state.type = 'all';
   state.group = '';
@@ -101,11 +105,29 @@ clearButton?.addEventListener('click', () => {
   refreshFilters();
 });
 
-document.querySelector('[data-focus-search]')?.addEventListener('click', () => searchInput?.focus());
-document.querySelector('[data-jump-filter="group"]')?.addEventListener('click', () => groupFilter?.focus());
-document.querySelector('[data-jump-filter="period"]')?.addEventListener('click', () => periodFilter?.focus());
-document.querySelector('[data-jump-filter="block"]')?.addEventListener('click', () => blockFilter?.focus());
-
+const phaseSelector = document.querySelector('#phaseFilter');
+phaseSelector.onchange = () => { state.phase = phaseSelector.value; refreshFilters(); };
+document.querySelector('#legend').onclick = event => {
+  const choice = event.target.closest('[data-family]');
+  if (!choice) return;
+  state.family = state.family === choice.dataset.family ? '' : choice.dataset.family;
+  state.type = 'all';
+  syncTypeButtons();
+  refreshFilters();
+  document.querySelector('#tableTools').scrollIntoView({block:'start'});
+};
+const shell = document.querySelector('[data-view-panel="table"]');
+document.querySelector('#zoomTable').onchange = e => { shell.dataset.zoom = e.target.value; };
+const screenButton = document.querySelector('#fullTable');
+if (!shell.requestFullscreen) screenButton.hidden = true;
+screenButton.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await shell.requestFullscreen();
+  } catch { screenButton.hidden = true; }
+};
+document.addEventListener('fullscreenchange',()=>screenButton.textContent = document.fullscreenElement ? 'Вийти з повного екрана' : 'На весь екран');
+document.querySelectorAll('.guide-nav a').forEach(a => a.onclick = () => { document.querySelector(a.hash).open = true; });
 resetControls();
 refreshFilters();
 modeButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('is-active'))));

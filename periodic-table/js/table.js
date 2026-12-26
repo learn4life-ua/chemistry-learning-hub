@@ -1,5 +1,5 @@
-import { elements, categoryLabels, detailsByNumber, normalizeElement } from './learning-data.js?v=20261206';
-import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=1';
+import { elements, categoryLabels, detailsByNumber, fullConfiguration } from './learning-data.js?v=20261226a';
+import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=20261226a';
 
 const table = document.querySelector('#periodicTable');
 const panel = document.querySelector('#elementPanel');
@@ -29,13 +29,13 @@ function mainPosition(element) {
 }
 
 function fBlockPosition(element) {
-  if (element.category === 'lanthanide') return { column: 4 + (element.number - 57), row: 10 };
-  if (element.category === 'actinide') return { column: 4 + (element.number - 89), row: 11 };
+  if (element.category === 'lanthanide') return { column: 5 + (element.number - 57), row: 10 };
+  if (element.category === 'actinide') return { column: 5 + (element.number - 89), row: 11 };
   return null;
 }
 
 function createElementButton(element, position) {
-  const shown = normalizeElement(element);
+  const shown = element;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `element cat-${shown.category}`;
@@ -45,6 +45,7 @@ function createElementButton(element, position) {
   button.dataset.alt = (detail?.alt || '').toLocaleLowerCase('uk');
   button.dataset.symbol = shown.symbol.toLocaleLowerCase('uk');
   button.dataset.category = shown.category;
+  button.title = shown.name + ' · ' + categoryLabels[shown.category] + ' · ' + shown.mass;
   button.dataset.period = String(shown.period);
   button.dataset.group = String(shown.group);
   button.dataset.block = shown.block;
@@ -55,7 +56,7 @@ function createElementButton(element, position) {
     <span class="element-number">${shown.number}</span>
     <span class="element-symbol">${shown.symbol}</span>
     <span class="element-name">${shown.name}</span>
-    <span class="element-mass">${shown.mass}</span>
+    <span class="element-mass">${({1:'1,0080',64:'157,25',71:'174,97'})[shown.number] || shown.mass}</span>
   `;
   button.addEventListener('click', () => selectElement(shown, button));
   table.append(button);
@@ -83,7 +84,10 @@ function createSeriesPlaceholder(text, period, category) {
 function renderLegend() {
   legend.innerHTML = '';
   categoryOrder.forEach(category => {
-    const item = document.createElement('span');
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.dataset.family = category;
+    item.setAttribute('aria-pressed','false');
     item.className = 'legend-item';
     item.innerHTML = `<span class="legend-dot cat-${category}"></span>${categoryLabels[category]}`;
     legend.append(item);
@@ -155,13 +159,13 @@ function startAtomModel(element) {
     ctx.textBaseline = 'middle';
     ctx.fillText(element.symbol, cx, cy);
 
-    const maxRadius = 92;
+    const maxRadius = 112;
     const step = shells.length ? (maxRadius - 26) / shells.length : 0;
 
     shells.forEach((count, idx) => {
       const radiusX = 26 + (idx + 1) * step;
-      const radiusY = Math.max(12, radiusX * .36);
-      const tilt = .24 + idx * .41;
+      const radiusY = radiusX;
+      const tilt = idx * .41;
 
       ctx.save();
       ctx.translate(cx, cy);
@@ -174,21 +178,21 @@ function startAtomModel(element) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const visibleElectrons = Math.min(count, 18);
+      const visibleElectrons = count;
       for (let j = 0; j < visibleElectrons; j += 1) {
         const angle = rotation * (1 + idx * .13) + (j * Math.PI * 2) / visibleElectrons;
         const ex = Math.cos(angle) * radiusX;
         const ey = Math.sin(angle) * radiusY;
-        ctx.fillStyle = '#06b6d4';
+        ctx.fillStyle = idx === shells.length - 1 ? '#e97827' : '#168baf';
         ctx.beginPath();
-        ctx.arc(ex, ey, visibleElectrons > 12 ? 1.55 : 2.05, 0, Math.PI * 2);
+        ctx.arc(ex, ey, visibleElectrons > 18 ? 2.45 : 3.15, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
     });
 
     if (running) {
-      rotation += .013;
+      rotation += .003;
       frameId = requestAnimationFrame(draw);
     }
   }
@@ -218,13 +222,13 @@ function startAtomModel(element) {
 function renderStudyNotes(element) {
   const { number } = element;
   const phase = phaseAt20(number);
-  const substance = substanceExamples[number];
+  const substance = substanceExamples[number] || (phase ? element.alt + ' ' + element.symbol : '');
   const examples = studyExamples[number];
-  const phaseLabel = phase || 'Не встановлено експериментально';
+  const phaseLabel = phase || 'Бракує даних у таблиці';
   return `
     <div class="element-study">
       <details class="study-note">
-        <summary><span>Проста речовина</span><span class="study-phase">${phase || 'Стан не встановлено'}</span></summary>
+        <summary><span>Проста речовина</span><span class="study-phase">${phase || 'Бракує даних'}</span></summary>
         <div class="study-note-body">
           ${substance ? `<p><strong>Приклад:</strong> ${substance}</p>` : ''}
           <p><strong>Агрегатний стан:</strong> ${phaseLabel}. Умови: 20 °C і тиск 101,325 кПа.</p>
@@ -238,7 +242,7 @@ function renderStudyNotes(element) {
             <p>Наведено ступені окиснення саме елемента ${element.symbol}:</p>
             <ul class="study-compounds">
             ${examples.compounds.map(([formula, name, oxidation]) => `
-              <li><strong>${formula}</strong> — ${name}. <span class="study-oxidation">${element.symbol}: ${oxidation}</span></li>`).join('')}
+              <li><strong>${formula}</strong> - ${name}. <span class="study-oxidation">${element.symbol}: ${oxidation}</span></li>`).join('')}
             </ul>
             <p><strong>Де трапляється:</strong> ${examples.occurrence}</p>
           </div>
@@ -247,7 +251,6 @@ function renderStudyNotes(element) {
 }
 
 function selectElement(element, button) {
-  element = normalizeElement(element);
   const detail = detailsByNumber.get(element.number) || {};
   const enriched = {
     ...element,
@@ -261,15 +264,17 @@ function selectElement(element, button) {
   button.classList.add('is-selected');
 
   const altLine = enriched.alt && enriched.alt !== enriched.name
-    ? `<span class="detail-alt">${enriched.alt}</span>`
+    ? `<span class="detail-alt">Проста речовина: ${enriched.alt.toLowerCase()}</span>`
     : '';
   const config = enriched.config || 'Дані уточнюються';
-  const oxidation = enriched.oxidation || 'Дані уточнюються';
+  const oxidation = enriched.oxidation || 'Недостатньо даних';
   const predicted = detail.configurationPredicted;
   const massLabel = element.mass.startsWith('[') ? 'Масове число' : 'Відносна атомна маса';
   const fact = enriched.fact || 'Додаткові відомості про цей елемент уточнюються.';
 
+  panel.classList.remove('expanded');
   panel.innerHTML = `
+    <button type="button" data-expand aria-expanded="false">Розгорнути картку</button>
     <div class="detail-head detail-head-rich">
       <div class="detail-symbol cat-${element.category}">${element.symbol}</div>
       <div class="detail-title-wrap">
@@ -281,7 +286,7 @@ function selectElement(element, button) {
       </div>
     </div>
 
-    ${predicted ? `<p class="learning-note">Перехідний метал за класифікацією. Хімічні властивості експериментально мало вивчені; електронна будова та модель оболонок наведені за прогнозом.</p>` : ''}
+    ${predicted ? `<p class="learning-note">Конфігурація та розподіл за рівнями є розрахунковими.</p>` : ''}
     <div class="detail-compact-list">
       <ul class="detail-summary-list" role="list">
         <li class="detail-row">
@@ -289,18 +294,20 @@ function selectElement(element, button) {
           <strong>${element.number}</strong>
         </li>
         <li class="detail-row">
-          <span class="detail-row-label"><span class="detail-bullet" aria-hidden="true"></span>Група / період</span>
-          <strong>${element.group} / ${element.period}</strong>
+          <span class="detail-row-label"><span class="detail-bullet" aria-hidden="true"></span>${element.group ? 'Група / період' : 'Період'}</span>
+          <strong>${element.group ? element.group + ' / ' : ''}${element.period}</strong>
         </li>
         <li class="detail-row">
           <span class="detail-row-label"><span class="detail-bullet" aria-hidden="true"></span>Електронний блок</span>
-          <strong>${element.block}</strong>
+          <strong>${element.block === 'f' ? 'f (умовно)' : element.block}</strong>
         </li>
       </ul>
 
       <div class="detail-stack">
         <span class="detail-stack-label">Електронна конфігурація${predicted ? ' (прогноз)' : ''}:</span>
         <code class="electron-config">${config}</code>
+        ${config.startsWith('[') ? '<details class="config-more"><summary>Повна конфігурація</summary><code class="electron-config">'+fullConfiguration(config)+'</code></details>' : ''}
+        ${element.block === 'f' ? '<p class="model-caption">Винесений ряд належить до '+element.period+'-го періоду. У цій схемі весь ряд умовно об’єднано у f-блок.</p>' : ''}
       </div>
 
       <div class="detail-stack">
@@ -309,7 +316,7 @@ function selectElement(element, button) {
       </div>
 
       <div class="detail-stack oxidation-stack">
-        <span class="detail-stack-label">Типові ступені окиснення:</span>
+        <span class="detail-stack-label">Ступені окиснення (приклади):</span>
         <strong class="oxidation-value">${oxidation}</strong>
       </div>
     </div>
@@ -322,14 +329,22 @@ function selectElement(element, button) {
     </div>
 
     <div class="atom-model-wrap atom-model-compact">
-      <canvas id="atomCanvas" width="270" height="142" aria-label="Динамічна модель електронних оболонок елемента ${element.name}"></canvas>
+      <canvas id="atomCanvas" width="250" height="250" aria-label="Динамічна модель електронних оболонок елемента ${element.name}, ${element.number} електронів"></canvas>
       <div class="atom-model-meta">
         <span>Динамічна модель електронних оболонок</span>
         <button id="atomToggle" class="atom-toggle" type="button">Пауза</button>
       </div>
+      <p class="model-caption">Помаранчевим позначено зовнішній зайнятий рівень. Кола схематично показують рівні, а не траєкторії електронів. Масштаб умовний.</p>
     </div>
   `;
-
+  panel.scrollTop = 0;
+  const expand = panel.querySelector('[data-expand]');
+  expand.onclick = () => {
+    const wide = panel.classList.toggle('expanded');
+    expand.setAttribute('aria-expanded',String(wide));
+    expand.textContent = wide ? 'Згорнути картку' : 'Розгорнути картку';
+  };
+  if (matchMedia('(max-width: 1100px)').matches) panel.scrollIntoView({block:'start'});
   startAtomModel(enriched);
 }
 
@@ -337,11 +352,12 @@ function selectElementByNumber(number) {
   const element = elements.find(item => item.number === number);
   const button = table.querySelector(`.element[data-number="${number}"]`);
   if (!element || !button) return;
-  selectElement(normalizeElement(element), button);
+  selectElement(element, button);
   button.focus({ preventScroll: true });
 }
 
 function renderEmptyState() {
+  panel.classList.remove('expanded');
   stopAtomAnimation?.();
   panel.innerHTML = `
     <div class="empty-state empty-state-start">
@@ -373,7 +389,7 @@ export function clearSelection() {
   renderEmptyState();
 }
 
-export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '' } = {}) {
+export function applyFilters({ query = '', type = 'all', group = '', period = '', block = '', family = '', phase = '' } = {}) {
   const q = query.trim().toLocaleLowerCase('uk');
   const matchingCategories = new Set();
   const buttons = [...table.querySelectorAll('.element[data-number]')];
@@ -396,12 +412,16 @@ export function applyFilters({ query = '', type = 'all', group = '', period = ''
     const groupMatch = !group || (button.dataset.block !== 'f' && button.dataset.group === group);
     const periodMatch = !period || button.dataset.period === period;
     const blockMatch = !block || button.dataset.block === block;
-    const match = queryMatch && typeMatch && groupMatch && periodMatch && blockMatch;
+    const phaseMatch = !phase || (phaseAt20(Number(button.dataset.number)) || 'unknown') === phase;
+    const match = phaseMatch && (!family || category === family) && queryMatch && typeMatch && groupMatch && periodMatch && blockMatch;
 
     if (match) matchingCategories.add(category);
-    button.classList.toggle('is-match', match && (q || type !== 'all' || group || period || block));
+    button.classList.toggle('is-match', match && (family || phase || q || type !== 'all' || group || period || block));
     button.classList.toggle('is-dimmed', !match);
   });
+  const total = buttons.filter(b=>!b.classList.contains('is-dimmed')).length;
+  document.querySelector('#matchCount').textContent = total ? 'Знайдено ' + total + ' зі 118' : 'Збігів немає. Скиньте фільтри.';
+  legend.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.family===family)));
   // Navigation is useful only when the destination row contains a match.
   table.querySelectorAll('[data-series-category]').forEach(button => {
     button.classList.toggle('is-hidden', !matchingCategories.has(button.dataset.seriesCategory));

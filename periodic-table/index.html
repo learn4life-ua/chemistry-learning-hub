@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/panel-v8.css?v=10">
   <link rel="stylesheet" href="css/guide-v10.css?v=10">
   <link rel="stylesheet" href="../css/theme.css?v=1">
-  <link rel="stylesheet" href="css/hub.css?v=20261207-main-series">
+  <link rel="stylesheet" href="css/hub.css?v=20261226a">
   <link rel="stylesheet" href="css/learning.css?v=20261207-explore">
   <link rel="icon" href="../assets/favicon.ico?v=20261014-atom" sizes="any">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=20261014-atom" sizes="192x192">
@@ -104,6 +104,12 @@
         <button id="clearSelection" class="reset-button" type="button">↻ <span>Скинути</span></button>
       </div>
 
+      <div id="tableTools">
+        <label>Проста речовина <select id="phaseFilter" autocomplete="off" aria-label="Агрегатний стан за 20 °C і 101,325 кПа"><option value="">Усі стани</option><option>тверда речовина</option><option>рідина</option><option>газ</option><option value="unknown">Бракує даних</option></select></label>
+        <span>20 °C · 101,325 кПа</span><output id="matchCount"></output>
+        <label>Масштаб <select id="zoomTable" autocomplete="off"><option value="fit">Авто</option><option value="large">Збільшений</option><option value="xl">Великий</option></select></label>
+        <button type="button" id="fullTable">На весь екран</button>
+      </div>
       <div class="table-layout table-layout-main">
         <div class="periodic-scroll" tabindex="0" aria-label="Періодична система з горизонтальним прокручуванням на малих екранах">
           <div id="periodicTable" class="periodic-table" aria-live="polite"></div>
@@ -130,20 +136,13 @@
         </aside>
       </div>
 
+      <p class="table-key">Колір позначає категорію елемента. У квадратних дужках наведено масове число вибраного ізотопу. Натисніть назву категорії, щоб виділити її в таблиці. Повторне натискання скасує вибір.</p>
       <div class="dashboard-grid">
         <section class="dashboard-card categories-card">
           <h2>Категорії елементів</h2>
           <div class="legend legend-dashboard" id="legend" aria-label="Умовні позначення"></div>
         </section>
-        <section class="dashboard-card quick-card">
-          <h2>Швидкі дії</h2>
-          <div class="quick-actions">
-            <button type="button" data-focus-search><strong>⌕</strong><span>Пошук</span></button>
-            <button type="button" data-jump-filter="group"><strong>◉</strong><span>Групи</span></button>
-            <button type="button" data-jump-filter="period"><strong>▰</strong><span>Періоди</span></button>
-            <button type="button" data-jump-filter="block"><strong>▦</strong><span>Електронні блоки</span></button>
-          </div>
-        </section>
+
         <section class="dashboard-card modes-card">
           <h2>Режими роботи</h2>
           <div class="mode-cards">
@@ -188,6 +187,12 @@
         <a href="#guide-config">Електронна конфігурація</a>
         <a href="#guide-oxidation">Ступені окиснення</a>
         <a href="#guide-categories">Категорії</a>
+        <a href="#guide-cell">Як читати клітинку</a>
+        <a href="#guide-simple">Елемент і проста речовина</a>
+        <a href="#guide-atom">Будова атома</a>
+        <a href="#guide-trends">Зміна властивостей</a>
+        <a href="#guide-phase">Агрегатний стан</a>
+        <a href="#guide-sources">Джерела та позначення</a>
       </nav>
 
       <div class="guide-main-grid">
@@ -195,7 +200,7 @@
           <details class="guide-card" id="guide-law" open>
             <summary><span class="guide-card-icon">∿</span>Періодичний закон</summary>
             <div class="guide-card-body">
-              <p><strong>Властивості хімічних елементів і утворених ними речовин закономірно змінюються зі зростанням атомного номера.</strong> Атомний номер дорівнює заряду ядра і кількості протонів.</p>
+              <p><strong>Властивості хімічних елементів і утворених ними простих та складних речовин перебувають у періодичній залежності від зарядів ядер атомів.</strong> Атомний номер Z дорівнює кількості протонів. Заряд ядра становить +Ze, де e є елементарним зарядом.</p>
               <div class="guide-note">У сучасній Періодичній системі елементи розташовані за зростанням атомного номера, а не атомної маси.</div>
             </div>
           </details>
@@ -203,7 +208,7 @@
           <details class="guide-card" id="guide-groups">
             <summary><span class="guide-card-icon">▦</span>Групи й періоди</summary>
             <div class="guide-card-body">
-              <p><strong>Періоди</strong> - горизонтальні ряди. Номер періоду пов'язаний із найвищим зайнятим енергетичним рівнем атома в основному стані.</p>
+              <p><strong>Періоди</strong> - горизонтальні ряди. Номер періоду зазвичай збігається з номером найвищого зайнятого рівня атома в основному стані. Виняток становить Паладій із конфігурацією [Kr] 4d¹⁰ у п’ятому періоді.</p>
               <p><strong>Групи</strong> - вертикальні стовпці. Елементи однієї групи часто мають подібні хімічні властивості, особливо для s- і p-елементів.</p>
               <div class="guide-mini-grid">
                 <div class="guide-mini-card"><strong>1 група</strong><span>Лужні метали, крім Гідрогену</span></div>
@@ -220,9 +225,9 @@
               <p>Блок визначають за типом підрівня, на якому розміщується диференціювальний електрон у прийнятій електронній конфігурації.</p>
               <div class="guide-mini-grid">
                 <div class="guide-mini-card"><strong>s-блок</strong><span>Переважно групи 1-2; Гелій також належить до s-блоку.</span></div>
-                <div class="guide-mini-card"><strong>p-блок</strong><span>Переважно групи 13-18</span></div>
-                <div class="guide-mini-card"><strong>d-блок</strong><span>Перехідні елементи, переважно групи 3-12</span></div>
-                <div class="guide-mini-card"><strong>f-блок</strong><span>Лантаноїди та актиноїди</span></div>
+                <div class="guide-mini-card"><strong>p-блок</strong><span>Групи 13-18, крім Гелію</span></div>
+                <div class="guide-mini-card"><strong>d-блок</strong><span>Переважно групи 3-12. Поняття «d-елемент» і «перехідний елемент» не тотожні.</span></div>
+                <div class="guide-mini-card"><strong>f-блок</strong><span>У цій схемі обидва винесені ряди умовно позначені як f-блок. Класифікація крайніх елементів залежить від схеми.</span></div>
               </div>
             </div>
           </details>
@@ -239,21 +244,27 @@
           </details>
 
           <details class="guide-card" id="guide-oxidation">
-            <summary><span class="guide-card-icon">±</span>Ступінь окиснення</summary>
+            <summary><span class="guide-card-icon">±</span>Валентність і ступінь окиснення</summary>
             <div class="guide-card-body">
               <p>Ступінь окиснення - умовний заряд атома в сполуці, визначений у припущенні, що спільні електронні пари повністю зміщені до більш електронегативного атома.</p>
               <p>Для Карбону типовими є <span class="guide-formula">-4, +2, +4</span>, для Оксигену найпоширеніший <span class="guide-formula">-2</span>.</p>
-              <div class="guide-note">Ступінь окиснення не слід ототожнювати з реальним зарядом атома чи йона.</div>
+              <div class="guide-note">У простій речовині ступінь окиснення дорівнює нулю, в одноатомному йоні він збігається із зарядовим числом йона. Валентність характеризує кількість зв’язків з урахуванням їх кратності та не має знака. У CH₄ і CO₂ Карбон чотиривалентний, але має ступені окиснення −4 і +4 відповідно.</div>
             </div>
           </details>
 
           <details class="guide-card" id="guide-categories">
             <summary><span class="guide-card-icon">◉</span>Категорії елементів</summary>
             <div class="guide-card-body">
-              <p>Кольори нашої таблиці допомагають швидко розрізняти лужні та лужноземельні метали, перехідні й інші метали, металоїди, неметали, галогени, благородні гази, лантаноїди й актиноїди.</p>
+              <p>Кольори нашої таблиці допомагають швидко розрізняти лужні та лужноземельні метали, метали d-блоку й інші метали, металоїди, інші неметали, галогени, благородні гази, лантаноїди й актиноїди.</p>
               <p>Межа між окремими категоріями не завжди абсолютно однозначна, особливо для надважких елементів, властивості яких досліджені неповно.</p>
             </div>
           </details>
+          <details class="guide-card" id="guide-cell"><summary><span class="guide-card-icon">i</span>Як читати клітинку</summary><div class="guide-card-body"><p>У клітинці Оксигену 8 є атомним номером Z, O позначає символ, а 15,999 є округленою відносною атомною масою. Вона не має одиниці вимірювання. Число у квадратних дужках, наприклад [97] для Tc, є масовим числом вибраного ізотопу. Це сума протонів і нейтронів у його ядрі.</p></div></details>
+          <details class="guide-card" id="guide-simple"><summary><span class="guide-card-icon">i</span>Елемент і проста речовина</summary><div class="guide-card-body"><p>Хімічний елемент об’єднує атоми з однаковим зарядом ядра. Просту речовину утворюють атоми одного елемента. Кисень O₂ і озон O₃ утворені атомами Оксигену. Таке існування кількох простих речовин одного елемента називають алотропією.</p></div></details>
+          <details class="guide-card" id="guide-atom"><summary><span class="guide-card-icon">i</span>Будова атома</summary><div class="guide-card-body"><p>Ядро містить протони й зазвичай нейтрони. Електрони утворюють оболонку. Для ізотопу з масовим числом A кількість нейтронів N = A − Z. У нейтральному атомі Na є 11 електронів, а в йоні Na⁺ їх 10. Заряд ядра в обох випадках +11e.</p></div></details>
+          <details class="guide-card" id="guide-trends"><summary><span class="guide-card-icon">i</span>Зміна властивостей</summary><div class="guide-card-body"><p>У головних групах атомний радіус зазвичай зростає вниз, а в періодах зменшується зліва направо. Металічний характер загалом посилюється вниз і вліво. Електронегативність та перша енергія йонізації загалом зростають угору і вправо. Ці тенденції мають винятки.</p></div></details>
+          <details class="guide-card" id="guide-phase"><summary><span class="guide-card-icon">i</span>Агрегатний стан</summary><div class="guide-card-body"><p>За 20 °C і тиску 101,325 кПа бром Br₂ і ртуть Hg є рідинами. Водень, азот, кисень, фтор, хлор, гелій, неон, аргон, криптон, ксенон і радон є газами. Стан залежить від температури й тиску. Для частини елементів бракує експериментальних даних.</p></div></details>
+          <details class="guide-card" id="guide-sources"><summary><span class="guide-card-icon">i</span>Джерела та позначення</summary><div class="guide-card-body"><p>Дані переглянуто 26.12.2026. У клітинках наведено скорочені значення, у картках окремих елементів збережено більше значущих цифр. Для елементів без стандартної атомної маси вибрано один із наведених CIAAW ізотопів. Позначка «прогноз» указує на розрахункову електронну будову.</p><ul><li><a target="_blank" rel="noopener" href="https://ciaaw.org/abridged-atomic-weights.htm">CIAAW · скорочені атомні маси</a></li><li><a target="_blank" rel="noopener" href="https://ciaaw.org/atomic-weights.htm">CIAAW · стандартні атомні маси</a></li><li><a target="_blank" rel="noopener" href="https://ciaaw.org/radioactive-elements.htm">CIAAW · радіоактивні елементи</a></li><li><a target="_blank" rel="noopener" href="https://iupac.org/what-we-do/periodic-table-of-elements/">IUPAC · Періодична система</a></li><li><a target="_blank" rel="noopener" href="https://goldbook.iupac.org/terms/view/T06456">IUPAC · перехідні елементи</a></li><li><a target="_blank" rel="noopener" href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html">NIST · основні стани атомів</a></li><li><a target="_blank" rel="noopener" href="https://periodic-table.rsc.org/">Royal Society of Chemistry · властивості</a></li><li><a target="_blank" rel="noopener" href="https://lib.imzo.gov.ua/">ІМЗО · підручники</a></li></ul><p>Для самоперевірки скористайтеся вкладкою «Тренажер».</p></div></details>
         </div>
 
         <aside class="guide-side">
@@ -283,6 +294,6 @@
 
   <footer class="site-footer hub-footer-minimal"><div class="shell hub-footer-minimal-inner"><div class="hub-footer-identity"><a href="../">Chemistry Learning Hub</a><span>ВСП «Аграрно-економічний фаховий коледж ПДАУ»</span></div><a class="hub-footer-up" href="#" aria-label="Повернутися вгору сторінки" title="Вгору"><span aria-hidden="true">↑</span></a></div></footer>
   <script src="../js/theme.js?v=20261014-menu3" defer></script>
-  <script type="module" src="js/app.js?v=20261207-series-filters"></script>
+  <script type="module" src="js/app.js?v=20261226a"></script>
 </body>
 </html>
