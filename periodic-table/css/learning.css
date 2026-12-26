@@ -140,3 +140,5 @@
   .trainer-option { gap:9px; padding:11px; }
   .trainer-actions > button { min-width:0; white-space:normal; }
 }
+
+#trainerApp .trainer-options, #trainerApp .trainer-progress { scroll-margin-top: 24px; }

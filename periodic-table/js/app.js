@@ -1,6 +1,6 @@
 import { applyFilters, clearSelection } from './table.js?v=20261226e';
 import { initExplore } from './explore.js?v=20261226e';
-import { initTrainer } from './trainer.js?v=20261226g';
+import { initTrainer } from './trainer.js?v=20261226h';
 
 const modeButtons = [...document.querySelectorAll('.mode-button')];
 const viewPanels = [...document.querySelectorAll('[data-view-panel]')];

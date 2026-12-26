@@ -19,7 +19,8 @@ export function initTrainer() {
     root.innerHTML = `<div class="trainer-progress"><span>Завдання ${index + 1} із ${round.length}</span><span>${topics[q.topic]}</span></div><progress value="${index}" max="${round.length}" aria-label="Виконано завдань"></progress>
       <h2 class="trainer-question" tabindex="-1">${q.prompt}</h2><div class="trainer-options" role="group" aria-label="Варіанти відповіді">${q.options.map((text, i) => `<button type="button" class="trainer-option" data-answer="${i}"><span aria-hidden="true">${i + 1}</span><span class="option-body">${text}</span></button>`).join('')}</div>
       <div id="trainerFeedback" class="trainer-feedback" role="status" aria-live="polite"></div><div class="trainer-actions"><button type="button" class="learning-button secondary" data-trainer-action="hint">Підказка</button><button type="button" class="learning-button secondary" data-trainer-action="skip">Показати відповідь</button><button type="button" class="learning-button" data-trainer-action="next" hidden>${index + 1 === round.length ? 'Підсумок' : 'Далі →'}</button></div>`;
-    root.querySelector('h2').focus();
+    root.querySelector('h2').focus({preventScroll:true});
+    root.querySelector('.trainer-progress').scrollIntoView({block:'start',behavior:'instant'});
   }
   function answer(choice) {
     if (answered) return;
@@ -49,7 +50,14 @@ export function initTrainer() {
     root.querySelector('[data-trainer-action="hint"]').hidden = true;
     root.querySelector('[data-trainer-action="skip"]').hidden = true;
     const next = root.querySelector('[data-trainer-action="next"]');
-    next.hidden = false; next.focus();
+    next.hidden = false;
+    next.focus({preventScroll:true});
+    // Keep both answer markers in view, even on short screens.
+    const options=root.querySelector('.trainer-options');
+    const bounds=options.getBoundingClientRect();
+    if(bounds.top<12 || feedback.getBoundingClientRect().bottom>window.innerHeight){
+      options.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
   function finish(){
     const independent=results.filter(r=>r.correct&&!r.assisted).length;
