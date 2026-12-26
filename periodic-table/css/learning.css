@@ -47,13 +47,9 @@
 .trainer-question { font-size: clamp(1.12rem, 2.4vw, 1.5rem); line-height: 1.45; margin: 0 0 24px; }
 .trainer-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .trainer-option { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 66px; padding: 14px; color: var(--ink); background: var(--surface-muted); border: 1px solid var(--line); border-radius: 14px; font: inherit; font-weight: 600; overflow-wrap: anywhere; }
-.trainer-option > span { flex: 0 0 28px; display: grid; place-items: center; height: 28px; border-radius: 8px; background: var(--surface-soft); color: var(--muted); font-size: .75rem; }
+.trainer-option > span:first-child { flex: 0 0 28px; display: grid; place-items: center; height: 28px; border-radius: 8px; background: var(--surface-soft); color: var(--muted); font-size: .75rem; }
 .trainer-option:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
 .trainer-option:disabled { cursor: default; opacity: 1; }
-.trainer-option.is-correct { border: 2px solid var(--green); }
-.trainer-option.is-correct b { color: var(--green); margin-left: auto; }
-.trainer-option.is-incorrect { border: 2px solid var(--amber); }
-.trainer-option.is-incorrect b { color: var(--amber); margin-left: auto; }
 .trainer-feedback { margin-top: 20px; color: var(--muted); }
 .trainer-feedback:empty { display: none; }
 .trainer-feedback strong { color: var(--ink); }
@@ -104,3 +100,43 @@
 .explore-compare-target .learning-tabs { margin-bottom: 8px; }
 .explore-compare-target p { margin: 0; color: var(--ink); font-size: .9rem; }
 @media (max-width: 1200px) { .explore-layout { grid-template-areas: "side" "map"; } }
+
+/* Trainer feedback: pair every colour with a text label. */
+#trainerApp { --ok:#00845e; --error:#c33a4d; }
+#trainerApp .is-correct, #trainerApp [data-state="right"] { --tone:var(--ok); }
+#trainerApp .is-incorrect, #trainerApp [data-state="wrong"] { --tone:var(--error); }
+#trainerApp [data-state="help"] { --tone:#96600a; }
+#trainerApp [data-state="view"] { --tone:var(--primary); }
+.trainer-description { color:var(--muted); line-height:1.55; margin:12px 0 20px; }
+.trainer-option { min-width:0; line-height:1.45; }
+.option-body { min-width:0; }
+#trainerApp .trainer-option:is(.is-correct,.is-incorrect) {
+  background:color-mix(in srgb,var(--tone) 10%,var(--surface));
+  border-color:var(--tone); box-shadow:inset 0 0 0 1px var(--tone);
+}
+#trainerApp .trainer-option:is(.is-correct,.is-incorrect) > span:first-child {
+  background:var(--tone); color:white;
+}
+#trainerApp .answer-tag { display:block; margin:5px 0 0; font-size:.83rem; font-weight:750; color:color-mix(in srgb,var(--tone) 64%,var(--ink)); }
+#trainerApp .trainer-feedback:not(:empty) {
+  padding:15px 18px; line-height:1.55; border-radius:12px;
+  border-inline-start:4px solid var(--tone,var(--primary)); color:var(--ink);
+  background:color-mix(in srgb,var(--tone,var(--primary)) 7%,var(--surface));
+}
+.trainer-feedback p:last-child { margin-bottom:0; }
+.trainer-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); gap:10px; margin:18px 0 26px; }
+.trainer-totals > div,.review-tag {
+  background:color-mix(in srgb,var(--tone) 10%,var(--surface));
+  color:color-mix(in srgb,var(--tone) 55%,var(--ink)); font-size:.88rem; font-weight:650;
+  padding:14px; border-radius:12px;
+}
+.trainer-totals strong { display:block; font-size:1.65rem; line-height:1.3; margin-bottom:4px; }
+.review-tag { display:inline-block; font-size:.8rem; padding:4px 9px; margin:0 9px 4px 0; border-radius:7px; }
+.trainer-review summary { line-height:1.55; overflow-wrap:anywhere; }
+#trainerApp button:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+@media(max-width:600px){
+  .trainer-totals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .trainer-totals > div { padding:10px; font-size:.8rem; overflow-wrap:anywhere; }
+  .trainer-option { gap:9px; padding:11px; }
+  .trainer-actions > button { min-width:0; white-space:normal; }
+}

@@ -1,4 +1,4 @@
-import { topics, makeRound, shuffle } from './learning-data.js?v=20261226f';
+import { topics, makeRound, shuffle } from './learning-data.js?v=20261226g';
 
 export function initTrainer() {
   const root = document.querySelector('#trainerApp');
@@ -7,7 +7,7 @@ export function initTrainer() {
   function setup(focus = false) {
     root.innerHTML = `<div class="trainer-intro"><p class="eyebrow">Крок за кроком</p><h2 tabindex="-1">Оберіть своє тренування</h2><p>10 завдань із поясненнями. Без таймера, оцінок і реєстрації - помилки допомагають навчатися.</p></div>
       <div class="trainer-settings"><label class="learning-field">Тема<select id="trainerTopic">${Object.entries(topics).map(([key, text]) => `<option value="${key}"${key === topic ? ' selected' : ''}>${text}</option>`).join('')}</select></label><label class="learning-field">Рівень і набір елементів<select id="trainerLevel"><option value="20"${limit === 20 ? ' selected' : ''}>Базовий · перші 20</option><option value="54"${limit === 54 ? ' selected' : ''}>Розширений · перші 54</option><option value="118"${limit === 118 ? ' selected' : ''}>Поглиблений · 118 елементів</option></select></label></div>
-      <p class="learning-note">Змішана серія містить по два завдання з кожної теми. На базовому рівні розпізнаєте елементи й виконуєте прості обчислення. На розширеному визначаєте положення елемента за атомним номером і блок за конфігурацією. На поглибленому також розв’язуєте зворотні задачі про йони й упорядковуєте елементи за властивостями.</p><button type="button" class="learning-button" data-trainer-action="start">Почати тренування →</button>`;
+      <p class="learning-note">Змішана серія охоплює всі шість тем. Два з десяти завдань тренують логічне мислення. Базовий рівень охоплює прості обчислення, розширений поєднує кілька ознак, а поглиблений містить зворотні задачі й винятки.</p><p class="trainer-description">У темі «Логічне мислення» кожна серія охоплює вісім типів завдань. Визначайте елементи за ознаками, шукайте помилки, порівнюйте й упорядковуйте частинки, досліджуйте ізотопи, алотропію та винятки з правил, прогнозуйте властивості.</p><button type="button" class="learning-button" data-trainer-action="start">Почати тренування →</button>`;
     if (focus) root.querySelector('h2').focus();
   }
   function start(questions) {
@@ -17,7 +17,7 @@ export function initTrainer() {
     answered = false; assisted = false;
     const q = round[index];
     root.innerHTML = `<div class="trainer-progress"><span>Завдання ${index + 1} із ${round.length}</span><span>${topics[q.topic]}</span></div><progress value="${index}" max="${round.length}" aria-label="Виконано завдань"></progress>
-      <h2 class="trainer-question" tabindex="-1">${q.prompt}</h2><div class="trainer-options" role="group" aria-label="Варіанти відповіді">${q.options.map((text, i) => `<button type="button" class="trainer-option" data-answer="${i}"><span aria-hidden="true">${i + 1}</span>${text}</button>`).join('')}</div>
+      <h2 class="trainer-question" tabindex="-1">${q.prompt}</h2><div class="trainer-options" role="group" aria-label="Варіанти відповіді">${q.options.map((text, i) => `<button type="button" class="trainer-option" data-answer="${i}"><span aria-hidden="true">${i + 1}</span><span class="option-body">${text}</span></button>`).join('')}</div>
       <div id="trainerFeedback" class="trainer-feedback" role="status" aria-live="polite"></div><div class="trainer-actions"><button type="button" class="learning-button secondary" data-trainer-action="hint">Підказка</button><button type="button" class="learning-button secondary" data-trainer-action="skip">Показати відповідь</button><button type="button" class="learning-button" data-trainer-action="next" hidden>${index + 1 === round.length ? 'Підсумок' : 'Далі →'}</button></div>`;
     root.querySelector('h2').focus();
   }
@@ -31,10 +31,21 @@ export function initTrainer() {
     root.querySelectorAll('[data-answer]').forEach(button => {
       const value = q.options[Number(button.dataset.answer)];
       button.disabled = true;
-      if (value === q.answer) { button.classList.add('is-correct'); button.insertAdjacentHTML('beforeend', '<b aria-label="Правильна відповідь"> ✓</b>'); }
-      else if (value === choice) { button.classList.add('is-incorrect'); button.insertAdjacentHTML('beforeend', '<b aria-label="Неправильна відповідь"> ✕</b>'); }
+      if(value !== q.answer && value !== choice) return;
+      const right=value===q.answer;
+      const status=right
+        ? (q.kind==='mistake'?'✓ Хибне твердження':correct?'✓ Ваша відповідь правильна':'✓ Правильна відповідь')
+        : (q.kind==='mistake'?'✕ Ваш вибір · твердження істинне':'✕ Ваша відповідь неправильна');
+      button.classList.add(right?'is-correct':'is-incorrect');
+      const tag=document.createElement('b');
+      tag.className='answer-tag';
+      tag.textContent=status;
+      button.querySelector('.option-body').append(tag);
     });
-    root.querySelector('#trainerFeedback').innerHTML = `<strong>${choice === null ? 'Розберімо відповідь' : correct ? 'Правильно!' : 'Розберімося разом'}</strong><p>Правильна відповідь <strong>${q.answer}</strong></p><p>${q.explanation}</p>${assisted && correct ? '<small>Відповідь із підказкою - окремо від самостійних відповідей.</small>' : ''}`;
+    const feedback=root.querySelector('#trainerFeedback');
+    feedback.dataset.state=choice===null?'view':correct?'right':'wrong';
+    const title=choice===null?'Розбір завдання':correct?(assisted?'Правильно з підказкою':'Правильно!'):'Є помилка. Розберімося разом';
+    feedback.innerHTML=`<strong>${title}</strong><p>${q.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${q.answer}</strong></p><p>${q.explanation}</p>`;
     root.querySelector('[data-trainer-action="hint"]').hidden = true;
     root.querySelector('[data-trainer-action="skip"]').hidden = true;
     const next = root.querySelector('[data-trainer-action="next"]');
@@ -52,16 +63,21 @@ export function initTrainer() {
       group:'номери груп',period:'номери періодів',shells:'розподіл електронів за рівнями',
       protons:'кількість протонів',electrons:'кількість електронів',charge:'заряд ядра',ion:'електрони в йонах',
       inverse:'зв’язок заряду йона з числом протонів',ox:'визначення ступенів окиснення',
-      en:'електронегативність',radius:'атомні радіуси',orderEN:'зміни електронегативності',orderRadius:'зміни атомного радіуса'
+      en:'електронегативність',radius:'атомні радіуси',orderEN:'зміни електронегативності',orderRadius:'зміни атомного радіуса',
+      clues:'визначення елемента за ознаками',neutrons:'масове число й кількість нейтронів',iso:'ізоелектронні частинки',sequence:'упорядкування за кількістю електронів',mistake:'перевірка тверджень',exception:'винятки із закономірностей',predict:'перша енергія йонізації',allotropy:'алотропія'
     };
     const needs=[...new Set(review.map(r=>skills[r.question.kind]))];
-    root.innerHTML=`<p class="eyebrow">Серію завершено</p><h2 tabindex="-1">Ваш результат</h2>
-      <div class="trainer-score"><strong>${independent} / ${round.length}</strong><span>правильно без підказки</span></div>
-      <ul><li>Правильно з підказкою · ${helped}</li><li>Неправильні відповіді · ${mistakes}</li><li>Переглянуті відповіді без спроби · ${viewed}</li></ul>
+    root.innerHTML=`<p class="eyebrow">Серію завершено</p><h2 tabindex="-1">Ваш результат · ${independent + helped} із ${round.length} правильно</h2>
+      <div class="trainer-totals">
+        <div data-state="right"><strong>${independent}</strong>✓ Самостійно</div>
+        <div data-state="help"><strong>${helped}</strong>✓ З підказкою</div>
+        <div data-state="wrong"><strong>${mistakes}</strong>✕ Помилки</div>
+        <div data-state="view"><strong>${viewed}</strong>Без спроби</div>
+      </div>
       ${review.length?`<h3>Що варто повторити</h3><p>${needs.join(' · ')}</p>
-      <div class="trainer-review">${review.map(r=>`<details><summary>${r.question.prompt}</summary>
+      <div class="trainer-review">${review.map(r=>`<details><summary><span class="review-tag" data-state="${r.choice===null?'view':r.correct?'help':'wrong'}">${r.choice===null?'Без спроби':r.correct?'✓ З підказкою':'✕ Помилка'}</span>${r.question.prompt}</summary>
         <p>${r.choice===null?'Відповідь переглянуто без спроби':r.correct?'Правильно з підказкою':'Неправильна відповідь'}${r.choice===null?'':` · ${r.choice}`}</p>
-        <p>Правильна відповідь <strong>${r.question.answer}</strong></p><p>${r.question.explanation}</p></details>`).join('')}</div>`:
+        <p>${r.question.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${r.question.answer}</strong></p><p>${r.question.explanation}</p></details>`).join('')}</div>`:
       '<p class="learning-note">Усі завдання виконано правильно й самостійно. Спробуйте іншу тему або рівень.</p>'}
       <div class="trainer-actions">${review.length?'<button type="button" class="learning-button" data-trainer-action="retry">Повторити ці завдання</button>':''}<button type="button" class="learning-button secondary" data-trainer-action="again">Ще 10 завдань</button><button type="button" class="learning-button secondary" data-trainer-action="setup">Змінити тему або рівень</button></div>`;
     root.querySelector('h2').focus();
