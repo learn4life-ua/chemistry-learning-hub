@@ -51,7 +51,7 @@ function refreshFilters() {
 }
 
 function openView(view) {
-  if (document.fullscreenElement && view !== 'table') document.exitFullscreen();
+  if (view !== 'table' && isWide()) closeWide();
   if (!viewPanels.some(panel => panel.dataset.viewPanel === view)) return;
   modeButtons.forEach(item => item.classList.toggle('is-active', item.dataset.view === view));
   modeButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === view)));
@@ -148,15 +148,16 @@ function centerCell(target){
 }
 function layout(){
   if(!shell.clientWidth)return;
+  shell.style.setProperty('--tools-height',(document.querySelector('#tableTools').offsetHeight+10)+'px');
   const header=document.querySelector('.site-header');
-  const sticky=!document.fullscreenElement&&getComputedStyle(header).position==='sticky';
+  const sticky=!isWide()&&getComputedStyle(header).position==='sticky';
   shell.style.setProperty('--bar-top',(sticky?Math.ceil(header.getBoundingClientRect().height)+8:8)+'px');
   updatePan();
-  if(document.fullscreenElement===shell&&zoom.value==='fit'){
+  if(isWide()&&zoom.value==='fit'){
     const space=shell.clientHeight-(viewport.getBoundingClientRect().top-shell.getBoundingClientRect().top+shell.scrollTop)-92;
     const h=Math.max(34,Math.min(96,Math.floor(space/9)));
     map.style.setProperty('--h',h+'px');
-    shell.classList.toggle('compact-map',h<59);
+    shell.classList.toggle('compact-map',h<54);
   }else{
     map.style.removeProperty('--h');
     shell.classList.remove('compact-map');
@@ -197,14 +198,39 @@ document.querySelector('#filterChips').onclick=event=>{
   refreshFilters();
 };
 const screenButton = document.querySelector('#fullTable');
-if (!shell.requestFullscreen) screenButton.hidden = true;
+function isWide(){
+  return document.fullscreenElement===shell || shell.classList.contains('window-wide');
+}
+function syncScreen(){
+  const active=isWide();
+  screenButton.textContent=active?'Вийти з повного екрана':'На весь екран';
+  screenButton.setAttribute('aria-pressed',String(active));
+  shell.scrollTop=0;
+  if(active)setZoom('fit');
+  layout();
+}
+function closeWide(){
+  if(document.fullscreenElement===shell)return document.exitFullscreen();
+  shell.classList.remove('window-wide');
+  document.documentElement.classList.remove('table-open');
+  document.querySelector('.site-header').inert=false;
+  syncScreen();
+  screenButton.focus({preventScroll:true});
+}
 screenButton.onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await shell.requestFullscreen();
-  } catch { screenButton.hidden = true; }
+  if(isWide())return closeWide();
+  if(shell.requestFullscreen && document.fullscreenEnabled){
+    try { await shell.requestFullscreen(); return; } catch { /* Use the tab when native fullscreen is unavailable. */ }
+  }
+  document.documentElement.classList.add('table-open');
+  document.querySelector('.site-header').inert=true;
+  shell.classList.add('window-wide');
+  syncScreen();
 };
-document.addEventListener('fullscreenchange',()=>screenButton.textContent = document.fullscreenElement ? 'Вийти з повного екрана' : 'На весь екран');
+document.addEventListener('fullscreenchange',syncScreen);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && shell.classList.contains('window-wide'))closeWide();
+});
 document.querySelectorAll('.guide-nav a').forEach(a => a.onclick = () => { document.querySelector(a.hash).open = true; });
 resetControls();
 refreshFilters();

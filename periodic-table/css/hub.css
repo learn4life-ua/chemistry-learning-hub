@@ -116,8 +116,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 #matchCount {margin-right:auto;font-weight:650;color:var(--ink)}
 #tableTools select,#tableTools button,#legend button,[data-expand] {color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;font:inherit;padding:7px 10px;cursor:pointer}
 #tableTools label {display:flex;gap:7px;align-items:center}
-.app-shell:fullscreen {background:var(--bg);width:100%;height:100%;overflow:auto;padding:16px}
-.app-shell:fullscreen .element-panel {top:10px;max-height:calc(100vh - 20px)}
+.app-shell:is(:fullscreen,.window-wide) {background:var(--bg);width:100%;height:100%;overflow:auto;padding:16px}
+.app-shell:is(:fullscreen,.window-wide) .element-panel {top:10px;max-height:calc(100vh - 20px)}
 .table-map>.periodic-scroll {container-type:inline-size}
 #periodicTable {--w:clamp(39px,calc((100cqw - 85px)/18),64px);--h:70px;grid-template-columns:28px repeat(18,var(--w));grid-template-rows:22px repeat(7,var(--h)) 11px repeat(2,var(--h));gap:3px;min-width:0;width:max-content}
 [data-zoom="large"] #periodicTable {--w:76px;--h:87px}
@@ -169,8 +169,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 @media(max-width:1100px){#elementPanel [data-expand]{display:none}}
 #elementPanel.expanded {overflow-wrap:anywhere}
-.app-shell:fullscreen .modes-card {display:none}
-.app-shell:fullscreen .dashboard-grid {grid-template-columns:1fr}
+.app-shell:is(:fullscreen,.window-wide) .modes-card {display:none}
+.app-shell:is(:fullscreen,.window-wide) .dashboard-grid {grid-template-columns:1fr}
 
 /* Navigation cells stay in the grid even when the filter excludes a series. */
 .row-lanthanide {--series-color:var(--lanthanide);--series-line:#995020}
@@ -205,14 +205,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .table-map #periodicTable {max-width:none}
 .app-shell #elementPanel {min-width:0;scroll-margin-top:var(--bar-top,155px)}
 .app-shell #elementPanel:not(.expanded) {top:var(--bar-top,155px);max-height:calc(100dvh - var(--bar-top,155px) - 12px);overflow:auto}
-.app-shell:fullscreen {max-width:none;max-height:none;box-sizing:border-box;margin:0;overflow:auto;padding:10px 14px}
-.app-shell:fullscreen .control-bar {margin-bottom:8px}
-.app-shell:fullscreen .table-map {min-width:0}
-.app-shell:fullscreen #elementPanel:not(.expanded) {top:8px;max-height:calc(100dvh - 24px)}
-.app-shell:fullscreen:not([data-zoom="large"]):not([data-zoom="xl"]) #periodicTable {--w:clamp(34px,calc((100cqw - 85px)/18),90px)}
-.app-shell:fullscreen #periodicTable .element-symbol {font-size:clamp(16px,min(39cqw,calc(var(--h)*.36)),32px)}
-.app-shell:fullscreen #periodicTable .element-name {font-size:clamp(8px,min(18cqw,calc(var(--h)*.145)),13px)}
-.app-shell:fullscreen #periodicTable :is(.element-number,.element-mass) {font-size:clamp(8px,min(19cqw,calc(var(--h)*.16)),14px)}
+.app-shell:is(:fullscreen,.window-wide) {max-width:none;max-height:none;box-sizing:border-box;margin:0;overflow:auto;padding:10px 14px}
+.app-shell:is(:fullscreen,.window-wide) .control-bar {margin-bottom:8px}
+.app-shell:is(:fullscreen,.window-wide) .table-map {min-width:0}
+.app-shell:is(:fullscreen,.window-wide) #elementPanel:not(.expanded) {top:8px;max-height:calc(100dvh - 24px)}
+.app-shell:is(:fullscreen,.window-wide):not([data-zoom="large"]):not([data-zoom="xl"]) #periodicTable {--w:clamp(34px,calc((100cqw - 85px)/18),90px)}
+.app-shell:is(:fullscreen,.window-wide) #periodicTable .element-symbol {font-size:clamp(16px,min(39cqw,calc(var(--h)*.36)),32px)}
+.app-shell:is(:fullscreen,.window-wide) #periodicTable .element-name {font-size:clamp(8px,min(18cqw,calc(var(--h)*.145)),13px)}
+.app-shell:is(:fullscreen,.window-wide) #periodicTable :is(.element-number,.element-mass) {font-size:clamp(8px,min(19cqw,calc(var(--h)*.16)),14px)}
 .compact-map #periodicTable :is(.element-name,.element-mass) {display:none}
 .compact-map #periodicTable .element {grid-template-rows:auto 1fr}
 .compact-map #periodicTable .series-jump {font-size:.6rem;padding:0}
@@ -250,7 +250,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   #periodicTable .series-jump {font-size:.56rem}
 }
 @media(max-width:999px){
-  .app-shell #elementPanel:not(.expanded),.app-shell:fullscreen #elementPanel:not(.expanded) {position:static;max-height:none;overflow:visible}
+  .app-shell #elementPanel:not(.expanded),.app-shell:is(:fullscreen,.window-wide) #elementPanel:not(.expanded) {position:static;max-height:none;overflow:visible}
   .back-map {display:block;margin-bottom:8px;font-size:.85rem}
   .app-shell .table-layout-main {grid-template-columns:minmax(0,1fr)}
 }
@@ -261,5 +261,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
  .control-bar :is(.filter-select,.filter-select select,.filter-button,#clearSelection) {min-width:0;width:100%;justify-content:center}
  #tableTools label {flex-wrap:wrap;max-width:100%}
  #filterHelp {margin-left:0}
- .app-shell:fullscreen {padding:8px}
+ .app-shell:is(:fullscreen,.window-wide) {padding:8px}
+}
+
+html.table-open,html.table-open body {overflow:hidden}
+.app-shell.window-wide {position:fixed;inset:0;z-index:10000;height:100dvh;overscroll-behavior:contain}
+.app-shell:is(:fullscreen,.window-wide) #tableTools {position:sticky;top:0;z-index:12;background:var(--bg);padding:4px 0}
+.app-shell:is(:fullscreen,.window-wide) #mapPan {top:var(--tools-height,52px)}
+.app-shell:is(:fullscreen,.window-wide) #elementPanel:not(.expanded) {top:var(--tools-height,52px);max-height:calc(100dvh - var(--tools-height,52px) - 12px)}
+@media(max-width:999px){
+  .app-shell:is(:fullscreen,.window-wide) #elementPanel:not(.expanded) {max-height:none;scroll-margin-top:var(--tools-height,80px)}
+}
+@media(max-height:550px) {
+  .app-shell:is(:fullscreen,.window-wide) #tableTools {position:static}
+  .app-shell:is(:fullscreen,.window-wide) #mapPan {top:0}
 }
