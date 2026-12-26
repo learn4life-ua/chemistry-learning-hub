@@ -8,10 +8,16 @@ export function initTrainer() {
     root.innerHTML = `<div class="trainer-intro"><p class="eyebrow">Крок за кроком</p><h2 tabindex="-1">Оберіть своє тренування</h2><p>10 завдань із поясненнями. Без таймера, оцінок і реєстрації - помилки допомагають навчатися.</p></div>
       <div class="trainer-settings"><label class="learning-field">Тема<select id="trainerTopic">${Object.entries(topics).map(([key, text]) => `<option value="${key}"${key === topic ? ' selected' : ''}>${text}</option>`).join('')}</select></label><label class="learning-field">Рівень і набір елементів<select id="trainerLevel"><option value="20"${limit === 20 ? ' selected' : ''}>Базовий · перші 20</option><option value="54"${limit === 54 ? ' selected' : ''}>Розширений · перші 54</option><option value="118"${limit === 118 ? ' selected' : ''}>Поглиблений · 118 елементів</option></select></label></div>
       <p class="learning-note">Змішана серія охоплює всі шість тем. Два з десяти завдань тренують логічне мислення. Базовий рівень охоплює прості обчислення, розширений поєднує кілька ознак, а поглиблений містить зворотні задачі й винятки.</p><p class="trainer-description">У темі «Логічне мислення» кожна серія охоплює вісім типів завдань. Визначайте елементи за ознаками, шукайте помилки, порівнюйте й упорядковуйте частинки, досліджуйте ізотопи, алотропію та винятки з правил, прогнозуйте властивості.</p><button type="button" class="learning-button" data-trainer-action="start">Почати тренування →</button>`;
-    if (focus) root.querySelector('h2').focus();
+    if (focus) { root.querySelector('h2').focus({preventScroll:true}); reveal(root); }
   }
   function start(questions) {
     round = questions; index = 0; results = []; showQuestion();
+  }
+  function reveal(element) {
+    const header=document.querySelector('.site-header');
+    const pinned=header && ['sticky','fixed'].includes(getComputedStyle(header).position);
+    element.style.scrollMarginTop=((pinned ? header.getBoundingClientRect().height : 0)+16)+'px';
+    element.scrollIntoView({block:'start',behavior:'instant'});
   }
   function showQuestion() {
     answered = false; assisted = false;
@@ -20,7 +26,7 @@ export function initTrainer() {
       <h2 class="trainer-question" tabindex="-1">${q.prompt}</h2><div class="trainer-options" role="group" aria-label="Варіанти відповіді">${q.options.map((text, i) => `<button type="button" class="trainer-option" data-answer="${i}"><span aria-hidden="true">${i + 1}</span><span class="option-body">${text}</span></button>`).join('')}</div>
       <div id="trainerFeedback" class="trainer-feedback" role="status" aria-live="polite"></div><div class="trainer-actions"><button type="button" class="learning-button secondary" data-trainer-action="hint">Підказка</button><button type="button" class="learning-button secondary" data-trainer-action="skip">Показати відповідь</button><button type="button" class="learning-button" data-trainer-action="next" hidden>${index + 1 === round.length ? 'Підсумок' : 'Далі →'}</button></div>`;
     root.querySelector('h2').focus({preventScroll:true});
-    root.querySelector('.trainer-progress').scrollIntoView({block:'start',behavior:'instant'});
+    reveal(root.querySelector('.trainer-progress'));
   }
   function answer(choice) {
     if (answered) return;
@@ -55,8 +61,8 @@ export function initTrainer() {
     // Keep both answer markers in view, even on short screens.
     const options=root.querySelector('.trainer-options');
     const bounds=options.getBoundingClientRect();
-    if(bounds.top<12 || feedback.getBoundingClientRect().bottom>window.innerHeight){
-      options.scrollIntoView({block:'start',behavior:'instant'});
+    if(bounds.top<(document.querySelector('.site-header')?.getBoundingClientRect().bottom||0)+12 || feedback.getBoundingClientRect().bottom>window.innerHeight){
+      reveal(options);
     }
   }
   function finish(){
@@ -88,7 +94,7 @@ export function initTrainer() {
         <p>${r.question.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${r.question.answer}</strong></p><p>${r.question.explanation}</p></details>`).join('')}</div>`:
       '<p class="learning-note">Усі завдання виконано правильно й самостійно. Спробуйте іншу тему або рівень.</p>'}
       <div class="trainer-actions">${review.length?'<button type="button" class="learning-button" data-trainer-action="retry">Повторити ці завдання</button>':''}<button type="button" class="learning-button secondary" data-trainer-action="again">Ще 10 завдань</button><button type="button" class="learning-button secondary" data-trainer-action="setup">Змінити тему або рівень</button></div>`;
-    root.querySelector('h2').focus();
+    root.querySelector('h2').focus({preventScroll:true}); reveal(root);
   }
   root.addEventListener('change', event => {
     if (event.target.id === 'trainerTopic') topic = event.target.value;
