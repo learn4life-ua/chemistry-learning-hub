@@ -1,5 +1,5 @@
 import { bindSeries } from './series.js?v=20261226c';
-import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=20261226a';
+import { elements, byNumber, detailsByNumber, categoryLabels, trends } from './learning-data.js?v=20261226d';
 
 import { phaseAt20 } from '../data/study-cards.js?v=20261226a';
 const answers = {

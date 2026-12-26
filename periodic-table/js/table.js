@@ -1,5 +1,5 @@
 import { bindSeries } from './series.js?v=20261226c';
-import { elements, categoryLabels, detailsByNumber, fullConfiguration } from './learning-data.js?v=20261226a';
+import { elements, categoryLabels, detailsByNumber, fullConfiguration } from './learning-data.js?v=20261226d';
 import { phaseAt20, substanceExamples, studyExamples } from '../data/study-cards.js?v=20261226a';
 
 const table = document.querySelector('#periodicTable');

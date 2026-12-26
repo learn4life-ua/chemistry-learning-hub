@@ -1,5 +1,5 @@
 import { elements as source, categoryLabels } from '../data/elements.js?v=20261226a';
-import { elementDetails } from '../data/details.js?v=20261226a';
+import { elementDetails } from '../data/details.js?v=20261226d';
 
 export { categoryLabels };
 export const detailsByNumber = new Map(elementDetails.map(item => [item.n, item]));
