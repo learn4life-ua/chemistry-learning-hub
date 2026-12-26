@@ -119,7 +119,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .app-shell:fullscreen {background:var(--bg);width:100%;height:100%;overflow:auto;padding:16px}
 .app-shell:fullscreen .element-panel {top:10px;max-height:calc(100vh - 20px)}
 .table-layout-main>.periodic-scroll {container-type:inline-size}
-#periodicTable {--w:clamp(44px,calc((100cqw - 84px)/18),64px);--h:66px;grid-template-columns:28px repeat(18,var(--w));grid-template-rows:22px repeat(7,var(--h)) 11px repeat(2,var(--h));gap:3px;min-width:0;width:max-content}
+#periodicTable {--w:clamp(39px,calc((100cqw - 85px)/18),64px);--h:70px;grid-template-columns:28px repeat(18,var(--w));grid-template-rows:22px repeat(7,var(--h)) 11px repeat(2,var(--h));gap:3px;min-width:0;width:max-content}
 [data-zoom="large"] #periodicTable {--w:76px;--h:87px}
 [data-zoom="xl"] #periodicTable {--w:102px;--h:106px}
 #periodicTable .element {padding:2px 1px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;line-height:1.07;container-type:inline-size}
@@ -147,3 +147,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 #exploreComparison .same-value {background:var(--primary-soft);border-inline-start:3px solid var(--primary);padding-inline:6px}
 @media(max-width:1100px){.dashboard-grid,.table-layout-main {grid-template-columns:minmax(0,1fr)}#elementPanel {position:static;width:100%;max-height:none}#tableTools,#elementPanel,.guide-card{scroll-margin-top:210px}}
 @media(max-width:620px){#tableTools label{flex-wrap:wrap}#tableTools{font-size:.78rem}#periodicTable{--w:58px;--h:76px}.mode-cards{grid-template-columns:1fr}}
+
+@media (min-width:1101px) and (max-width:1220px) {
+  #periodicTable {grid-template-columns:24px repeat(18,var(--w));gap:2px;--w:clamp(39px,calc((100cqw - 63px)/18),64px)}
+  #periodicTable .series-jump {font-size:.57rem}
+  #periodicTable .element-mass {font-size:8.5px}
+  .app-shell[data-zoom="large"] #periodicTable {--w:76px}
+  .app-shell[data-zoom="xl"] #periodicTable {--w:102px}
+}
+@media (max-width:560px) {
+  .app-shell .control-bar {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .control-bar .control-search {grid-column:1/-1}
+  .control-bar .filter-row {display:contents}
+  .control-bar .reset-button {width:100%;justify-content:center}
+  .control-bar :is(.filter-button,.filter-select select,.reset-button) {font-size:.82rem;padding-inline:5px}
+  .control-search input {font-size:.84rem;padding-left:34px}
+  #tableTools {gap:6px 10px}
+  #tableTools select,#tableTools button {padding:7px}
+  #elementPanel,#tableTools {scroll-margin-top:12px}
+  #elementPanel [data-expand] {display:none}
+}
+@media(max-width:1100px){#elementPanel [data-expand]{display:none}}
+#elementPanel.expanded {overflow-wrap:anywhere}
+.app-shell:fullscreen .modes-card {display:none}
+.app-shell:fullscreen .dashboard-grid {grid-template-columns:1fr}
