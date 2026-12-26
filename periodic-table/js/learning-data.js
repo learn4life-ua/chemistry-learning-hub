@@ -79,94 +79,167 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 
-// Questions use unambiguous main-table positions; f-series classification is not tested.
-export function questionBank(limit = 20) {
-  const pool = elements.filter(e => e.number <= limit);
-  const bank = [];
-  function nearby(n) {
-    return shuffle([-1,1,-2,2,-3,3,4].map(k => n+k).filter(k => k > 0)).slice(0,3).map(String);
+export function questionBank(limit=20) {
+  const pool=elements.filter(e=>e.number<=limit), bank=[];
+  const advanced=limit===118, applied=limit>20;
+  const range=n=>Array.from({length:n},(_,i)=>String(i+1));
+  function add(topic,id,prompt,answer,others,explanation,hint){
+    const options=[...new Set([answer,...others])].slice(0,4);
+    if(options.length!==4) throw Error(id);
+    bank.push({topic,id,prompt,answer,options,explanation,hint,kind:id.split('-')[0]});
   }
-  function add(topic, id, prompt, answer, alternatives, explanation, hint) {
-    const options = [...new Set([answer, ...alternatives])].slice(0, 4);
-    if (options.length === 4) bank.push({ topic, id, prompt, answer, options, explanation, hint });
+  function numbers(n,common=[]){
+    return [...common,...shuffle([-1,1,-2,2,-3,3,4,5].map(k=>n+k))].filter(x=>x>=0&&x<=118).map(String);
   }
-  for (const e of pool) {
-    const others = pool.filter(other => other.number !== e.number);
-    const label = `${e.name} (${e.symbol})`;
-    add('identity', `symbol-${e.number}`, `Який символ має ${e.name}?`, e.symbol,
-      shuffle(others).map(o => o.symbol), `${label}: атомний номер ${e.number}.`, 'Символ починається з великої латинської літери; друга літера, якщо є, - мала.');
-    add('identity', `name-${e.number}`, `Яку назву має елемент ${e.symbol}?`, e.name,
-      shuffle(others).map(o => o.name), `${e.symbol} - ${e.name}, елемент № ${e.number}.`, `Його атомний номер - ${e.number}.`);
-    add('identity', `number-${e.number}`, `Який елемент має атомний номер ${e.number}?`, label,
-      shuffle(others).map(o => `${o.name} (${o.symbol})`), `Атомний номер ${e.number} відповідає елементу ${label}.`, `Шукайте його в ${e.period}-му періоді.`);
-    if (e.group !== null) add('position', `group-${e.number}`, `У якій групі розташований ${label}?`, String(e.group),
-      shuffle(Array.from({length:18}, (_, i) => String(i + 1)).filter(n => n !== String(e.group))), `${label} розташований у ${e.group}-й групі, ${e.period}-му періоді. Групи - вертикальні стовпці.`, 'Групи пронумеровані від 1 до 18. Гелій належить до 18-ї групи.');
-    add('position', `period-${e.number}`, `У якому періоді розташований ${label}?`, String(e.period),
-      shuffle(['1','2','3','4','5','6','7'].filter(n => n !== String(e.period))), `${label} - ${e.period}-й період. Періоди - горизонтальні ряди.`, 'Знайдіть горизонтальний ряд елемента в таблиці.');
-    if (e.block !== 'f' && e.number < 103) add('families', `block-${e.number}`, `До якого електронного блоку належить ${label}?`, e.block,
-      ['s','p','d','f'].filter(b => b !== e.block), `${label} належить до ${e.block}-блоку.${e.number === 2 ? ' Гелій: 1s², хоча стоїть у 18-й групі.' : ''}`, `Конфігурація: ${detailsByNumber.get(e.number)?.cfg || 'дивіться довідник'}.`);
-    add('families', `family-${e.number}`, `До якої категорії за легендою таблиці належить елемент ${label}?`, categoryLabels[e.category],
-      shuffle(Object.entries(categoryLabels).filter(([key]) => key !== e.category)).map(([, value]) => value), `${label}: ${categoryLabels[e.category].toLocaleLowerCase('uk')}.${e.number === 1 ? ' Гідроген не належить до лужних металів.' : ''}`, 'Орієнтуйтеся на положення елемента й кольори категорій у таблиці.');
-    add('atom', `protons-${e.number}`, `Скільки протонів у ядрі атома ${label}?`, String(e.number),
-      nearby(e.number), `Кількість протонів дорівнює атомному номеру: ${e.number}.`, 'Атомний номер показує заряд ядра в одиницях елементарного заряду.');
-    add('atom', `electrons-${e.number}`, `Скільки електронів у нейтральному атомі ${label}?`, String(e.number),
-      nearby(e.number), `Нейтральний атом має однакову кількість протонів та електронів: ${e.number}.`, 'У нейтрального атома сумарний заряд дорівнює нулю.');
-    if (e.number >= 103) continue;
-    const d = detailsByNumber.get(e.number);
-    add('identity', 'cfg-'+e.number, 'Який елемент має конфігурацію нейтрального атома '+d.cfg+'?', e.symbol,
-      shuffle(others).map(o=>o.symbol), 'У нейтральному атомі '+e.symbol+' є '+particleCount(e.number)+'.', 'Урахуйте електрони атома в квадратних дужках.');
-    add('atom','charge-'+e.number, 'Який заряд ядра атома '+e.symbol+' в одиницях елементарного заряду?', '+'+e.number,
-      nearby(e.number).map(n=>'+'+n), 'У ядрі '+particleCount(e.number,'протон')+'. Заряд ядра +'+e.number+'e.', 'Заряд ядра визначають протони.');
-    const shells = detailsByNumber.get(e.number)?.shells;
-    if (shells?.length && shells.reduce((a, b) => a + b, 0) === e.number) {
-      add('atom', `shells-${e.number}`, `Який розподіл електронів за рівнями має нейтральний атом ${label}?`, shells.join(' · '),
-        shuffle(others).map(o => detailsByNumber.get(o.number)?.shells?.join(' · ')).filter(Boolean),
-        `${label}: ${shells.join(' · ')}. Разом ${particleCount(e.number)}.`, `Сума електронів за рівнями має дорівнювати ${e.number}.`);
+  const families={
+    alkali:'Це метал першої групи. У його атома один електрон на зовнішньому рівні.',
+    alkaline:'Це метал другої групи. Зовнішня електронна конфігурація його атома має вигляд ns².',
+    halogen:'До галогенів належать елементи групи 17.',
+    noble:'Це елемент групи 18. У таблиці цю родину позначено як благородні гази.',
+    transition:'Ця позиція розташована в центральній частині таблиці між s- та p-блоками.',
+    lanthanide:'Елементи з номерами 57–71 утворюють ряд лантаноїдів шостого періоду.',
+    actinide:'Елементи з номерами 89–103 утворюють ряд актиноїдів сьомого періоду.',
+    metalloid:'У цій таблиці до металоїдів віднесено B, Si, Ge, As, Sb і Te. Межі цієї категорії в різних джерелах можуть відрізнятися.',
+    nonmetal:'У легенді неметали поза родинами галогенів і благородних газів виділено окремо.',
+    'post-transition':'У цій легенді метали p-блоку виділено в категорію «Інші метали».'
+  };
+  for(const e of pool){
+    const {number:z,symbol:s,name,period:p,group:g,block:b,category:c}=e;
+    const d=detailsByNumber.get(z), label=`${name} (${s})`, pos=`${p}-й період`+(g?`, група ${g}`:'');
+    const others=shuffle(pool.filter(o=>o!==e));
+    if(applied) others.sort((a,b)=>Number(b.period===p||b.group===g)-Number(a.period===p||a.group===g));
+    const clue=`Знайдіть елемент за його місцем у таблиці (${pos}).`;
+    const desc=`${label} має атомний номер ${z}. Це означає, що в ядрі ${particleCount(z,'протон')}.`;
+    const nucleus=`Ядро містить ${particleCount(z,'протон')}. Кожний протон має заряд +e, тому заряд ядра дорівнює +${z}e.`;
+    const neutral=`У нейтральному атомі ${s} заряди протонів та електронів компенсуються. Кількість електронів дорівнює атомному номеру ${z}.`;
+    const notation=`Символ ${s} позначає елемент ${name}. ${pos}.`;
+    add('identity',`symbol-${z}`,`Який хімічний символ має ${name}?`,s,others.map(o=>o.symbol),notation,clue);
+    add('identity',`name-${z}`,`Яка українська назва елемента ${s}?`,name,others.map(o=>o.name),notation,`Знайдіть у таблиці клітинку з атомним номером ${z}.`);
+    add('identity',`number-${z}`,applied?`Який елемент має заряд ядра +${z}e?`:`Який елемент має атомний номер ${z}?`,label,others.map(o=>`${o.name} (${o.symbol})`),desc,applied?'Число елементарних позитивних зарядів дорівнює атомному номеру.':`Шукайте в межах періоду ${p}.`);
+    const target=advanced?`елемент із зарядом ядра +${z}e`:applied?`елемент з атомним номером ${z}`:label;
+    if(g) add('position',`group-${z}`,`У якій групі розташований ${target}?`,String(g),shuffle(range(18)),
+      `${label} належить до групи ${g}. Простежте вертикальний стовпець від ${s} до його номера.`+(z===2?' Гелій має завершений перший рівень 1s² і належить до благородних газів.':''),
+      'Групи пронумеровано від 1 до 18. Знайдіть номер над вертикальним стовпцем елемента.');
+    const periodWhy=!g?`Винесений ряд є продовженням періоду ${p} після ${p===6?'Ba':'Ra'}.`:z===46?'Паладій стоїть між Rh та Ag у п’ятому періоді, хоча в основному стані має лише чотири зайняті рівні.':z>=103?'Від клітинки елемента простежте горизонтальний ряд до номера періоду зліва.':`Розподіл електронів за рівнями (${d.shells.join(', ')}) показує, що найвищий зайнятий рівень цього атома має номер ${p}.`;
+    add('position',`period-${z}`,`У якому періоді розташований ${target}?`,String(p),shuffle(range(7)),`${label} належить до періоду ${p}. ${periodWhy}`,'Період визначають за горизонтальним рядом. Два винесені ряди продовжують основні періоди.');
+    const cfgHint=d.cfg.includes('[')?'До кількості електронів благородного газу у квадратних дужках додайте суму верхніх індексів.':'Додайте верхні індекси. У нейтральному атомі сума дорівнює атомному номеру.';
+    const cfgTarget=applied&&z<103?`елемент з електронною конфігурацією нейтрального атома ${d.cfg}`:label;
+    if(b!=='f'&&z<103) add('families',`block-${z}`,`До якого електронного блоку належить ${cfgTarget}?`,b,['s','p','d','f'],
+      `${label} належить до ${b}-блоку. `+(z===2?'У конфігурації 1s² зайнятий лише s-підрівень, хоча Гелій належить до групи 18.':b==='d'?`У цій частині періоду заповнюється ${p-1}d-підрівень. Порядок запису підрівнів сам по собі не визначає блок.`:`У цій частині періоду заповнюється ${p}${b}-підрівень.`),
+      z===2?'Які підрівні може містити перший енергетичний рівень?':'З’ясуйте, який підрівень заповнюється в цій частині періоду.');
+    add('families',`family-${z}`,`До якої категорії за легендою таблиці належить ${advanced&&z<103?cfgTarget:target}?`,categoryLabels[c],shuffle(Object.values(categoryLabels)),
+      `${name} (${s}, ${pos}) належить до категорії «${categoryLabels[c]}». ${z===1?'Гідроген є неметалічним елементом, хоча розташований у першій групі.':families[c]}`,advanced&&z<103?cfgHint:'Знайдіть клітинку елемента й зіставте її колір із легендою.');
+    add('atom',`protons-${z}`,advanced?`Скільки протонів містить ядро ізотопу елемента ${s} незалежно від числа нейтронів?`:`Скільки протонів містить ядро атома ${s}?`,String(z),numbers(z),desc,'Атомний номер показує кількість протонів. Зміна числа нейтронів його не змінює.');
+    add('atom',`electrons-${z}`,`Скільки електронів містить нейтральний атом ${s}?`,String(z),numbers(z),neutral,'Знайдіть число протонів і врахуйте, що сумарний заряд атома дорівнює нулю.');
+    if(z>=103) continue;
+    const core=d.cfg.match(/^\[(\w+)\]/)?.[1];
+    const terms=[...(core?[elements.find(o=>o.symbol===core).number]:[]),...Array.from(d.cfg.matchAll(/[spdf]([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g),m=>Number([...m[1]].map(v=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(v)).join('')))];
+    add('identity',`cfg-${z}`,`Нейтральний атом якого елемента в основному стані має електронну конфігурацію ${d.cfg}?`,s,others.map(o=>o.symbol),
+      (core?`Запис [${core}] позначає ${particleCount(terms[0])}. `:'')+(terms.length>1?`${terms.join(' + ')} = ${z}. `:'')+`У нейтральному атомі ${particleCount(z)}, отже Z = ${z}. Це ${label}.`,cfgHint);
+    add('atom',`charge-${z}`,`Який заряд ядра атома ${s} в одиницях елементарного заряду?`,'+'+z,shuffle(['−'+z,'0',...numbers(z).map(v=>'+'+v).filter(v=>v!=='+0')]),nucleus,'Урахуйте знак заряду протона. Електрони до складу ядра не входять.');
+    const shells=d.shells, wrong=[];
+    for(let i=shells.length-2;i>=0;i--)for(let k=1;k<=Math.min(shells[i]-1,3);k++){
+      const v=[...shells];v[i]-=k;v[i+1]+=k;
+      if(v[i+1]<=2*(i+2)**2)wrong.push(v.join(' · '));
     }
+    const shellText=shells.join(' · ');
+    add('atom',`shells-${z}`,`Як розподілені електрони за енергетичними рівнями нейтрального атома ${s} в основному стані?`,shellText,
+      [...wrong,...others.filter(o=>o.number<103).map(o=>detailsByNumber.get(o.number).shells.join(' · '))],
+      `Згрупуйте підрівні конфігурації ${d.cfg} за номером рівня та додайте кількості електронів у кожній групі.`+(core?` Внутрішні рівні [${core}] мають такий розподіл електронів (${detailsByNumber.get(terms[0]).shells.join(', ')}).`:'')+` Розподіл за рівнями від першого до останнього зайнятого становить ${shellText}. Разом ${particleCount(z)}.`+(z===46?' У Pd підрівень 4d заповнений, а 5s порожній.':''),
+      'Перевірте суму електронів і порядок заповнення підрівнів. Однакова сума ще не гарантує правильного розподілу.');
   }
-  for (const [z,ion,k] of [[3,'Li⁺',1],[8,'O²⁻',-2],[9,'F⁻',-1],[11,'Na⁺',1],[12,'Mg²⁺',2],[13,'Al³⁺',3],[16,'S²⁻',-2],[17,'Cl⁻',-1],[19,'K⁺',1],[20,'Ca²⁺',2],[26,'Fe³⁺',3],[29,'Cu²⁺',2]]) {
-    if (z>limit) continue;
-    add('atom','ion-'+z,'Скільки електронів має йон '+ion+'?',String(z-k),nearby(z-k),
-      z+(k>0?' − ':' + ')+Math.abs(k)+' = '+(z-k)+'. Кількість протонів не змінилася.', 'Катіон утратив електрони, аніон приєднав.');
+  for(const [z,ion,k] of [[3,'Li⁺',1],[8,'O²⁻',-2],[9,'F⁻',-1],[11,'Na⁺',1],[12,'Mg²⁺',2],[13,'Al³⁺',3],[16,'S²⁻',-2],[17,'Cl⁻',-1],[19,'K⁺',1],[20,'Ca²⁺',2],[26,'Fe³⁺',3],[29,'Cu²⁺',2]]){
+    if(z>limit)continue;
+    const n=z-k, change=k>0?'втрачає':'приєднує', calculation=`${z} ${k>0?'−':'+'} ${Math.abs(k)} = ${n}`;
+    add('atom','ion-'+z,`Скільки електронів містить йон ${ion}?`,String(n),numbers(n,[z,z+k,Math.abs(k)]),
+      `Нейтральний атом ${byNumber.get(z).symbol} містить ${particleCount(z)}. Під час утворення йона ${ion} атом ${change} ${particleCount(Math.abs(k))}. Отже, ${calculation}. Кількість протонів залишається незмінною.`,
+      'Почніть з атомного номера. Додатний заряд означає втрату електронів, від’ємний означає їх приєднання.');
+    if(advanced) add('atom','inverse-'+z,`Йон містить ${particleCount(n)} і має заряд ${k>0?'+':'−'}${Math.abs(k)} в одиницях e. Скільки протонів у його ядрі?`,String(z),numbers(z,[n,n-k,Math.abs(k)]),
+      `Заряд йона в одиницях e дорівнює різниці між числом протонів і числом електронів. Тому ${n} ${k>0?'+':'−'} ${Math.abs(k)} = ${z}. Це йон ${ion}.`,'Виразіть кількість протонів через заряд йона та кількість електронів.');
   }
-  for (const [z,simple] of [[1,'водень'],[6,'вуглець'],[7,'азот'],[8,'кисень'],[9,'фтор'],[14,'кремній'],[16,'сірка'],[26,'залізо'],[29,'мідь'],[47,'срібло'],[79,'золото']]) {
-    if(z>limit) continue;
-    const e=byNumber.get(z);
-    add('identity','simple-'+z,'Яка назва простої речовини, утвореної атомами елемента '+e.symbol+'?',simple,
-      [e.name.toLowerCase(),'вода','кухонна сіль'], e.name+' є назвою елемента, '+simple+' є назвою простої речовини.', 'Згадайте відмінність між елементом і речовиною.');
+  const substances=[
+    [1,'H₂','водень','азот','кисень'],[6,'C','вуглець','кремній','сірка'],[7,'N₂','азот','кисень','водень'],
+    [8,'O₂','кисень','озон','азот'],[9,'F₂','фтор','хлор','водень'],[14,'Si','кремній','вуглець','сірка'],
+    [16,'S','сірка','фосфор','вуглець'],[26,'Fe','залізо','мідь','цинк'],[29,'Cu','мідь','залізо','цинк'],
+    [47,'Ag','срібло','золото','мідь'],[79,'Au','золото','срібло','мідь']
+  ];
+  for(const [z,formula,answer,a,b] of substances){
+    if(z>limit)continue;
+    const {name,symbol}=byNumber.get(z);
+    const prompt=z===6?'Яка спільна назва простих речовин, до яких належать алмаз і графіт?':z===16?'Як називається проста речовина, поширена молекулярна форма якої має формулу S₈?':`Як називається проста речовина з формулою ${formula}?`;
+    add('identity','simple-'+z,prompt,answer,[name.toLowerCase(),a,b],
+      `${name} (${symbol}) позначає хімічний елемент. У цьому завданні проста речовина має назву «${answer}». `+(z===8?'Молекула кисню O₂ містить два атоми, а молекула озону O₃ містить три атоми того самого елемента.':z===6?'Алмаз і графіт є алотропними модифікаціями вуглецю. Їхні кристалічні структури різні.':z===16?'Молекула S₈ містить вісім атомів одного елемента.':formula.includes('₂')?'Нижній індекс 2 вказує на два атоми в молекулі.':'У формулі цієї простої речовини використовують символ відповідного елемента.'),
+      z===8?'Зверніть увагу на число атомів у молекулі.':z===6?'Визначте, атоми якого елемента утворюють обидві кристалічні структури.':'Назва хімічного елемента й назва його простої речовини можуть відрізнятися.');
   }
-  for (const [z,formula,answer,why] of [[6,'CO₂','+4','Два атоми O дають разом −4.'],[7,'NH₃','−3','Три атоми H дають разом +3.'],[8,'H₂O₂','−1','Два атоми H дають +2, отже на кожен O припадає −1.'],[16,'SO₂','+4','Два атоми O дають разом −4.'],[17,'NaCl','−1','Натрій має ступінь окиснення +1.'],[26,'Fe₂O₃','+3','Три атоми O дають −6, тому на кожен Fe припадає +3.']]) {
-    if(z>limit) continue;
-    add('atom','ox-'+z,'Який ступінь окиснення має '+byNumber.get(z).symbol+' у сполуці '+formula+'?',answer,
-      shuffle(['+1','−1','−2','+2','+3','−3','+4','0'].filter(x=>x!==answer)),why+' Відповідь '+answer+'.','Сума ступенів окиснення в нейтральній сполуці дорівнює нулю.');
+  for(const [z,formula,answer,why,eq] of [
+    [6,'CO₂','+4','Ступінь окиснення Оксигену тут дорівнює −2.','x + 2 · (−2) = 0, звідси x = +4'],
+    [7,'NH₃','−3','Ступінь окиснення Гідрогену тут дорівнює +1.','x + 3 · (+1) = 0, звідси x = −3'],
+    [8,'H₂O₂','−1','Ступінь окиснення Гідрогену дорівнює +1. У пероксидах два атоми Оксигену сполучені між собою.','2 · (+1) + 2x = 0, тому 2x = −2 і x = −1'],
+    [16,'SO₂','+4','Ступінь окиснення Оксигену тут дорівнює −2.','x + 2 · (−2) = 0, звідси x = +4'],
+    [17,'NaCl','−1','Ступінь окиснення Натрію в цій солі дорівнює +1.','(+1) + x = 0, звідси x = −1'],
+    [26,'Fe₂O₃','+3','Ступінь окиснення Оксигену в цьому оксиді дорівнює −2.','2x + 3 · (−2) = 0, тому 2x = 6 і x = +3']
+  ]){
+    if(z>limit)continue;
+    const s=byNumber.get(z).symbol;
+    add('atom','ox-'+z,`Який ступінь окиснення має ${s} у сполуці ${formula}?`,answer,[answer.replace(/[+−]/,v=>v==='+'?'−':'+'),...shuffle(['+1','−1','−2','+2','+3','−3','+4','0'])],
+      `${why} Позначимо ступінь окиснення ${s} через x. Сума з урахуванням індексів дорівнює нулю. ${eq}.`,
+      'Складіть рівняння, врахувавши кількість атомів кожного елемента. Сума ступенів окиснення всіх атомів у формульній одиниці нейтральної сполуки дорівнює нулю.'+(z===8?' Почніть із Гідрогену.':''));
   }
-  const pairs = [[3,11],[11,19],[4,12],[12,20],[9,17],[3,9],[11,17],[12,16],[13,17],[6,9],[14,17],[8,9]];
-  if (limit > 20) pairs.push([19,37],[20,38],[17,35],[35,53],[11,35],[12,34]);
-  for (const [a, b] of pairs) {
-    const x = byNumber.get(a), y = byNumber.get(b);
-    const ex = detailsByNumber.get(a).en, ey = detailsByNumber.get(b).en;
-    // Equal rounded values are not suitable for a question about a larger value.
-    if (ex !== ey) {
-      const answer = ex > ey ? x : y;
-      add('trends', `en-${a}-${b}`, `Який елемент має більшу електронегативність: ${x.symbol} чи ${y.symbol}?`, answer.symbol,
-        [answer === x ? y.symbol : x.symbol, 'Однакову', 'Для обох не визначено'],
-        `За шкалою Полінга: ${x.symbol} - ${electronegativity(detailsByNumber.get(a))}, ${y.symbol} - ${electronegativity(detailsByNumber.get(b))}. Більше значення має ${answer.name}.`, 'Електронегативність загалом зростає вправо та вгору; благородні гази тут не порівнюємо.');
+  const pairs=[[3,11],[11,19],[4,12],[12,20],[9,17],[3,9],[11,17],[12,16],[13,17],[6,9],[14,17],[8,9],[19,37],[20,38],[17,35],[35,53],[11,35],[12,34]];
+  for(const [a,b] of pairs){
+    if(b>limit)continue;
+    const x=byNumber.get(a),y=byNumber.get(b),u=x.symbol,v=y.symbol;
+    const dx=detailsByNumber.get(a),dy=detailsByNumber.get(b);
+    const group=x.group===y.group, period=x.period===y.period;
+    const reason=group?`${u} розташований вище за ${v} у групі ${x.group}.`:period?`${v} розташований праворуч від ${u} у періоді ${x.period}.`:`${v} розташований правіше, але нижче за ${u}. Напрями тенденцій суперечать один одному, тому порівнюємо табличні значення.`;
+    if(dx.en!==dy.en)add('trends',`en-${a}-${b}`,`Який із двох елементів, ${u} чи ${v}, має вищу електронегативність за шкалою Полінга?`,dx.en>dy.en?u:v,
+      [dx.en>dy.en?v:u,'Значення однакові','Для обох немає даних'],
+      `${reason} За шкалою Полінга ${u} має значення ${electronegativity(dx)}, а ${v} має ${electronegativity(dy)}. Спільні електрони сильніше притягує ${dx.en>dy.en?u:v}.`,
+      group||period?'Електронегативність загалом зростає вправо в періоді та вгору в групі.':'Зіставте значення за шкалою Полінга в картках обох елементів.');
+    if(!group&&!period)continue;
+    const larger=group?v:u;
+    add('trends',`radius-${a}-${b}`,`Який із двох атомів, ${u} чи ${v}, за загальною тенденцією має більший радіус?`,larger,[group?u:v,'Радіуси однакові','Потрібно знати масові числа ізотопів'],
+      `${reason} `+(group?`Кількість зайнятих рівнів в атомі ${u} становить ${x.period}, а в атомі ${v} становить ${y.period}. Додатковий рівень збільшує радіус атома ${v}.`:`Обидва атоми мають однакову кількість зайнятих рівнів. У ${v} більший ефективний заряд ядра для зовнішніх електронів, тому його радіус зазвичай менший. Більший радіус має ${u}.`),
+      group?'Порівняйте кількість зайнятих енергетичних рівнів.':'З’ясуйте, як змінюється притягання зовнішніх електронів до ядра вздовж періоду.');
+  }
+  if(advanced)for(const row of [[3,11,19],[4,12,20],[9,17,35],[17,35,53],[3,6,9],[11,14,17],[12,13,16],[19,20,35]]){
+    const symbols=row.map(z=>byNumber.get(z).symbol);
+    for(const property of ['en','radius']){
+      const en=property==='en', group=byNumber.get(row[0]).group===byNumber.get(row[1]).group;
+      const [a,b,c]=(en===group?[...symbols].reverse():symbols);
+      const correct=[a,b,c].join(' → '), direction=group?(en?'угору в групі':'вниз у групі'):(en?'праворуч у періоді':'ліворуч у періоді');
+      add('trends',`${en?'orderEN':'orderRadius'}-${row.join('-')}`,`У якому ряду ${en?'електронегативність за шкалою Полінга':'атомний радіус за загальною тенденцією'} зростає від першого елемента до останнього (${[...symbols].sort().join(', ')})?`,correct,
+        shuffle([[c,b,a],[a,c,b],[b,a,c],[b,c,a],[c,a,b]]).map(v=>v.join(' → ')),
+        `Для цих елементів ${en?'електронегативність':'радіус'} зростає ${direction}. Отже, ${correct}. `+(en?row.map(z=>`${byNumber.get(z).symbol} (${electronegativity(detailsByNumber.get(z))})`).join(', ')+'.':group?'Кожний наступний атом має більше зайнятих рівнів.':'У напрямку до початку періоду притягання зовнішніх електронів до ядра загалом слабшає.'),
+        'Визначте, чи належать усі три елементи до одного періоду або однієї групи. Почніть із найменшого значення.');
     }
-    // Radius examples are confined to the same main group or period.
-    if (x.group !== y.group && x.period !== y.period) continue;
-    const larger = x.group === y.group ? (x.period > y.period ? x : y) : (x.group < y.group ? x : y);
-    add('trends', `radius-${a}-${b}`, `У якого атома за загальною тенденцією більший радіус: ${x.symbol} чи ${y.symbol}?`, larger.symbol,
-      [larger === x ? y.symbol : x.symbol, 'Однаковий', 'Залежить лише від маси'],
-      `${larger.symbol}: у групі радіус зазвичай зростає вниз, у періоді зменшується вправо. Порівнюємо якісну тенденцію для елементів головних груп.`, 'Униз - більше енергетичних рівнів; вправо в періоді - сильніше притягання до ядра.');
   }
   return bank;
 }
 
-export function makeRound(topic = 'mixed', limit = 20) {
-  const bank = questionBank(limit);
-  // Mixed rounds include each of the five topics twice.
-  const chosen = topic === 'mixed'
-    ? shuffle(Object.keys(topics).filter(key => key !== 'mixed').flatMap(key => shuffle(bank.filter(q => q.topic === key)).slice(0, 2)))
-    : shuffle(bank.filter(q => q.topic === topic)).slice(0, 10);
-  return chosen.map(q => ({ ...q, options: shuffle(q.options) }));
+export function makeRound(topic='mixed',limit=20){
+  const bank=questionBank(limit);
+  function select(key,count){
+    const buckets=new Map();
+    for(const q of shuffle(bank.filter(item=>item.topic===key))){
+      if(!buckets.has(q.kind))buckets.set(q.kind,[]);
+      buckets.get(q.kind).push(q);
+    }
+    const chosen=[];
+    const used=new Set();
+    while(chosen.length<count){
+      const active=shuffle([...buckets.values()].filter(list=>list.length));
+      if(!active.length)break;
+      for(const list of active){
+        const unused=list.findIndex(q=>!used.has(q.id.split('-')[1]));
+        const [q]=list.splice(Math.max(0,unused),1);
+        chosen.push(q);
+        used.add(q.id.split('-')[1]);
+        if(chosen.length===count)break;
+      }
+    }
+    return chosen;
+  }
+  const chosen=topic==='mixed'?Object.keys(topics).filter(t=>t!=='mixed').flatMap(t=>select(t,2)):select(topic,10);
+  return shuffle(chosen).map(q=>({...q,options:shuffle(q.options)}));
 }
