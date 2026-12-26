@@ -40,7 +40,7 @@ const blockNotes = {
     actinide:'Визначте період для Ac–Lr і знайдіть сусідів ряду за атомними номерами.'
   };
   const familyExtra={
-    transition:'У Fe зустрічаються +2 та +3, у Cu +1 та +2. У зв’язках можуть брати участь електрони різних підрівнів.',
+    transition:'Для Fe характерні +2 та +3, у Cu +1 та +2. У зв’язках можуть брати участь електрони різних підрівнів.',
     'post-transition':'Al входить до групи 13, Sn до групи 14. Обидва належать до p-блоку.',
     metalloid:'B і Si розташовані поблизу умовної межі між металами та неметалами.',
     noble:'Для He завершено 1s², а для Ne зовнішній рівень має конфігурацію 2s² 2p⁶.',
@@ -103,7 +103,7 @@ const blockNotes = {
     }
     const g=+s.group;
     const note=g===1?familyNotes.alkali:g===3?'У цій схемі до групи 3 віднесено Sc і Y, а обидва винесені ряди показано окремо.':g===18?familyExtra.noble:g>=4&&g<=12?'Це стовпець d-блоку. За номером цієї групи не можна напряму визначати число електронів на зовнішньому рівні.':`Для перших двох представників характерна однакова кількість електронів на зовнішньому рівні (${detail(first).shells.at(-1)}).`;
-    return [`З якого періоду починається група ${g}? Зіставте положення ${first.symbol} та ${last.symbol} і порахуйте елементи в цьому стовпці.`,`Початок групи ${g} у цій схемі припадає на період ${first.period}. Від ${first.symbol} до ${last.symbol} у стовпці ${list.length} ел. ${note}`];
+    return [`З якого періоду починається група ${g}? Зіставте положення ${first.symbol} та ${last.symbol} і порахуйте елементи в цьому стовпці.`,`Початок групи ${g} у цій схемі припадає на період ${first.period}. Від ${first.symbol} до ${last.symbol} налічуємо ${list.length} ${list.length>=2&&list.length<=4?"елементи":"елементів"}. ${note}`];
   }
   function facts(e){
     const d=detail(e),pred=d.configurationPredicted?' (прогноз)':'';
@@ -114,7 +114,7 @@ const blockNotes = {
       ['Розподіл за рівнями',d.shells.join(' · ')+pred],['Електронна конфігурація',d.cfg+pred],
       ['Електронегативність за Полінгом',electronegativity(d),Number.isFinite(d.en)],
       ['Ступені окиснення у сполуках (приклади)',oxidationInCompounds(d),!!d.ox],
-      ['У простій речовині (правило)','0',false],
+      ['Ступінь окиснення у простій речовині','0',false],
       ['Проста речовина за 20 °C і 101,325 кПа',phaseAt20(e.number)||'Недостатньо даних',!!phaseAt20(e.number)],
       ['Заряд ядра',`+${e.number}e`],['Протони / електрони нейтрального атома',`${e.number} / ${e.number}`],
       ['Відносна атомна маса або [масове число ізотопу]',e.mass,false]
@@ -249,7 +249,7 @@ export function initExplore(){
       ${btn('data-close','Закрити картку')}<dl>${facts(e).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${notes(e)}`;
     card.hidden=false;
     const r=card.getBoundingClientRect();
-    if(r.top<60||r.top>innerHeight-140)jump(card);
+    if(r.top<145||r.top>innerHeight-140)jump(card);
   }
   function refresh(focusNumber){
     closeCard();
@@ -276,7 +276,7 @@ export function initExplore(){
     }
     table.querySelectorAll('[data-axis]').forEach(b=>b.setAttribute('aria-pressed',String(mode==='structure'&&b.dataset.axis===state.axis&&b.dataset.index===state[state.axis])));
     syncSeries();
-    get('exCaption').innerHTML=pair?'Замінити клітинкою '+['first','second'].map((k,i)=>btn(`data-slot="${k}" aria-pressed="${slot===k}"`,`${i+1} · ${sym(state[k])}`)).join(' ')+`<span id="exWarn"></span>`:
+    get('exCaption').innerHTML=pair?'Оберіть позицію, потім елемент у таблиці. '+['first','second'].map((k,i)=>btn(`data-slot="${k}" aria-pressed="${slot===k}"`,`${i+1} · ${sym(state[k])}`)).join(' ')+`<span id="exWarn"></span>`:
       `<strong>${title}</strong> · Виділено ${active.length}`+(trend?` · ${trend.arrow} зростання`:'');
     get('exLegend').innerHTML=(mode==='blocks'?['s','p','d','f'].map(k=>btn(`data-color="${k}" aria-pressed="${state.block===k}"`,k+'-блок')).join(' ')+'<br>Обидва винесені ряди умовно віднесено до f-блоку. ':trend?`Менше <i></i> більше · ${trend.arrow} напрям зростання. Колір показує порядок, без числового масштабу. ${state.trend==='en'?'Числа під символами за шкалою Полінга. ':''}`:'Колір позначає категорію. ')+`Суцільна рамка позначає вибір. ${pair?'Натисніть номер позиції, щоб знайти елемент і вибрати йому заміну.':'Пунктир позначає відкриту картку. Номери стовпців і рядків відкривають групу або період.'}`;
     const [q,answer]=study(mode,state,active);
@@ -340,7 +340,7 @@ export function initExplore(){
     if(d.mode){mode=d.mode;slot='first';refresh();}
     if(d.axis){mode='structure';state.axis=d.axis;state[d.axis]=d.index;refresh();}
     if(d.color){state.block=d.color;refresh();}
-    if(d.slot){slot=d.slot;refresh(state[slot]);}
+    if(d.slot){slot=d.slot;locate(state[slot]);root.querySelectorAll('[data-slot]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));get('exWarn').textContent='';}
     if('result' in d)jump(comparison);
     if('return' in d)jump(controls);
     if('close' in d){const old=cell(inspected);closeCard();old.focus();old.scrollIntoView({block:'nearest'});}

@@ -227,3 +227,13 @@ html.ex-lock{overflow:hidden}
  .ex-pair th,.ex-pair td{padding:6px 3px;font-size:.78rem}
  #exploreApp:is(:fullscreen,.ex-wide){padding:6px}
 }
+
+@container (min-width:650px) and (max-width:740px) {
+ #exploreTable{--unit:calc((100cqw - 93px)/18)}
+ #exploreTable .explore-series-link{font-size:8px;letter-spacing:-.25px}
+}
+@media(min-width:1000px){
+ #exploreComparison,#exCard,#exploreControls,#exploreTable button{scroll-margin-top:155px}
+}
+#exploreApp:is(.ex-wide,:fullscreen) :is(#exploreComparison,#exCard,#exploreControls,#exploreTable button){scroll-margin-top:12px}
+#exploreApp .ex-pair th{hyphens:auto}
