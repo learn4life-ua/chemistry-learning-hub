@@ -1,13 +1,33 @@
-import { topics, makeRound, shuffle } from './learning-data.js?v=20261226g';
+import { topics, makeRound, shuffle } from './learning-data.js?v=20261226j';
 
 export function initTrainer() {
   const root = document.querySelector('#trainerApp');
   if (!root) return;
   let topic = 'mixed', limit = 20, round = [], index = 0, results = [], answered = false, assisted = false;
+  function renderSolution(q){
+    const w=q.work;
+    if(w?.correction)return `<div class="trainer-correction"><strong>✓ Правильне твердження</strong><p>${w.correction}</p></div><p>${q.explanation}</p>`;
+    if(!w?.steps)return `<p>${q.explanation}</p>`;
+    return `<ol class="trainer-steps">${w.steps.map(step=>`<li>${step}</li>`).join('')}</ol>
+      <div class="trainer-math">${w.formulas.map(line=>`<div>${line}</div>`).join('')}</div>
+      <p><strong>Висновок</strong> · ${q.explanation}</p>`;
+  }
+  function describeLevel(){
+    const notes={
+      20:'Знадобляться атомні номери, групи, періоди й прості обчислення. У логічних задачах на ядро та йони є додаткові дані.',
+      54:'Потрібно читати електронні конфігурації, розрізняти ізотопи, обчислювати кількість електронів у йонах і порівнювати властивості.',
+      118:'Застосовуйте періодичні закономірності та пояснюйте винятки. У логічних задачах також знадобляться масові числа, властивості оксидів і будова йонів.'
+    };
+    const info=topic==='mixed'?'У серії є всі шість тем, зокрема два завдання на логічне мислення.':topic==='logic'?'У серії є всі вісім типів завдань. Визначайте елементи за ознаками, шукайте помилки, порівнюйте частинки, встановлюйте послідовності, досліджуйте будову ядра, властивості, особливі випадки й прості речовини.':'';
+    root.querySelector('#trainerLevelNote').textContent=notes[limit];
+    root.querySelector('#trainerTopicNote').textContent=info;
+    root.querySelector('#trainerTopicNote').hidden=!info;
+  }
   function setup(focus = false) {
     root.innerHTML = `<div class="trainer-intro"><p class="eyebrow">Крок за кроком</p><h2 tabindex="-1">Оберіть своє тренування</h2><p>10 завдань із поясненнями. Без таймера, оцінок і реєстрації - помилки допомагають навчатися.</p></div>
       <div class="trainer-settings"><label class="learning-field">Тема<select id="trainerTopic">${Object.entries(topics).map(([key, text]) => `<option value="${key}"${key === topic ? ' selected' : ''}>${text}</option>`).join('')}</select></label><label class="learning-field">Рівень і набір елементів<select id="trainerLevel"><option value="20"${limit === 20 ? ' selected' : ''}>Базовий · перші 20</option><option value="54"${limit === 54 ? ' selected' : ''}>Розширений · перші 54</option><option value="118"${limit === 118 ? ' selected' : ''}>Поглиблений · 118 елементів</option></select></label></div>
-      <p class="learning-note">Змішана серія охоплює всі шість тем. Два з десяти завдань тренують логічне мислення. Базовий рівень охоплює прості обчислення, розширений поєднує кілька ознак, а поглиблений містить зворотні задачі й винятки.</p><p class="trainer-description">У темі «Логічне мислення» кожна серія охоплює вісім типів завдань. Визначайте елементи за ознаками, шукайте помилки, порівнюйте й упорядковуйте частинки, досліджуйте ізотопи, алотропію та винятки з правил, прогнозуйте властивості.</p><button type="button" class="learning-button" data-trainer-action="start">Почати тренування →</button>`;
+      <p class="learning-note" id="trainerLevelNote"></p><p class="trainer-description" id="trainerTopicNote"></p><button type="button" class="learning-button" data-trainer-action="start">Почати тренування →</button>`;
+    describeLevel();
     if (focus) { root.querySelector('h2').focus({preventScroll:true}); reveal(root); }
   }
   function start(questions) {
@@ -52,7 +72,7 @@ export function initTrainer() {
     const feedback=root.querySelector('#trainerFeedback');
     feedback.dataset.state=choice===null?'view':correct?'right':'wrong';
     const title=choice===null?'Розбір завдання':correct?(assisted?'Правильно з підказкою':'Правильно!'):'Є помилка. Розберімося разом';
-    feedback.innerHTML=`<strong>${title}</strong><p>${q.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${q.answer}</strong></p><p>${q.explanation}</p>`;
+    feedback.innerHTML=`<strong>${title}</strong><p>${q.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${q.answer}</strong></p>${renderSolution(q)}`;
     root.querySelector('[data-trainer-action="hint"]').hidden = true;
     root.querySelector('[data-trainer-action="skip"]').hidden = true;
     const next = root.querySelector('[data-trainer-action="next"]');
@@ -78,7 +98,7 @@ export function initTrainer() {
       protons:'кількість протонів',electrons:'кількість електронів',charge:'заряд ядра',ion:'електрони в йонах',
       inverse:'зв’язок заряду йона з числом протонів',ox:'визначення ступенів окиснення',
       en:'електронегативність',radius:'атомні радіуси',orderEN:'зміни електронегативності',orderRadius:'зміни атомного радіуса',
-      clues:'визначення елемента за ознаками',neutrons:'масове число й кількість нейтронів',iso:'ізоелектронні частинки',sequence:'упорядкування за кількістю електронів',mistake:'перевірка тверджень',exception:'винятки із закономірностей',predict:'перша енергія йонізації',allotropy:'алотропія'
+      clues:'визначення елемента за ознаками',neutrons:'масове число й кількість нейтронів',iso:'кількість електронів у частинках',sequence:'упорядкування за кількістю електронів',mistake:'перевірка тверджень',exception:'винятки із закономірностей',predict:'прогнозування властивостей',allotropy:'алотропія'
     };
     const needs=[...new Set(review.map(r=>skills[r.question.kind]))];
     root.innerHTML=`<p class="eyebrow">Серію завершено</p><h2 tabindex="-1">Ваш результат · ${independent + helped} із ${round.length} правильно</h2>
@@ -91,7 +111,7 @@ export function initTrainer() {
       ${review.length?`<h3>Що варто повторити</h3><p>${needs.join(' · ')}</p>
       <div class="trainer-review">${review.map(r=>`<details><summary><span class="review-tag" data-state="${r.choice===null?'view':r.correct?'help':'wrong'}">${r.choice===null?'Без спроби':r.correct?'✓ З підказкою':'✕ Помилка'}</span>${r.question.prompt}</summary>
         <p>${r.choice===null?'Відповідь переглянуто без спроби':r.correct?'Правильно з підказкою':'Неправильна відповідь'}${r.choice===null?'':` · ${r.choice}`}</p>
-        <p>${r.question.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${r.question.answer}</strong></p><p>${r.question.explanation}</p></details>`).join('')}</div>`:
+        <p>${r.question.kind==='mistake'?'Хибне твердження':'Правильна відповідь'} · <strong>${r.question.answer}</strong></p>${renderSolution(r.question)}</details>`).join('')}</div>`:
       '<p class="learning-note">Усі завдання виконано правильно й самостійно. Спробуйте іншу тему або рівень.</p>'}
       <div class="trainer-actions">${review.length?'<button type="button" class="learning-button" data-trainer-action="retry">Повторити ці завдання</button>':''}<button type="button" class="learning-button secondary" data-trainer-action="again">Ще 10 завдань</button><button type="button" class="learning-button secondary" data-trainer-action="setup">Змінити тему або рівень</button></div>`;
     root.querySelector('h2').focus({preventScroll:true}); reveal(root);
@@ -99,6 +119,7 @@ export function initTrainer() {
   root.addEventListener('change', event => {
     if (event.target.id === 'trainerTopic') topic = event.target.value;
     if (event.target.id === 'trainerLevel') limit = Number(event.target.value);
+    describeLevel();
   });
   root.addEventListener('click', event => {
     const option = event.target.closest('[data-answer]');
