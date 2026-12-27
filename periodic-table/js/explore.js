@@ -1,5 +1,5 @@
 import { bindSeries } from './series.js?v=20261226c';
-import { elements, byNumber, detailsByNumber, categoryLabels, trends, electronegativity, oxidationInCompounds, configurationNote } from './learning-data.js?v=20261226e';
+import { elements, byNumber, detailsByNumber, categoryLabels, trends, electronegativity, oxidationInCompounds, configurationNote } from './learning-data.js?v=20261227a';
 
 import { phaseAt20 } from '../data/study-cards.js?v=20261226a';
 const sections = { structure: 'Групи й періоди', families: 'Родини та категорії', blocks: 'Електронні блоки', trends: 'Закономірності', compare: 'Порівняння' };

@@ -1,5 +1,5 @@
 import { elements as source, categoryLabels } from '../data/elements.js?v=20261226a';
-import { elementDetails } from '../data/details.js?v=20261226e';
+import { elementDetails } from '../data/details.js?v=20261227a';
 
 export { categoryLabels };
 
@@ -192,7 +192,7 @@ export function questionBank(limit=20) {
     const dx=detailsByNumber.get(a),dy=detailsByNumber.get(b);
     const group=x.group===y.group, period=x.period===y.period;
     const reason=group?`${u} розташований вище за ${v} у групі ${x.group}.`:period?`${v} розташований праворуч від ${u} у періоді ${x.period}.`:`${v} розташований правіше, але нижче за ${u}. Напрями тенденцій суперечать один одному, тому порівнюємо табличні значення.`;
-    if(dx.en!==dy.en)add('trends',`en-${a}-${b}`,`Який із двох елементів, ${u} чи ${v}, має вищу електронегативність за шкалою Полінга?`,dx.en>dy.en?u:v,
+    if(Number.isFinite(dx.en)&&Number.isFinite(dy.en)&&dx.en!==dy.en)add('trends',`en-${a}-${b}`,`Який із двох елементів, ${u} чи ${v}, має вищу електронегативність за шкалою Полінга?`,dx.en>dy.en?u:v,
       [dx.en>dy.en?v:u,'Значення однакові','Для обох немає даних'],
       `${reason} За шкалою Полінга ${u} має значення ${electronegativity(dx)}, а ${v} має ${electronegativity(dy)}. Спільні електрони сильніше притягує ${dx.en>dy.en?u:v}.`,
       group||period?'Електронегативність загалом зростає вправо в періоді та вгору в групі.':'Зіставте значення за шкалою Полінга в картках обох елементів.');

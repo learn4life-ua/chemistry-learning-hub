@@ -286,3 +286,57 @@
   .guide-side { grid-template-columns: 1fr; }
   .guide-card summary { font-size: .82rem; }
 }
+
+/* Topic navigation and examples */
+.guide-workspace .guide-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px;margin-bottom:12px}
+.guide-workspace .guide-hero h1{font-size:clamp(1.2rem,2vw,1.75rem);line-height:1.22;margin:0}
+.guide-workspace .guide-hero p{margin:0;font-size:.9rem}
+#gd-index{scroll-margin-top:160px;margin-bottom:12px}
+#gd-index summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px;color:var(--primary)}
+#gd-index a{display:flex;align-items:center;font-size:.875rem;min-height:44px;padding:8px 13px;border-radius:12px}
+.guide-accordion,.guide-side,.guide-main-grid>*{min-width:0}
+.guide-workspace .guide-card summary{font-size:1rem;line-height:1.35;padding-block:10px}
+.guide-workspace .guide-card-body{font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+.guide-workspace .guide-card-body :is(b,h3,th){color:var(--ink)}
+.guide-workspace .guide-card-body h3{font-size:1rem;margin:16px 0 4px}
+.guide-workspace .guide-card-body ul{margin:0;padding-left:20px}
+.guide-card-body>a{display:inline-flex;min-height:44px;align-items:center;color:var(--primary);font-weight:600}
+.guide-workspace .guide-card:target{border-color:var(--primary)}
+.guide-workspace .guide-mini-card span,.guide-workspace .guide-formula{font-size:.94rem;line-height:1.45}
+.gd-check{margin:16px 0 4px;padding:14px;background:var(--primary-soft);border-radius:12px;color:var(--ink)}
+.gd-check button{border:1px solid var(--line);border-radius:10px;color:var(--primary);background:var(--surface);font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:8px 14px;cursor:pointer}
+.gd-check p:not([hidden]):last-child{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.gd-grid{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem;line-height:1.4;hyphens:auto}
+.gd-grid th,.gd-grid td{border:1px solid var(--line);padding:8px;text-align:center}
+.gd-grid thead{background:var(--primary-soft)}
+.gd-grid th:first-child{text-align:left}
+.gd-grid tbody tr:nth-child(even){background:var(--surface-muted)}
+.gd-cells{display:flex;gap:12px;margin-bottom:14px}
+.gd-cell{display:grid;flex:0 1 112px;text-align:center;border-radius:12px;color:#171a32;line-height:1.2;padding:9px;font-size:.9rem}
+.gd-cell small{text-align:left;font-weight:700}
+.gd-cell strong{font-size:2rem;color:#171a32}
+.gd-category{padding:10px;border:1px solid var(--line);border-radius:12px}
+.gd-category .legend-dot{display:inline-block;width:15px;height:15px;border-radius:5px;margin-right:7px;vertical-align:middle}
+.gd-map{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;grid-template-rows:repeat(10,1fr);aspect-ratio:1.8}
+.gd-map i,.guide-workspace .guide-blocks span{border-radius:3px}
+.gd-s{background:#ffb7d1}.gd-p{background:#a4d5ff}.gd-d{background:#ffe08a}.gd-f{background:#afe8ac}
+.guide-workspace .guide-blocks{margin:14px 0;text-align:center;font-weight:bold;color:#171a32}
+.guide-workspace .guide-blocks span{padding:5px}
+.guide-workspace .guide-action{font-size:.94rem;min-height:44px;margin-top:6px}
+.guide-workspace .guide-side-card p{font-size:.9rem;margin:0}
+@media(max-height:810px){.guide-workspace .guide-side{position:static}}
+@media(max-width:980px){.guide-workspace .guide-card,#gd-index{scroll-margin-top:12px}}
+@media(max-width:620px){
+ .guide-workspace .guide-hero{padding:12px}
+ .guide-workspace .guide-card-body{padding:12px;font-size:.965rem}
+ .guide-workspace .guide-card summary{font-size:.94rem;padding-left:10px;padding-right:38px}
+ #gd-index a{width:100%;border-radius:10px}
+ .gd-grid{font-size:.88rem}
+ .gd-grid thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .gd-grid,.gd-grid tbody,.gd-grid tr{display:block}
+ .gd-grid tr{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}
+ .gd-grid th,.gd-grid td{display:flex;align-items:center;justify-content:space-between;text-align:right;gap:10px;border:none;padding:7px 9px}
+ .gd-grid th{background:var(--primary-soft)}
+ .gd-grid td:before,.gd-grid th:before{content:attr(data-label);text-align:left;font-weight:600}
+ .gd-grid td+td{border-top:1px solid var(--line)}
+}

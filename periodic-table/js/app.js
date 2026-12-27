@@ -1,6 +1,6 @@
-import { applyFilters, clearSelection } from './table.js?v=20261226k';
-import { initExplore } from './explore.js?v=20261226n';
-import { initTrainer } from './trainer.js?v=20261226j';
+import { applyFilters, clearSelection } from './table.js?v=20261227a';
+import { initExplore } from './explore.js?v=20261227a';
+import { initTrainer } from './trainer.js?v=20261227a';
 
 const modeButtons = [...document.querySelectorAll('.mode-button')];
 const viewPanels = [...document.querySelectorAll('[data-view-panel]')];
@@ -51,6 +51,7 @@ function refreshFilters() {
 }
 
 function openView(view) {
+  if(view!=='guide' && /^#(guide-|gd-index)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
   if (view !== 'table' && isWide()) closeWide();
   if (!viewPanels.some(panel => panel.dataset.viewPanel === view)) return;
   modeButtons.forEach(item => item.classList.toggle('is-active', item.dataset.view === view));
@@ -231,9 +232,48 @@ document.addEventListener('fullscreenchange',syncScreen);
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape' && shell.classList.contains('window-wide'))closeWide();
 });
-document.querySelectorAll('.guide-nav a').forEach(a => a.onclick = () => { document.querySelector(a.hash).open = true; });
+
 resetControls();
 refreshFilters();
 modeButtons.forEach(item => item.setAttribute('aria-pressed', String(item.classList.contains('is-active'))));
 initExplore();
 initTrainer();
+
+function setupGuide(){
+ const index=document.getElementById('gd-index'),mobile=matchMedia('(max-width:620px)'),guide=document.querySelector('[data-view-panel="guide"]');
+ index.open=!mobile.matches;
+ mobile.addEventListener('change',()=>index.open=!mobile.matches);
+ function reveal(){
+   const target=document.getElementById(location.hash.slice(1));
+   if(!target||!guide.contains(target)||!target.matches('.guide-card,#gd-index'))return;
+   if(guide.classList.contains('is-hidden'))openView('guide');
+   if(target!==index&&mobile.matches)index.open=false;
+   target.open=true;
+   requestAnimationFrame(()=>{
+     target.querySelector('summary').focus({preventScroll:true});
+     target.scrollIntoView({block:'start',behavior:'instant'});
+   });
+ }
+ guide.querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+   reveal();
+ });
+ guide.querySelectorAll('.guide-card').forEach(card=>{
+   card.querySelector('summary').addEventListener('click',()=>{
+     history.replaceState(null,'',card.open?location.pathname+location.search:'#'+card.id);
+   });
+   const btn=card.querySelector('.gd-check button'),answer=document.getElementById(btn.getAttribute('aria-controls'));
+   function show(on){
+     answer.hidden=!on;
+     btn.setAttribute('aria-expanded',String(on));
+     btn.textContent=on?'Сховати відповідь':'Показати відповідь';
+   }
+   btn.onclick=()=>show(answer.hidden);
+   card.ontoggle=()=>{if(!card.open)show(false);};
+ });
+ window.addEventListener('hashchange',reveal);
+ reveal();
+}
+setupGuide();

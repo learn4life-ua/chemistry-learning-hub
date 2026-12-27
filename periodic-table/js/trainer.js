@@ -1,4 +1,4 @@
-import { topics, makeRound, shuffle } from './learning-data.js?v=20261226j';
+import { topics, makeRound, shuffle } from './learning-data.js?v=20261227a';
 
 export function initTrainer() {
   const root = document.querySelector('#trainerApp');
