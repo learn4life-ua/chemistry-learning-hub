@@ -152,3 +152,26 @@
 .chl-a11y-heading {position:sticky;top:-12px;z-index:2;background:var(--surface,#fff);padding-block:4px;border-bottom:1px solid var(--line,#dfe5f2);}
 html[data-chl-a11y-contrast="true"] .chl-a11y-heading {background:#080808;}
 @media(max-width:600px){.chl-a11y-heading{top:-10px;}}
+/* Reading modes reflow text controls without distorting scientific graphics. */
+@media screen {
+  html[data-chl-a11y-enlarged] .site-header .brand-copy strong {font-size:min(1.12rem,22px) !important;}
+  html[data-chl-a11y-enlarged] .site-header .brand-copy small {font-size:min(.875rem,17px) !important;}
+  html[data-chl-a11y-enlarged] :is(.hub-menu-trigger,.mode-button,.ph-mode-button,.mod-btn,.card-link) {min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  html[data-chl-a11y-enlarged] :is(.mode-button span,.ph-steps span,.card-link span,.mod-question legend) {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+  html[data-chl-a11y-enlarged] .mod-formula-visual {max-width:100%;min-width:0;overflow-x:auto;}
+  html[data-chl-a11y-enlarged] .mod-formula-visual span {max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+  html[data-chl-a11y-enlarged] .mod-question legend {width:100%;}
+  html[data-chl-a11y-enlarged] .mod-btn {display:inline-flex;}
+  html[data-chl-a11y-enlarged] .module-card-v2 .card-link {display:flex;flex-wrap:wrap;}
+  html[data-chl-a11y-contrast="true"] main.m01 {--quiz-ink:#ffe466;}
+  html[data-chl-a11y-contrast="true"] .module-card-v2:not(.module-life) {--module-accent:#ffe466;background:#101010 !important;border-color:#fff !important;box-shadow:none !important;}
+  @media(max-width:700px){
+    html[data-chl-a11y-enlarged] :is(.ph-mode-switch,.ph-steps,.neutral-steps,.signs-steps,.precip-steps) {display:grid !important;grid-template-columns:minmax(0,1fr) !important;max-width:100%;}
+    html[data-chl-a11y-enlarged] :is(.ph-mode-button,.ph-steps span,.neutral-steps span,.signs-steps span,.precip-steps span) {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+    html[data-chl-a11y-enlarged] .site-header .mode-nav {display:grid;grid-template-columns:minmax(0,1fr) !important;width:100%;max-width:100%;}
+    html[data-chl-a11y-enlarged] .mode-button {width:100%;min-width:0;max-width:100%;}
+    html[data-chl-a11y-enlarged] .mode-button span {flex-shrink:1;}
+    html[data-chl-a11y-enlarged] .mod-hero-actions {flex-wrap:wrap;}
+    html[data-chl-a11y-enlarged] .mod-btn {width:auto;max-width:100%;}
+  }
+}
