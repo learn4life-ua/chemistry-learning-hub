@@ -163,7 +163,7 @@
   // Share the existing header action group with the theme and menu buttons.
   // theme.js may append its menu script later, so prepare the same group if needed.
   const themeButton=document.getElementById('themeToggle');
-  const header=themeButton?.closest('.site-header .shell, .header-inner, .section-header-inner');
+  const header=themeButton?.closest('.site-header .shell, .header-inner, .section-header-inner') || themeButton?.closest('header');
   if(!themeButton || !header) return;
   let actions=themeButton.closest('[class$="header-actions"], .header-actions');
   if(!actions || !header.contains(actions)){
