@@ -66,6 +66,9 @@
   html[data-chl-a11y-scale] .presentation-page .cashbrain-hero .section-lead { font-size: clamp(1.15rem, calc(1.7vw * var(--chl-a11y-factor, 1)), 1.55rem) !important; }
   html[data-chl-a11y-enlarged] .presentation-page .site-header { position: static; }
   html[data-chl-a11y-enlarged] .presentation-page .presentation-header-inner { flex-wrap: wrap; }
+  html[data-chl-a11y-enlarged] .presentation-page .site-header .header-actions { min-width: 0; max-width: 100%; flex-shrink: 1 !important; flex-wrap: wrap !important; gap: 8px !important; justify-content: flex-end; }
+  html[data-chl-a11y-enlarged] .presentation-page .brand-mark { font-size: min(1.65rem,28px) !important; }
+  html[data-chl-a11y-enlarged] .presentation-page .presentation-icon { font-size: min(1.55rem,30px) !important; }
   html[data-chl-a11y-enlarged] .presentation-page .hub-menu-links { overflow-wrap: anywhere; }
   html[data-chl-a11y-spacing="true"] .presentation-page :is(main p,main li,main .presentation-links a,main .presentation-stats span,main h1,main h2,main h3) {
     line-height: 1.8 !important; letter-spacing: .06em !important; word-spacing: .12em !important;
