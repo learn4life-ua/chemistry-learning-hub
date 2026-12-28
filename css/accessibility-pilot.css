@@ -36,6 +36,8 @@
 .chl-a11y-scale-controls button[aria-disabled="true"] { opacity: .62; cursor: default; }
 .chl-a11y-scale-controls output { font-size: max(.9rem, 14px); min-width: 3ch; text-align: center; font-weight: 700; }
 .chl-a11y-options { display: grid; gap: 5px; }
+.chl-a11y-contrast-note { font-size: max(.78rem, 12px); color: var(--ink, #151a2d); border-inline-start: 2px solid var(--primary-strong, #282169); padding-inline-start: 8px; margin: 3px 0 2px !important; }
+.chl-a11y-contrast-note[hidden] { display: none !important; }
 .chl-a11y-option { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: start; gap: 8px; font-size: max(.9rem, 14px) !important; }
 .chl-a11y-option span:first-child { flex: 1 1 11ch; }
 .chl-a11y-option span:last-child { color: var(--muted, #69728d); font-size: max(.78rem, 12px); font-weight: 700; }

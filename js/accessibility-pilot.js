@@ -36,11 +36,14 @@
   dialog.innerHTML = '<div class="chl-a11y-heading"><h2 id="chl-a11y-title">Доступність</h2><button type="button" class="chl-a11y-close" aria-label="Закрити налаштування доступності" autofocus>×</button></div><p id="chl-a11y-desc" class="chl-a11y-description">Налаштуйте зручний вигляд.</p><div class="chl-a11y-scale"><strong id="chl-a11y-scale-label">Розмір тексту</strong><div class="chl-a11y-scale-controls" role="group" aria-labelledby="chl-a11y-scale-label"><button type="button" class="chl-a11y-smaller" aria-label="Зменшити розмір тексту">−</button><output aria-live="polite" aria-atomic="true" class="chl-a11y-value">100%</output><button type="button" class="chl-a11y-bigger" aria-label="Збільшити розмір тексту">+</button></div></div><div class="chl-a11y-options"></div><button type="button" class="chl-a11y-reset">Скинути налаштування</button><p class="chl-a11y-privacy"></p><span class="chl-a11y-status" role="status"></span>';
   const options = dialog.querySelector('.chl-a11y-options');
   const buttons = new Map();
+  const contrastNote=document.createElement('p'); contrastNote.id='chl-a11y-contrast-note'; contrastNote.className='chl-a11y-contrast-note'; contrastNote.hidden=true;
+  contrastNote.textContent='Контрастність має пріоритет. Після вимкнення повернеться обрана тема.';
   for (const [id,label] of toggles) {
     const button=document.createElement('button'); button.type='button'; button.className='chl-a11y-option';
     const caption=document.createElement('span'); caption.textContent=label;
     const mark=document.createElement('span'); mark.setAttribute('aria-hidden','true');
     button.append(caption,mark); options.append(button); buttons.set(id,button);
+    if(id==='contrast'){button.setAttribute('aria-describedby',contrastNote.id);options.append(contrastNote);}
     button.addEventListener('click',() => {state[id]=!state[id]; update(true);});
   }
   const smaller=dialog.querySelector('.chl-a11y-smaller');
@@ -66,6 +69,7 @@
       buttons.get(id).setAttribute('aria-pressed',String(state[id]));
       buttons.get(id).lastElementChild.textContent=state[id]?'Увімкнено':'Вимкнено';
     }
+    contrastNote.hidden=!state.contrast;
     const scaleLabel=state.scale+'%';
     if(value.textContent!==scaleLabel) value.textContent=scaleLabel;
     smaller.setAttribute('aria-disabled',String(state.scale===scales[0]));
