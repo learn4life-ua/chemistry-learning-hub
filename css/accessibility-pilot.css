@@ -88,7 +88,8 @@
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.presentation-card,.presentation-stats>div,.presentation-note,.presentation-icon) { background: #101010 !important; border-color: #fff !important; box-shadow: none !important; }
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.hub-breadcrumbs,.presentation-closing,.chl-a11y-preview-note) { border-color: #fff !important; }
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.hub-breadcrumbs a,.hub-breadcrumbs a:hover,.chl-a11y-preview-note a) { color: #ffe466 !important; background: #101010 !important; }
-  html[data-chl-a11y-contrast="true"] .presentation-page :is(main,header,footer,.hub-menu-dialog,.chl-a11y-preview-note) a:not(.brand) { text-decoration-line: underline !important; text-underline-offset: .18em; }
+  /* High contrast differentiates interactive navigation via color, weight and existing borders; underlining is a separate preference. */
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(.presentation-links a,.hub-breadcrumbs a,.hub-footer-identity a,.hub-menu-link,.chl-a11y-preview-note a) { font-weight: 750; }
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.hub-footer-up,.hub-footer-identity a,.presentation-links a,.presentation-skip) { color: #ffe466 !important; background: #101010 !important; }
   html[data-chl-a11y-contrast="true"] .chl-a11y-dialog { color: #fff; background: #080808; border-color: #ffe466; }
   html[data-chl-a11y-contrast="true"] .chl-a11y-trigger { color: #ffe466; background: #101010; border-color: #ffe466; }
