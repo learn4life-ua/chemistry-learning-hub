@@ -25,9 +25,10 @@
   try { state = parse(localStorage.getItem(key)); } catch { persistent=false; }
   const trigger = document.createElement('button');
   trigger.type = 'button'; trigger.className = 'chl-a11y-trigger'; trigger.setAttribute('aria-label','Налаштування доступності');
+  trigger.title='Налаштування доступності';
   trigger.setAttribute('aria-haspopup','dialog'); trigger.setAttribute('aria-controls','chl-a11y-panel');
   trigger.setAttribute('aria-expanded','false');
-  trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><path d="M6.8 9.6l5.2 1.7 5.2-1.7M12 11.5v3.1M12 14.6l-3 4.1m3-4.1 3 4.1"/></svg><span class="chl-a11y-label" aria-hidden="true">Доступність</span>';
+  trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><path d="M6.8 9.6l5.2 1.7 5.2-1.7M12 11.5v3.1M12 14.6l-3 4.1m3-4.1 3 4.1"/></svg>';
   const dialog = document.createElement('dialog');
   dialog.id = 'chl-a11y-panel'; dialog.className = 'chl-a11y-dialog';
   dialog.setAttribute('aria-labelledby','chl-a11y-title'); dialog.setAttribute('aria-describedby','chl-a11y-desc');
@@ -73,6 +74,7 @@
       try { localStorage.setItem(key,JSON.stringify(state)); persistent=true; }
       catch { persistent=false; }
     }
+    syncDock();
     privacy.textContent=persistent?'Налаштування лише в цьому браузері. Дані не передаються.':'Збереження в браузері недоступне. Налаштування діють на цій сторінці.';
   }
   function changeScale(by) {
@@ -88,6 +90,31 @@
     status.textContent='Налаштування доступності скинуто.';
   });
   let restoreFocus = true;
+  let dockCheckPending=false;
+  let footerShift=0;
+  function syncDock() {
+    if(dockCheckPending) return;
+    dockCheckPending=true;
+    requestAnimationFrame(()=>{
+      dockCheckPending=false;
+      const arrow=document.querySelector('.hub-footer-up');
+      const t=trigger.getBoundingClientRect();
+      let shift=0, panelBottom=76;
+      if(arrow && t.width>0){
+        const r=arrow.getBoundingClientRect();
+        const top=r.top-footerShift, bottom=r.bottom-footerShift;
+        if(r.width>0 && top<innerHeight && bottom>0 && r.left<t.right && r.right>t.left){
+          // Shift only during the short scroll interval in which the normal footer
+          // arrow would otherwise cross the persistent accessibility button.
+          shift=Math.min(0,t.top-12-bottom);
+          panelBottom=Math.max(panelBottom,Math.ceil(innerHeight-(top+shift)+12));
+        }
+      }
+      if(shift!==footerShift){footerShift=shift;root.style.setProperty('--chl-a11y-footer-shift',shift+'px');}
+      const panelValue=panelBottom+'px';
+      if(root.style.getPropertyValue('--chl-a11y-panel-bottom')!==panelValue) root.style.setProperty('--chl-a11y-panel-bottom',panelValue);
+    });
+  }
   function measurePanel() {
     if(dialog.open) root.style.setProperty('--chl-a11y-panel-height', Math.ceil(dialog.getBoundingClientRect().height)+'px');
   }
@@ -102,7 +129,7 @@
     dialog.show(); root.classList.add('chl-a11y-open');
     trigger.setAttribute('aria-expanded','true');
     dialog.querySelector('.chl-a11y-close').focus({preventScroll:true});
-    measurePanel();
+    measurePanel(); syncDock();
   });
   dialog.querySelector('.chl-a11y-close').addEventListener('click',()=>closePanel(true));
   dialog.addEventListener('close',()=>{
@@ -127,8 +154,8 @@
     });
   }
   document.addEventListener('focusin',checkFocusedControl);
-  window.addEventListener('scroll',checkFocusedControl,{passive:true});
-  window.addEventListener('resize',()=>{measurePanel();checkFocusedControl();},{passive:true});
+  window.addEventListener('scroll',()=>{syncDock();checkFocusedControl();},{passive:true});
+  window.addEventListener('resize',()=>{syncDock();measurePanel();checkFocusedControl();},{passive:true});
   if('ResizeObserver' in window) new ResizeObserver(measurePanel).observe(dialog);
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape' && dialog.open && (dialog.contains(document.activeElement) || document.activeElement===trigger || !document.querySelector('dialog[open]:not(#chl-a11y-panel)'))){
