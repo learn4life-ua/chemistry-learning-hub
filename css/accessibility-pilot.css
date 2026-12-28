@@ -79,15 +79,20 @@ html.chl-a11y-open { scroll-padding-block-end: calc(var(--chl-a11y-panel-height,
   html[data-chl-a11y-contrast="true"], html[data-theme][data-chl-a11y-contrast="true"] {
     color-scheme: dark; --bg: #000; --surface: #101010; --surface-soft: #101010; --surface-muted: #101010;
     --ink: #fff; --muted: #f1f1f1; --line: #fff; --primary: #ffe466; --primary-strong: #ffe466;
-    --primary-soft: #171717; --header-1: #000; --header-2: #000; --header-3: #000;
-    --page-hero-background: #080808; --page-hero-border: #fff; --hub-menu-bg: #101010; --hub-menu-fg: #fff;
+    --primary-soft: #171717; --blue: #8dc7ff; --green: #92f1b5; --amber: #ffe466; --header-1: #000; --header-2: #000; --header-3: #000;
+    --page-hero-background: #080808; --page-content-background: #000; --page-content-shadow: none; --page-hero-border: #fff; --hub-menu-bg: #101010; --hub-menu-fg: #fff;
     --shadow: none; --shadow-soft: none;
   }
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.site-header,.hub-menu-dialog,.hub-footer-minimal) { background: #080808 !important; color: #fff !important; border-color: #fff !important; }
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.primary-button,.secondary-button,.theme-toggle,.hub-menu-trigger,.hub-menu-link,.hub-menu-close) {
     color: #ffe466 !important; background: #101010 !important; border: 1px solid #ffe466 !important; box-shadow: none !important;
   }
-  html[data-chl-a11y-contrast="true"] .presentation-page :is(.brand-copy small,.hub-footer-identity span,.hub-breadcrumbs a,.hub-breadcrumbs span,.hub-menu-group-title,.hub-menu-icon) { color: #fff !important; }
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(.brand-copy small,.hub-footer-identity span,.hub-breadcrumbs span,.hub-menu-group-title,.hub-menu-icon) { color: #fff !important; }
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(.page-content,.presentation-content) { background: #000 !important; color: #fff !important; box-shadow: none !important; }
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(.presentation-card,.presentation-stats>div,.presentation-note,.presentation-icon) { background: #101010 !important; border-color: #fff !important; box-shadow: none !important; }
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(.hub-breadcrumbs,.presentation-closing,.chl-a11y-preview-note) { border-color: #fff !important; }
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(.hub-breadcrumbs a,.hub-breadcrumbs a:hover,.chl-a11y-preview-note a) { color: #ffe466 !important; background: #101010 !important; }
+  html[data-chl-a11y-contrast="true"] .presentation-page :is(main,header,footer,.hub-menu-dialog,.chl-a11y-preview-note) a:not(.brand) { text-decoration-line: underline !important; text-underline-offset: .18em; }
   html[data-chl-a11y-contrast="true"] .presentation-page :is(.hub-footer-up,.hub-footer-identity a,.presentation-links a,.presentation-skip) { color: #ffe466 !important; background: #101010 !important; }
   html[data-chl-a11y-contrast="true"] :is(.chl-a11y-dialog,.chl-a11y-trigger) { color: #fff; background: #080808; border-color: #ffe466; }
   html[data-chl-a11y-contrast="true"] .chl-a11y-dialog button { border-color: #fff; }
