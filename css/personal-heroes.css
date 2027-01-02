@@ -1,0 +1,7 @@
+/* Chapter-specific artwork, transparent and decorative. No content hidden by artwork. */
+.chl-personal-hero-art{min-width:0;width:100%;display:grid;place-items:center;justify-self:center}
+.chl-personal-hero-art .chl-personal-hero-img{display:block!important;width:min(100%,340px)!important;max-width:340px!important;height:260px!important;max-height:260px!important;object-fit:contain!important;filter:none!important}
+.log-hero.chl-log-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:28px}
+.chl-log-hero-copy{min-width:0}
+@media(max-width:700px){.chl-personal-hero-art .chl-personal-hero-img{width:min(100%,280px)!important;height:172px!important;max-height:172px!important;max-width:280px!important}.log-hero.chl-log-hero{grid-template-columns:minmax(0,1fr);gap:12px}.chl-log-hero .chl-personal-hero-art{margin-top:0}}
+@media print{.chl-personal-hero-art{display:none!important}}
