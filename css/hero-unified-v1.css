@@ -27,3 +27,17 @@
   .chl-hero-unified :is(.section-hero-visual,.life-hero-visual,.resources-hero-visual,.calc-hero-visual,.nmk-hero-visual,.chl-personal-hero-art) img{width:min(100%,280px)!important;max-width:280px!important;height:190px!important;max-height:190px!important}
   .chl-hero-unified.integrity-hero h1{overflow-wrap:anywhere}
 }
+
+@media(min-width:1051px){.chl-hero-unified.safe-hero .shell{padding:8px 0 8px}}
+@media(max-width:700px){
+  .section-page .chl-hero-unified.page-hero:has(#sectionTitle) .section-hero-visual,
+  .puzzles-page .chl-hero-unified.catalog-hero .section-hero-visual{display:grid!important}
+  .chl-hero-unified.cashbrain-hero.cashbrain-hero{padding:24px 0!important}
+  .chl-hero-unified.cashbrain-hero .eyebrow{margin-bottom:12px!important}
+  .chl-hero-unified.cashbrain-hero h1{margin-bottom:14px!important}
+  .chl-hero-unified.cashbrain-hero :is(.section-lead,.life-lead,.resources-lead,.calc-catalog-lead){margin-bottom:12px!important}
+  .chl-hero-unified.cashbrain-hero .cashbrain-description{line-height:1.55}
+  .chl-hero-unified.cashbrain-hero .section-status{margin-top:12px}
+  .chl-hero-unified .integrity-actions{margin-top:12px}
+  .chl-hero-unified :is(.hub-breadcrumbs){margin-top:12px;padding-top:6px}
+}
