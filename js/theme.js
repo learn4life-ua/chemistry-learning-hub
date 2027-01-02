@@ -44,7 +44,7 @@
 
 // Shared navigation for every hub page.
 (() => {
-  const url = new URL("offcanvas-menu.js?v=20261224-integrity", document.currentScript.src);
+  const url = new URL("offcanvas-menu.js?v=20270102-search", document.currentScript.src);
   const script = document.createElement("script");
   script.src = url.href;
   document.head.append(script);

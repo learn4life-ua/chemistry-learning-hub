@@ -277,3 +277,16 @@ function setupGuide(){
  reveal();
 }
 setupGuide();
+
+
+// Точний перехід із глобального пошуку за порядковим номером елемента.
+const linkedNumber = new URLSearchParams(location.search).get('element');
+if (linkedNumber && /^\d{1,3}$/.test(linkedNumber) && Number(linkedNumber) >= 1 && Number(linkedNumber) <= 118 && !location.hash) {
+  const linkedElement = map.querySelector('.element[data-number="' + Number(linkedNumber) + '"]');
+  if (linkedElement && searchInput) {
+    state.query = String(Number(linkedNumber));
+    searchInput.value = state.query;
+    refreshFilters();
+    linkedElement.click();
+  }
+}

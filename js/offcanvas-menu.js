@@ -3,7 +3,7 @@
   const root = new URL('../', script.src);
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('css/offcanvas-menu.css?v=20261217-sections', root).href;
+  stylesheet.href = new URL('css/offcanvas-menu.css?v=20270102-search', root).href;
   document.head.append(stylesheet);
   const header = document.querySelector('.header-inner, .section-header-inner, .site-header .shell');
   const footerIdentity = document.querySelector('.hub-footer-identity');
@@ -18,6 +18,7 @@
   const sections = [
     ['Почніть тут', [
       ['Головна', './', '⌂', '#7653ff'],
+      ['Пошук матеріалів', 'search/', '⌕', '#7653ff'],
       ['Карта тем і вмінь', 'topic-map/', '≡', '#7653ff']
     ]],
     ['Практика й досліди', [
@@ -57,6 +58,27 @@
     controls.append(trigger);
     if (theme) controls.append(theme);
   }
+  const searchLink = document.createElement('a');
+  searchLink.href = new URL('search/', root).href;
+  searchLink.className = 'hub-search-trigger';
+  searchLink.setAttribute('aria-label', 'Пошук матеріалів');
+  searchLink.title = 'Пошук матеріалів';
+  searchLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>';
+  if (currentPath === pagePath(new URL(searchLink.href).pathname)) searchLink.setAttribute('aria-current', 'page');
+  trigger.parentElement.insertBefore(searchLink, trigger);
+  // Глибокі посилання пошуку відкривають саме потрібний приклад.
+  function revealCaseAnchor() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    if (!id) return;
+    const target = document.getElementById(id);
+    const detail = target?.closest('details');
+    if (!detail || !detail.matches('[class*="-case-accordion"],.guide-lesson')) return;
+    detail.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'auto'}));
+  }
+  window.addEventListener('hashchange', revealCaseAnchor);
+  revealCaseAnchor();
   const dialog = document.createElement('dialog');
   dialog.id = 'hubMenu';
   dialog.className = 'hub-menu-dialog';
@@ -112,3 +134,4 @@
     trigger.focus();
   });
 })();
+

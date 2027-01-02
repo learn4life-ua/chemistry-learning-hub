@@ -2,7 +2,7 @@
 
 Інтерактивний навчальний простір з хімії як інструмент практичної підготовки здобувачів освіти.
 
-[Відкрити Chemistry Learning Hub](https://learn4life-ua.github.io/chemistry-learning-hub/) · [Chemistry Quest](https://learn4life-ua.github.io/chemistry-quest/)
+[Відкрити Chemistry Learning Hub](https://learn4life-ua.github.io/chemistry-learning-hub/) · [Chemistry Quest](https://learn4life-ua.github.io/chemistry-quest/) · [Пошук матеріалів](https://learn4life-ua.github.io/chemistry-learning-hub/search/)
 
 ## Концепція
 
@@ -10,7 +10,7 @@ Chemistry Learning Hub поєднує навчально-методичні ма
 
 ## Наповнення хабу
 
-Актуальний стан каталогу на 27 грудня 2026 року:
+Актуальний стан каталогу на 2 січня 2027 року:
 
 - [Навчально-методичний комплекс «Природничі науки. Хімія»](https://learn4life-ua.github.io/chemistry-learning-hub/nmk/) - 27 занять: 16 лекцій, 5 семінарів, 4 лабораторні та 2 практичні роботи; робочий зошит.
 - [Карта тем і вмінь](https://learn4life-ua.github.io/chemistry-learning-hub/topic-map/) - 37 навчальних модулів у 4 блоках (теорія, пам’ятка, практика й самоперевірка).
@@ -25,6 +25,7 @@ Chemistry Learning Hub поєднує навчально-методичні ма
 - [Chemistry Quest](https://learn4life-ua.github.io/chemistry-quest/) - 6 інтерактивних квестів: «Код реактиву», «Екодетектив», «Хімія на кухні», «Код металу», «Агрохімічна експедиція», «Мікроскоп хіміка». Квести розміщені в [окремому репозиторії](https://github.com/learn4life-ua/chemistry-quest) та інтегровані в хаб.
 - [Підсумкові тести](https://learn4life-ua.github.io/chemistry-learning-hub/final-tests/) - 4 тематичні тести та 2 авторські тренувальні варіанти за зразком НМТ-2026.
 - [Зворотний зв’язок](https://learn4life-ua.github.io/chemistry-learning-hub/feedback/) - пропозиції щодо вдосконалення ресурсу.
+- [Глобальний пошук](https://learn4life-ua.github.io/chemistry-learning-hub/search/) - 332 позиції каталогу, фільтри за напрямами, пошук українських назв, формул і символів елементів. Включає 118 елементів з точним переходом до картки та шість місій Chemistry Quest; пошукові запити не зберігаються й не передаються.
 
 Кількість наведено за різними типами матеріалів. Вкладені моделі, завдання та тематичні блоки не додаються повторно до загального підрахунку.
 
@@ -79,3 +80,8 @@ Chemistry Learning Hub поєднує навчально-методичні ма
 Перевірка навчальних даних і генератора завдань: `node periodic-table/tests/question-bank.mjs` (Node.js 18+).
 
 Для локальної перевірки запустіть `python -m http.server 8000` з батьківської теки та відкрийте `http://localhost:8000/chemistry-learning-hub/`. ES-модулі потребують HTTP-сервера.
+
+
+### Оновлення пошукового каталогу
+
+Каталог генерується з відкритих сторінок і метаданих навчальних матеріалів, без відповідей тестів, персональних даних і вмісту закритих документів. Після додавання або перейменування матеріалів запустіть `python scripts/build-search-index.py` (Python 3, бібліотека `lxml`) та збережіть оновлений `search/index-data.js`. Скрипт перевіряє локальні адреси й фрагменти. Квести представлені в каталозі перевіреними посиланнями на окремий репозиторій.
