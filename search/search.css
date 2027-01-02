@@ -1,8 +1,5 @@
 .search-header{min-height:82px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem}
 .search-header .brand{min-width:0}
-.chl-search-hero{padding:36px 0 22px;background:radial-gradient(circle at 90% 10%,color-mix(in srgb,var(--primary) 13%,transparent),transparent 42%),linear-gradient(var(--surface-soft),var(--bg));border-bottom:1px solid var(--line)}
-.chl-search-hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:0 0 12px;color:var(--ink);font-weight:800;letter-spacing:-.04em}
-.chl-search-hero p:not(.eyebrow){max-width:850px;margin-bottom:18px;font-size:1.05rem;color:var(--muted)}
 .chl-search-main{padding-top:24px;padding-bottom:48px}
 .chl-search-box{padding:clamp(16px,2.4vw,28px);border:1px solid var(--line);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow-soft);margin-bottom:26px}
 .chl-search-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,auto) auto;gap:12px;align-items:end}
@@ -28,5 +25,9 @@
 .chl-search-empty{grid-column:1/-1;border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px;background:var(--surface);color:var(--muted)}
 .chl-search-main :is(input,select,button,a):focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .chl-search-main [hidden]{display:none!important}
-@media(max-width:760px){.chl-search-fields{grid-template-columns:minmax(0,1fr) auto}.chl-search-fields>div:first-child{grid-column:1/-1}.chl-search-submit{align-self:end}.chl-search-hero{padding-top:24px}}
+@media(max-width:760px){.chl-search-fields{grid-template-columns:minmax(0,1fr) auto}.chl-search-fields>div:first-child{grid-column:1/-1}.chl-search-submit{align-self:end}}
 @media(max-width:520px){.chl-search-fields,.chl-search-grid{grid-template-columns:minmax(0,1fr)}.chl-search-submit{width:100%}#chl-search-reset{margin-left:0}.chl-search-item{padding:15px}.chl-search-main{padding-bottom:32px}}
+
+/* Same glass illustration and shared hero layout as the other Hub sections. */
+.chl-search-hero .section-hero-visual img{filter:none!important}
+@media(max-width:700px){.chl-search-hero .section-hero-visual img{height:164px!important;max-height:164px!important}.chl-search-hero .section-hero-grid{gap:12px!important}}
