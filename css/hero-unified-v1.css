@@ -1,0 +1,29 @@
+/* Main Chemistry Learning Hub section headers. Content determines height when needed;
+   no fixed-height clipping, no changes to the homepage atom or Chemistry Quest. */
+.chl-hero-unified :is(.section-hero-visual,.life-hero-visual,.resources-hero-visual,.calc-hero-visual,.nmk-hero-visual,.chl-personal-hero-art) img{
+  display:block!important;width:min(100%,340px)!important;max-width:340px!important;height:260px!important;max-height:260px!important;object-fit:contain!important;
+}
+@media(min-width:1051px){
+  .chl-hero-unified.cashbrain-hero.cashbrain-hero{padding:32px 0!important;min-height:365px;box-sizing:border-box}
+  .chl-hero-unified.cashbrain-hero :is(.section-hero-grid,.life-hero-grid,.resources-hero-grid,.calc-catalog-hero-grid){min-height:300px!important}
+  .chl-hero-unified.cashbrain-hero .eyebrow{margin-bottom:14px!important}
+  .chl-hero-unified.cashbrain-hero h1{margin-bottom:16px!important}
+  .chl-hero-unified.cashbrain-hero :is(.section-lead,.life-lead,.resources-lead,.calc-catalog-lead){margin-bottom:12px!important}
+  .chl-hero-unified.cashbrain-hero .cashbrain-description{line-height:1.6}
+  .chl-hero-unified.cashbrain-hero .section-status{margin-top:12px}
+  .chl-hero-unified .tm-tests-hero{margin-top:10px}
+  .chl-hero-unified.integrity-hero h1{font-size:clamp(2.2rem,3.5vw,3.35rem)!important;letter-spacing:-.045em!important}
+  .chl-hero-unified .integrity-actions{margin-top:14px}
+  .chl-hero-unified :is(.hub-breadcrumbs){margin-top:10px;padding-top:6px}
+  .chl-hero-unified.nmk-hero.section-hero,.chl-hero-unified.safe-hero.resource-hero{min-height:365px;box-sizing:border-box;padding:24px 0!important}
+  .chl-hero-unified .nmk-hero-grid,.chl-hero-unified .safe-hero-grid{min-height:280px}
+  .chl-hero-unified.log-hero.chl-log-hero{padding:32px 36px;min-height:365px;box-sizing:border-box}
+  .chl-hero-unified.log-hero h1{font-size:clamp(2.2rem,3.6vw,3rem);letter-spacing:-.035em}
+}
+@media (min-width:701px) and (max-width:1050px){
+  .chl-hero-unified :is(.section-hero-visual,.life-hero-visual,.resources-hero-visual,.calc-hero-visual,.nmk-hero-visual,.chl-personal-hero-art) img{height:215px!important;max-height:215px!important}
+}
+@media(max-width:700px){
+  .chl-hero-unified :is(.section-hero-visual,.life-hero-visual,.resources-hero-visual,.calc-hero-visual,.nmk-hero-visual,.chl-personal-hero-art) img{width:min(100%,280px)!important;max-width:280px!important;height:190px!important;max-height:190px!important}
+  .chl-hero-unified.integrity-hero h1{overflow-wrap:anywhere}
+}
